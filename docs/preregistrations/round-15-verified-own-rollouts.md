@@ -237,7 +237,7 @@ Gate A's pass rule (step 5) is unchanged. Additional rules for round 2, applied 
 | Gate A fails (< +10 points on held-out templates) | No round-2 training at scale; diagnose first (row filters, LoRA capacity, pool-to-benchmark transfer), and report |
 | Gate A passes | Round 2 as planned (with the changes above); AndroidWorld held-out seeds for the round-1 candidate |
 
-**2026-11-29 21:56 Asia/Manila (05:56 PST), overnight plan (owner asleep; goal: generalize, do not benchmax)**. Owner's
+**2026-11-29 21:55 Asia/Manila (05:55 PST), overnight plan (owner asleep; goal: generalize, do not benchmax)**. Owner's
 directives: more held-out apps; more diverse apps, tasks and visuals beyond the 9 pool apps (common realistic apps:
 shopping, browser, email, social, flights, maps, hotels, video; non-standard ones such as the owner's own apps);
 literature-backed; agy evaluates plan and code; Claude Haiku subagents sample the data; no wasted compute. Gate A's
