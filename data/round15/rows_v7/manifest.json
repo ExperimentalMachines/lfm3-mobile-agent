@@ -1,0 +1,73 @@
+{
+ "rollout_dirs": [
+  "results/round15/rollouts/main_q8_v2",
+  "results/round15/rollouts/teacher_maiui8b"
+ ],
+ "attempts": 607,
+ "train_attempts": 576,
+ "rows": 910,
+ "rows_by_kind": {
+  "teacher": 128,
+  "success": 634,
+  "fork": 148
+ },
+ "stats": {
+  "successes_dropped_by_review_rules": 29,
+  "instances": 144,
+  "instances_with_success": 83,
+  "instances_mixed": 68,
+  "rows_dropped_noop_or_detour": 33,
+  "success_trajectories": 129,
+  "fork_rows": 152,
+  "fork_from_max_steps": 73,
+  "fork_from_status": 72,
+  "fork_no_true_fork": 11,
+  "fork_from_answer": 7,
+  "rows_dropped_wait_intent": 14,
+  "rows_dropped_scroll_intent": 16,
+  "rows_dropped_by_review": 6
+ },
+ "success_trajectories_per_template": {
+  "calculator_answer": 4,
+  "chrome_search": 7,
+  "chrome_wikipedia": 3,
+  "clock_alarm_delete": 4,
+  "clock_alarm_disable": 5,
+  "clock_alarm_label": 4,
+  "clock_alarm_set": 4,
+  "clock_answer_earliest_alarm": 3,
+  "clock_multi_two_alarms": 1,
+  "contacts_answer_phone": 8,
+  "contacts_delete": 8,
+  "contacts_favorite": 8,
+  "files_new_folder": 5,
+  "files_rename": 1,
+  "habits_mark_done_today": 8,
+  "notes_create": 8,
+  "notes_delete": 8,
+  "notes_pin": 7,
+  "phone_answer_missed_call": 2,
+  "settings_answer_about_phone": 2,
+  "settings_dark_theme": 4,
+  "settings_dnd": 8,
+  "settings_font_size": 2,
+  "settings_location": 8,
+  "settings_multi_dark_timeout": 4,
+  "settings_screen_timeout": 3
+ },
+ "terminal_rows": 132,
+ "params": {
+  "rollouts": [
+   "results/round15/rollouts/main_q8_v2",
+   "results/round15/rollouts/teacher_maiui8b"
+  ],
+  "out": "data/round15/rows_v7",
+  "cap": 10,
+  "per_instance": 2,
+  "match": 3.0,
+  "exclude": [
+   "results/round15/review/exclude_main_rows.json"
+  ],
+  "intents": []
+ }
+}

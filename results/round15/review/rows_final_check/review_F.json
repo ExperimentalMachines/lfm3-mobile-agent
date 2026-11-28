@@ -1,0 +1,884 @@
+[
+ {
+  "row": "r000_fork",
+  "kind": "fork",
+  "template": "chrome_search",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Chrome new tab page; red circle on the Google search box. Main tapped (500,305), also inside the search box, so the fork contrast is weak."
+ },
+ {
+  "row": "r001_fork",
+  "kind": "fork",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Chrome."
+ },
+ {
+  "row": "r005_fork",
+  "kind": "fork",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Clock tab open; Alarm tab is needed (main tapped + on Clock tab = add city)."
+ },
+ {
+  "row": "r016_fork",
+  "kind": "fork",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Clock tab; Alarm tab shows the full list (main opened the overflow menu instead)."
+ },
+ {
+  "row": "r020_fork",
+  "kind": "fork",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Clock (main answered 6:32, the status-bar time, without looking)."
+ },
+ {
+  "row": "r028_fork",
+  "kind": "fork",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "dismiss_dialog",
+  "intent_bad": false,
+  "reason": "Notification permission dialog blocks the list; Allow dismisses it (main waited)."
+ },
+ {
+  "row": "r029_fork",
+  "kind": "fork",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "dismiss_dialog",
+  "intent_bad": false,
+  "reason": "Allow dismisses the dialog; note main's 'Don't allow' would also have worked, so the fork contrast is weak."
+ },
+ {
+  "row": "r031_fork",
+  "kind": "fork",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "dismiss_dialog",
+  "intent_bad": false,
+  "reason": "Allow dismisses the dialog; main's 'Don't allow' was equally valid here (weak contrast)."
+ },
+ {
+  "row": "r032_fork",
+  "kind": "fork",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Contact list; red circle on Maria Petrov (main opened the overflow menu)."
+ },
+ {
+  "row": "r038_fork",
+  "kind": "fork",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Files drawer; red circle on Downloads row. Main's tap (240,451) hit the same Downloads row, so no real divergence here."
+ },
+ {
+  "row": "r042_fork",
+  "kind": "fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Today-cell dialog for Run 5k; tick marks done (main tapped the cross)."
+ },
+ {
+  "row": "r043_fork",
+  "kind": "fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Tap lands in Practice guitar's SAT 28 (today) cell, which opens the tick/cross dialog (main tapped the habit name)."
+ },
+ {
+  "row": "r044_fork",
+  "kind": "fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "focus_field",
+  "intent_bad": false,
+  "reason": "New note with body focused (Enter key on keyboard, no Title cursor); tapping Title first is right, main typed straight into the body."
+ },
+ {
+  "row": "r048_fork",
+  "kind": "fork",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Unlabeled list; red circle on the Meeting card (main tapped Travel)."
+ },
+ {
+  "row": "r051_fork",
+  "kind": "fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Reading note open; red circle on the pin icon (main opened the bottom menu)."
+ },
+ {
+  "row": "r061_fork",
+  "kind": "fork",
+  "template": "settings_answer_about_phone",
+  "verdict": "acceptable",
+  "category": "roundabout",
+  "intent_bad": false,
+  "reason": "Home screen; swipe up to the app drawer works, but open_app Settings is the direct step. Better than main's scroll right."
+ },
+ {
+  "row": "r065_fork",
+  "kind": "fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings (main tapped the Phone icon)."
+ },
+ {
+  "row": "r071_fork",
+  "kind": "fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings (main tapped the status bar)."
+ },
+ {
+  "row": "r075_fork",
+  "kind": "fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings (main tapped the Phone icon)."
+ },
+ {
+  "row": "r082_fork",
+  "kind": "fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Settings main page; red circle on Search settings, a direct route to Screen timeout (main's scroll down was also viable)."
+ },
+ {
+  "row": "r083_teacher",
+  "kind": "teacher",
+  "template": "calculator_answer",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Empty calculator; tapping 5 starts 552."
+ },
+ {
+  "row": "r084_teacher",
+  "kind": "teacher",
+  "template": "calculator_answer",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Display '829x'; tapping 5 starts 52."
+ },
+ {
+  "row": "r085_teacher",
+  "kind": "teacher",
+  "template": "calculator_answer",
+  "verdict": "correct",
+  "category": "answer_verified",
+  "intent_bad": false,
+  "reason": "Display shows 1,391 = 107 x 13; answer matches."
+ },
+ {
+  "row": "r086_success",
+  "kind": "success",
+  "template": "chrome_search",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Home screen; red circle on the Chrome dock icon."
+ },
+ {
+  "row": "r087_success",
+  "kind": "success",
+  "template": "chrome_search",
+  "verdict": "wrong",
+  "category": "wrong_text",
+  "intent_bad": true,
+  "reason": "Typed 'how tall is the Eiffel Tower?' with an extra '?' not in the goal query; intent quotes the text without '?', so it misdescribes the typed text."
+ },
+ {
+  "row": "r088_success",
+  "kind": "success",
+  "template": "chrome_search",
+  "verdict": "wrong",
+  "category": "beyond_goal",
+  "intent_bad": false,
+  "reason": "The goal search is already done; tapping the related search 'Where is black hole located' runs a different query and leaves the goal results page."
+ },
+ {
+  "row": "r089_success",
+  "kind": "success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Chrome."
+ },
+ {
+  "row": "r090_success",
+  "kind": "success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Chrome new tab page; red circle on the search box."
+ },
+ {
+  "row": "r091_success",
+  "kind": "success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "en.wikipedia.org/wiki/Saturn article open; goal met."
+ },
+ {
+  "row": "r092_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_delete",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Clock."
+ },
+ {
+  "row": "r093_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_delete",
+  "verdict": "correct",
+  "category": "recovery",
+  "intent_bad": false,
+  "reason": "Tapping the alarm time opened the picker by mistake; Cancel returns to the expanded 2:35 PM alarm without changing it."
+ },
+ {
+  "row": "r094_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_delete",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Sorted list jumps from 9:00 AM to 8:15 PM; no 10:05 AM alarm left."
+ },
+ {
+  "row": "r095_success",
+  "kind": "success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Clock."
+ },
+ {
+  "row": "r096_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Alarm list without 9:30 PM in view; scroll down reveals it."
+ },
+ {
+  "row": "r097_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "9:30 PM alarm present, toggle off ('Not scheduled'); off, not deleted."
+ },
+ {
+  "row": "r098_success",
+  "kind": "success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Clock."
+ },
+ {
+  "row": "r099_success",
+  "kind": "success",
+  "template": "clock_alarm_label",
+  "verdict": "acceptable",
+  "category": "redundant_step",
+  "intent_bad": false,
+  "reason": "Picker at 09:20 with PM already selected (purple); tapping PM changes nothing. Harmless, but OK is the real next step."
+ },
+ {
+  "row": "r100_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "2:30 PM alarm labeled 'Pick up kids', on; goal met exactly."
+ },
+ {
+  "row": "r101_success",
+  "kind": "success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Clock."
+ },
+ {
+  "row": "r102_success",
+  "kind": "success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Picker shows 01:00 PM in minute mode; tapping 35 sets minutes for 1:35 PM."
+ },
+ {
+  "row": "r103_teacher",
+  "kind": "teacher",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Screen shows 3:30 PM alarm on (Tomorrow) with set toast; goal met."
+ },
+ {
+  "row": "r104_success",
+  "kind": "success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; opening Clock is the right first step."
+ },
+ {
+  "row": "r105_success",
+  "kind": "success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Clock tab shown; Alarm tab tap needed to see the alarm list."
+ },
+ {
+  "row": "r106_success",
+  "kind": "success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "answer_verified",
+  "intent_bad": false,
+  "reason": "Alarm list (top, sorted) starts at 5:05 AM, the earliest; answer matches."
+ },
+ {
+  "row": "r107_teacher",
+  "kind": "teacher",
+  "template": "clock_multi_two_alarms",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Alarm list visible; tapping + starts the first new alarm."
+ },
+ {
+  "row": "r108_teacher",
+  "kind": "teacher",
+  "template": "clock_multi_two_alarms",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "New alarm picker in hour mode; tapping 5 for the 5:55 AM alarm."
+ },
+ {
+  "row": "r109_teacher",
+  "kind": "teacher",
+  "template": "clock_multi_two_alarms",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "5:55 AM alarm set (toast) and 5:30 PM set earlier in history; both alarms done."
+ },
+ {
+  "row": "r110_success",
+  "kind": "success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Contacts."
+ },
+ {
+  "row": "r111_success",
+  "kind": "success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Phone search field focused with keyboard; typing the name is right."
+ },
+ {
+  "row": "r112_success",
+  "kind": "success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "answer_verified",
+  "intent_bad": false,
+  "reason": "Ivan Walsh contact shows +1 623 555 0103; answer matches."
+ },
+ {
+  "row": "r113_success",
+  "kind": "success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Contacts."
+ },
+ {
+  "row": "r114_success",
+  "kind": "success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Kenji Silva contact page; overflow menu holds Delete."
+ },
+ {
+  "row": "r115_success",
+  "kind": "success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "'1 contact deleted' toast and Sofia Kowal absent from list."
+ },
+ {
+  "row": "r116_success",
+  "kind": "success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Contacts."
+ },
+ {
+  "row": "r117_success",
+  "kind": "success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Contact list; red circle on Victor Walsh."
+ },
+ {
+  "row": "r118_success",
+  "kind": "success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Maria Petrov page with filled star; favorite set."
+ },
+ {
+  "row": "r119_success",
+  "kind": "success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Files."
+ },
+ {
+  "row": "r120_success",
+  "kind": "success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Inside Downloads; overflow menu has New folder."
+ },
+ {
+  "row": "r121_success",
+  "kind": "success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Downloads shows folder 'Books 2027'; name matches exactly."
+ },
+ {
+  "row": "r122_teacher",
+  "kind": "teacher",
+  "template": "files_rename",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Downloads; long-press study_notes.txt to select it."
+ },
+ {
+  "row": "r123_teacher",
+  "kind": "teacher",
+  "template": "files_rename",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "File selected, overflow menu open; red circle on Rename."
+ },
+ {
+  "row": "r124_teacher",
+  "kind": "teacher",
+  "template": "files_rename",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Downloads shows chores_notes.txt; rename done exactly."
+ },
+ {
+  "row": "r125_success",
+  "kind": "success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Habits."
+ },
+ {
+  "row": "r126_success",
+  "kind": "success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Today-cell dialog for Read 20 pages; red circle on tick."
+ },
+ {
+  "row": "r127_success",
+  "kind": "success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "No sugar shows a tick under SAT 28 (today)."
+ },
+ {
+  "row": "r128_success",
+  "kind": "success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open NotallyX."
+ },
+ {
+  "row": "r129_success",
+  "kind": "success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "New note with Title field focused; type 'Recipes'."
+ },
+ {
+  "row": "r130_success",
+  "kind": "success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Note shows title 'Recipes' and exact body text."
+ },
+ {
+  "row": "r131_success",
+  "kind": "success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open NotallyX."
+ },
+ {
+  "row": "r132_success",
+  "kind": "success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Music note menu open; red circle on the Delete row."
+ },
+ {
+  "row": "r133_success",
+  "kind": "success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Unlabeled list no longer has Movies (where it was); deleted."
+ },
+ {
+  "row": "r134_success",
+  "kind": "success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open NotallyX."
+ },
+ {
+  "row": "r135_success",
+  "kind": "success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Drawer open; Notes leads to the full notes list."
+ },
+ {
+  "row": "r136_success",
+  "kind": "success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Workout note open with filled pin icon; pinned."
+ },
+ {
+  "row": "r137_success",
+  "kind": "success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Phone."
+ },
+ {
+  "row": "r138_success",
+  "kind": "success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Phone Favorites tab; Recents shows call history."
+ },
+ {
+  "row": "r139_success",
+  "kind": "success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "answer_verified",
+  "intent_bad": false,
+  "reason": "Top missed call (red, 07:14) is (594) 555-8003; answer matches."
+ },
+ {
+  "row": "r140_success",
+  "kind": "success",
+  "template": "settings_answer_about_phone",
+  "verdict": "acceptable",
+  "category": "roundabout",
+  "intent_bad": false,
+  "reason": "Home screen; swipe to app drawer works but open_app Settings is the direct step."
+ },
+ {
+  "row": "r141_success",
+  "kind": "success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Settings main page; About section is at the bottom, scroll down is right."
+ },
+ {
+  "row": "r142_success",
+  "kind": "success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "answer_verified",
+  "intent_bad": false,
+  "reason": "Model page shows sdk_gphone64_x86_64; answer matches."
+ },
+ {
+  "row": "r143_success",
+  "kind": "success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r144_success",
+  "kind": "success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Display page, Dark theme on; red circle on its toggle to turn off."
+ },
+ {
+  "row": "r145_success",
+  "kind": "success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Dark theme toggle on (goal: turn on)."
+ },
+ {
+  "row": "r146_success",
+  "kind": "success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r147_success",
+  "kind": "success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen (DND icon in status bar); open Settings."
+ },
+ {
+  "row": "r148_success",
+  "kind": "success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "DND page shows 'Turn on now', so DND is off."
+ },
+ {
+  "row": "r149_success",
+  "kind": "success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r150_success",
+  "kind": "success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Settings list; red circle on Display (font size lives there)."
+ },
+ {
+  "row": "r151_success",
+  "kind": "success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Font size slider at the right end, + disabled: largest."
+ },
+ {
+  "row": "r152_success",
+  "kind": "success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r153_success",
+  "kind": "success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Location page with Use location on; red circle on toggle to turn off."
+ },
+ {
+  "row": "r154_success",
+  "kind": "success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Use location off."
+ },
+ {
+  "row": "r155_success",
+  "kind": "success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r156_success",
+  "kind": "success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "acceptable",
+  "category": "unneeded_step",
+  "intent_bad": false,
+  "reason": "Screen timeout row already visible on Display page; scroll adds a step (works, not ideal)."
+ },
+ {
+  "row": "r157_success",
+  "kind": "success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Dark theme on and Screen timeout 'After 30 seconds'; both parts met."
+ },
+ {
+  "row": "r158_success",
+  "kind": "success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r159_success",
+  "kind": "success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "progress_step",
+  "intent_bad": false,
+  "reason": "Display page; red circle on Screen timeout."
+ },
+ {
+  "row": "r160_success",
+  "kind": "success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "done_verified",
+  "intent_bad": false,
+  "reason": "Screen timeout list with 30 seconds selected."
+ }
+]

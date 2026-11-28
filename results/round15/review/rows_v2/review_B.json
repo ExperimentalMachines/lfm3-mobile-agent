@@ -1,0 +1,386 @@
+[
+ {
+  "row": "r048_fork",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "In empty Downloads; overflow (three-dot) menu holds 'New folder'. Main re-opened the drawer instead."
+ },
+ {
+  "row": "r049_fork",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Same screen as r048: Downloads open, overflow menu is the way to 'New folder'."
+ },
+ {
+  "row": "r050_fork",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Drawer open; tapping Downloads row (already highlighted) closes drawer onto Downloads."
+ },
+ {
+  "row": "r051_fork",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Same as r050: tap Downloads in drawer."
+ },
+ {
+  "row": "r052_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Tap lands in the SAT 28 (today) cell of 'Read 20 pages' row (slightly right of the X icon but inside the cell); opens check/X popup. Main tapped TUE 24 column."
+ },
+ {
+  "row": "r053_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Same as r052: today's cell for 'Read 20 pages'. Main tapped the TUE 24 column."
+ },
+ {
+  "row": "r054_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Popup for Run 5k today: tick marks it done. Main tapped the X."
+ },
+ {
+  "row": "r055_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Today's (SAT 28) cell on 'Practice guitar' row. Main tapped the habit name (opens details)."
+ },
+ {
+  "row": "r056_fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "text_entry",
+  "intent_bad": false,
+  "reason": "New note editor; tap Title to focus before typing the title."
+ },
+ {
+  "row": "r057_fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Notes list; pencil FAB creates a new text note. Main tapped search."
+ },
+ {
+  "row": "r058_fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "save_exit",
+  "intent_bad": false,
+  "reason": "Title and body match goal; back arrow saves and leaves the editor. Main tapped the pin icon (extra change)."
+ },
+ {
+  "row": "r059_fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Pencil FAB creates a new note (main tapped the checklist FAB)."
+ },
+ {
+  "row": "r060_fork",
+  "template": "notes_create",
+  "verdict": "wrong",
+  "category": "save_exit",
+  "intent_bad": true,
+  "reason": "Taps the keyboard Enter key: adds a trailing newline to the body (body saved as 'Remember to buy milk and cheese  ') and is not a save/exit; the right step is the back arrow (as in r058). Intent calls Enter a 'right arrow key'."
+ },
+ {
+  "row": "r061_fork",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Unlabeled list shows Meeting; opening it leads to delete. Main tapped Travel."
+ },
+ {
+  "row": "r062_fork",
+  "template": "notes_pin",
+  "verdict": "acceptable",
+  "category": "menu_navigation",
+  "intent_bad": true,
+  "reason": "Drawer open; tap lands on the dim scrim over the search icon, which only closes the drawer (successful run then tapped Birthday in the list). Works, but tapping 'Notes' or back is the clean step; intent claims it opens search."
+ },
+ {
+  "row": "r063_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "toggle",
+  "intent_bad": false,
+  "reason": "Inside note 'Reading'; top-right pin icon pins it. Main tapped bottom overflow."
+ },
+ {
+  "row": "r064_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Drawer open; tap 'Notes' to return to the notes list."
+ },
+ {
+  "row": "r065_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Same as r064."
+ },
+ {
+  "row": "r066_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "answer",
+  "intent_bad": true,
+  "reason": "Answer (799) 555-5283 is right (most recent red missed call). Intent cites '07:14' which is not on this screen (shows 3:31 PM) and calls it a duration."
+ },
+ {
+  "row": "r067_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "answer",
+  "intent_bad": false,
+  "reason": "Most recent missed call (red) is (799) 555-5283; main answered an incoming call number. Minor: intent calls 07:14 a duration (it is the call time)."
+ },
+ {
+  "row": "r068_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "answer",
+  "intent_bad": false,
+  "reason": "Same as r067; main answered the outgoing (830) number. Minor: '07:14' is a time, not duration."
+ },
+ {
+  "row": "r069_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Phone. Main answered without looking."
+ },
+ {
+  "row": "r070_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Phone (main opened Contacts)."
+ },
+ {
+  "row": "r071_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "menu_navigation",
+  "intent_bad": false,
+  "reason": "Phone on Favorites; Recents tab shows missed calls. Main tapped Contacts."
+ },
+ {
+  "row": "r072_fork",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "scroll",
+  "intent_bad": false,
+  "reason": "Settings top; About phone is at the bottom, scroll down reveals it."
+ },
+ {
+  "row": "r073_fork",
+  "template": "settings_answer_about_phone",
+  "verdict": "acceptable",
+  "category": "scroll",
+  "intent_bad": false,
+  "reason": "Home screen; scroll down opens the app drawer and the successful run then tapped Settings. Works, but open_app Settings is the direct step."
+ },
+ {
+  "row": "r074_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings for Display > Dark theme."
+ },
+ {
+  "row": "r075_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r074."
+ },
+ {
+  "row": "r076_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r074."
+ },
+ {
+  "row": "r077_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen (dark theme on); open Settings."
+ },
+ {
+  "row": "r078_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r077."
+ },
+ {
+  "row": "r079_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r077."
+ },
+ {
+  "row": "r080_fork",
+  "template": "settings_dnd",
+  "verdict": "wrong",
+  "category": "scroll",
+  "intent_bad": false,
+  "reason": "Home screen with DND on; horizontal swipe on a single home page does nothing (successful run swiped twice, then opened Settings). No progress; main's open_app Settings was the right step."
+ },
+ {
+  "row": "r081_fork",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Open Settings to reach Do Not Disturb."
+ },
+ {
+  "row": "r082_fork",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r081."
+ },
+ {
+  "row": "r083_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Open Settings for font size."
+ },
+ {
+  "row": "r084_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "text_entry",
+  "intent_bad": false,
+  "reason": "Settings search field focused; typing 'font size' (caption renders it as 'fontsize', raw text has the space)."
+ },
+ {
+  "row": "r085_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Tap Search settings to look up font size."
+ },
+ {
+  "row": "r086_fork",
+  "template": "settings_font_size",
+  "verdict": "wrong",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Font size is under Display/Accessibility, not Apps; successful run went back right after. Detour, no progress; main's scroll down was better."
+ },
+ {
+  "row": "r087_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings."
+ },
+ {
+  "row": "r088_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r087."
+ },
+ {
+  "row": "r089_fork",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Home screen; open Settings for Location."
+ },
+ {
+  "row": "r090_fork",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "open_app",
+  "intent_bad": false,
+  "reason": "Same as r089."
+ },
+ {
+  "row": "r091_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Search settings is a fast route to Screen timeout."
+ },
+ {
+  "row": "r092_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "scroll",
+  "intent_bad": false,
+  "reason": "Display (Screen timeout) is below the fold; scroll down. Main tapped Apps."
+ },
+ {
+  "row": "r093_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Tap search to find Screen timeout. Main tapped Network & internet."
+ },
+ {
+  "row": "r094_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Same as r093."
+ },
+ {
+  "row": "r095_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "tap_element",
+  "intent_bad": false,
+  "reason": "Same as r093."
+ }
+]

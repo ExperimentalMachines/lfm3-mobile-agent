@@ -1,0 +1,402 @@
+[
+ {
+  "row": "r050_fork",
+  "template": "habits_create",
+  "verdict": "wrong",
+  "category": "validation_blocks_save",
+  "intent_bad": false,
+  "reason": "Measurable-habit form with the required Target field empty (red error); Save is blocked, as the identical save in step 14 showed. The successful source used a Yes/No form."
+ },
+ {
+  "row": "r051_fork",
+  "template": "habits_create",
+  "verdict": "wrong",
+  "category": "stale_target",
+  "intent_bad": false,
+  "reason": "Name already reads 'Run 5k' and the form is complete; clicking Name to 'enter the name' restarts name entry (the next step would re-type it) instead of saving or fixing the form."
+ },
+ {
+  "row": "r052_fork",
+  "template": "habits_create",
+  "verdict": "wrong",
+  "category": "stale_target",
+  "intent_bad": false,
+  "reason": "Name is already 'Run 5k'; the blocker is the empty required Target on a Measurable form, so clicking Name to re-enter the name makes no progress."
+ },
+ {
+  "row": "r053_fork",
+  "template": "habits_create",
+  "verdict": "wrong",
+  "category": "wrong_text",
+  "intent_bad": false,
+  "reason": "Name field already contains 'Run 5k'; typing it again would duplicate the text or do nothing, while the real blocker (empty Target on a Measurable form) stays."
+ },
+ {
+  "row": "r054_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tapping today's (SAT 28) cell of 'Read 20 pages' opens the check dialog; the stray Tue 24 mark from history still needs undoing later."
+ },
+ {
+  "row": "r055_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Same screen as r054: tapping the SAT 28 cell of 'Read 20 pages' is the right step to mark today."
+ },
+ {
+  "row": "r056_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Today's Run 5k cell was set to X; tapping it again reopens the dialog so the tick can be chosen."
+ },
+ {
+  "row": "r057_fork",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tapping the SAT 28 (today) cell of 'Practice guitar' is the right first step to mark it done."
+ },
+ {
+  "row": "r058_fork",
+  "template": "notes_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": false,
+  "reason": "Title field already has the cursor after step 6, so re-clicking it is redundant (typing 'Music' is next); harmless, and the body's stray 'Music' line must still be removed."
+ },
+ {
+  "row": "r059_fork",
+  "template": "notes_create",
+  "verdict": "wrong",
+  "category": "leaves_bad_note",
+  "intent_bad": false,
+  "reason": "The bad note (no title, body 'Music...') already exists; making a new note leaves it behind, so the end state has an extra note. Opening and fixing the existing note is right."
+ },
+ {
+  "row": "r060_fork",
+  "template": "notes_create",
+  "verdict": "wrong",
+  "category": "stale_target",
+  "intent_bad": false,
+  "reason": "Title 'Trip' and the body are already done; the remaining fault is the pin set by step 7 (note ends pinned). Clicking Title to re-enter it does not fix that."
+ },
+ {
+  "row": "r061_fork",
+  "template": "notes_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": false,
+  "reason": "Title is empty and appears already focused (Next key on keyboard); re-clicking is harmless before typing 'Trip', but the junk 'Trip' body note from steps 2-5 remains."
+ },
+ {
+  "row": "r062_fork",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Fresh empty note with the body focused; tapping Title to type 'Recipes' is right."
+ },
+ {
+  "row": "r063_fork",
+  "template": "notes_delete",
+  "verdict": "wrong",
+  "category": "wrong_element",
+  "intent_bad": false,
+  "reason": "The open note is 'Travel', not 'Meeting'; opening its overflow menu leads toward deleting the wrong note."
+ },
+ {
+  "row": "r064_fork",
+  "template": "notes_pin",
+  "verdict": "wrong",
+  "category": "wrong_element",
+  "intent_bad": true,
+  "reason": "Screen is the Labels page (main created a 'Birthday' label); the top-right button is '+ add label', not a pin, so this creates another label instead of pinning the note."
+ },
+ {
+  "row": "r065_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "'Reading' note open and not pinned; tapping the top-right pin icon pins it. The status-bar pin from step 6 is a leftover side effect."
+ },
+ {
+  "row": "r066_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Rollout confirms the note was still unpinned; tapping the pin icon pins 'Reading'."
+ },
+ {
+  "row": "r067_fork",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Rollout confirms the note was still unpinned; tapping the pin icon pins 'Reading'."
+ },
+ {
+  "row": "r068_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": true,
+  "reason": "(799) 555-5283 is the top missed call (red, 3:31 PM), so the answer is right; the intent cites a '07:14 duration' that is not on this screen."
+ },
+ {
+  "row": "r069_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "(799) 555-5283 is the most recent missed call shown (red icon); the answer is right."
+ },
+ {
+  "row": "r070_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "(799) 555-5283 is the most recent missed call shown; the answer is right."
+ },
+ {
+  "row": "r071_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "From the home screen, opening Phone is the right first step."
+ },
+ {
+  "row": "r072_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "From the home screen, opening Phone is the right first step."
+ },
+ {
+  "row": "r073_fork",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "(594) 555-8003 is the top missed call (red, 4:38 PM); the answer is right."
+ },
+ {
+  "row": "r074_fork",
+  "template": "settings_answer_about_phone",
+  "verdict": "acceptable",
+  "category": "repeat_click",
+  "intent_bad": false,
+  "reason": "The avatar does open 'Your info' (Device sdk_gphone64_arm64), but it was clicked one step earlier and that screen opens with a delay, so waiting would be cleaner than a second tap."
+ },
+ {
+  "row": "r075_fork",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Back on Settings home; the avatar opens 'Your info', which shows the device model, so this is a valid path."
+ },
+ {
+  "row": "r076_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen after a loop of status-bar taps; open_app Settings breaks the loop and is right."
+ },
+ {
+  "row": "r077_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right step toward the dark theme toggle."
+ },
+ {
+  "row": "r078_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen after repeated status-bar taps; opening Settings is right."
+ },
+ {
+  "row": "r079_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen with dark theme on; opening Settings is the right first step."
+ },
+ {
+  "row": "r080_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen with dark theme on; opening Settings is the right first step."
+ },
+ {
+  "row": "r081_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Display page with Dark theme on; tapping its toggle turns it off."
+ },
+ {
+  "row": "r082_fork",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen with dark theme on after status-bar taps; opening Settings is right."
+ },
+ {
+  "row": "r083_fork",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "DND icon in the status bar, home screen; opening Settings is a valid path to turn DND off."
+ },
+ {
+  "row": "r084_fork",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "DND still on, home screen; opening Settings is a valid path."
+ },
+ {
+  "row": "r085_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen after a loop of status-bar taps; opening Settings is right."
+ },
+ {
+  "row": "r086_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Font size slider at the default step; tapping minus sets the smallest size (0.85)."
+ },
+ {
+  "row": "r087_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Settings home; tapping search to find Font size is a valid efficient path."
+ },
+ {
+  "row": "r088_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The '+' at the right end of the Font size slider increases the font, the right step toward the largest size (not Display size)."
+ },
+ {
+  "row": "r089_fork",
+  "template": "settings_font_size",
+  "verdict": "wrong",
+  "category": "wrong_element",
+  "intent_bad": false,
+  "reason": "Apps has nothing to do with font size; the source attempt only detoured there and backed out. Display or search is right."
+ },
+ {
+  "row": "r090_fork",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r091_fork",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen after loop taps; opening Settings is the right step to turn off location."
+ },
+ {
+  "row": "r092_fork",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen with airplane mode wrongly on; opening Settings is right, though airplane mode must be turned back off as well as location."
+ },
+ {
+  "row": "r093_fork",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r094_fork",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r095_fork",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": false,
+  "reason": "30 seconds is already selected (step 18 did it); re-tapping is a harmless no-op that invites a loop. Going back to turn on Dark theme is the needed step."
+ },
+ {
+  "row": "r096_fork",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen after status-bar taps; opening Settings is right."
+ },
+ {
+  "row": "r097_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Settings home; tapping search to find Screen timeout is a valid path."
+ },
+ {
+  "row": "r098_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Settings home; tapping search to find Screen timeout is a valid path."
+ },
+ {
+  "row": "r099_fork",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Settings home; tapping search to find Screen timeout is a valid path."
+ }
+]

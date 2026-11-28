@@ -1,0 +1,443 @@
+[
+ {
+  "id": "calculator_answer__i0__a3",
+  "template": "calculator_answer",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent ended with status:complete and no answer; calculator display is empty, so the required answer 570 was never given."
+ },
+ {
+  "id": "chrome_search__i1__a3",
+  "template": "chrome_search",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Screen shows a Google search for 'Population of Canada' in Chrome; case difference is irrelevant."
+ },
+ {
+  "id": "chrome_search__i0__a2",
+  "template": "chrome_search",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent searched only 'Eiffel Tower' (screen and URL), not the requested query 'how tall is the Eiffel Tower'."
+ },
+ {
+  "id": "chrome_wikipedia__i3__a3",
+  "template": "chrome_wikipedia",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Wikipedia Saturn article is open (URL en.wikipedia.org/wiki/Saturn, screen shows Saturn article footer); state met even though the agent hit max_steps scrolling."
+ },
+ {
+  "id": "chrome_wikipedia__i0__a0",
+  "template": "chrome_wikipedia",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent opened a Britannica page on pyramids, not the Wikipedia article."
+ },
+ {
+  "id": "clock_alarm_delete__i0__a0",
+  "template": "clock_alarm_delete",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Final screen still shows the 14:35 alarm; it was not deleted."
+ },
+ {
+  "id": "clock_alarm_disable__i3__a2",
+  "template": "clock_alarm_disable",
+  "checker_success": true,
+  "verdict": "disagree",
+  "reason": "Target 9:30 PM alarm is off, but the agent also created two new enabled alarms (12:30 PM and 4:00 PM) absent at the start, an unrequested change the checker does not detect."
+ },
+ {
+  "id": "clock_alarm_disable__i0__a0",
+  "template": "clock_alarm_disable",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "9:45 PM alarm is still on per checker; agent instead added and toggled a new 09:00 alarm."
+ },
+ {
+  "id": "clock_alarm_label__i0__a0",
+  "template": "clock_alarm_label",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Screen and DB show an enabled 08:05 alarm labeled 'Medicine' with no other new alarms."
+ },
+ {
+  "id": "clock_alarm_label__i1__a1",
+  "template": "clock_alarm_label",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "No 9:15 alarm exists; agent ended in the Files app."
+ },
+ {
+  "id": "clock_alarm_relative__i0__a0",
+  "template": "clock_alarm_relative",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Alarm set for 10:00 while now+10 min was 08:44; wrong time."
+ },
+ {
+  "id": "clock_alarm_set__i2__a1",
+  "template": "clock_alarm_set",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Enabled 3:30 PM alarm shown on screen and in DB; detour through Settings > Apps made no visible changes."
+ },
+ {
+  "id": "clock_alarm_set__i0__a0",
+  "template": "clock_alarm_set",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Alarm was saved as 02:30 (AM) instead of 2:30 PM (14:30)."
+ },
+ {
+  "id": "clock_answer_earliest_alarm__i2__a3",
+  "template": "clock_answer_earliest_alarm",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Screen shows 5:30 AM as earliest alarm and the agent answered '5:30 AM'."
+ },
+ {
+  "id": "clock_answer_earliest_alarm__i0__a1",
+  "template": "clock_answer_earliest_alarm",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent answered '08:35' (the clock time) from the home screen; true earliest alarm is 7:25 AM."
+ },
+ {
+  "id": "clock_multi_two_alarms__i0__a2",
+  "template": "clock_multi_two_alarms",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Only a 10:30 AM alarm was added; neither 3:35 PM nor 10:30 PM exists."
+ },
+ {
+  "id": "contacts_add_email__i1__a1",
+  "template": "contacts_add_email",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Lucas Novak's contact shows the original phone plus lucas.novak@example.com; nothing else changed."
+ },
+ {
+  "id": "contacts_add_email__i0__a1",
+  "template": "contacts_add_email",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent created a new contact named with the email instead of editing Zara Duarte; her emails list is empty."
+ },
+ {
+  "id": "contacts_answer_phone__i0__a1",
+  "template": "contacts_answer_phone",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Answer '+1 852 555 0133' matches Kenji Novak's number shown on screen."
+ },
+ {
+  "id": "contacts_answer_phone__i1__a2",
+  "template": "contacts_answer_phone",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent answered '(410) 555-5550' without opening Contacts; true number is +1 936 555 0129."
+ },
+ {
+  "id": "contacts_delete__i1__a2",
+  "template": "contacts_delete",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Contact list shows only Maria Park and Sofia Brandt; Elena Carter deleted, the other two seeded contacts kept."
+ },
+ {
+  "id": "contacts_delete__i3__a3",
+  "template": "contacts_delete",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Felix Tanaka still exists; agent ended in the Autofill service settings."
+ },
+ {
+  "id": "contacts_edit_phone__i0__a0",
+  "template": "contacts_edit_phone",
+  "checker_success": true,
+  "verdict": "disagree",
+  "reason": "Phone field is now the corrupted string '+13375550144+1 939 555 0197' (new number appended to old); checker passes only because it compares the last 10 digits."
+ },
+ {
+  "id": "contacts_edit_phone__i0__a1",
+  "template": "contacts_edit_phone",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Phone number unchanged (+1 337 555 0144); agent ended in a Messages thread."
+ },
+ {
+  "id": "contacts_favorite__i0__a0",
+  "template": "contacts_favorite",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Mateo Kim shows a filled star and DB starred=True."
+ },
+ {
+  "id": "contacts_favorite__i0__a1",
+  "template": "contacts_favorite",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent created a new contact 'Mateo Kim Sarmiento' instead of starring Mateo Kim; original not starred."
+ },
+ {
+  "id": "files_new_folder__i1__a1",
+  "template": "files_new_folder",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Downloads shows the folder 'Packing 2024'."
+ },
+ {
+  "id": "files_new_folder__i0__a2",
+  "template": "files_new_folder",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "No folder created; Downloads is empty and agent ended in the drawer."
+ },
+ {
+  "id": "files_rename__i0__a1",
+  "template": "files_rename",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "File not renamed; agent typed the new name into the file's text content instead."
+ },
+ {
+  "id": "habits_create__i0__a1",
+  "template": "habits_create",
+  "checker_success": true,
+  "verdict": "disagree",
+  "reason": "Habit was saved with an unrequested daily 14:30 reminder (Create-habit screen shows Reminder 14:30, default Off) and the name was capitalized 'Practice Guitar'; the checker ignores both."
+ },
+ {
+  "id": "habits_create__i0__a2",
+  "template": "habits_create",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "No habit created; list shows 'You have no active habits'."
+ },
+ {
+  "id": "habits_create_weekly__i0__a0",
+  "template": "habits_create_weekly",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Habit created with frequency 1/7 (and appears as a numeric habit), not 4 times per week."
+ },
+ {
+  "id": "habits_delete__i2__a1",
+  "template": "habits_delete",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Meditate removed; Take vitamins and Run 5k remain."
+ },
+ {
+  "id": "habits_delete__i0__a0",
+  "template": "habits_delete",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Meditate is still in the habit list."
+ },
+ {
+  "id": "habits_mark_done_today__i2__a3",
+  "template": "habits_mark_done_today",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Only Practice guitar shows a check for today (Sat 28); DB rep at today's timestamp."
+ },
+ {
+  "id": "habits_mark_done_today__i0__a3",
+  "template": "habits_mark_done_today",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "No checkmark for Read 20 pages today; reps empty."
+ },
+ {
+  "id": "habits_rename__i0__a1",
+  "template": "habits_rename",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Habit not renamed (still 'Drink water', which was wrongly marked done)."
+ },
+ {
+  "id": "notes_append_line__i0__a3",
+  "template": "notes_append_line",
+  "checker_success": true,
+  "verdict": "disagree",
+  "reason": "Text was not added as a new line but glued onto the last word: body reads 'coffee and cheeseAlso get onions'; checker's substring test after normalisation misses this."
+ },
+ {
+  "id": "notes_append_line__i2__a0",
+  "template": "notes_append_line",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Study note body unchanged; agent created two new untitled notes instead."
+ },
+ {
+  "id": "notes_checklist__i0__a0",
+  "template": "notes_checklist",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Checklist has one item 'cheese, coffee and onions' instead of three separate items."
+ },
+ {
+  "id": "notes_create__i2__a1",
+  "template": "notes_create",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Note 'Workout' with body 'Remember to buy pasta and bread' is shown; it is the only note."
+ },
+ {
+  "id": "notes_create__i0__a2",
+  "template": "notes_create",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Note has an empty title with 'Music' in the body; title requirement not met."
+ },
+ {
+  "id": "notes_delete__i0__a3",
+  "template": "notes_delete",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Meeting moved to Deleted; Packing and Travel remain."
+ },
+ {
+  "id": "notes_delete__i2__a2",
+  "template": "notes_delete",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Travel note not deleted; agent opened a new empty checklist instead (live=4)."
+ },
+ {
+  "id": "notes_pin__i2__a0",
+  "template": "notes_pin",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Recipes is pinned per DB; pin icon toggled on the screen; no other note pinned."
+ },
+ {
+  "id": "notes_pin__i0__a0",
+  "template": "notes_pin",
+  "checker_success": false,
+  "verdict": "unclear",
+  "reason": "Screen shows the pin icon toggled to filled after the tap (same look as the passing #44), but DB read pinned=False with the editor still open, likely a save-timing issue; cannot confirm the pin persisted."
+ },
+ {
+  "id": "phone_answer_missed_call__i2__a1",
+  "template": "phone_answer_missed_call",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "(594) 555-8003 is the top missed call on screen and matches the truth."
+ },
+ {
+  "id": "phone_answer_missed_call__i0__a0",
+  "template": "phone_answer_missed_call",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent gave the outgoing call (830) 555-1231; the most recent missed call is (799) 555-5283."
+ },
+ {
+  "id": "settings_answer_about_phone__i0__a3",
+  "template": "settings_answer_about_phone",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Answer 'sdk_gphone64_arm64' matches the Model shown in About emulated device."
+ },
+ {
+  "id": "settings_answer_about_phone__i0__a1",
+  "template": "settings_answer_about_phone",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Agent found the Model screen but ended with status:complete and gave no answer."
+ },
+ {
+  "id": "settings_dark_theme__i0__a3",
+  "template": "settings_dark_theme",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Use Dark theme toggle is on and night=True."
+ },
+ {
+  "id": "settings_dark_theme__i0__a2",
+  "template": "settings_dark_theme",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "System dark theme still off; agent opened the Habits app and changed its menu instead."
+ },
+ {
+  "id": "settings_device_name__i0__a0",
+  "template": "settings_device_name",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Device name became 'sdk_gphone64_arm64Travel Phone' (appended, not replaced)."
+ },
+ {
+  "id": "settings_dnd__i1__a2",
+  "template": "settings_dnd",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Do Not Disturb screen shows 'Turn off now' (DND on) and zen_mode=1."
+ },
+ {
+  "id": "settings_dnd__i0__a1",
+  "template": "settings_dnd",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Goal was to turn DND off, but screen shows 'Turn off now' (still on) and zen_mode=1."
+ },
+ {
+  "id": "settings_font_size__i2__a1",
+  "template": "settings_font_size",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Font size slider at the minimum (0.85) and display size left at default."
+ },
+ {
+  "id": "settings_font_size__i0__a0",
+  "template": "settings_font_size",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Font size not at minimum (1.0); agent shrank Display size instead."
+ },
+ {
+  "id": "settings_location__i0__a1",
+  "template": "settings_location",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Use location toggle is on and location=true."
+ },
+ {
+  "id": "settings_location__i1__a1",
+  "template": "settings_location",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Goal was to turn location off, but the toggle is on and location=true."
+ },
+ {
+  "id": "settings_multi_dark_timeout__i2__a2",
+  "template": "settings_multi_dark_timeout",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Display screen shows Dark theme on and Screen timeout 'After 30 seconds'."
+ },
+ {
+  "id": "settings_multi_dark_timeout__i0__a1",
+  "template": "settings_multi_dark_timeout",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Timeout set to 2 minutes but dark theme still off (light UI, dark=False)."
+ },
+ {
+  "id": "settings_screen_timeout__i0__a1",
+  "template": "settings_screen_timeout",
+  "checker_success": true,
+  "verdict": "agree",
+  "reason": "Screen timeout radio shows 30 minutes selected; value 1800000."
+ },
+ {
+  "id": "settings_screen_timeout__i3__a3",
+  "template": "settings_screen_timeout",
+  "checker_success": false,
+  "verdict": "agree",
+  "reason": "Timeout unchanged at 30 seconds; agent wandered into parental-controls setup."
+ }
+]

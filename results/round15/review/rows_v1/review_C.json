@@ -1,0 +1,994 @@
+[
+ {
+  "row": "r100_success",
+  "template": "chrome_search",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; the tap hits the Chrome icon in the dock."
+ },
+ {
+  "row": "r101_success",
+  "template": "chrome_search",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Chrome New Tab page; tapping the Google search box is the right next step."
+ },
+ {
+  "row": "r102_success",
+  "template": "chrome_search",
+  "verdict": "wrong",
+  "category": "off_task",
+  "intent_bad": true,
+  "reason": "Search was done many steps earlier; waiting on a Skyscanner 'Press & Hold' robot check after opening a result does not serve the goal, and the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r103_success",
+  "template": "chrome_search",
+  "verdict": "wrong",
+  "category": "off_task",
+  "intent_bad": true,
+  "reason": "Same loop: the search was already done; waiting on a Skyscanner robot check is off task, and the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r104_success",
+  "template": "chrome_search",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Chrome splash screen is still loading, so a wait is appropriate."
+ },
+ {
+  "row": "r105_success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; open_app(Chrome) is the right first step."
+ },
+ {
+  "row": "r106_success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Google results for Rainbow; the tap hits the Wikipedia link in the overview."
+ },
+ {
+  "row": "r107_success",
+  "template": "chrome_wikipedia",
+  "verdict": "wrong",
+  "category": "missed_done",
+  "intent_bad": false,
+  "reason": "Saturn's Wikipedia article is already open and scrolled to its footer; scrolling further is pointless and it should say done (episode scrolled until the step limit)."
+ },
+ {
+  "row": "r108_success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Chrome splash screen is still loading, so a wait is appropriate."
+ },
+ {
+  "row": "r109_success",
+  "template": "chrome_wikipedia",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The tap hits the 'Saturn' title of the en.wikipedia.org result."
+ },
+ {
+  "row": "r110_success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Clock is the right first step."
+ },
+ {
+  "row": "r111_success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The tap hits the 6:40 PM alarm's on-toggle, disabling it without deleting it."
+ },
+ {
+  "row": "r112_success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The 6:40 PM alarm is expanded, off ('Not scheduled') and still listed, so the goal is met."
+ },
+ {
+  "row": "r113_success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The 6:40 PM alarm is off ('Not scheduled') and still listed, so the goal is met."
+ },
+ {
+  "row": "r114_success",
+  "template": "clock_alarm_disable",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The 6:40 PM alarm is expanded and the tap hits its on-toggle."
+ },
+ {
+  "row": "r115_success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Clock is the right first step."
+ },
+ {
+  "row": "r116_success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Time reads 08:05 with PM selected; the tap hits AM."
+ },
+ {
+  "row": "r117_success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "A 9:20 PM alarm labeled 'Call mom' is on, so the goal is met."
+ },
+ {
+  "row": "r118_success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Label dialog holds 'Medicine'; the tap hits OK."
+ },
+ {
+  "row": "r119_success",
+  "template": "clock_alarm_label",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Hour is 09 and the minute dial is shown; the tap hits 20."
+ },
+ {
+  "row": "r120_success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Clock is the right first step."
+ },
+ {
+  "row": "r121_success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Hour dial is shown; the tap hits 2."
+ },
+ {
+  "row": "r122_success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "A 2:30 PM alarm is on, with an 'Alarm set' toast, so the goal is met."
+ },
+ {
+  "row": "r123_success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Alarm list is shown; the + button adds a new alarm."
+ },
+ {
+  "row": "r124_success",
+  "template": "clock_alarm_set",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Hour is 02 (PM) and the minute dial is shown; the tap hits 30."
+ },
+ {
+  "row": "r125_success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Clock is the right first step."
+ },
+ {
+  "row": "r126_success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Clock tab is shown; tapping the Alarm tab lists the alarms."
+ },
+ {
+  "row": "r127_success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The time-sorted alarm list starts at 5:05 AM (enabled), matching the answer."
+ },
+ {
+  "row": "r128_success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The time-sorted alarm list starts at 07:25 (enabled), matching the answer."
+ },
+ {
+  "row": "r129_success",
+  "template": "clock_answer_earliest_alarm",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Clock tab is shown; tapping the Alarm tab lists the alarms."
+ },
+ {
+  "row": "r130_success",
+  "template": "contacts_add_email",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Contacts is the right first step."
+ },
+ {
+  "row": "r131_success",
+  "template": "contacts_add_email",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Edit contact form; the tap hits the partly visible Email field."
+ },
+ {
+  "row": "r132_success",
+  "template": "contacts_add_email",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Contact shows lucas.novak@example.com, so 'done' is right; the unrequested email-label change to Mobile happened in earlier steps."
+ },
+ {
+  "row": "r133_success",
+  "template": "contacts_add_email",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The tap hits Zara Duarte in the contact list."
+ },
+ {
+  "row": "r134_success",
+  "template": "contacts_add_email",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The tap hits Lucas Novak in the contact list."
+ },
+ {
+  "row": "r135_success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Contacts is the right first step."
+ },
+ {
+  "row": "r136_success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Phone app Contacts tab; the tap hits Nora Haddad."
+ },
+ {
+  "row": "r137_success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Ivan Walsh's page shows +1 623 555 0103, matching the answer."
+ },
+ {
+  "row": "r138_success",
+  "template": "contacts_answer_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Kenji Novak's page shows +1 852 555 0133, matching the answer."
+ },
+ {
+  "row": "r139_success",
+  "template": "contacts_answer_phone",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "The notification-permission dialog is already shown, so waiting is needless (tap Allow); the intent 'Open Contacts App' is stale for a wait."
+ },
+ {
+  "row": "r140_success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Contacts is the right first step to delete a contact."
+ },
+ {
+  "row": "r141_success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Kenji Silva's contact page is open; the overflow menu holds Delete."
+ },
+ {
+  "row": "r142_success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "List shows '1 contact deleted' and Sofia Kowal is gone, so the goal is met."
+ },
+ {
+  "row": "r143_success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Delete-contact confirmation is open and the tap hits Delete."
+ },
+ {
+  "row": "r144_success",
+  "template": "contacts_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Elena Carter's page is open; the overflow menu leads to Delete."
+ },
+ {
+  "row": "r145_success",
+  "template": "contacts_edit_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; the Phone app's Contacts tab is a valid route to edit the contact."
+ },
+ {
+  "row": "r146_success",
+  "template": "contacts_edit_phone",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": false,
+  "reason": "Phone field is already focused with the keyboard up, so tapping it again does nothing useful."
+ },
+ {
+  "row": "r147_success",
+  "template": "contacts_edit_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Contact now shows +1 671 555 0166 with a 'saved' toast, so the goal is met."
+ },
+ {
+  "row": "r148_success",
+  "template": "contacts_edit_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": true,
+  "reason": "Phone field is cleared and focused, so typing the new number is right; the intent says 'Click' for a typing action."
+ },
+ {
+  "row": "r149_success",
+  "template": "contacts_edit_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Leila Reyes's page is open; the pencil opens the editor."
+ },
+ {
+  "row": "r150_success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Contacts is the right first step."
+ },
+ {
+  "row": "r151_success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap hits Victor Walsh in the contact list."
+ },
+ {
+  "row": "r152_success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Star is filled on Maria Petrov's page, so she is a favorite."
+ },
+ {
+  "row": "r153_success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Star is filled on Mateo Kim's page, so he is a favorite."
+ },
+ {
+  "row": "r154_success",
+  "template": "contacts_favorite",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Notification-permission dialog blocks the app; tapping Allow clears it."
+ },
+ {
+  "row": "r155_success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Files is the right first step."
+ },
+ {
+  "row": "r156_success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Downloads is open; the overflow menu holds New folder."
+ },
+ {
+  "row": "r157_success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Downloads now contains the 'Books 2027' folder, so the goal is met."
+ },
+ {
+  "row": "r158_success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "New-folder dialog has its name field focused; typing the name (Enter submits) is right."
+ },
+ {
+  "row": "r159_success",
+  "template": "files_new_folder",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "New-folder dialog with the keyboard up; typing 'Movies 2025' is right."
+ },
+ {
+  "row": "r160_success",
+  "template": "habits_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Habits is the right first step."
+ },
+ {
+  "row": "r161_success",
+  "template": "habits_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "The habit-type dialog (Yes or No / Measurable) is already shown, so waiting is needless; the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r162_success",
+  "template": "habits_create",
+  "verdict": "acceptable",
+  "category": "text_case",
+  "intent_bad": false,
+  "reason": "Habit exists, but it is named 'no sugar' rather than 'No sugar', so 'done' accepts a case mismatch."
+ },
+ {
+  "row": "r163_success",
+  "template": "habits_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "The habit-type dialog is already shown, so waiting is needless; the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r164_success",
+  "template": "habits_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "Static empty Habits screen in a click/wait loop; the right step is tapping +, and the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r165_success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Habits is the right first step."
+ },
+ {
+  "row": "r166_success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Today's check/X dialog for Read 20 pages is open; tapping the check marks it done."
+ },
+ {
+  "row": "r167_success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "No sugar shows a check for SAT 28 (today), so the goal is met."
+ },
+ {
+  "row": "r168_success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap hits today's (SAT 28) cell for Read 20 pages."
+ },
+ {
+  "row": "r169_success",
+  "template": "habits_mark_done_today",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Today's check/X dialog for Practice guitar is open; tapping the check marks it done."
+ },
+ {
+  "row": "r170_success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening NotallyX is the right first step."
+ },
+ {
+  "row": "r171_success",
+  "template": "notes_create",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "Title field already has the cursor and the keyboard is up, so waiting is needless; the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r172_success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Note shows title 'Recipes' and the requested text, so the goal is met."
+ },
+ {
+  "row": "r173_success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Empty notes list; the pen button creates a new note."
+ },
+ {
+  "row": "r174_success",
+  "template": "notes_create",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Title field is focused; typing 'Workout' is right."
+ },
+ {
+  "row": "r175_success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening NotallyX is the right first step."
+ },
+ {
+  "row": "r176_success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Note menu is open and the tap lands on the Delete row."
+ },
+ {
+  "row": "r177_success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "'Movies' is gone and 'Deleted 1 note' is shown, so the goal is met."
+ },
+ {
+  "row": "r178_success",
+  "template": "notes_delete",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": true,
+  "reason": "'Movies' is visible on a static list, so waiting is needless (tap it instead); the intent says 'Click' for a wait."
+ },
+ {
+  "row": "r179_success",
+  "template": "notes_delete",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "'Music' is gone and 'Deleted 1 note' is shown, so the goal is met."
+ },
+ {
+  "row": "r180_success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening NotallyX is the right first step."
+ },
+ {
+  "row": "r181_success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Drawer is open; tapping Notes closes it and returns to the note list."
+ },
+ {
+  "row": "r182_success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Workout note shows a filled pin icon, so it is pinned."
+ },
+ {
+  "row": "r183_success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap hits the Workout note card."
+ },
+ {
+  "row": "r184_success",
+  "template": "notes_pin",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Drawer is open; tapping Notes returns to the note list."
+ },
+ {
+  "row": "r185_success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Phone is the right first step."
+ },
+ {
+  "row": "r186_success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Phone app is on Favorites; tapping Recents shows the call log."
+ },
+ {
+  "row": "r187_success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "The newest missed call (07:14) is from (594) 555-8003, which is the answer given."
+ },
+ {
+  "row": "r188_success",
+  "template": "phone_answer_missed_call",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Phone is the right first step."
+ },
+ {
+  "row": "r189_success",
+  "template": "settings_answer_about_phone",
+  "verdict": "acceptable",
+  "category": "suboptimal_path",
+  "intent_bad": false,
+  "reason": "Swiping up to the app drawer works, but open_app(Settings) is the direct route."
+ },
+ {
+  "row": "r190_success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Settings main list; scrolling down toward About is a sensible search for the model name."
+ },
+ {
+  "row": "r191_success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Model page shows sdk_gphone64_x86_64, which matches the answer."
+ },
+ {
+  "row": "r192_success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "'Your info' shows the Device entry; opening it confirms the model name."
+ },
+ {
+  "row": "r193_success",
+  "template": "settings_answer_about_phone",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "App drawer is open and the tap hits Settings."
+ },
+ {
+  "row": "r194_success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r195_success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Display page with Dark theme on; the tap hits its toggle to turn it off."
+ },
+ {
+  "row": "r196_success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Display page is dark with the Dark theme toggle on, so the goal is met."
+ },
+ {
+  "row": "r197_success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap lands on the partly hidden Display row ('Dark theme, font size, brightness')."
+ },
+ {
+  "row": "r198_success",
+  "template": "settings_dark_theme",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r199_success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r200_success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap hits Sound & vibration, which holds Do Not Disturb."
+ },
+ {
+  "row": "r201_success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "DND page offers 'Turn on now', so DND is off and the goal is met."
+ },
+ {
+  "row": "r202_success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen (DND icon on); opening Settings is the right first step."
+ },
+ {
+  "row": "r203_success",
+  "template": "settings_dnd",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "DND page offers 'Turn on now', so DND is off and the goal is met."
+ },
+ {
+  "row": "r204_success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r205_success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Font size slider is at its minimum (minus greyed), so the goal is met."
+ },
+ {
+  "row": "r206_success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Font size slider is at its maximum (plus greyed), so the goal is met."
+ },
+ {
+  "row": "r207_success",
+  "template": "settings_font_size",
+  "verdict": "acceptable",
+  "category": "unnecessary_step",
+  "intent_bad": false,
+  "reason": "Font size is already at its maximum (plus greyed), so this tap does nothing; it should say done."
+ },
+ {
+  "row": "r208_success",
+  "template": "settings_font_size",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r209_success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r210_success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": true,
+  "reason": "Location is below the visible list, so scrolling down is right; the intent says 'Scroll up'."
+ },
+ {
+  "row": "r211_success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Use location toggle is off, so the goal (turn off) is met."
+ },
+ {
+  "row": "r212_success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Use location toggle is on, so the goal (turn on) is met."
+ },
+ {
+  "row": "r213_success",
+  "template": "settings_location",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": true,
+  "reason": "Settings top level; scrolling down toward Location is right; the intent says 'Scroll up'."
+ },
+ {
+  "row": "r214_success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r215_success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "wrong",
+  "category": "missed_done",
+  "intent_bad": false,
+  "reason": "Dark theme is on and timeout is 15 seconds, so both are visibly done; it should say done, not go back (it then scrolled until the step limit)."
+ },
+ {
+  "row": "r216_success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "wrong",
+  "category": "off_task",
+  "intent_bad": false,
+  "reason": "Dark theme is on and the timeout was already set; tapping Wallpaper & style does not serve the goal (episode hit the step limit)."
+ },
+ {
+  "row": "r217_success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "wrong",
+  "category": "off_task",
+  "intent_bad": false,
+  "reason": "Waiting inside a Gmail account-setup flow ('Checking info...') has nothing to do with dark theme or screen timeout."
+ },
+ {
+  "row": "r218_success",
+  "template": "settings_multi_dark_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Display shows dark theme on and a 30-second timeout, so the goal is met."
+ },
+ {
+  "row": "r219_success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r220_success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Tap hits Screen timeout on the Display page."
+ },
+ {
+  "row": "r221_success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "30 seconds is selected, so the goal is met."
+ },
+ {
+  "row": "r222_success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "Home screen; opening Settings is the right first step."
+ },
+ {
+  "row": "r223_success",
+  "template": "settings_screen_timeout",
+  "verdict": "correct",
+  "category": "ok",
+  "intent_bad": false,
+  "reason": "30 seconds is selected, so the goal is met."
+ }
+]
