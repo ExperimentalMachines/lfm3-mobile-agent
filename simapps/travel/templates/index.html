@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2240">
+<title>Wayfare</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/flights" aria-label="Wayfare home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 21 7l-3.2 9.6-5.3-2.4-2.6 3.3-.6-4.4L3 15.5Z" fill="#f2a541"/><path d="m9.3 13.1 8.5-6.1-6.7 7Z" fill="#fff" opacity=".85"/></svg>
+      <span>Wayfare</span>
+    </a>
+    <button class="icon-btn" data-act="menu" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <a href="#/flights" data-tab="flights">Flights</a>
+    <a href="#/hotels" data-tab="hotels">Hotels</a>
+    <a href="#/trips" data-tab="trips">Trips</a>
+  </nav>
+</header>
+<main id="view"><div class="loading">Loading…</div></main>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

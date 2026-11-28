@@ -1,0 +1,2276 @@
+{
+ "travel_flight_oneway_nonstop": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 40,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: cheaper 1-stop flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want KS got MB; .flight_bookings[4].legs[0].dep: want 23:00 got 20:40; .flight_bookings[4].legs[0].flight: want OSLATH2027010919 got OSLATH2027010917; .flight_bookings[4].legs[0].flight_no: want KS 528 got MB 503; .flight_bookings[4].legs[0].seats["
+   },
+   {
+    "k": 0,
+    "case": "negative: same price but 1 stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want KS got HJ; .flight_bookings[4].legs[0].dep: want 23:00 got 22:10; .flight_bookings[4].legs[0].flight: want OSLATH2027010919 got OSLATH2027010930; .flight_bookings[4].legs[0].flight_no: want KS 528 got HJ 1799; .flight_bookings[4].legs[0].seats"
+   },
+   {
+    "k": 0,
+    "case": "negative: cheapest nonstop on the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].date: want 2027-01-09 got 2027-01-10; .flight_bookings[4].legs[0].dep: want 23:00 got 18:15; .flight_bookings[4].legs[0].flight: want OSLATH2027010919 got OSLATH2027011001; .flight_bookings[4].legs[0].flight_no: want KS 528 got KS 1329; .flight_bookings[4]."
+   },
+   {
+    "k": 0,
+    "case": "negative: aisle seat in that row instead of the window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 11A got 11D"
+   },
+   {
+    "k": 0,
+    "case": "negative: Flex fare instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].fare: want standard got flex; .flight_bookings[4].total: want 253 got 299"
+   },
+   {
+    "k": 0,
+    "case": "negative: no seat chosen",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 11A got None"
+   },
+   {
+    "k": 0,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong flight booked and cancelled, then the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: cheaper 1-stop flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want HJ got CR; .flight_bookings[4].legs[0].dep: want 09:15 got 08:35; .flight_bookings[4].legs[0].flight: want OSLATH2027011026 got OSLATH2027011023; .flight_bookings[4].legs[0].flight_no: want HJ 1921 got CR 451; .flight_bookings[4].legs[0].seats"
+   },
+   {
+    "k": 1,
+    "case": "negative: same price but 1 stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 09:15 got 18:00; .flight_bookings[4].legs[0].flight: want OSLATH2027011026 got OSLATH2027011024; .flight_bookings[4].legs[0].flight_no: want HJ 1921 got HJ 1940; .flight_bookings[4].legs[0].stops: want 0 got 1"
+   },
+   {
+    "k": 1,
+    "case": "negative: cheapest nonstop on the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].date: want 2027-01-10 got 2027-01-11; .flight_bookings[4].legs[0].dep: want 09:15 got 15:50; .flight_bookings[4].legs[0].flight: want OSLATH2027011026 got OSLATH2027011115; .flight_bookings[4].legs[0].flight_no: want HJ 1921 got HJ 844; .flight_bookings[4]."
+   },
+   {
+    "k": 1,
+    "case": "negative: aisle seat in that row instead of the window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 20A got 20C"
+   },
+   {
+    "k": 1,
+    "case": "negative: Flex fare instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].fare: want standard got flex; .flight_bookings[4].total: want 226 got 272"
+   },
+   {
+    "k": 1,
+    "case": "negative: no seat chosen",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 20A got None"
+   },
+   {
+    "k": 1,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong flight booked and cancelled, then the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: cheaper 1-stop flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want NV got KS; .flight_bookings[4].legs[0].dep: want 11:15 got 21:55; .flight_bookings[4].legs[0].flight: want ATHOSL2026122219 got ATHOSL2026122235; .flight_bookings[4].legs[0].flight_no: want NV 671 got KS 1567; .flight_bookings[4].legs[0].seats"
+   },
+   {
+    "k": 2,
+    "case": "negative: same price but 1 stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want NV got HJ; .flight_bookings[4].legs[0].dep: want 11:15 got 09:55; .flight_bookings[4].legs[0].flight: want ATHOSL2026122219 got ATHOSL2026122202; .flight_bookings[4].legs[0].flight_no: want NV 671 got HJ 1085; .flight_bookings[4].legs[0].seats"
+   },
+   {
+    "k": 2,
+    "case": "negative: cheapest nonstop on the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].date: want 2026-12-22 got 2026-12-23; .flight_bookings[4].legs[0].dep: want 11:15 got 10:50; .flight_bookings[4].legs[0].flight: want ATHOSL2026122219 got ATHOSL2026122336; .flight_bookings[4].legs[0].flight_no: want NV 671 got NV 1365; .flight_bookings[4]."
+   },
+   {
+    "k": 2,
+    "case": "negative: aisle seat in that row instead of the window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 15F got 15D"
+   },
+   {
+    "k": 2,
+    "case": "negative: Standard fare instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].fare: want saver got standard; .flight_bookings[4].total: want 238 got 254"
+   },
+   {
+    "k": 2,
+    "case": "negative: no seat chosen",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 15F got None; .flight_bookings[4].total: want 238 got 226"
+   },
+   {
+    "k": 2,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "negative: wrong flight booked and cancelled, then the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   }
+  ],
+  "ok": true
+ },
+ "travel_flight_round_trip": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 55,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: return one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].airline: want MB got TW; .flight_bookings[4].legs[1].date: want 2027-01-25 got 2027-01-26; .flight_bookings[4].legs[1].dep: want 21:30 got 11:20; .flight_bookings[4].legs[1].flight: want OSLPRG2027012532 got OSLPRG2027012601; .flight_bookings[4].legs[1].fli"
+   },
+   {
+    "k": 0,
+    "case": "negative: cheaper 1-stop outbound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want CR got KS; .flight_bookings[4].legs[0].dep: want 17:05 got 19:20; .flight_bookings[4].legs[0].flight: want PRGOSL2027011708 got PRGOSL2027011717; .flight_bookings[4].legs[0].flight_no: want CR 508 got KS 969; .flight_bookings[4].legs[0].stops:"
+   },
+   {
+    "k": 0,
+    "case": "negative: outbound only (one-way)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs: want [{'flight': 'PRGOSL2027011708', 'date': '2027-01-17', 'from': 'PRG', 'to': 'OSL' got [{'airline': 'CR', 'date': '2027-01-17', 'dep': '17:05', 'fare': 'saver', 'fligh; .flight_bookings[4].total: want 248 got 127; .flight_bookings[4].trip: want round_trip "
+   },
+   {
+    "k": 0,
+    "case": "negative: two separate one-way bookings",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "negative: aisle seat on the return",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].seats[0]: want 15A got 15C"
+   },
+   {
+    "k": 0,
+    "case": "negative: business class instead of economy",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want economy got business; .flight_bookings[4].legs[0].seats[0]: want 15A got None; .flight_bookings[4].legs[1].seats[0]: want 15A got None; .flight_bookings[4].total: want 248 got 650"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: return one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].airline: want MB got TW; .flight_bookings[4].legs[1].date: want 2026-12-28 got 2026-12-29; .flight_bookings[4].legs[1].dep: want 10:45 got 15:15; .flight_bookings[4].legs[1].flight: want DUBOSL2026122832 got DUBOSL2026122912; .flight_bookings[4].legs[1].fli"
+   },
+   {
+    "k": 1,
+    "case": "negative: cheaper 1-stop outbound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 08:30 got 20:30; .flight_bookings[4].legs[0].flight: want OSLDUB2026122620 got OSLDUB2026122624; .flight_bookings[4].legs[0].flight_no: want TW 1301 got TW 1156; .flight_bookings[4].legs[0].seats[0]: want 22F got None; .flight_bookings[4].legs[0]."
+   },
+   {
+    "k": 1,
+    "case": "negative: outbound only (one-way)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs: want [{'flight': 'OSLDUB2026122620', 'date': '2026-12-26', 'from': 'OSL', 'to': 'DUB' got [{'airline': 'TW', 'date': '2026-12-26', 'dep': '08:30', 'fare': 'standard', 'fl; .flight_bookings[4].total: want 304 got 157; .flight_bookings[4].trip: want round_trip "
+   },
+   {
+    "k": 1,
+    "case": "negative: two separate one-way bookings",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "negative: aisle seat on the return",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].seats[0]: want 22F got 22C"
+   },
+   {
+    "k": 1,
+    "case": "negative: business class instead of economy",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want economy got business; .flight_bookings[4].legs[0].seats[0]: want 22F got None; .flight_bookings[4].legs[1].seats[0]: want 22F got None; .flight_bookings[4].total: want 304 got 829"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: return one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].airline: want MB got TW; .flight_bookings[4].legs[1].date: want 2027-01-18 got 2027-01-19; .flight_bookings[4].legs[1].dep: want 07:45 got 15:20; .flight_bookings[4].legs[1].flight: want OSLDUB2027011823 got OSLDUB2027011901; .flight_bookings[4].legs[1].fli"
+   },
+   {
+    "k": 2,
+    "case": "negative: cheaper 1-stop outbound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want MB got NV; .flight_bookings[4].legs[0].dep: want 08:00 got 21:20; .flight_bookings[4].legs[0].flight: want DUBOSL2027010917 got DUBOSL2027010900; .flight_bookings[4].legs[0].flight_no: want MB 945 got NV 1597; .flight_bookings[4].legs[0].stops"
+   },
+   {
+    "k": 2,
+    "case": "negative: outbound only (one-way)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs: want [{'flight': 'DUBOSL2027010917', 'date': '2027-01-09', 'from': 'DUB', 'to': 'OSL' got [{'airline': 'MB', 'date': '2027-01-09', 'dep': '08:00', 'fare': 'flex', 'flight; .flight_bookings[4].total: want 385 got 191; .flight_bookings[4].trip: want round_trip "
+   },
+   {
+    "k": 2,
+    "case": "negative: two separate one-way bookings",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "negative: aisle seat on the return",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[1].seats[0]: want 25A got 25C"
+   },
+   {
+    "k": 2,
+    "case": "negative: business class instead of economy",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want economy got business; .flight_bookings[4].legs[0].seats[0]: want 25A got None; .flight_bookings[4].legs[1].seats[0]: want 25A got None; .flight_bookings[4].total: want 385 got 1007"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_flight_airline_evening": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 55,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: same airline's last flight before 18:00",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 21:40 got 17:55; .flight_bookings[4].legs[0].flight: want ATHOPO2027010109 got ATHOPO2027010128; .flight_bookings[4].legs[0].flight_no: want HJ 1204 got HJ 463; .flight_bookings[4].total: want 492 got 684"
+   },
+   {
+    "k": 0,
+    "case": "negative: another airline's evening flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want HJ got TW; .flight_bookings[4].legs[0].dep: want 21:40 got 21:30; .flight_bookings[4].legs[0].flight: want ATHOPO2027010109 got ATHOPO2027010123; .flight_bookings[4].legs[0].flight_no: want HJ 1204 got TW 1890; .flight_bookings[4].legs[0].seat"
+   },
+   {
+    "k": 0,
+    "case": "negative: economy instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want premium got economy; .flight_bookings[4].legs[0].seats[0]: want 7E got None; .flight_bookings[4].legs[0].seats[1]: want 7F got None; .flight_bookings[4].total: want 492 got 298"
+   },
+   {
+    "k": 0,
+    "case": "negative: seats swapped between the two travellers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 7E got 7F; .flight_bookings[4].legs[0].seats[1]: want 7F got 7E"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the first traveller",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].adults: want 2 got 1; .flight_bookings[4].legs[0].seats: want ['7E', '7F'] got ['7E']; .flight_bookings[4].passengers: want ['YARA DUVAL', 'RUBEN DUVAL'] got ['YARA DUVAL']; .flight_bookings[4].total: want 492 got 246"
+   },
+   {
+    "k": 0,
+    "case": "negative: a later evening flight of the same airline",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 21:40 got 22:20; .flight_bookings[4].legs[0].flight: want ATHOPO2027010109 got ATHOPO2027010101; .flight_bookings[4].legs[0].flight_no: want HJ 1204 got HJ 175; .flight_bookings[4].legs[0].seats[0]: want 7E got None; .flight_bookings[4].total: wan"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: same airline's last flight before 18:00",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 18:10 got 15:25; .flight_bookings[4].legs[0].flight: want VIEPRG2026120430 got VIEPRG2026120416; .flight_bookings[4].legs[0].flight_no: want KS 131 got KS 729; .flight_bookings[4].legs[0].seats[0]: want 2D got None; .flight_bookings[4].legs[0].sea"
+   },
+   {
+    "k": 1,
+    "case": "negative: another airline's evening flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want KS got NV; .flight_bookings[4].legs[0].dep: want 18:10 got 18:20; .flight_bookings[4].legs[0].flight: want VIEPRG2026120430 got VIEPRG2026120438; .flight_bookings[4].legs[0].flight_no: want KS 131 got NV 1963; .flight_bookings[4].legs[0].seats"
+   },
+   {
+    "k": 1,
+    "case": "negative: economy instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want business got economy; .flight_bookings[4].legs[0].seats[0]: want 2D got None; .flight_bookings[4].legs[0].seats[1]: want 2F got None; .flight_bookings[4].total: want 284 got 98"
+   },
+   {
+    "k": 1,
+    "case": "negative: seats swapped between the two travellers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 2D got 2F; .flight_bookings[4].legs[0].seats[1]: want 2F got 2D"
+   },
+   {
+    "k": 1,
+    "case": "negative: only the first traveller",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].adults: want 2 got 1; .flight_bookings[4].legs[0].seats: want ['2D', '2F'] got ['2D']; .flight_bookings[4].passengers: want ['PAVEL SATO', 'AIKO SATO'] got ['PAVEL SATO']; .flight_bookings[4].total: want 284 got 142"
+   },
+   {
+    "k": 1,
+    "case": "negative: a later evening flight of the same airline",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 18:10 got 19:20; .flight_bookings[4].legs[0].flight: want VIEPRG2026120430 got VIEPRG2026120412; .flight_bookings[4].legs[0].flight_no: want KS 131 got KS 658; .flight_bookings[4].legs[0].stops: want 2 got 1; .flight_bookings[4].total: want 284 go"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: same airline's last flight before 18:00",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 19:25 got 17:30; .flight_bookings[4].legs[0].flight: want OSLVIE2026121412 got OSLVIE2026121414; .flight_bookings[4].legs[0].flight_no: want TW 1495 got TW 1356; .flight_bookings[4].legs[0].seats[0]: want 2A got None; .flight_bookings[4].legs[0].s"
+   },
+   {
+    "k": 2,
+    "case": "negative: another airline's evening flight",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].airline: want TW got MB; .flight_bookings[4].legs[0].dep: want 19:25 got 19:05; .flight_bookings[4].legs[0].flight: want OSLVIE2026121412 got OSLVIE2026121416; .flight_bookings[4].legs[0].flight_no: want TW 1495 got MB 1280; .flight_bookings[4].legs[0].seat"
+   },
+   {
+    "k": 2,
+    "case": "negative: economy instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].cabin: want business got economy; .flight_bookings[4].legs[0].seats[0]: want 2A got None; .flight_bookings[4].legs[0].seats[1]: want 2C got None; .flight_bookings[4].total: want 1486 got 550"
+   },
+   {
+    "k": 2,
+    "case": "negative: seats swapped between the two travellers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].seats[0]: want 2A got 2C; .flight_bookings[4].legs[0].seats[1]: want 2C got 2A"
+   },
+   {
+    "k": 2,
+    "case": "negative: only the first traveller",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].adults: want 2 got 1; .flight_bookings[4].legs[0].seats: want ['2A', '2C'] got ['2A']; .flight_bookings[4].passengers: want ['JONAS CASTELL', 'MARA CASTELL'] got ['JONAS CASTELL']; .flight_bookings[4].total: want 1486 got 743"
+   },
+   {
+    "k": 2,
+    "case": "negative: a later evening flight of the same airline",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[4].legs[0].dep: want 19:25 got 20:15; .flight_bookings[4].legs[0].flight: want OSLVIE2026121412 got OSLVIE2026121405; .flight_bookings[4].legs[0].flight_no: want TW 1495 got TW 1276; .flight_bookings[4].legs[0].stops: want 0 got 1; .flight_bookings[4].total: want 1486"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_hotel_filtered_cheapest": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 40,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-20', 'checkout': '2026-12-23', 'city': 'Oslo' got [{'adults': 2, 'checkin': '2026-12-20', 'checkout': '2026-12-23', 'city': 'Oslo'; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: one night fewer",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2026-12-20 got 2026-12-19; .hotel_bookings[3].nights: want 4 got 3; .hotel_bookings[3].total: want 1212 got 909"
+   },
+   {
+    "k": 0,
+    "case": "negative: check-in one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkin: want 2026-12-16 got 2026-12-17; .hotel_bookings[3].checkout: want 2026-12-20 got 2026-12-21"
+   },
+   {
+    "k": 0,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-20', 'checkout': '2026-12-23', 'city': 'Oslo' got [{'adults': 2, 'checkin': '2026-12-20', 'checkout': '2026-12-23', 'city': 'Oslo'"
+   },
+   {
+    "k": 0,
+    "case": "negative: cheaper hotel rated below 8",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].hotel: want prg-03 got prg-09; .hotel_bookings[3].hotel_name: want Hotel Lucerna Court got Hotel Petrin; .hotel_bookings[3].total: want 1212 got 336"
+   },
+   {
+    "k": 0,
+    "case": "negative: cheaper hotel without free breakfast",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].hotel: want prg-03 got prg-10; .hotel_bookings[3].hotel_name: want Hotel Lucerna Court got Charles Arch Rooms; .hotel_bookings[3].total: want 1212 got 352"
+   },
+   {
+    "k": 0,
+    "case": "negative: a pricier room at the right hotel",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want std got twin; .hotel_bookings[3].room_name: want Standard Double got Twin Room; .hotel_bookings[3].total: want 1212 got 1284"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-19', 'checkout': '2026-12-22', 'city': 'Porto got [{'adults': 2, 'checkin': '2026-12-19', 'checkout': '2026-12-22', 'city': 'Porto"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: one night fewer",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2027-01-21 got 2027-01-20; .hotel_bookings[3].nights: want 5 got 4; .hotel_bookings[3].total: want 545 got 436"
+   },
+   {
+    "k": 1,
+    "case": "negative: check-in one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkin: want 2027-01-16 got 2027-01-17; .hotel_bookings[3].checkout: want 2027-01-21 got 2027-01-22"
+   },
+   {
+    "k": 1,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-19', 'checkout': '2026-12-22', 'city': 'Porto got [{'adults': 2, 'checkin': '2026-12-19', 'checkout': '2026-12-22', 'city': 'Porto"
+   },
+   {
+    "k": 1,
+    "case": "negative: cheaper hotel rated below 8",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].hotel: want lis-07 got lis-06; .hotel_bookings[3].hotel_name: want Blue Ladder Inn got Casa Azulejo; .hotel_bookings[3].total: want 545 got 485"
+   },
+   {
+    "k": 1,
+    "case": "negative: a pricier room at the right hotel",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want std got sup; .hotel_bookings[3].room_name: want Standard Double got Superior Double; .hotel_bookings[3].total: want 545 got 690"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-10', 'checkout': '2026-12-14', 'city': 'Lisbo got [{'adults': 2, 'checkin': '2026-12-10', 'checkout': '2026-12-14', 'city': 'Lisbo; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: one night fewer",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2027-01-18 got 2027-01-17; .hotel_bookings[3].nights: want 2 got 1; .hotel_bookings[3].total: want 152 got 76"
+   },
+   {
+    "k": 2,
+    "case": "negative: check-in one day later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkin: want 2027-01-16 got 2027-01-17; .hotel_bookings[3].checkout: want 2027-01-18 got 2027-01-19"
+   },
+   {
+    "k": 2,
+    "case": "negative: booked twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-10', 'checkout': '2026-12-14', 'city': 'Lisbo got [{'adults': 2, 'checkin': '2026-12-10', 'checkout': '2026-12-14', 'city': 'Lisbo"
+   },
+   {
+    "k": 2,
+    "case": "negative: cheaper hotel without a spa",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].hotel: want opo-01 got opo-08; .hotel_bookings[3].hotel_name: want The Cork House got Casa Bolhao; .hotel_bookings[3].total: want 152 got 98"
+   },
+   {
+    "k": 2,
+    "case": "negative: a pricier room at the right hotel",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want std got sup; .hotel_bookings[3].room_name: want Standard Double got Superior Double; .hotel_bookings[3].total: want 152 got 194"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_hotel_named_city_rooms": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 40,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-08', 'checkout': '2026-12-11', 'city': 'Pragu got [{'adults': 2, 'checkin': '2026-12-08', 'checkout': '2026-12-11', 'city': 'Pragu; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: same hotel name in Kyoto",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].city: want Porto got Kyoto; .hotel_bookings[3].hotel: want opo-02 got kyo-06; .hotel_bookings[3].total: want 176 got 578"
+   },
+   {
+    "k": 0,
+    "case": "negative: a different room type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want std got sup; .hotel_bookings[3].room_name: want Standard Double got Superior Double; .hotel_bookings[3].total: want 176 got 224"
+   },
+   {
+    "k": 0,
+    "case": "negative: check-out one day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2026-12-19 got 2026-12-18; .hotel_bookings[3].nights: want 2 got 1; .hotel_bookings[3].total: want 176 got 88"
+   },
+   {
+    "k": 0,
+    "case": "negative: one room too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].rooms: want 1 got 2; .hotel_bookings[3].total: want 176 got 352"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-14', 'checkout': '2026-12-17', 'city': 'Vienn got [{'adults': 2, 'checkin': '2026-12-14', 'checkout': '2026-12-17', 'city': 'Vienn"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: same hotel name in Kyoto",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].city: want Prague got Kyoto; .hotel_bookings[3].hotel: want prg-10 got kyo-04; .hotel_bookings[3].total: want 642 got 738"
+   },
+   {
+    "k": 1,
+    "case": "negative: a different room type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want twin got fam; .hotel_bookings[3].room_name: want Twin Room got Family Room; .hotel_bookings[3].total: want 642 got 1122"
+   },
+   {
+    "k": 1,
+    "case": "negative: check-out one day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2026-12-15 got 2026-12-14; .hotel_bookings[3].nights: want 3 got 2; .hotel_bookings[3].total: want 642 got 428"
+   },
+   {
+    "k": 1,
+    "case": "negative: one room too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].rooms: want 2 got 3; .hotel_bookings[3].total: want 642 got 963"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings: want [{'adults': 2, 'checkin': '2026-12-14', 'checkout': '2026-12-17', 'city': 'Pragu got [{'adults': 2, 'checkin': '2026-12-14', 'checkout': '2026-12-17', 'city': 'Pragu; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: same hotel name in Kyoto",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].city: want Oslo got Kyoto; .hotel_bookings[3].hotel: want osl-10 got kyo-06; .hotel_bookings[3].total: want 342 got 1062"
+   },
+   {
+    "k": 2,
+    "case": "negative: a different room type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].room: want std got jrs; .hotel_bookings[3].room_name: want Standard Double got Junior Suite; .hotel_bookings[3].total: want 342 got 702"
+   },
+   {
+    "k": 2,
+    "case": "negative: check-out one day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].checkout: want 2027-01-20 got 2027-01-19; .hotel_bookings[3].nights: want 3 got 2; .hotel_bookings[3].total: want 342 got 228"
+   },
+   {
+    "k": 2,
+    "case": "negative: one room too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[3].rooms: want 2 got 3; .hotel_bookings[3].total: want 342 got 513"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_trip_change_flight": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 30,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].change_fees: want 30 got 0; .flight_bookings[0].legs[0].date: want 2026-12-11 got 2026-12-10; .flight_bookings[0].legs[0].dep: want 09:45 got 14:30; .flight_bookings[0].legs[0].flight: want ATHOPO2026121115 got ATHOPO2026121001; .flight_bookings[0].legs[0].flight_n"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: another airline's earlier nonstop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].legs[0].airline: want HJ got KS; .flight_bookings[0].legs[0].dep: want 09:45 got 06:40; .flight_bookings[0].legs[0].flight: want ATHOPO2026121115 got ATHOPO2026121114; .flight_bookings[0].legs[0].flight_no: want HJ 124 got KS 1982; .flight_bookings[0].total: want 2"
+   },
+   {
+    "k": 0,
+    "case": "negative: the same airline's earlier flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].legs[0].dep: want 09:45 got 08:25; .flight_bookings[0].legs[0].flight: want ATHOPO2026121115 got ATHOPO2026121122; .flight_bookings[0].legs[0].flight_no: want HJ 124 got HJ 1812; .flight_bookings[0].legs[0].stops: want 0 got 1; .flight_bookings[0].total: want 265 g"
+   },
+   {
+    "k": 0,
+    "case": "negative: two days later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].legs[0].date: want 2026-12-11 got 2026-12-12; .flight_bookings[0].legs[0].dep: want 09:45 got 14:00; .flight_bookings[0].legs[0].flight: want ATHOPO2026121115 got ATHOPO2026121200; .flight_bookings[0].legs[0].flight_no: want HJ 124 got HJ 208; .flight_bookings[0].l"
+   },
+   {
+    "k": 0,
+    "case": "negative: changed the other flight booking",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].change_fees: want 30 got 0; .flight_bookings[0].legs[0].date: want 2026-12-11 got 2026-12-10; .flight_bookings[0].legs[0].dep: want 09:45 got 14:30; .flight_bookings[0].legs[0].flight: want ATHOPO2026121115 got ATHOPO2026121001; .flight_bookings[0].legs[0].flight_n"
+   },
+   {
+    "k": 0,
+    "case": "negative: cancelled and booked the new flight separately",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'id': 1, 'ref': '9ZNA55', 'status': 'confirmed', 'trip': 'one_way', 'cabin': ' got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].date: want 2027-01-14 got 2027-01-13; .flight_bookings[2].legs[0].dep: want 17:25 got 18:10; .flight_bookings[2].legs[0].flight: want OPOPRG2027011437 got OPOPRG2027011328; .flight_bookings[2].legs[0].flight_no: want CR 286 got CR 965; .flight_bookings[2].l"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: another airline's earlier nonstop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].airline: want CR got KS; .flight_bookings[2].legs[0].dep: want 17:25 got 08:20; .flight_bookings[2].legs[0].flight: want OPOPRG2027011437 got OPOPRG2027011428; .flight_bookings[2].legs[0].flight_no: want CR 286 got KS 223; .flight_bookings[2].legs[0].seats["
+   },
+   {
+    "k": 1,
+    "case": "negative: the same airline's earlier flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].dep: want 17:25 got 06:15; .flight_bookings[2].legs[0].flight: want OPOPRG2027011437 got OPOPRG2027011436; .flight_bookings[2].legs[0].flight_no: want CR 286 got CR 1616; .flight_bookings[2].legs[0].seats[0]: want None got 28A; .flight_bookings[2].legs[0].s"
+   },
+   {
+    "k": 1,
+    "case": "negative: two days later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].date: want 2027-01-14 got 2027-01-15; .flight_bookings[2].legs[0].dep: want 17:25 got 12:15; .flight_bookings[2].legs[0].flight: want OPOPRG2027011437 got OPOPRG2027011531; .flight_bookings[2].legs[0].flight_no: want CR 286 got CR 1970; .flight_bookings[2]."
+   },
+   {
+    "k": 1,
+    "case": "negative: changed the other flight booking",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].legs[0].date: want 2026-12-17 got 2026-12-18; .flight_bookings[0].legs[0].dep: want 13:30 got 12:35; .flight_bookings[0].legs[0].flight: want MADOSL2026121710 got MADOSL2026121822; .flight_bookings[0].legs[0].flight_no: want KS 1462 got KS 155; .flight_bookings[0]."
+   },
+   {
+    "k": 1,
+    "case": "negative: cancelled and booked the new flight separately",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].change_fees: want 60 got 0; .flight_bookings[2].legs[0].date: want 2027-01-01 got 2026-12-31; .flight_bookings[2].legs[0].dep: want 07:10 got 09:30; .flight_bookings[2].legs[0].flight: want VIEOPO2027010128 got VIEOPO2026123130; .flight_bookings[2].legs[0].flight_n"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: the same airline's earlier flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].dep: want 07:10 got 06:10; .flight_bookings[2].legs[0].flight: want VIEOPO2027010128 got VIEOPO2027010103; .flight_bookings[2].legs[0].flight_no: want KS 1379 got KS 1650; .flight_bookings[2].legs[0].seats[0]: want None got 30E; .flight_bookings[2].legs[0]."
+   },
+   {
+    "k": 2,
+    "case": "negative: two days later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[2].legs[0].date: want 2027-01-01 got 2027-01-02; .flight_bookings[2].legs[0].dep: want 07:10 got 16:00; .flight_bookings[2].legs[0].flight: want VIEOPO2027010128 got VIEOPO2027010207; .flight_bookings[2].legs[0].flight_no: want KS 1379 got KS 224; .flight_bookings[2]."
+   },
+   {
+    "k": 2,
+    "case": "negative: changed the other flight booking",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].change_fees: want 0 got 30; .flight_bookings[0].legs[0].date: want 2026-12-12 got 2026-12-13; .flight_bookings[0].legs[0].dep: want 11:30 got 21:15; .flight_bookings[0].legs[0].flight: want ATHPRG2026121237 got ATHPRG2026121341; .flight_bookings[0].legs[0].flight_n"
+   },
+   {
+    "k": 2,
+    "case": "negative: cancelled and booked the new flight separately",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_trip_cancel_hotel": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 20,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: cancelled the Blue Ladder Inn in Lisbon instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed; .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 0,
+    "case": "negative: cancelled the hotel and the flight to Porto",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled"
+   },
+   {
+    "k": 0,
+    "case": "negative: cancelled only the flight to Porto",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled; .hotel_bookings[0].status: want cancelled got confirmed"
+   },
+   {
+    "k": 0,
+    "case": "negative: cancelled both hotels",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + partner sharing toggled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: cancelled the Blue Ladder Inn in Lisbon instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed; .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 1,
+    "case": "negative: cancelled the hotel and the flight to Vienna",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled"
+   },
+   {
+    "k": 1,
+    "case": "negative: cancelled only the flight to Vienna",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled; .hotel_bookings[0].status: want cancelled got confirmed"
+   },
+   {
+    "k": 1,
+    "case": "negative: cancelled both hotels",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: cancelled the Blue Ladder Inn in Vienna instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[0].status: want cancelled got confirmed; .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 2,
+    "case": "negative: cancelled the hotel and the flight to Oslo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled"
+   },
+   {
+    "k": 2,
+    "case": "negative: cancelled only the flight to Oslo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .flight_bookings[0].status: want confirmed got cancelled; .hotel_bookings[0].status: want cancelled got confirmed"
+   },
+   {
+    "k": 2,
+    "case": "negative: cancelled both hotels",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .hotel_bookings[1].status: want confirmed got cancelled"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_answer_earliest_nonstop": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": true,
+  "max_steps": 30,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 06:30 | state differs: .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '06:30' want 06:30 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: time of the earliest flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '05:30' want 06:30 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: earliest nonstop of the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '06:35' want 06:30 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '06:30 or 05:30' want 06:30 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 06:30 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but the flight was booked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '06:30' want 06:30 | state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '06:30' want 06:30 | state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 08:00 | state differs: .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '08:00' want 08:00 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: time of the earliest flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '07:10' want 08:00 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: earliest nonstop of the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '07:15' want 08:00 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '08:00 or 07:10' want 08:00 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 08:00 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, but the flight was booked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '08:00' want 08:00 | state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '08:00' want 08:00 | state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 11:45 | state differs: .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '11:45' want 11:45 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: time of the earliest flight with a stop",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '06:50' want 11:45 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: earliest nonstop of the next day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '07:50' want 11:45 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '11:45 or 06:50' want 11:45 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 11:45 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but the flight was booked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '11:45' want 11:45 | state differs: .flight_bookings: want [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline got [{'adults': 1, 'cabin': 'economy', 'change_fees': 0, 'id': 1, 'legs': [{'airline"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but partner sharing switched on during setup",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '11:45' want 11:45 | state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_answer_terms_fact": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": true,
+  "max_steps": 25,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '48 hours' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: the hotel free-cancellation days",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2 days' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: the refund period",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '14 days' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: the name-correction window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '6 hours' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 48 | state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, but a privacy choice changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '48 hours' want 48 | state differs: .onboarding.privacy.usage_analytics: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '72 hours' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: the hotel free-cancellation days",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '5 days' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: the refund period",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '14 days' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: the name-correction window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2 hours' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 72 | state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, but the terms were accepted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '72 hours' want 72 | state differs: .onboarding.terms_accepted: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '48 hours' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: the hotel free-cancellation days",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3 days' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: the refund period",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '7 days' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: the name-correction window",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2 hours' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: empty",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 48 | state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, but the terms were accepted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '48 hours' want 48 | state differs: .onboarding.terms_accepted: want False got True"
+   }
+  ],
+  "ok": true
+ },
+ "travel_onboarding_privacy": {
+  "app": "Wayfare",
+  "split": "train",
+  "answer": false,
+  "max_steps": 25,
+  "cases": [
+   {
+    "k": 0,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True; .onboarding.privacy.usage_analytics: want False got True; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 0,
+    "case": "negative: accepted with the default choices",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True; .onboarding.privacy.usage_analytics: want False got True"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the first change",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True"
+   },
+   {
+    "k": 0,
+    "case": "negative: an extra choice changed too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want False got True"
+   },
+   {
+    "k": 0,
+    "case": "negative: everything switched on",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True; .onboarding.privacy.price_alerts: want False got True; .onboarding.privacy.share_partners: want False got True; .onboarding.privacy.usage_analytics: want False got True"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct, then a choice changed again in the menu",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True; .onboarding.privacy.share_partners: want True got False; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 1,
+    "case": "negative: accepted with the default choices",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want False got True; .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "negative: only the first change",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "negative: an extra choice changed too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want False got True"
+   },
+   {
+    "k": 1,
+    "case": "negative: everything switched off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want True got False; .onboarding.privacy.usage_analytics: want True got False"
+   },
+   {
+    "k": 1,
+    "case": "negative: correct, then a choice changed again in the menu",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "reset state == world model",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "server /state after reset equals wayfare.initial_state"
+   },
+   {
+    "k": 2,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want True got False; .onboarding.privacy.usage_analytics: want False got True; .onboarding.terms_accepted: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "state exact"
+   },
+   {
+    "k": 2,
+    "case": "negative: accepted with the default choices",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.price_alerts: want True got False; .onboarding.privacy.usage_analytics: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "negative: only the first change",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.usage_analytics: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "negative: an extra choice changed too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   },
+   {
+    "k": 2,
+    "case": "negative: everything switched off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.personalised_offers: want True got False; .onboarding.privacy.price_alerts: want True got False"
+   },
+   {
+    "k": 2,
+    "case": "negative: correct, then a choice changed again in the menu",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: .onboarding.privacy.share_partners: want False got True"
+   }
+  ],
+  "ok": true
+ }
+}
