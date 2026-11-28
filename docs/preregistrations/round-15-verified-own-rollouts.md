@@ -1,0 +1,189 @@
+# Preregistration: round 15, training on the agent's own verified attempts
+
+Registered 2026-11-29 08:30 Asia/Manila (2026-11-28 16:30 PST), before any round-15 measurement or training.
+
+Owner (2026-11-28): "I will not fix them by hand and we have no more claude api credits so it would be a claude subagent
+or agy subagent. I want you to resolve this in full, but first I need you to confirm that this would be the absolute best
+case of action. [...] Is it an intelligence issue? Is it a harness issue? Is it a data quality or quantity issue? Save near
+the end so that we don't lose data while training when compute units are low. [...] We need progress."
+
+---
+
+## 1. Diagnosis: what limits the agent
+
+Three independent inputs, each given the repo and the same question, plus our own files:
+
+| Input | How |
+|---|---|
+| Codex (gpt-6.1-sol, high reasoning) | Read-only on the repo; own diagnosis first, then an attack on the plan |
+| agy (Gemini 3.8 Flash, high) | Same brief |
+| arXiv review (Claude subagent, ~90 papers opened) | Literature 2024 to Nov 2026, cross-checked against `docs/research/*.md` |
+
+| Possible cause | Codex share | agy share | Verdict | Strongest evidence |
+|---|---|---|---|---|
+| **Data kind** (only human demonstrations: the model never trains on its own states, its own mistakes or checked endings) | 35% | 35% | **Main cause** | Looping and "looks done but isn't" states never occur in human recordings; every round that only reshaped human data moved offline probes, not AndroidWorld (rounds 6-14) |
+| **Training signal** (imitation only, no checked outcome) | 20% | 20% | **Main cause, tied** | GUI-Libra-3B: SFT 13.0 → offline RL 25.2 on AndroidWorld ([2602.22190](https://arxiv.org/abs/2602.22190)); filtered own-rollout fine-tuning works at 1.3-4B (DigiRL, AppVLM, OS-Themis) |
+| **Harness** | 20% | 25% | **One untested suspect: 4-bit weights** | Every LFM3 AndroidWorld run used Q4_K_M; 4-bit AWQ/GPTQ cut an 8B GUI agent 38.4 → 20.4 ([2611.30170](https://arxiv.org/abs/2611.30170)); MAI-UI-2B's 32/116 in our harness ran at Q8_0. Untrained harness add-ons did not help (guards 18 → 18; runtime notes 15 → 10) |
+| **Intelligence / capacity** | 20% | 15% | **Not the current limit** | In our own harness other 2B models score 23 (GUI-Owl) and 32 (MAI-UI) of 116; our own model family solved **38 different seed-30 tasks** across ten runs (mean 18.3 per run): the ability is there, it is unreliable |
+| **Data quantity** | 5% | 5% | **Not the limit** | FullMix (173k rows, 4× Main's) 21 vs 18, inside noise; train loss = validation loss; PhoneWorld: +36k steps, AndroidWorld flat |
+
+**Disagreement and how it is settled**
+
+| Point | Settled by |
+|---|---|
+| agy: replace own rollouts with synthetic recovery rows on existing data + a progress field | Round 8 (Counterfactual) already trained synthetic "stale screen → redo" recovery rows: offline C3n 32% → 0.3%, online same-tap repeats **rose** 6 → 23 runs, successes 19. Synthetic recovery on human data is refuted here |
+| agy: own rollouts will only succeed on trivial tasks | Measured first (step 2, yield pilot) with a kill rule; the 38-task union shows a third of seed 30 is in reach |
+| agy/Codex: verifier errors poison training | Programmatic state checks only (no model judge as reward); adversarial validation with a quarantine rule (step 1) |
+| Preference/RL stage | Dropped: weak at 2-4 emulators (MAI-UI-8B +0.8 with 32 environments) and null twice here (rounds 5, 10, 14) |
+| Full fine-tuning, unfrozen vision | Dropped: no online evidence either way; location misses are 2.2% of steps; the trainer is LoRA-only |
+
+---
+
+## 2. The intervention (one combined candidate, not one change at a time)
+
+| Part | What | Why |
+|---|---|---|
+| Precision | Rollouts and AndroidWorld comparisons at **Q8_0** (the phone already runs int8) | Removes the 4-bit confound for every later number |
+| Own verified successes | Main's attempts on a clean task pool, kept only when a programmatic check confirms success (rejection-sampling fine-tuning) | Teaches the states the model actually reaches |
+| Verified "not done" rows | Where an attempt said `complete` / answered and the check failed: the screen + that attempt's history → the action a **successful attempt of the same task instance** took at the matching screen | The only verified label for "looks done but isn't" |
+| Verified loop escapes | Steps of successful attempts that left a repeated, unchanged screen | Looping is the largest failure (55-59 of 116 exhausted runs) |
+| Replay | ≥ 50% of the mix is Main's own training data | AppVLM lost 9.6 AndroidControl points without replay |
+| WaitFix additions | The 6,500 anti-useless-wait rows + 63 relabels built in round 9 (not the whole 192k set) | Built, reviewed, never trained |
+
+No teacher model and no hand labels: success and "not done" labels come from the checkers; the corrective action comes
+from the model's own successful attempt.
+
+---
+
+## 3. Steps, gates and kill rules
+
+| Step | What | Pass / kill rule (fixed now) |
+|---|---|---|
+| 0. Precision | Main greedy on AndroidWorld seed 30 at Q8_0 and Q4_K_M, 2 passes each, emulators swapped, fresh verified resets | Reported either way. Q8 becomes the comparison baseline if its mean ≥ Q4's; if Q8 − Q4 ≥ 5 tasks (mean of 2), 4-bit is reported as a harness cause |
+| 1. Task pool | Tasks on **Settings, Clock, Chrome, Contacts, Files, Phone** (the generic system apps the project already allows) and F-Droid apps used by **none** of AndroidWorld, MobileWorld or AndroidLab; seeded start state, reset, read-only `adb` state checker per task | No task may be a variant of an AndroidWorld template (checked against AndroidWorld's task list). Every checker must pass its scripted positive and reject all scripted negatives (untouched, partial, wrong value, extra changes); any false positive quarantines the task. Apps and templates are split train / held-out before any rollout |
+| 2. Yield pilot | Main at Q8, greedy ×2 and temperature 0.7 ×8 per train task | Continue if ≥ 25% of train tasks have mixed outcomes and ≥ 100 verified successes exist across ≥ 6 apps; else stop RFT and report (teacher demonstrations by a Claude/agy subagent become the next decision) |
+| 3. Data | Build the mix from part 2 | ≥ 100 distinct verified successful trajectories; every "not done" row has a verified successful sibling |
+| 4. Train | Continue from Main's merged weights with a new LoRA r64 / α128 on Colab A100, lr 1e-4, one pass | Checkpoints every 100 steps and every 25 steps in the last 20%, copied off the machine at once; a unit guard saves and stops before the balance runs out |
+| 5. Gate A (pool) | Main vs candidate, greedy, same session, **held-out** tasks (unseen templates and unseen apps) | Candidate ≥ Main + 10 points on held-out tasks, and not worse on held-out apps; false `complete` not higher |
+| 6. Gate B (no regression) | AndroidControl test high-level step accuracy | ≥ Main − 2 points (Main 0.727) |
+| 7. Iterate | One more rollout → train round from the candidate if gates A and B pass and new verified successes exist | Same gates against the previous candidate |
+| 8. Benchmarks | AndroidWorld seed 30, 2 passes each, Main Q8 vs final candidate Q8; then once on the never-run seeds 101 / 202 / 303; the phone checklist on the app emulator | Reported with template-clustered intervals; AndroidWorld tasks on the six system apps reported separately (same apps as training, so not clean transfer) |
+
+**Expected effect (inference, not measured at 2B):** large on the pool's held-out tasks, smaller on everyday phone tasks
+in the same system apps, **+0 to +5 points on AndroidWorld** (clean transfer to unseen apps is small in every paper).
+
+**Budget:** Colab A100 at 6.73 units/h; about 6 h per training round with data upload (≈ 40 units), two rounds plus
+offline evaluation ≈ 100 units of the 204. Rollouts and AndroidWorld run on the Mac (0 units).
+
+---
+
+## Amendments (dated, append-only)
+
+**2026-11-29 09:00 Asia/Manila (2026-11-28 17:00 PST), before any result of steps 0-2 was seen:**
+
+| Change | Why |
+|---|---|
+| Step 0: **one** pass per quant (Q8 on emulator 5556, Q4 on 5558, running since 16:25-16:31 PST), not two with a swap | Each pass takes ~4 h (2 min per episode); the Mac's memory (~10 GB compressed) cannot also hold the pool emulators. Step 8 compares Main Q8 and the candidate Q8 side by side anyway, so step 0 is descriptive only |
+| WaitFix additions **dropped** from the mix | They are rendered in the Counterfactual format (24-step history, "[no visible change]" notes); Main and the phone use 8 steps and no notes, and re-rendering would strip the notes the rows depend on (Codex review point) |
+| Pool fixed: 51 templates on 11 apps | Train: Settings, Clock, Contacts, Phone, Chrome, Files, Habits (Loop Habit Tracker), NotallyX, Calculator (OpenCalc); held-out templates on the same apps: 9; held-out apps: Catima, openScale. Code: `eval/pool/tasks.py`; device reset = emulator snapshot `pool_base` (8-11 s) |
+| `open_app` in the pool resolves names against the launcher labels (as the phone app does) | android_world's name table knows only its own apps (`eval/pool/pool_env.py`); every other action copies android_world's actuation |
+| Fork rows defined | For a failed attempt of an instance with a verified success: the last step whose screen (72×160 grey thumbnail without the status bar, mean abs diff ≤ 3) matches a successful attempt's screen where the actions differ; target = the successful attempt's action (`data/round15_rows.py`) |
+
+**2026-11-29 13:40 Asia/Manila (2026-11-28 21:40 PST), step 0 result (descriptive, as registered):**
+
+| AndroidWorld seed 30, Main, greedy, fresh verified per-task resets | Successes / 116 |
+|---|---|
+| Q4_K_M (emulator 5558) | 16 |
+| Q8_0 (emulator 5556) | 16 |
+| Paired | 4 only Q8 (MarkorCreateNote, NotesRecipeIngredientCount, NotesTodoItemCount, SimpleSmsSend), 4 only Q4 (OpenAppTaskEval, SimpleSmsReplyMostRecent, SystemWifiTurnOff, TasksDueOnDate); McNemar p = 1.0 |
+
+- **4-bit weights are not a cause** of Main's AndroidWorld failures (Q8 − Q4 = 0, far below the 5-task bar). Q8 remains the
+  rollout and comparison precision (the phone runs int8).
+- Main's contemporaneous baseline with working per-task resets is 16 / 116 (the 18 of earlier runs had app-state carryover).
+- Source: `results/round15/precision/` (`analysis/aw_paired_flips.py`).
+
+**Same time, infrastructure (no effect on any measured number):** pool checkers validated 51 / 51 on the Mac emulator
+(`results/round15/pool/validation.json`; fixes: Clock's SET_ALARM intent is now verified and resent, Chrome history is
+polled ~10 s for its commit, notes_pin compared ids). The pool now runs several `-read-only` instances of one AVD; such
+instances refuse console snapshot loads, so every reset is a relaunch from `pool_base` (8 s), verified to undo an added
+alarm and a changed setting. Eleven pilot attempts that ended on infrastructure errors (screenshot timeout; the step-0
+server stopping) were deleted and re-run.
+
+**2026-11-29 15:45 Asia/Manila (2026-11-28 23:45 PST), checker audit (step 1, before any training):** an independent
+Claude subagent judged 63 real attempts (one success and one failure per template) from their screens
+(`results/round15/review/audit_v1.json`): 58 agree, 1 unclear (notes_pin: the app saves the pin when the note is left),
+**4 checker passes were wrong** (4 of 27 sampled successes): clock_alarm_disable (two extra alarms created),
+contacts_edit_phone (new number appended to the old one; last-10-digit match), habits_create (an unrequested daily
+reminder), notes_append_line (no line break). All 31 sampled failures were correct.
+**Decision:** no row judged by the lenient checkers is trained on. Every checker now requires exactly the expected change
+(a side-effect guard records settings, alarms, contacts, call log, notes, habits, cards, weights and Downloads after
+setup; anything a template may not touch must be unchanged; the four checks above are exact; NotallyX is sent to the
+background before its database is read). Checkers are re-validated with new "extra change" negatives, and the rollouts
+are collected again (`main_q8_v2`); `main_q8_pilot` / `main_q8_ext` are archived as descriptive data only.
+
+**2026-11-29 19:00 Asia/Manila (2026-11-29 03:00 PST), before training, owner's direction ("Identify the best possible
+teacher ... and review workflow"; two Colab accounts: one trains, one serves collection):**
+
+| Change | Detail |
+|---|---|
+| Teacher demonstrations added to round 15 | For train instances Main never solved (66 of 144 in `main_q8_v2`), MAI-UI-8B (Tongyi-MAI, Apache-2.0, pinned `e00a0097ab`, Q8_0 GGUF via llama.cpp cd959bae9) attempts each instance (T = 0, then 0.7 if needed) on the same pool devices (`eval/pool/run_teacher.py`). Its "Available Apps" prompt list is replaced by the pool's real labels; its actions are converted to our action space and executed with our semantics; actions we cannot produce (drag, double click, menu) end the attempt as unusable. GUI-Owl-1.5-32B (MIT) is the next teacher when a larger GPU is available |
+| Teacher review | (1) the exact checker; (2) process filter: no attempt longer than 2× the median steps of verified attempts of that template; (3) a Claude subagent audits a sample of accepted demos from screens; any template with a flagged demo is dropped |
+| Teacher rows | Recorded as our model would have seen them (our screenshot size, v4 user text with the teacher's steps as history); intents are one imperative sentence from the teacher's thinking; answers are the task's canonical answer. Caveat for reporting: the teacher's own training data may include AndroidWorld-like data (not disclosed); its demos contain no benchmark apps, tasks or checkers |
+| Training mix | New rows (Main's verified successes + fork rows + teacher rows available at launch) repeated 3×, plus an equal number of rows of Main's own training data (replay = 50%); continue from Main with a new LoRA r64/α128, lr 1e-4, one pass over the mix. Teacher demos verified after launch go to the next round |
+| Continuous collection | While training runs, the emulators keep collecting (more Main instances, teacher on unsolved ones); every later round trains on everything collected so far |
+
+**2026-11-29 19:41 Asia/Manila (03:41 PST), round-1 training data fixed after an independent row review (owner: "sample
+and review those rows up to a satisfactory extent"); no training result exists yet.** Reviews by Claude subagents from
+the screenshots (`results/round15/review/rows_v1`, `rows_v2`, `rows_teacher_v1`, `rows_final_check`):
+
+| Round | Reviewed | Wrong | What it found | Rule added (data/round15_rows.py) |
+|---|---|---|---|---|
+| 1 | 100 fork + 124 success rows | 16 % fork, 5 % success | screen-only fork matching paired different hidden states; step-limit "successes" loop after the goal; copied "Click..." intents on waits | true fork points only (same actions from the same start, then a split); a success must end by saying done / answering; intent-action consistency; no typed text outside the goal |
+| 2 | 96 fork + 100 success | 3 % fork, 7 % success | detours in the successful attempt; loop steps; lowercase names; an extra Google search; contact label changes the checker cannot see | drop scroll/wait that changed nothing and steps undone by "back"; drop repeated actions on an unchanged screen; exact-case names; no extra search; contacts_edit_phone / contacts_add_email successes deferred to round 2 (labels to be recorded) |
+| 3 (teacher) | 152 teacher + 72 Main-vs-teacher fork rows | 3 % teacher; 24 / 76 bad intents; 36 / 72 forks only "acceptable" | Main-vs-teacher forks mostly replace Main's valid `open_app` with the teacher's drawer swipe; generic teacher intents | no forks against teacher attempts; drop the teacher's drawer swipe + icon tap; all teacher intents rewritten by subagents from the screenshots |
+| Final | 98 rows of the final set | 2 % (2 Chrome-search rows) | extra "?" typed; a related search after the goal | the two attempts excluded |
+
+**Round-1 training data:** `data/round15/rows_final_r1` = **801 rows**: 621 Main verified-success steps, 97 teacher
+steps (MAI-UI-8B), 83 Main-vs-Main fork rows; 53 reviewer-flagged rows/attempts excluded. Mix: ×3 + 2,403 replay rows of
+Main's data (50 %), lr 1e-4, LoRA r64/α128 from Main, one pass (~150 steps × 32), Colab A100 (account A).
+
+**2026-11-29 20:12 Asia/Manila (04:12 PST), two more held-out benchmarks** (owner: "Aren't we over-optimizing for those
+two benchmarks? ... add another 1-2 ... to make it fair"). Fixed before the round-15 candidate exists.
+
+Why: every version so far was *chosen* on AndroidWorld seed 30, and the round-15 practice pool shares five stock apps
+(Clock, Contacts, Settings, Chrome, Files) with AndroidWorld, so an AndroidWorld gain could partly be app familiarity.
+
+| Benchmark | What it tests | Why it is a fair addition |
+|---|---|---|
+| **AndroidLab** (THUDM, MIT): 138 tasks, 9 apps (Bluecoins, Calendar, Cantook, Clock, Contacts, Maps.me, PiMusic, Settings, Zoom) | Online tasks, rule-checked | A third team's benchmark; its apps were removed from every training set since the MemGUI round, and the pool uses none of its six third-party apps |
+| **ScreenSpot-v2, mobile split** (OS-Copilot) | Offline grounding: tap the described element | Separates "can't see or locate" from "can't plan"; every comparison model reports it |
+
+Rules:
+- **Held-out only:** never used to choose a checkpoint, recipe or prompt; nothing is tuned on them.
+- **One run at the end** for Main, the round-15 finalist, GUI-Owl-1.5-2B and MAI-UI-2B, in one harness, with the image
+  budgets of [docs/evaluation.md](../evaluation.md). Every result is reported, losses included.
+- **AndroidLab reported two ways:** all 138 tasks, and the Clock/Contacts/Settings tasks (stock apps the pool also uses)
+  vs the other six apps.
+- **Fairness guard on the round-15 claim:** the finalist is called better than Main only if it also is not worse on
+  AndroidLab: paired difference over the 138 tasks with a 95% CI lower bound above −6.9 points (the AndroidWorld
+  non-inferiority margin).
+- **Harness smoke test first** (Main only, ≤ 3 AndroidLab tasks, ≤ 20 ScreenSpot samples); not counted.
+
+**2026-11-29 20:34 Asia/Manila (04:34 PST), round-2 data plan: recovery, screen sizes, more tasks, review as a fixed
+step** (owner: "how about recovery? ... if we make a mistake, everything will fall apart"; "the sample reviewer should
+also be there afterwards"). Fixed before any round-2 data or round-1 result exists.
+
+Gap found in the round-1 data (`data/round15/rows_final_r1`): 2 of 801 rows are recoveries ("back" after a wrong turn);
+the cleaning rules removed wrong turns from successful attempts, and fork rows teach the step *before* a mistake. One
+device profile (Pixel 6, Android 13, English). 26 of 36 training task types have rows.
+
+| Addition (all checker-verified) | How |
+|---|---|
+| **Recovery from Main's own mistakes** | For a failed Main attempt, replay its actions on a fresh reset up to and including its first wrong action (the action where it left a verified successful path of the same instance); the screen must match the recorded one. Then the teacher (or Main at T=0.7) continues. If the exact checker passes, every step from the replayed mistake onward becomes a row, with the mistake visible in the history |
+| **Injected mistakes** | In instances with a verified success: replay k steps of it, then one wrong action (tap a random other element, open another app, or scroll), then continue as above |
+| **Screen sizes** | 2-3 more device profiles in collection (smaller and larger screen / density, larger font); checkers read device state, so they are unchanged |
+| **More task types** | New templates + exact checkers written by subagents; each must pass `eval/pool/validate.py` (untouched start fails, scripted solution passes, every listed near-miss fails) and a subagent audit of real successes |
+| **Review as a fixed step** | Every data build: builder rules, then an independent subagent review of a stratified sample (all new row kinds included); training starts only when a fresh final sample shows ≤ 3 % wrong |
+
+Measurement: gate A's held-out templates and apps carry no teacher, recovery or injected rows; a "recovered" count
+(held-out attempts with a wrong turn that still succeed) is reported for Main and each candidate.
