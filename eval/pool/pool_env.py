@@ -16,6 +16,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image
 
+from simapps_cfg import SIM_LABELS, emu_url  # noqa: E402
 from device import LABELS, Dev
 
 _ESC = ["\\", ";", "|", "`", "\r", " ", "'", '"', "&", "<", ">", "(", ")", "#", "$"]
@@ -37,7 +38,7 @@ def resolve_label(name: str):
     if not name:
         return None
     n = name.strip().lower()
-    for lab in LABELS:
+    for lab in list(LABELS) + list(SIM_LABELS):
         if lab.lower() == n:
             return lab
     alias = {"loop habit tracker": "Habits", "loop": "Habits", "notally": "NotallyX", "notally x": "NotallyX",
@@ -151,7 +152,10 @@ class PoolEnv:
             self.last_open_app = (action.app_name, lab)
             if lab is None:
                 raise ValueError(f"no installed app named {action.app_name!r}")
-            d.launch(LABELS[lab])
+            if lab in SIM_LABELS:  # a simulated app: open it in Chrome like an installed web app (simapps_cfg.py)
+                d.sh(f"am start -a android.intent.action.VIEW -d '{emu_url(SIM_LABELS[lab])}' com.android.chrome")
+            else:
+                d.launch(LABELS[lab])
         elif t == "wait":
             time.sleep(1.0)
         elif t == "answer":

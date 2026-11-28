@@ -49,6 +49,28 @@ for split in ("heldout_template", "heldout_app"):
                   "false_done_main": sum(false_done(M[k]) for k in ks), "false_done_cand": sum(false_done(C[k]) for k in ks),
                   "per_template": {t: [sum(bool(M[k]["success"]) for k in ks if k[0] == t), sum(bool(C[k]["success"]) for k in ks if k[0] == t),
                                        sum(1 for k in ks if k[0] == t)] for t in sorted({k[0] for k in ks})}}
+def cluster_ci(ks, n_boot=4000, seed=7):
+    """95% CI of (candidate - Main) success rate, resampling TEMPLATES with replacement (instances of a template are
+    correlated). Reporting only; the gate rule below is unchanged."""
+    import random as _r
+    rng = _r.Random(seed)
+    by = {}
+    for k in ks:
+        by.setdefault(k[0], []).append(bool(C[k]["success"]) - bool(M[k]["success"]))
+    ts = sorted(by)
+    if not ts:
+        return None
+    ds = []
+    for _ in range(n_boot):
+        pick = [rng.choice(ts) for _ in ts]
+        vals = [v for t in pick for v in by[t]]
+        ds.append(sum(vals) / len(vals))
+    ds.sort()
+    return [round(ds[int(0.025 * n_boot)], 3), round(ds[int(0.975 * n_boot)], 3)]
+
+
+for split in ("heldout_template", "heldout_app"):
+    res[split]["diff_ci95_template_clustered"] = cluster_ci([k for k in keys if M[k]["split"] == split])
 ht, ha = res["heldout_template"], res["heldout_app"]
 fd_m = ht["false_done_main"] + ha["false_done_main"]
 fd_c = ht["false_done_cand"] + ha["false_done_cand"]
@@ -60,7 +82,8 @@ res["PASS"] = all(rule.values())
 for split in ("heldout_template", "heldout_app"):
     r = res[split]
     print(f"{split}: pairs {r['pairs']}  Main {r['main']} ({r['main_rate']:.0%})  candidate {r['cand']} ({r['cand_rate']:.0%})  "
-          f"only cand {r['only_cand']} / only Main {r['only_main']} (p={r['mcnemar_p']:.3f})  false done {r['false_done_main']} -> {r['false_done_cand']}")
+          f"only cand {r['only_cand']} / only Main {r['only_main']} (p={r['mcnemar_p']:.3f})  false done {r['false_done_main']} -> {r['false_done_cand']}"
+          f"  diff 95% CI (template-clustered) {r['diff_ci95_template_clustered']}")
     for t, (m, c, n) in r["per_template"].items():
         print(f"   {t:34s} Main {m}/{n}  cand {c}/{n}")
 print("rule:", rule, "=> GATE A", "PASS" if res["PASS"] else "FAIL")

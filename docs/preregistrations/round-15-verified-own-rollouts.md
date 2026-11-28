@@ -311,3 +311,25 @@ demonstrations that are discarded today; the phone app's executor must support t
 them: messaging (long-press reactions, swipe to reply), dating (swipe cards, range sliders), gallery + drawing (multi-select
 by long-press, drag strokes, double-tap zoom); a meetings/scheduling app held out. Pinch-zoom: not in AndroidWorld's
 action set; apps offer double-tap / button zoom instead. Tool use (background web search): deferred (agy risk review).
+
+**2026-11-29 06:32 Asia/Manila (PHT), gate A result: FAIL** (`results/round15/gate_a/gate_a_result.json`,
+`analysis/round15_gate_a.py`).
+
+| Held-out set (pairs) | Main | Round-1 candidate | False "done" Main -> candidate |
+|---|---|---|---|
+| 9 held-out task types on the pool apps (54) | 0 % | 2 % (1 win, 0 losses) | 17 -> **37** |
+| Held-out apps Catima, openScale (31) | 45 % | **58 %** (4 wins, 0 losses; p = 0.125; CI [0, +28 pts]) | 8 -> 2 |
+
+Rule: +10 points on held-out task types (no), held-out apps not worse (yes), false "done" not higher (no: 25 -> 39).
+Checked for harness faults: none found (Main's auto-rotate failures start on a home screen whose icons are not drawn yet;
+the candidate opened Settings by name on the same state). Limits: the held-out task types are at the floor for Main
+(0/54), so that half of the gate is insensitive.
+
+**Diagnosis (data, as predicted by the independent reviews):** training on own successes that all end in "done", with
+59 % near-duplicate rows repeated 3x, strengthened the stopping bias (false "done" doubled on unfamiliar tasks), while
+transfer to new apps improved. Applying the 05:34 rules: (1) false "done" higher -> premature-done continuations + forks
+≥ 35 % of new rows, replay 60 %; (2) gate A failed -> no round-2 training at scale: the next training is a **targeted
+diagnostic** with the corrected mix, from Main: de-duplicated round-1 rows (≤ 2 per cluster), ALL verified premature-done
+and real-mistake continuations collected by then, no new plain successes, repeat 1x, replay 60 %; evaluated with gate A
+(same rules), the paired AndroidControl SOP (premature-status rate), and the held-out apps. AndroidWorld seed 7 (Main vs
+round-1 candidate) keeps running in the background as an independent benchmark check, not used for decisions.
