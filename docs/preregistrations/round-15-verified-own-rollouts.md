@@ -236,3 +236,36 @@ Gate A's pass rule (step 5) is unchanged. Additional rules for round 2, applied 
 | Held-out templates gain ≥ 10 points but the held-out apps (Catima, openScale) gain ≤ 0 | The gain is app-specific: new task types on NEW apps (subagent-written, validated) before more instances on the 9 apps |
 | Gate A fails (< +10 points on held-out templates) | No round-2 training at scale; diagnose first (row filters, LoRA capacity, pool-to-benchmark transfer), and report |
 | Gate A passes | Round 2 as planned (with the changes above); AndroidWorld held-out seeds for the round-1 candidate |
+
+**2026-11-29 21:56 Asia/Manila (05:56 PST), overnight plan (owner asleep; goal: generalize, do not benchmax)**. Owner's
+directives: more held-out apps; more diverse apps, tasks and visuals beyond the 9 pool apps (common realistic apps:
+shopping, browser, email, social, flights, maps, hotels, video; non-standard ones such as the owner's own apps);
+literature-backed; agy evaluates plan and code; Claude Haiku subagents sample the data; no wasted compute. Gate A's
+result (due ~06:40 PST) is applied with the 21:34 rules before anything below is trained.
+
+*Evaluation (never trained on, never used for choices; run once per finalist):*
+
+| Held-out set | Status |
+|---|---|
+| 9 held-out task types on the pool apps; Catima, openScale | existing (gate A) |
+| 2 of the 4 vetted complex offline apps (MedTimer, Cavity), with exact checkers | trial install running |
+| The owner's apps OpenWeights and ExecuServe (Arm-only: Mac arm64 emulators) | to build |
+| Held-out websites in Chrome (different sites from the training sites below) | to build |
+| AndroidWorld held-out seeds, AndroidLab, ScreenSpot-v2 | final claims only |
+
+*Training data for round 2 (each kind sampled by Haiku subagents; ≤ 3 % wrong before training):*
+
+| Kind | Targets which failure | Status |
+|---|---|---|
+| Premature-done continuations (teacher continues from Main's false-done screen) | false "done" (57 % of failures) | running (EC2) |
+| Real-mistake continuations | lost / looping (43 %) | running (EC2) |
+| Web tasks on real sites in Chrome (shopping, travel, video, maps, reference), checked by the URL Chrome records (query, filters, sort, page); answer tasks only where the answer is checkable | unfamiliar layouts, long multi-step flows | to build |
+| Complex offline apps for training (AnkiDroid, Simple Time Tracker), exact checkers | forms, pickers, nested screens | trial install running |
+| New task types on the pool apps | breadth | subagent running |
+| Visual diversity per instance: screen size, density, font, dark mode; wallpaper / launcher if they install cleanly | unfamiliar visuals | profiles done |
+
+- **Rebalance:** no app above 15 % of new rows; Settings/Notes/Clock/Contacts capped first if gate A shows app-specific gains.
+- **Not trained on:** any app, site or task of AndroidWorld, AndroidLab, MobileWorld (their categories may appear on
+  other sites/apps; their apps never).
+- **Compute:** a Colab session idle > 20 min is stopped; Azure VMs are deallocated when no work is queued; every stop
+  and start is logged here.
