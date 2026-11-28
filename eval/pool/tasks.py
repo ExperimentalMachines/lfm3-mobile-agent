@@ -58,6 +58,15 @@ def numbers(s):
     return [float(x.replace(",", "")) for x in re.findall(r"-?\d[\d,]*\.?\d*", s or "")]
 
 
+def answer_has(answer, want, operands, tol=1e-6):
+    """The wanted number appears in the answer and every other number in it is one of the task's operands, so "570 is
+    15 times 38" passes and "560 or 570" does not. (Until 2026-11-29 only the last number counted.)"""
+    ns = numbers(answer)
+    if not any(abs(x - want) < tol for x in ns):
+        return False
+    return all(abs(x - want) < tol or any(abs(abs(x) - o) < 1e-9 for o in operands) for x in ns)
+
+
 def hm12(h, m):
     return f"{(h % 12) or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
 
@@ -226,16 +235,17 @@ def q(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 
-def chrome_urls(d, wait=20.0):
+def chrome_urls(d, wait=20.0, want=None):
     """URLs in Chrome's history. Chrome commits its History database ~10 s after going to the background, so send it
-    home and poll a copy (the live file is locked) for up to `wait` seconds."""
+    home and poll a copy (the live file is locked) until `want(urls)` holds or `wait` seconds pass. (Until 2026-11-29 it
+    stopped at the first non-empty history, so an older URL could end the wait before the new one was committed.)"""
     d.home()
     t0, urls = time.time(), []
     while True:
         out = d.su("cp /data/data/com.android.chrome/app_chrome/Default/History /data/local/tmp/h.db && "
                    "sqlite3 /data/local/tmp/h.db 'select url from urls'")
         urls = [u for u in out.splitlines() if u.startswith("http")]
-        if urls or time.time() - t0 > wait:
+        if (want(urls) if want else urls) or time.time() - t0 > wait:
             return urls
         time.sleep(2)
 
@@ -1001,10 +1011,12 @@ class ChromeWiki(T):
 
     def check(self, d, p, answer):
         key = p["topic"].replace(" ", "_").lower()
-        urls = chrome_urls(d)
-        ok = any("wikipedia.org/wiki/" in u.lower() and urllib.parse.unquote(u).lower().split("/wiki/")[1].split("#")[0]
-                 .replace(" ", "_").startswith(key) for u in urls)
-        return ok, f"urls={urls[-4:]}"
+
+        def hit(us):
+            return any("wikipedia.org/wiki/" in u.lower() and urllib.parse.unquote(u).lower().split("/wiki/")[1]
+                       .split("#")[0].replace(" ", "_").startswith(key) for u in us)
+        urls = chrome_urls(d, want=hit)
+        return hit(urls), f"urls={urls[-4:]}"
 
     def positive(self, d, p):
         d.sh(f"am start -a android.intent.action.VIEW -d https://en.m.wikipedia.org/wiki/{p['topic'].replace(' ', '_')} com.android.chrome")
@@ -1027,15 +1039,16 @@ class ChromeSearch(T):
 
     def check(self, d, p, answer):
         want = set(norm(p["query"]).split())
-        urls = chrome_urls(d)
-        hit = False
-        for u in urls:
-            pu = urllib.parse.urlparse(u)
-            if "google." in pu.netloc and pu.path.startswith("/search"):
-                qs = urllib.parse.parse_qs(pu.query).get("q", [""])[0]
-                if want <= set(norm(qs).split()):
-                    hit = True
-        return hit, f"urls={urls[-4:]}"
+
+        def hit(us):
+            for u in us:
+                pu = urllib.parse.urlparse(u)
+                if "google." in pu.netloc and pu.path.startswith("/search"):
+                    if want <= set(norm(urllib.parse.parse_qs(pu.query).get("q", [""])[0]).split()):
+                        return True
+            return False
+        urls = chrome_urls(d, want=hit)
+        return hit(urls), f"urls={urls[-4:]}"
 
     def positive(self, d, p):
         d.sh(f"am start -a android.intent.action.VIEW -d {shlex.quote('https://www.google.com/search?q=' + urllib.parse.quote_plus(p['query']))} com.android.chrome")
@@ -1411,7 +1424,7 @@ class CalcAnswer(T):
         return {"*": p["a"] * p["b"], "+": p["a"] + p["b"], "-": p["a"] - p["b"]}[p["op"]]
 
     def check(self, d, p, answer):
-        return any(abs(x - self._val(p)) < 1e-6 for x in numbers(answer)[-1:]), f"answer={answer!r} want={self._val(p)}"
+        return answer_has(answer, self._val(p), [p["a"], p["b"]]), f"answer={answer!r} want={self._val(p)}"
 
     def positive(self, d, p):
         return f"{self._val(p):,}"
@@ -1431,7 +1444,7 @@ class CalcPercent(T):
 
     def check(self, d, p, answer):
         want = p["pct"] * p["n"] / 100
-        return any(abs(x - want) < 0.011 for x in numbers(answer)[-1:]), f"answer={answer!r} want={want}"
+        return answer_has(answer, want, [p["pct"], p["n"]], tol=0.011), f"answer={answer!r} want={want}"
 
     def positive(self, d, p):
         return f"{p['pct'] * p['n'] / 100:g}"

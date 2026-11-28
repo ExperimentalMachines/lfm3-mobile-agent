@@ -56,6 +56,7 @@ class Dev:
         while time.time() - t0 < 60 and self.serial in subprocess.run([ADB, "devices"], capture_output=True, text=True).stdout:
             time.sleep(2)
         subprocess.run(["pkill", "-f", f"[q]emu-system.*-port {self.port} "], capture_output=True)
+        os.makedirs("logs", exist_ok=True)
         log = open(f"logs/emulator_pool_{self.port}.log", "a")
         subprocess.Popen([f"{SDK}/emulator/emulator", "-avd", self.avd, "-port", str(self.port), "-grpc", str(self.port + 3000),
                           "-snapshot", SNAPSHOT, "-no-snapshot-save", "-read-only", "-no-window", "-no-audio", "-no-boot-anim",

@@ -39,7 +39,10 @@ INV_SCROLL = {"down": "up", "up": "down", "left": "right", "right": "left"}  # o
 
 
 def thumb_img(img):
-    return np.asarray(img.convert("L").resize((72, 160)), dtype=np.float32)
+    im = img.convert("L")
+    w, h = im.size
+    im = im.crop((0, int(h * 0.04), w, h))  # drop the status bar (clock, icons), as data/round15_rows.py does
+    return np.asarray(im.resize((72, 160)), dtype=np.float32)
 
 
 def thumb_file(path):
@@ -172,7 +175,8 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
     src = job["src"]
     t0 = time.time()
     p0 = t.gen(random.Random(f"{t.name}-pool-{int(job['inst'][1:])}"))
-    if {k: v for k, v in src["params"].items() if not k.startswith("_")} != json.loads(json.dumps(p0, default=str)):
+    want = json.loads(json.dumps(p0, default=str))  # only the generated keys: setup() adds others (people, truth, t0)
+    if {k: src["params"].get(k) for k in want} != want:
         return None, "params differ from the source attempt"
     dev.restore()
     p = json.loads(json.dumps(p0))

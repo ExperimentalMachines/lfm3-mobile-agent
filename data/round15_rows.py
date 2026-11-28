@@ -51,6 +51,7 @@ ap.add_argument("--per_instance", type=int, default=2)
 ap.add_argument("--match", type=float, default=3.0, help="max mean abs diff (0-255) of 72x160 grey thumbnails")
 ap.add_argument("--exclude", nargs="*", default=[], help="JSON lists of {episode_id, step_idx} rows reviewers marked wrong")
 ap.add_argument("--intents", nargs="*", default=[], help="JSON lists of {episode_id, step_idx, intent} rewritten intents")
+ap.add_argument("--rec_cap", type=int, default=10, help="max verified recovery attempts per template")
 a = ap.parse_args()
 
 eps = []
@@ -61,7 +62,9 @@ for d in a.rollouts:
         eps.append(e)
 train = [e for e in eps if e["split"] == "train" and e["success"] is not None
          and not str(e["ended_by"]).startswith("agent_error")]  # infrastructure failures are not model decisions
-print(f"attempts: {len(eps)} total, {len(train)} train-split with a verdict", flush=True)
+rec_eps = [e for e in train if e.get("recovery")]  # round-2 recovery attempts (eval/pool/run_recovery.py): own path below
+train = [e for e in train if not e.get("recovery")]
+print(f"attempts: {len(eps)} total, {len(train)} train-split with a verdict, {len(rec_eps)} recovery", flush=True)
 
 _thumb_cache = {}
 
@@ -283,6 +286,28 @@ for (tmpl, inst), es in sorted(by_inst.items()):
         stats["fork_from_" + (f["ended_by"].split(":")[0] if f["ended_by"] else "?")] += 1
 
 # intent/action consistency (review round 1: "Click on ..." intents on wait steps, wrong scroll direction in the intent)
+# recovery rows (prereg 2026-11-29 04:34 PST): from a verified recovery attempt, the teacher's steps AFTER the replayed
+# or injected mistake. Replayed steps and the mistake itself are history only, never targets. Same success rules as
+# above (ends right, typed text from the goal, exact names); one attempt per (source attempt, mistake step, kind).
+rec_ok = [e for e in rec_eps if e["success"] and ends_right(e) and _typed_ok(e) and _review2_ok(e)
+          and not any(s.get("error") for s in e["steps"] if not s.get("replayed"))]
+stats["recovery_attempts"], stats["recovery_verified"] = len(rec_eps), len(rec_ok)
+per_rec, seen_rec = Counter(), set()
+for e in sorted(rec_ok, key=lambda e: (e["n_steps"], e["id"])):
+    k = (e["recovery"]["from"], e["recovery"]["mistake_step"], e["recovery"]["kind"])
+    if k in seen_rec or per_rec[e["template"]] >= a.rec_cap:
+        continue
+    seen_rec.add(k)
+    per_rec[e["template"]] += 1
+    for i, s in enumerate(e["steps"]):
+        if s.get("replayed") or i <= e["recovery"]["mistake_step"]:
+            continue
+        if not useful(e, i):
+            stats["recovery_rows_dropped_noop_or_detour"] += 1
+            continue
+        rows.append(row(e, s, s["action"], s["intent"], "recovery"))
+        stats["recovery_rows"] += 1
+
 _WAITY = re.compile(r"\b(wait|waiting|load|loading|loads|loaded)\b", re.I)
 _kept = []
 for r in rows:
