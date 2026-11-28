@@ -29,7 +29,9 @@ import agent_format as af  # noqa: E402
 from device import LABELS, PROFILES, Dev  # noqa: E402
 from lfm_agent import LFMScreenAgent  # noqa: E402
 from pool_env import PoolEnv  # noqa: E402
-from tasks import BY_NAME, TEMPLATES, prepare, settle_check  # noqa: E402
+from simapps_cfg import SIM_LABELS  # noqa: E402
+from registry import BY_NAME, TEMPLATES  # noqa: E402  (all task modules)
+from tasks import prepare, settle_check  # noqa: E402
 
 
 class PoolAgent(LFMScreenAgent):
@@ -40,7 +42,8 @@ class PoolAgent(LFMScreenAgent):
         self.history = []
         self._prev_small, self._prev_type = None, None
         self._blocks = 0
-        self.apps = sorted(LABELS, key=str.lower)
+        self.apps = sorted(list(LABELS) + (list(SIM_LABELS) if os.environ.get("POOL_SIMAPPS") == "1" else []),
+                           key=str.lower)  # simulated apps listed where their servers run
         self._rec = None
 
     def _query(self, goal, img, extra_messages=None, question=None, **overrides):

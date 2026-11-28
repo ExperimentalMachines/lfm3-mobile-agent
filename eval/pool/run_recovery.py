@@ -33,7 +33,8 @@ import run_teacher as rt  # noqa: E402  (sets up the other import paths)
 import agent_format as af  # noqa: E402
 from device import LABELS, Dev  # noqa: E402
 from pool_env import PoolEnv  # noqa: E402
-from tasks import BY_NAME, prepare, settle_check  # noqa: E402
+from registry import BY_NAME  # noqa: E402  (all task modules)
+from tasks import prepare, settle_check  # noqa: E402
 
 INV_SCROLL = {"down": "up", "up": "down", "left": "right", "right": "left"}  # our content direction -> finger swipe
 

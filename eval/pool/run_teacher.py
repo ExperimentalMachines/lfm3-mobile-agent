@@ -35,9 +35,11 @@ import agent_format as af  # noqa: E402
 import maiui_agent as mu  # noqa: E402
 from device import LABELS, Dev  # noqa: E402
 from pool_env import PoolEnv, resolve_label  # noqa: E402
-from tasks import BY_NAME, prepare, settle_check  # noqa: E402
+from registry import BY_NAME  # noqa: E402  (all task modules)
+from tasks import prepare, settle_check  # noqa: E402
 
-APPS = sorted(LABELS, key=str.lower)
+from simapps_cfg import SIM_LABELS  # noqa: E402
+APPS = sorted(list(LABELS) + (list(SIM_LABELS) if os.environ.get("POOL_SIMAPPS") == "1" else []), key=str.lower)
 SYSTEM = re.sub(r"- Available Apps: `\[.*?\]`\.", "- Available Apps: `" + json.dumps(APPS) + "`.", mu.SYSTEM_PROMPT, flags=re.S)
 assert "Markor" not in SYSTEM and "Habits" in SYSTEM, "app list not replaced"
 
