@@ -42,7 +42,7 @@ if [ -n "$CK" ]; then
   C exec -s "$S" --timeout 600 -f /tmp/r15_untar_$$.py | grep UNTAR | tee -a "$LOG"
 fi
 nohup "$CB" exec -s "$S" --timeout 200000 --env RUN="$RUN" --env REPEAT="${REPEAT:-2}" --env REPLAY_ROWS="${REPLAY_ROWS:?}" \
-  --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${SERVE:+--env SERVE=$SERVE} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
+  --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${SERVE:+--env SERVE=$SERVE} ${TUNNEL_PORT:+--env TUNNEL_PORT=$TUNNEL_PORT} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
 for _ in $(seq 1 20); do
   sleep 30
   C ls -s "$S" "/content/out/$RUN" | grep -q -E "train.log|DONE" && { log "training cell up (train.log present)"; exit 0; }

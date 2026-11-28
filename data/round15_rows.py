@@ -302,8 +302,26 @@ for e in sorted(rec_ok, key=lambda e: (e["n_steps"], e["id"])):
         continue
     seen_rec.add(k)
     per_rec[e["template"]] += 1
-    for i, s in enumerate(e["steps"]):
-        if s.get("replayed") or i <= e["recovery"]["mistake_step"]:
+    st_, m_ = e["steps"], e["recovery"]["mistake_step"]
+    # review r2 (Haiku, 6/90 wrong): continuation steps that make no net progress. Cycles: steps i..j-1 when the screen
+    # before step j equals the screen before step i (a dead-end detour that came back); no-op taps: the screen after the
+    # tap is unchanged (stricter than toggles' few-pixel changes)
+    drop_ = set()
+    teach_ = [i for i, s in enumerate(st_) if not s.get("replayed") and i > m_ and s.get("img")]
+    for a_i, i in enumerate(teach_):
+        for j in reversed(teach_[a_i + 1:]):
+            if same_screen(e, st_[i], e, st_[j]):
+                drop_.update(range(i, j))
+                break
+    for i in teach_:
+        if (st_[i].get("action") or {}).get("action_type") in af.POINT_TYPES and i + 1 < len(st_) and st_[i + 1].get("img") \
+                and float(np.abs(thumb(e, st_[i]) - thumb(e, st_[i + 1])).mean()) < 0.3:
+            drop_.add(i)
+    for i, s in enumerate(st_):
+        if s.get("replayed") or i <= m_:
+            continue
+        if i in drop_:
+            stats["recovery_rows_dropped_cycle_or_noop"] += 1
             continue
         if not useful(e, i):
             stats["recovery_rows_dropped_noop_or_detour"] += 1
