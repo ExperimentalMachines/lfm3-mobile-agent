@@ -1,0 +1,50 @@
+#!/bin/bash
+# Round 15 training on Colab (account B, `colab-b`): get an A100 (else G4), install pinned packages, upload code + rows,
+# start the blocking training cell (vm_wait.py). Run the guard (colab_guard_sync.sh) as a separate tracked job.
+# Usage: RUN=r15a REPLAY_ROWS=6000 REPEAT=2 bash scripts/training/r15/colab_run.sh <rows.parquet>
+set -u
+cd "$(dirname "$0")/../../.."
+[ -f logs/r15_cloud.env ] && . logs/r15_cloud.env  # EC2_IP, EC2_SG (gitignored)
+ROWS=$1; RUN=${RUN:-r15a}; S=${SESSION:-$RUN}
+CB=${COLAB_BIN:-$HOME/.local/bin/colab-b}
+C() { "$CB" "$@" < /dev/null 2>&1 | grep -v -i "new version\|colab update\|silence"; }
+have() { C sessions | grep -q "\[$S\]"; }
+LOG=logs/colab_${RUN}.log; mkdir -p logs
+log() { echo "[$(date +%T)] $*" | tee -a "$LOG"; }
+[ -s "$ROWS" ] || { log "missing rows $ROWS"; exit 1; }
+end=$(( $(date +%s) + ${WAIT_S:-7200} ))
+until have; do
+  for g in ${GPUS:-A100 G4}; do have && break; C new -s "$S" --gpu $g | tail -1 | sed "s/^/$g: /" | tee -a "$LOG" | cut -c1-120; have && break; sleep 20; done
+  [ "$(date +%s)" -gt $end ] && { log "NO GPU after ${WAIT_S:-7200}s"; exit 1; }
+done
+log "session: $(C sessions | grep "\[$S\]" | cut -c1-100)"
+C upload -s "$S" "$HOME/.cache/huggingface/token" /content/.hf_token | tail -1
+C exec -s "$S" --timeout 1500 -f scripts/training/r15/colab_bootstrap.py | grep -E "pip rc|versions|mismatch|Error" | tail -3 | tee -a "$LOG"
+printf 'import os\nos.makedirs("/content/work", exist_ok=True)\nos.makedirs("/content/out", exist_ok=True)\nos.makedirs("/content/srv", exist_ok=True)\nprint("mk ok")\n' > /tmp/r15_mk_$$.py
+C exec -s "$S" --timeout 120 -f /tmp/r15_mk_$$.py | tail -1
+for pair in train/sft_vlm.py:/content/work/sft_vlm.py train/agent_format.py:/content/work/agent_format.py \
+            scripts/training/r15/vm_train.sh:/content/work/vm_train.sh "$ROWS":/content/work/rows.parquet \
+            scripts/training/r15/vm_build_llama.sh:/content/work/vm_build_llama.sh scripts/training/r15/vm_post.sh:/content/work/vm_post.sh \
+            $HOME/.ssh/r15_colab_to_ec2:/content/srv/r15_ec2_key; do
+  C upload -s "$S" "${pair%%:*}" "${pair#*:}" | grep -q -i uploaded || { log "upload failed: ${pair%%:*}"; exit 1; }
+done
+log "uploaded code + rows ($(du -h "$ROWS" | cut -f1))"
+# let this VM (and only it) open the restricted reverse tunnel to the EC2 pool host
+printf 'import subprocess\nprint("IP", subprocess.run("curl -s --max-time 10 https://checkip.amazonaws.com", shell=True, capture_output=True, text=True).stdout.strip())\n' > /tmp/r15_ip_$$.py
+VMIP=$(C exec -s "$S" --timeout 60 -f /tmp/r15_ip_$$.py | sed -n 's/^IP \([0-9.]*\)$/\1/p' | tail -1)
+[ -n "$VMIP" ] && aws ec2 authorize-security-group-ingress --region us-west-2 --group-id "${EC2_SG:?}" \
+  --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$VMIP/32,Description=colab-$RUN-tunnel}]" > /dev/null 2>&1 && log "EC2 tunnel allowed for this VM"
+# resume: the newest checkpoint the guard pulled to the Mac goes back into /content/out/$RUN (sft_vlm resumes from it)
+CK=$(ls results/round15/train/$RUN/checkpoint-*.tar 2>/dev/null | sort -t- -k2 -n | tail -1)
+if [ -n "$CK" ]; then
+  C upload -s "$S" "$CK" /content/resume.tar | grep -q -i uploaded || { log "resume upload failed"; exit 1; }
+  printf "import subprocess,os\nos.makedirs('/content/out/$RUN',exist_ok=True)\nprint('UNTAR',subprocess.run('tar -xf /content/resume.tar -C /content/out/$RUN',shell=True).returncode)\n" > /tmp/r15_untar_$$.py
+  C exec -s "$S" --timeout 600 -f /tmp/r15_untar_$$.py | grep UNTAR | tee -a "$LOG"
+fi
+nohup "$CB" exec -s "$S" --timeout 200000 --env RUN="$RUN" --env REPEAT="${REPEAT:-2}" --env REPLAY_ROWS="${REPLAY_ROWS:?}" \
+  --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${SERVE:+--env SERVE=$SERVE} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
+for _ in $(seq 1 20); do
+  sleep 30
+  C ls -s "$S" "/content/out/$RUN" | grep -q -E "train.log|DONE" && { log "training cell up (train.log present)"; exit 0; }
+done
+log "CELL NOT CONFIRMED after 10 min"; tail -5 "logs/colab_${RUN}_cell.log"; exit 1

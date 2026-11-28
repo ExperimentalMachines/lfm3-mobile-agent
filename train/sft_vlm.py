@@ -54,6 +54,11 @@ p.add_argument("--scheduler", default="cosine", choices=["cosine", "wsd"],
                help="wsd = warm-up, constant, linear decay over the last --decay_frac of steps (round 5, candidate S)")
 p.add_argument("--decay_frac", type=float, default=0.15)
 p.add_argument("--warmup", type=float, default=0.03)
+p.add_argument("--replay_rows", type=int, default=0, help="random subset of the --replay rows (0 = all)")
+p.add_argument("--train_repeat", type=int, default=1, help="repeat the --train rows this many times before mixing")
+p.add_argument("--late_frac", type=float, default=0.8, help="after this fraction of max_steps, save every --late_save_steps")
+p.add_argument("--late_save_steps", type=int, default=25)
+p.add_argument("--save_now_file", default="", help="if this file appears, save a checkpoint at the next step and delete it")
 args = p.parse_args()
 import re as _re
 if (not os.path.isdir(args.model_id) and not args.allow_unpinned
@@ -93,9 +98,13 @@ def _hub_data_files(repo, split, revision=None):
 
 
 def load_any(path):
-    """local save_to_disk dir, or 'org/repo@split' on the Hub."""
+    """local save_to_disk dir, a local .parquet file (images cast to Image), or 'org/repo@split' on the Hub."""
     if os.path.isdir(path):
         return load_from_disk(path)
+    if path.endswith(".parquet") and os.path.isfile(path):
+        from datasets import Image as _Img, Sequence as _Seq
+        ds = load_dataset("parquet", data_files=path, split="train")
+        return ds.cast_column("images", _Seq(_Img()))
     repo, _, split = path.partition("@")
     split, _, rev = split.partition("#")  # 'org/repo@split#revision' pins an immutable dataset revision
     split, rev = split or "train", rev or None
@@ -105,9 +114,13 @@ def load_any(path):
 train_ds = concatenate_datasets([load_any(t) for t in args.train]).shuffle(seed=args.seed)
 if args.max_agent_rows:
     train_ds = train_ds.select(range(min(args.max_agent_rows, len(train_ds))))
+if args.train_repeat > 1:
+    train_ds = concatenate_datasets([train_ds] * args.train_repeat)
 n_agent = len(train_ds)
 if args.replay:
     rep = concatenate_datasets([load_any(r) for r in args.replay])
+    if args.replay_rows:
+        rep = rep.shuffle(seed=args.seed).select(range(min(args.replay_rows, len(rep))))
     rep = rep.remove_columns([c for c in rep.column_names if c not in ("images", "messages")])
     train_ds = train_ds.remove_columns([c for c in train_ds.column_names if c not in ("images", "messages")])
     rep = rep.cast(train_ds.features)
@@ -172,6 +185,20 @@ class JsonlLogger(TrainerCallback):
         print(json.dumps(rec), flush=True)
 
 
+class SaveSafety(TrainerCallback):
+    """Round 15: denser checkpoints near the end, and an on-demand save when the compute-unit guard asks for one."""
+
+    def on_step_end(self, a, state, control, **kw):
+        ms = state.max_steps or 0
+        if ms and state.global_step >= args.late_frac * ms and state.global_step % args.late_save_steps == 0:
+            control.should_save = True
+        if args.save_now_file and os.path.exists(args.save_now_file):
+            control.should_save = True
+            os.remove(args.save_now_file)
+            print(f"SAVE_NOW at step {state.global_step}", flush=True)
+        return control
+
+
 cfg = SFTConfig(
     output_dir=args.out,
     num_train_epochs=args.epochs,
@@ -207,7 +234,7 @@ cfg = SFTConfig(
 trainer = SFTTrainer(
     model=model, args=cfg, train_dataset=train_ds, eval_dataset=val_ds,
     processing_class=processor, peft_config=peft_config,
-    callbacks=[JsonlLogger(f"{args.out}/logs/train_log.jsonl")],
+    callbacks=[JsonlLogger(f"{args.out}/logs/train_log.jsonl"), SaveSafety()],
 )
 trainer.model.print_trainable_parameters()
 resume = None

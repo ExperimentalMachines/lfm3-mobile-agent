@@ -33,3 +33,18 @@ results/.v4_quantize_parity_ok
 data/v44work/
 data/r12work/
 data/r13work/
+data/pool_apks/
+
+# ScreenSpot-v2 download (eval/screenspot/score_screenspot.py --prepare); held-out benchmark data, never committed
+data/screenspot_v2/
+
+# AndroidLab benchmark code, AVD and downloads (eval/androidlab/README.md); third-party, never committed
+third_party/
+
+# Round 15 (2026-11-29): raw rollouts + screenshots (the dataset; published separately), checkpoint tars, training
+# parquets, review images (rebuilt from rollouts by analysis/round15_row_review.py); Azure provisioning logs list VM IPs
+results/round15/rollouts/
+results/round15/train/
+results/round15/review/**/*.png
+data/round15/**/*.parquet
+logs/azure_vm_*.log

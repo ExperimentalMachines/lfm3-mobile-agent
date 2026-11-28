@@ -1,0 +1,1828 @@
+I1128 16:25:04.098891 8476606336 task_manager.py:85] Task config: id: "default"
+name: "Default task for device control."
+description: "Empty task"
+max_episode_sec: 7200
+
+I1128 16:25:04.098989 8476606336 emulator_simulator.py:110] Connecting to existing emulator "'emulator-5558'"
+I1128 16:25:04.099026 8476606336 adb_controller.py:34] config: AdbControllerConfig(adb_path='/opt/homebrew/bin/adb', adb_server_port=5037, default_timeout=120.0, device_name='emulator-5558')
+I1128 16:25:04.099077 8476606336 adb_controller.py:48] self._os_env_vars: {'TMPDIR': '/var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/', '__CFBundleIdentifier': 'com.apple.Terminal', 'XPC_FLAGS': '0x0', 'TERM': 'xterm-256color', 'SSH_AUTH_SOCK': '/var/run/com.apple.launchd.W8aYhs0Otn/Listeners', 'XPC_SERVICE_NAME': '0', 'TERM_PROGRAM': 'Apple_Terminal', 'COLORTERM': 'truecolor', 'OSLogRateLimit': '64', 'TERM_PROGRAM_VERSION': '488', 'TERM_SESSION_ID': '76B857BC-57D5-4282-8B43-3DE08D2334B5', 'SHELL': '/bin/zsh', 'HOME': '/Users/alpha', 'LOGNAME': 'alpha', 'USER': 'alpha', 'PATH': '/Users/alpha/.qoder/entry:/Users/alpha/.local/bin:/Users/alpha/.bun/bin:/Users/alpha/Downloads/google-cloud-sdk/bin:/Users/alpha/.local/bin:/Users/alpha/.nebius/bin:/Users/alpha/.nvm/versions/node/v24.18.0/bin:/Users/alpha/.local/bin:/Users/alpha/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin', 'SHLVL': '2', 'PWD': '/Users/alpha/lfm3-android', 'OLDPWD': '/Users/alpha/lfm3-android', 'HOMEBREW_PREFIX': '/opt/homebrew', 'HOMEBREW_CELLAR': '/opt/homebrew/Cellar', 'HOMEBREW_REPOSITORY': '/opt/homebrew', 'FPATH': '/opt/homebrew/share/zsh/site-functions:/usr/local/share/zsh/site-functions:/usr/share/zsh/site-functions:/usr/share/zsh/5.9/functions', 'INFOPATH': '/opt/homebrew/share/info:', 'NVM_DIR': '/Users/alpha/.nvm', 'NVM_CD_FLAGS': '-q', 'NVM_BIN': '/Users/alpha/.nvm/versions/node/v24.18.0/bin', 'NVM_INC': '/Users/alpha/.nvm/versions/node/v24.18.0/include/node', 'BUN_INSTALL': '/Users/alpha/.bun', 'HERETIC_API_KEY': '<redacted>', 'LANG': 'en_PH.UTF-8', 'NoDefaultCurrentDirectoryInExePath': '1', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-332_agent', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'CLAUDE_CODE_MESSAGING_SOCKET': '/tmp/cc-socks/4066.sock', 'CLAUDE_CODE_MESSAGING_TOKEN': '<redacted>', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/Users/alpha/.local/share/claude/versions/2.1.332', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'f4679a3b-cdb9-439e-8515-1b226824a509', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_CODE_SESSION_ATTENDED': '1', 'CLAUDE_PID': '4066', 'CLAUDE_CODE_CHILD_NOTES_DIR': '/private/tmp/claude-501/-Users-alpha-lfm3-android/f4679a3b-cdb9-439e-8515-1b226824a509/started', 'CLAUDE_EFFORT': 'xhigh', '_': '/usr/bin/perl', '__CF_USER_TEXT_ENCODING': '0x1F5:0x0:0x0'}
+I1128 16:25:04.099107 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 devices]
+I1128 16:25:04.332450 8476606336 emulator_simulator.py:145] Initialized simulator with ADB server port 5037.
+I1128 16:25:04.332783 8476606336 coordinator.py:80] Starting the simulator...
+I1128 16:25:04.332813 8476606336 coordinator.py:135] Simulator launch attempt 1 of 3
+I1128 16:25:04.332853 8476606336 emulator_simulator.py:215] Attempt 1 at launching the Android Emulator ('emulator-5558')
+I1128 16:25:04.332875 8476606336 emulator_simulator.py:341] Creating gRPC channel to the emulator on port 8558
+I1128 16:25:04.336368 8476606336 emulator_simulator.py:355] Added gRPC channel for the Emulator on port localhost:8558
+I1128 16:25:04.337409 8476606336 emulator_simulator.py:374] Waiting for emulator ('emulator-5558') to start... (993031ms)
+I1128 16:25:04.337443 8476606336 emulator_simulator.py:386] Done booting the emulator (in 0.000883 seconds).
+I1128 16:25:04.337479 8476606336 emulator_simulator.py:387] ********** Emulator logs **********
+I1128 16:25:04.337494 8476606336 emulator_simulator.py:389] Logfile does not exist: None.
+I1128 16:25:04.337503 8476606336 emulator_simulator.py:390] ******* End of emulator logs *******
+I1128 16:25:04.337512 8476606336 emulator_simulator.py:391] See the full emulator logs at None
+I1128 16:25:04.337531 8476606336 emulator_simulator.py:249] Done booting the Android Emulator.
+I1128 16:25:04.337543 8476606336 adb_controller.py:34] config: AdbControllerConfig(adb_path='/opt/homebrew/bin/adb', adb_server_port=5037, default_timeout=120.0, device_name='emulator-5558')
+I1128 16:25:04.337589 8476606336 adb_controller.py:48] self._os_env_vars: {'TMPDIR': '/var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/', '__CFBundleIdentifier': 'com.apple.Terminal', 'XPC_FLAGS': '0x0', 'TERM': 'xterm-256color', 'SSH_AUTH_SOCK': '/var/run/com.apple.launchd.W8aYhs0Otn/Listeners', 'XPC_SERVICE_NAME': '0', 'TERM_PROGRAM': 'Apple_Terminal', 'COLORTERM': 'truecolor', 'OSLogRateLimit': '64', 'TERM_PROGRAM_VERSION': '488', 'TERM_SESSION_ID': '76B857BC-57D5-4282-8B43-3DE08D2334B5', 'SHELL': '/bin/zsh', 'HOME': '/Users/alpha', 'LOGNAME': 'alpha', 'USER': 'alpha', 'PATH': '/Users/alpha/.qoder/entry:/Users/alpha/.local/bin:/Users/alpha/.bun/bin:/Users/alpha/Downloads/google-cloud-sdk/bin:/Users/alpha/.local/bin:/Users/alpha/.nebius/bin:/Users/alpha/.nvm/versions/node/v24.18.0/bin:/Users/alpha/.local/bin:/Users/alpha/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin', 'SHLVL': '2', 'PWD': '/Users/alpha/lfm3-android', 'OLDPWD': '/Users/alpha/lfm3-android', 'HOMEBREW_PREFIX': '/opt/homebrew', 'HOMEBREW_CELLAR': '/opt/homebrew/Cellar', 'HOMEBREW_REPOSITORY': '/opt/homebrew', 'FPATH': '/opt/homebrew/share/zsh/site-functions:/usr/local/share/zsh/site-functions:/usr/share/zsh/site-functions:/usr/share/zsh/5.9/functions', 'INFOPATH': '/opt/homebrew/share/info:', 'NVM_DIR': '/Users/alpha/.nvm', 'NVM_CD_FLAGS': '-q', 'NVM_BIN': '/Users/alpha/.nvm/versions/node/v24.18.0/bin', 'NVM_INC': '/Users/alpha/.nvm/versions/node/v24.18.0/include/node', 'BUN_INSTALL': '/Users/alpha/.bun', 'HERETIC_API_KEY': '<redacted>', 'LANG': 'en_PH.UTF-8', 'NoDefaultCurrentDirectoryInExePath': '1', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-332_agent', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'CLAUDE_CODE_MESSAGING_SOCKET': '/tmp/cc-socks/4066.sock', 'CLAUDE_CODE_MESSAGING_TOKEN': '<redacted>', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/Users/alpha/.local/share/claude/versions/2.1.332', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'f4679a3b-cdb9-439e-8515-1b226824a509', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_CODE_SESSION_ATTENDED': '1', 'CLAUDE_PID': '4066', 'CLAUDE_CODE_CHILD_NOTES_DIR': '/private/tmp/claude-501/-Users-alpha-lfm3-android/f4679a3b-cdb9-439e-8515-1b226824a509/started', 'CLAUDE_EFFORT': 'xhigh', '_': '/usr/bin/perl', '__CF_USER_TEXT_ENCODING': '0x1F5:0x0:0x0'}
+I1128 16:25:04.337623 8476606336 adb_controller.py:34] config: AdbControllerConfig(adb_path='/opt/homebrew/bin/adb', adb_server_port=5037, default_timeout=120.0, device_name='emulator-5558')
+I1128 16:25:04.337647 8476606336 adb_controller.py:48] self._os_env_vars: {'TMPDIR': '/var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/', '__CFBundleIdentifier': 'com.apple.Terminal', 'XPC_FLAGS': '0x0', 'TERM': 'xterm-256color', 'SSH_AUTH_SOCK': '/var/run/com.apple.launchd.W8aYhs0Otn/Listeners', 'XPC_SERVICE_NAME': '0', 'TERM_PROGRAM': 'Apple_Terminal', 'COLORTERM': 'truecolor', 'OSLogRateLimit': '64', 'TERM_PROGRAM_VERSION': '488', 'TERM_SESSION_ID': '76B857BC-57D5-4282-8B43-3DE08D2334B5', 'SHELL': '/bin/zsh', 'HOME': '/Users/alpha', 'LOGNAME': 'alpha', 'USER': 'alpha', 'PATH': '/Users/alpha/.qoder/entry:/Users/alpha/.local/bin:/Users/alpha/.bun/bin:/Users/alpha/Downloads/google-cloud-sdk/bin:/Users/alpha/.local/bin:/Users/alpha/.nebius/bin:/Users/alpha/.nvm/versions/node/v24.18.0/bin:/Users/alpha/.local/bin:/Users/alpha/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin', 'SHLVL': '2', 'PWD': '/Users/alpha/lfm3-android', 'OLDPWD': '/Users/alpha/lfm3-android', 'HOMEBREW_PREFIX': '/opt/homebrew', 'HOMEBREW_CELLAR': '/opt/homebrew/Cellar', 'HOMEBREW_REPOSITORY': '/opt/homebrew', 'FPATH': '/opt/homebrew/share/zsh/site-functions:/usr/local/share/zsh/site-functions:/usr/share/zsh/site-functions:/usr/share/zsh/5.9/functions', 'INFOPATH': '/opt/homebrew/share/info:', 'NVM_DIR': '/Users/alpha/.nvm', 'NVM_CD_FLAGS': '-q', 'NVM_BIN': '/Users/alpha/.nvm/versions/node/v24.18.0/bin', 'NVM_INC': '/Users/alpha/.nvm/versions/node/v24.18.0/include/node', 'BUN_INSTALL': '/Users/alpha/.bun', 'HERETIC_API_KEY': '<redacted>', 'LANG': 'en_PH.UTF-8', 'NoDefaultCurrentDirectoryInExePath': '1', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-332_agent', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'CLAUDE_CODE_MESSAGING_SOCKET': '/tmp/cc-socks/4066.sock', 'CLAUDE_CODE_MESSAGING_TOKEN': '<redacted>', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/Users/alpha/.local/share/claude/versions/2.1.332', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'f4679a3b-cdb9-439e-8515-1b226824a509', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_CODE_SESSION_ATTENDED': '1', 'CLAUDE_PID': '4066', 'CLAUDE_CODE_CHILD_NOTES_DIR': '/private/tmp/claude-501/-Users-alpha-lfm3-android/f4679a3b-cdb9-439e-8515-1b226824a509/started', 'CLAUDE_EFFORT': 'xhigh', '_': '/usr/bin/perl', '__CF_USER_TEXT_ENCODING': '0x1F5:0x0:0x0'}
+I1128 16:25:04.358855 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:04.358953 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put system show_touches 1]
+I1128 16:25:04.359259  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:04.409722 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:04.409943 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put system pointer_location 1]
+I1128 16:25:04.410931  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:04.442919 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:04.443159 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put global policy_control immersive.full=*]
+I1128 16:25:04.443495  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:04.474578  200663 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:04.477430 8476606336 log_stream.py:59] Resuming LogStream.
+I1128 16:25:04.478056 8476606336 adb_controller.py:34] config: AdbControllerConfig(adb_path='/opt/homebrew/bin/adb', adb_server_port=5037, default_timeout=120.0, device_name='emulator-5558')
+I1128 16:25:04.478448 8476606336 adb_controller.py:48] self._os_env_vars: {'TMPDIR': '/var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/', '__CFBundleIdentifier': 'com.apple.Terminal', 'XPC_FLAGS': '0x0', 'TERM': 'xterm-256color', 'SSH_AUTH_SOCK': '/var/run/com.apple.launchd.W8aYhs0Otn/Listeners', 'XPC_SERVICE_NAME': '0', 'TERM_PROGRAM': 'Apple_Terminal', 'COLORTERM': 'truecolor', 'OSLogRateLimit': '64', 'TERM_PROGRAM_VERSION': '488', 'TERM_SESSION_ID': '76B857BC-57D5-4282-8B43-3DE08D2334B5', 'SHELL': '/bin/zsh', 'HOME': '/Users/alpha', 'LOGNAME': 'alpha', 'USER': 'alpha', 'PATH': '/Users/alpha/.qoder/entry:/Users/alpha/.local/bin:/Users/alpha/.bun/bin:/Users/alpha/Downloads/google-cloud-sdk/bin:/Users/alpha/.local/bin:/Users/alpha/.nebius/bin:/Users/alpha/.nvm/versions/node/v24.18.0/bin:/Users/alpha/.local/bin:/Users/alpha/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin', 'SHLVL': '2', 'PWD': '/Users/alpha/lfm3-android', 'OLDPWD': '/Users/alpha/lfm3-android', 'HOMEBREW_PREFIX': '/opt/homebrew', 'HOMEBREW_CELLAR': '/opt/homebrew/Cellar', 'HOMEBREW_REPOSITORY': '/opt/homebrew', 'FPATH': '/opt/homebrew/share/zsh/site-functions:/usr/local/share/zsh/site-functions:/usr/share/zsh/site-functions:/usr/share/zsh/5.9/functions', 'INFOPATH': '/opt/homebrew/share/info:', 'NVM_DIR': '/Users/alpha/.nvm', 'NVM_CD_FLAGS': '-q', 'NVM_BIN': '/Users/alpha/.nvm/versions/node/v24.18.0/bin', 'NVM_INC': '/Users/alpha/.nvm/versions/node/v24.18.0/include/node', 'BUN_INSTALL': '/Users/alpha/.bun', 'HERETIC_API_KEY': '<redacted>', 'LANG': 'en_PH.UTF-8', 'NoDefaultCurrentDirectoryInExePath': '1', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-332_agent', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'CLAUDE_CODE_MESSAGING_SOCKET': '/tmp/cc-socks/4066.sock', 'CLAUDE_CODE_MESSAGING_TOKEN': '<redacted>', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/Users/alpha/.local/share/claude/versions/2.1.332', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'f4679a3b-cdb9-439e-8515-1b226824a509', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_CODE_SESSION_ATTENDED': '1', 'CLAUDE_PID': '4066', 'CLAUDE_CODE_CHILD_NOTES_DIR': '/private/tmp/claude-501/-Users-alpha-lfm3-android/f4679a3b-cdb9-439e-8515-1b226824a509/started', 'CLAUDE_EFFORT': 'xhigh', '_': '/usr/bin/perl', '__CF_USER_TEXT_ENCODING': '0x1F5:0x0:0x0'}
+I1128 16:25:04.478801 8476606336 adb_controller.py:34] config: AdbControllerConfig(adb_path='/opt/homebrew/bin/adb', adb_server_port=5037, default_timeout=120.0, device_name='emulator-5558')
+I1128 16:25:04.478904 8476606336 adb_controller.py:48] self._os_env_vars: {'TMPDIR': '/var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/', '__CFBundleIdentifier': 'com.apple.Terminal', 'XPC_FLAGS': '0x0', 'TERM': 'xterm-256color', 'SSH_AUTH_SOCK': '/var/run/com.apple.launchd.W8aYhs0Otn/Listeners', 'XPC_SERVICE_NAME': '0', 'TERM_PROGRAM': 'Apple_Terminal', 'COLORTERM': 'truecolor', 'OSLogRateLimit': '64', 'TERM_PROGRAM_VERSION': '488', 'TERM_SESSION_ID': '76B857BC-57D5-4282-8B43-3DE08D2334B5', 'SHELL': '/bin/zsh', 'HOME': '/Users/alpha', 'LOGNAME': 'alpha', 'USER': 'alpha', 'PATH': '/Users/alpha/.qoder/entry:/Users/alpha/.local/bin:/Users/alpha/.bun/bin:/Users/alpha/Downloads/google-cloud-sdk/bin:/Users/alpha/.local/bin:/Users/alpha/.nebius/bin:/Users/alpha/.nvm/versions/node/v24.18.0/bin:/Users/alpha/.local/bin:/Users/alpha/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/opt/homebrew/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin', 'SHLVL': '2', 'PWD': '/Users/alpha/lfm3-android', 'OLDPWD': '/Users/alpha/lfm3-android', 'HOMEBREW_PREFIX': '/opt/homebrew', 'HOMEBREW_CELLAR': '/opt/homebrew/Cellar', 'HOMEBREW_REPOSITORY': '/opt/homebrew', 'FPATH': '/opt/homebrew/share/zsh/site-functions:/usr/local/share/zsh/site-functions:/usr/share/zsh/site-functions:/usr/share/zsh/5.9/functions', 'INFOPATH': '/opt/homebrew/share/info:', 'NVM_DIR': '/Users/alpha/.nvm', 'NVM_CD_FLAGS': '-q', 'NVM_BIN': '/Users/alpha/.nvm/versions/node/v24.18.0/bin', 'NVM_INC': '/Users/alpha/.nvm/versions/node/v24.18.0/include/node', 'BUN_INSTALL': '/Users/alpha/.bun', 'HERETIC_API_KEY': '<redacted>', 'LANG': 'en_PH.UTF-8', 'NoDefaultCurrentDirectoryInExePath': '1', 'COREPACK_ENABLE_AUTO_PIN': '0', 'AI_AGENT': 'claude-code_2-1-332_agent', 'CLAUDE_CODE_ENTRYPOINT': 'cli', 'CLAUDE_CODE_MESSAGING_SOCKET': '/tmp/cc-socks/4066.sock', 'CLAUDE_CODE_MESSAGING_TOKEN': '<redacted>', 'GIT_EDITOR': 'true', 'CLAUDE_CODE_EXECPATH': '/Users/alpha/.local/share/claude/versions/2.1.332', 'CLAUDECODE': '1', 'CLAUDE_CODE_SESSION_ID': 'f4679a3b-cdb9-439e-8515-1b226824a509', 'CLAUDE_CODE_CHILD_SESSION': '1', 'CLAUDE_CODE_SESSION_ATTENDED': '1', 'CLAUDE_PID': '4066', 'CLAUDE_CODE_CHILD_NOTES_DIR': '/private/tmp/claude-501/-Users-alpha-lfm3-android/f4679a3b-cdb9-439e-8515-1b226824a509/started', 'CLAUDE_EFFORT': 'xhigh', '_': '/usr/bin/perl', '__CF_USER_TEXT_ENCODING': '0x1F5:0x0:0x0'}
+I1128 16:25:04.479216 8476606336 environment.py:52] Action spec: {'action_type': DiscreteArray(shape=(), dtype=int32, name=action_type, minimum=0, maximum=2, num_values=3), 'touch_position': BoundedArray(shape=(2,), dtype=dtype('float32'), name='touch_position', minimum=[0. 0.], maximum=[1. 1.])}
+I1128 16:25:04.483170 8476606336 environment.py:53] Observation spec: {'pixels': BoundedArray(shape=(2400, 1080, 3), dtype=dtype('uint8'), name='pixels', minimum=0, maximum=255), 'timedelta': Array(shape=(), dtype=dtype('int64'), name='timedelta'), 'orientation': BoundedArray(shape=(4,), dtype=dtype('uint8'), name='orientation', minimum=0, maximum=1)}
+I1128 16:25:04.483292 8476606336 android_world_controller.py:330] Setting up AndroidWorldController.
+I1128 16:25:04.483335 8476606336 a11y_grpc_wrapper.py:40] Downloading accessibility forwarder apk....
+I1128 16:25:04.506556 6130233344 adb_log_stream.py:42] clear_buffer_output: b'I1128 16:25:04.476992  200685 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)\n'
+I1128 16:25:04.507074  200663 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:04.508774  200707 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1128 16:25:05.227300 8476606336 adb_call_parser.py:98] AdbRequest command type: install_apk
+I1128 16:25:05.227454 8476606336 adb_call_parser.py:269] location_type: blob
+I1128 16:25:05.228791 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 install -r -t -g /var/folders/4y/4hgfgs110rg9f95s3w5y4r240000gn/T/tmpepnjduv5.apk]
+I1128 16:25:05.231273  200773 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1128 16:25:15.699720 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:15.700168 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put secure enabled_accessibility_services com.google.androidenv.accessibilityforwarder/com.google.androidenv.accessibilityforwarder.AccessibilityForwarder]
+I1128 16:25:15.705314  200947 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1128 16:25:18.752143 8476606336 adb_call_parser.py:98] AdbRequest command type: send_broadcast
+I1128 16:25:18.752413 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am broadcast -a accessibility_forwarder.intent.action.ENABLE_ACCESSIBILITY_TREE_LOGS -n com.google.androidenv.accessibilityforwarder/com.google.androidenv.accessibilityforwarder.FlagsBroadcastReceiver]
+I1128 16:25:18.754711  201041 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(7, generation: 1)
+I1128 16:25:18.796190 8476606336 a11y_grpc_wrapper.py:138] Using port 50942
+I1128 16:25:18.796854 8476606336 a11y_grpc_wrapper.py:141] Starting server
+I1128 16:25:18.798330 8476606336 a11y_grpc_wrapper.py:143] Server now running.
+I1128 16:25:18.798749 8476606336 environment.py:69] Resetting AndroidEnv...
+I1128 16:25:18.799592 8476606336 log_stream.py:54] Pausing LogStream.
+I1128 16:25:18.799631 8476606336 log_stream.py:59] Resuming LogStream.
+I1128 16:25:18.799726 8476606336 adb_call_parser.py:98] AdbRequest command type: get_orientation
+I1128 16:25:18.799762 8476606336 adb_call_parser.py:491] Getting orientation...
+I1128 16:25:18.799803 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell dumpsys input]
+I1128 16:25:18.799990  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:18.801622  201066 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:18.838092 8476606336 adb_call_parser.py:523] Done getting orientation: '0'
+I1128 16:25:18.855731 8476606336 environment.py:85] Done resetting AndroidEnv.
+I1128 16:25:18.855821 8476606336 environment.py:86] ************* NEW EPISODE *************
+I1128 16:25:18.855940 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:18.855975 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put global no_proxy 10.0.2.2:50942]
+I1128 16:25:18.856302  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:18.859471  201095 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:18.888345 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:18.888469 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put global airplane_mode_on 0]
+I1128 16:25:18.888723  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:18.890314  201112 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:19.913145 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:19.913305 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell svc wifi enable]
+I1128 16:25:19.913524  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:19.915372  201158 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:20.944944 8476606336 adb_call_parser.py:98] AdbRequest command type: send_broadcast
+I1128 16:25:20.945114 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am broadcast -a accessibility_forwarder.intent.action.SET_GRPC --ei "port" 50942 -n com.google.androidenv.accessibilityforwarder/com.google.androidenv.accessibilityforwarder.FlagsBroadcastReceiver]
+I1128 16:25:20.945398  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:20.947285  201195 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:20.979254 8476606336 env_launcher.py:92] Freezing datetime.
+I1128 16:25:20.979454 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:20.979547 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell whoami]
+I1128 16:25:20.979915  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:20.982569  201225 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:21.009479 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:21.009637 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put global auto_time 0]
+I1128 16:25:21.038849  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.041076  201249 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(10, generation: 1)
+I1128 16:25:21.073968 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:21.074128 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put global auto_time_zone 0]
+I1128 16:25:21.074395  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.076793  201275 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.110842 8476606336 adb_call_parser.py:98] AdbRequest command type: settings
+I1128 16:25:21.111028 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell settings put system time_12_24 24]
+I1128 16:25:21.111430  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.113934  201299 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.147979 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.148180 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell service call alarm 3 s16 UTC]
+I1128 16:25:21.148627  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.151090  201328 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.182137  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.185036  201351 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.220330  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.222785  201376 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.259150  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.261699  201405 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.303128 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.303332 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.example.androidworld]
+I1128 16:25:21.303672  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.306352  201436 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.351846 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.352153 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.example.androidworld" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:21.352607  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.355261  201460 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.383213 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.383394 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.example.androidworld" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:21.383807  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.386580  201480 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.414674 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.414908 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.example.androidworld]
+I1128 16:25:21.442218  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.445530  201510 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.489108 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.489418 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.example.androidworld/*]
+I1128 16:25:21.489932  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.493343  201536 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.541193 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.541447 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.example.androidworld]
+I1128 16:25:21.541918  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.545578  201563 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.592367 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.592712 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.example.androidworld" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:21.593239  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.596993  201586 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.639821 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.640116 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.example.androidworld" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:21.640526  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.644612  201613 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.690558 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.690890 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.example.androidworld/. /data/data/com.example.androidworld/]
+I1128 16:25:21.691464  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.695912  201638 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.748532 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.748876 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.example.androidworld]
+I1128 16:25:21.749503  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.754216  201661 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.824068 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:21.824400 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.example.androidworld]
+I1128 16:25:21.825085  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.829712  201687 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:21.923418  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:21.928553  201713 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET android world (com.example.androidworld): ok marker_before=True marker_gone=True 
+I1128 16:25:21.995654  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.000725  201736 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.065103  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.070737  201763 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.133382 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.133872 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.dimowner.audiorecorder]
+I1128 16:25:22.166395  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.171875  201786 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.242478 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.242852 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.dimowner.audiorecorder" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.243440  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.248350  201809 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.296697 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.297069 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.dimowner.audiorecorder" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.297822  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.303064  201835 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.348608 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.348951 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.dimowner.audiorecorder]
+I1128 16:25:22.349491  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.354353  201863 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.403237 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.403598 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.dimowner.audiorecorder/*]
+I1128 16:25:22.404222  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.407936  201892 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.452799 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.453087 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.dimowner.audiorecorder]
+I1128 16:25:22.453451  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.457041  201915 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.498614 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.499002 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.dimowner.audiorecorder" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.499764  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.503842  201943 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.538995 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.539516 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.dimowner.audiorecorder" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.543069  201969 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.575580 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.575937 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.dimowner.audiorecorder/. /data/data/com.dimowner.audiorecorder/]
+I1128 16:25:22.576730  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.625732 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.625945 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.dimowner.audiorecorder]
+I1128 16:25:22.662095  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.707609 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.707916 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.dimowner.audiorecorder]
+I1128 16:25:22.708339  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.711623  202046 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.749350  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.753090  202073 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET audio recorder (com.dimowner.audiorecorder): ok marker_before=True marker_gone=True 
+I1128 16:25:22.793994  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.796912  202096 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.865231  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.868595  202121 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.910120 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.910339 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.android.camera2]
+I1128 16:25:22.910814  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.960304 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.960500 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.camera2" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.960853  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.963860  202173 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:22.994685 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:22.994914 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.camera2" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:22.995559  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:22.999549  202198 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.036607 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.036895 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.camera2]
+I1128 16:25:23.037354  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.041130  202228 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.083198 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.083439 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.android.camera2/*]
+I1128 16:25:23.083860  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.087180  202252 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.132963 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.133486 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.camera2]
+I1128 16:25:23.138378  202279 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.180956 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.181229 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.camera2" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.213502  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.217550  202299 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.256195 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.256572 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.camera2" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.257218  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.261523  202341 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.299651 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.300090 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.android.camera2/. /data/data/com.android.camera2/]
+I1128 16:25:23.300785  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.305481  202373 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.346930 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.347239 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.android.camera2]
+I1128 16:25:23.347842  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.352555  202394 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.396898 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.397212 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.android.camera2]
+I1128 16:25:23.397753  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.402121  202416 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.439763  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.443209  202447 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET camera (com.android.camera2): ok marker_before=True marker_gone=True 
+I1128 16:25:23.485984  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.489249  202466 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.561976  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.565559  202501 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.604377 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.604758 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.android.chrome]
+I1128 16:25:23.605437  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.609086  202518 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.652965 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.653192 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.chrome" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.653479  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.656471  202550 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.683060 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.683258 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.chrome" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.683618  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.686224  202572 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.712782 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.713015 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.chrome]
+I1128 16:25:23.713375  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.716465  202599 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.752654 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.752907 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.android.chrome/*]
+I1128 16:25:23.782383  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.785715  202625 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.878535 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.878726 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.chrome]
+I1128 16:25:23.879227  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.882302  202638 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.914334 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.914553 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.chrome" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.914885  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.917651  202676 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:23.942125 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:23.942309 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.chrome" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:23.968273  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:23.971140  202693 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.002417 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.002625 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.android.chrome/. /data/data/com.android.chrome/]
+I1128 16:25:24.003008  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.005789  202734 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.145883 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.146049 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.android.chrome]
+I1128 16:25:24.146496  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.149642  202760 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.206620 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.206809 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.android.chrome]
+I1128 16:25:24.207141  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.209845  202783 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.244446  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.247381  202809 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET chrome (com.android.chrome): ok marker_before=True marker_gone=True 
+I1128 16:25:24.281601  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.284296  202835 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.321012  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.323737  202860 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.358613 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.358836 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.google.android.deskclock]
+I1128 16:25:24.388086  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.390973  202887 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.432025 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.432228 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.deskclock" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.432676  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.435359  202909 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.461395 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.461559 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.deskclock" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.461869  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.464385  202941 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.490227 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.490417 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.deskclock]
+I1128 16:25:24.490776  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.493408  202966 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.524523 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.524738 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.google.android.deskclock/*]
+I1128 16:25:24.550211  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.552883  202991 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.583130 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.583401 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.deskclock]
+I1128 16:25:24.583820  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.586594  203022 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.612581 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.612802 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.deskclock" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.613177  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.615936  203044 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.641793 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.641973 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.deskclock" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.642303  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.644658  203069 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.669107 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.669267 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.google.android.deskclock/. /data/data/com.google.android.deskclock/]
+I1128 16:25:24.669531  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.672274  203097 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.700886 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.701065 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.google.android.deskclock]
+I1128 16:25:24.701366  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.703712  203120 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.733439 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.733643 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.google.android.deskclock]
+I1128 16:25:24.734066  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.736859  203147 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.771313  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.773885  203171 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET clock (com.google.android.deskclock): ok marker_before=True marker_gone=True 
+I1128 16:25:24.836350  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.839575  203200 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.874999  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.878058  203223 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.912791 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.912999 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.google.android.contacts]
+I1128 16:25:24.913300  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.955080 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.955302 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.contacts" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.955685  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.958469  203277 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:24.986161 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:24.986371 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.contacts" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:24.986742  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:24.989452  203300 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.016096 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.016391 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.contacts]
+I1128 16:25:25.016807  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.019499  203323 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.051008 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.051275 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.google.android.contacts/*]
+I1128 16:25:25.079366  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.082781  203349 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.118220 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.118418 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.contacts]
+I1128 16:25:25.118746  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.121313  203376 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.153496 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.153701 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.contacts" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.154025  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.156568  203394 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.182690 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.182976 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.contacts" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.183500  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.186559  203426 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.214167 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.214498 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.google.android.contacts/. /data/data/com.google.android.contacts/]
+I1128 16:25:25.214963  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.218462  203451 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.260580 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.260759 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.google.android.contacts]
+I1128 16:25:25.261070  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.263580  203476 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.300485 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.300773 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.google.android.contacts]
+I1128 16:25:25.301253  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.304707  203499 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.340060  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.343009  203528 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET contacts (com.google.android.contacts): ok marker_before=True marker_gone=True 
+I1128 16:25:25.378070  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.418908  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.421685  203570 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.456601 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.456852 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.google.android.dialer]
+I1128 16:25:25.488887  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.491824  203604 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.531803 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.532025 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.dialer" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.532420  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.535504  203623 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.565431 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.565625 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.dialer" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.600602  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.603451  203651 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.631807 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.632055 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.dialer]
+I1128 16:25:25.632546  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.635570  203670 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.670654 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.670950 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.google.android.dialer/*]
+I1128 16:25:25.706943  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.710158  203701 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.748039 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.748369 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.dialer]
+I1128 16:25:25.749797  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.752762  203727 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.790361 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.790693 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.dialer" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.791075  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.794008  203752 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.822901 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.823194 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.dialer" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:25.823565  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.826383  203776 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.855666 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.855921 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.google.android.dialer/. /data/data/com.google.android.dialer/]
+I1128 16:25:25.882425  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.885723  203802 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.919928 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.920216 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.google.android.dialer]
+I1128 16:25:25.920624  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.923514  203825 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:25.957146 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:25.957357 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.google.android.dialer]
+I1128 16:25:25.986622  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:25.989368  203850 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.020773  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.023504  203873 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET dialer (com.google.android.dialer): ok marker_before=True marker_gone=True 
+I1128 16:25:26.057990  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.060578  203900 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.095225  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.097976  203935 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.132991 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.133255 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.arduia.expense]
+I1128 16:25:26.158372  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.161186  203963 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.198644 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.198863 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.arduia.expense" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.199249  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.202226  203989 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.226662 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.226831 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.arduia.expense" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.227117  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.229746  204004 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.254384 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.254618 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.arduia.expense]
+I1128 16:25:26.254994  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.257671  204037 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.288634 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.288837 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.arduia.expense/*]
+I1128 16:25:26.316057  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.319743  204064 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.354656 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.354835 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.arduia.expense]
+I1128 16:25:26.355135  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.357767  204089 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.384888 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.385072 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.arduia.expense" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.414089  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.417347  204112 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.439795 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.439970 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.arduia.expense" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.440278  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.442819  204140 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.465131 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.465340 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.arduia.expense/. /data/data/com.arduia.expense/]
+I1128 16:25:26.465656  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.467950  204163 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.502200 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.502367 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.arduia.expense]
+I1128 16:25:26.502644  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.505065  204185 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.533528 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.533715 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.arduia.expense]
+I1128 16:25:26.559119  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.561427  204211 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.588095  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.590410  204238 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET pro expense (com.arduia.expense): ok marker_before=True marker_gone=True 
+I1128 16:25:26.618671  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.620968  204261 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.652009  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.654301  204289 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.682611 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.682794 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.google.android.documentsui]
+I1128 16:25:26.683085  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.685429  204312 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.720237 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.720421 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.documentsui" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.720691  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.722981  204337 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.746430 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.746597 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.documentsui" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.747042  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.749820  204361 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.774854 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.775056 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.documentsui]
+I1128 16:25:26.775478  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.778218  204389 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.810265 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.810462 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.google.android.documentsui/*]
+I1128 16:25:26.810879  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.813653  204416 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.844185 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.844375 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.android.documentsui]
+I1128 16:25:26.844716  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.847177  204437 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.876914 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.877092 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.android.documentsui" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.906377  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.909018  204465 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.935657 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.935930 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.android.documentsui" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:26.936278  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.938738  204489 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:26.963891 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:26.964167 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.google.android.documentsui/. /data/data/com.google.android.documentsui/]
+I1128 16:25:26.965019  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:26.968140  204518 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.011217 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.011479 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.google.android.documentsui]
+I1128 16:25:27.012031  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.061822 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.062159 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.google.android.documentsui]
+I1128 16:25:27.062563  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.066067  204567 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.108699  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.111522  204592 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET files (com.google.android.documentsui): ok marker_before=True marker_gone=True 
+I1128 16:25:27.161302  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.164688  204628 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.214481  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.218109  204644 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.270858 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.271070 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop net.cozic.joplin]
+I1128 16:25:27.302661  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.307928  204674 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.384056 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.384389 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.cozic.joplin" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:27.385074  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.388451  204701 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.427948 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.428138 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.cozic.joplin" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:27.428556  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.471216 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.471410 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.cozic.joplin]
+I1128 16:25:27.471780  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.474494  204743 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.520624 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.520882 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/net.cozic.joplin/*]
+I1128 16:25:27.521311  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.524084  204780 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.584087 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.584509 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.cozic.joplin]
+I1128 16:25:27.585096  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.587557  204795 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.634978 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.635494 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.cozic.joplin" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:27.636554  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.639607  204815 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.678807 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.679141 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.cozic.joplin" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:27.679803  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.686631  204850 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.734831 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.735133 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/net.cozic.joplin/. /data/data/net.cozic.joplin/]
+I1128 16:25:27.736222  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.739955  204870 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.901942 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.902277 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/net.cozic.joplin]
+I1128 16:25:27.902828  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.905793  204896 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:27.952108 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:27.952304 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/net.cozic.joplin]
+I1128 16:25:27.952714  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:27.955186  204925 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.031724  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.035021  204943 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET joplin (net.cozic.joplin): ok marker_before=True marker_gone=True 
+I1128 16:25:28.107878  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.110586  204982 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.147286  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.150558  205004 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.185577 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.185786 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop net.gsantner.markor]
+I1128 16:25:28.213654  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.217877  205032 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.261168 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.261374 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.gsantner.markor" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.261741  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.264142  205058 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.291435 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.291628 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.gsantner.markor" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.291989  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.294387  205081 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.320570 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.320766 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.gsantner.markor]
+I1128 16:25:28.321123  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.323441  205096 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.355665 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.355859 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/net.gsantner.markor/*]
+I1128 16:25:28.356214  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.358780  205134 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.400701 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.400911 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.gsantner.markor]
+I1128 16:25:28.401286  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.403951  205171 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.434575 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.434796 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.gsantner.markor" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.435186  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.437683  205197 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.464396 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.464688 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.gsantner.markor" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.465065  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.467437  205222 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.492931 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.493116 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/net.gsantner.markor/. /data/data/net.gsantner.markor/]
+I1128 16:25:28.518056  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.520588  205247 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.576453 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.576644 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/net.gsantner.markor]
+I1128 16:25:28.576974  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.579287  205263 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.612303 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.612490 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/net.gsantner.markor]
+I1128 16:25:28.612838  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.615174  205299 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.643147  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.645279  205325 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET markor (net.gsantner.markor): ok marker_before=True marker_gone=True 
+I1128 16:25:28.675128  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.677499  205337 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.710415  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.712762  205373 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.744580 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.744877 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.google.androidenv.miniwob]
+I1128 16:25:28.745708  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.749822  205386 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.804831 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.805064 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.androidenv.miniwob" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.805566  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.808689  205425 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.849802 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.850044 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.androidenv.miniwob" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:28.850596  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.854893  205446 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:28.888896 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:28.996170 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.androidenv.miniwob]
+I1128 16:25:28.996521  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:28.999623  205474 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.029243 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.029425 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.google.androidenv.miniwob/*]
+I1128 16:25:29.029710  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.032690  205501 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.063804 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.064241 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.google.androidenv.miniwob]
+I1128 16:25:29.065251  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.068542  205525 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.105982 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.106173 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.google.androidenv.miniwob" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.106546  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.109218  205548 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.135565 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.135771 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.google.androidenv.miniwob" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.136103  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.138546  205576 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.163632 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.163819 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.google.androidenv.miniwob/. /data/data/com.google.androidenv.miniwob/]
+I1128 16:25:29.164245  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.167050  205599 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.200020 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.200282 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.google.androidenv.miniwob]
+I1128 16:25:29.200720  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.203708  205627 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.237562 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.237766 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.google.androidenv.miniwob]
+I1128 16:25:29.238113  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.240880  205650 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.276333  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.279261  205674 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET miniwob (com.google.androidenv.miniwob): ok marker_before=True marker_gone=True 
+I1128 16:25:29.313241  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.316538  205699 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.350754  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.353538  205727 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.386788 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.386983 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop de.dennisguse.opentracks]
+I1128 16:25:29.387308  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.390426  205751 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.430377 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.437045 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/de.dennisguse.opentracks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.437402  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.439828  205778 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.464159 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.464506 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/de.dennisguse.opentracks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.465047  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.467580  205801 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.491103 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.491327 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/de.dennisguse.opentracks]
+I1128 16:25:29.491897  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.494444  205828 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.525269 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.525552 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/de.dennisguse.opentracks/*]
+I1128 16:25:29.525929  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.528301  205853 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.563759 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.563914 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/de.dennisguse.opentracks]
+I1128 16:25:29.564312  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.566776  205869 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.592343 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.592509 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/de.dennisguse.opentracks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.617795  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.620165  205905 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.642292 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.642480 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/de.dennisguse.opentracks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.642778  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.645176  205931 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.672283 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.672459 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/de.dennisguse.opentracks/. /data/data/de.dennisguse.opentracks/]
+I1128 16:25:29.673003  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.675237  205957 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.705277 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.705465 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/de.dennisguse.opentracks]
+I1128 16:25:29.705777  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.708034  205977 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.741604 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.741760 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/de.dennisguse.opentracks]
+I1128 16:25:29.742056  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.744145  206007 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.798130  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.800553  206032 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET open tracks sports tracker (de.dennisguse.opentracks): ok marker_before=True marker_gone=True 
+I1128 16:25:29.858122  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.860334  206057 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.894563  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.897410  206083 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.928998 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.929229 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop net.osmand]
+I1128 16:25:29.929623  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.932199  206109 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:29.971352 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:29.971570 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.osmand" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:29.971997  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:29.975188  206133 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.009359 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.009637 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.osmand" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.009908  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.012175  206159 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.039684 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.039852 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.osmand]
+I1128 16:25:30.040167  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.042251  206183 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.071521 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.075496 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/net.osmand/*]
+I1128 16:25:30.075834  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.078673  206198 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.111056 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.112655 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/net.osmand]
+I1128 16:25:30.113029  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.116208  206231 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.144913 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.145097 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/net.osmand" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.145441  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.147869  206260 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.174391 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.174640 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/net.osmand" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.174965  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.177257  206286 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.209259 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.209414 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/net.osmand/. /data/data/net.osmand/]
+I1128 16:25:30.209698  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.211734  206307 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.249196 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.259665 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/net.osmand]
+I1128 16:25:30.260148  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.262322  206337 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.300050 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.300259 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/net.osmand]
+I1128 16:25:30.300676  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.303248  206363 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.357391  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.362784  206391 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET osmand (net.osmand): ok marker_before=True marker_gone=True 
+I1128 16:25:30.398050  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.400600  206414 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.434555  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.436592  206438 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.468698 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.472863 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.flauschcode.broccoli]
+I1128 16:25:30.473288  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.475428  206464 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.509726 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.511731 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.flauschcode.broccoli" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.512050  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.514398  206491 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.539142 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.539301 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.flauschcode.broccoli" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.539619  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.541641  206512 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.565126 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.565345 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.flauschcode.broccoli]
+I1128 16:25:30.565741  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.567857  206541 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.598669 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.598884 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.flauschcode.broccoli/*]
+I1128 16:25:30.623387  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.625770  206561 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.658854 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.659038 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.flauschcode.broccoli]
+I1128 16:25:30.688279  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.691108  206590 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.717453 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.717848 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.flauschcode.broccoli" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.718213  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.720313  206617 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.741402 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.742681 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.flauschcode.broccoli" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:30.743003  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.744857  206640 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.768666 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.768851 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.flauschcode.broccoli/. /data/data/com.flauschcode.broccoli/]
+I1128 16:25:30.769158  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.771215  206665 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.802398 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.802557 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.flauschcode.broccoli]
+I1128 16:25:30.802872  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.805052  206689 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.835144 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.835413 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.flauschcode.broccoli]
+I1128 16:25:30.835800  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.837829  206712 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.865130  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.867424  206741 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET broccoli app (com.flauschcode.broccoli): ok marker_before=True marker_gone=True 
+I1128 16:25:30.897475  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.899567  206767 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.931820  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.934054  206794 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:30.965503 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:30.965690 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop code.name.monkey.retromusic]
+I1128 16:25:30.966021  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:30.968147  206817 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.002458 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.015191 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/code.name.monkey.retromusic" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.015589  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.017707  206846 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.039982 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.040168 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/code.name.monkey.retromusic" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.040452  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.042248  206865 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.066587 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.066757 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/code.name.monkey.retromusic]
+I1128 16:25:31.067083  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.069038  206890 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.094607 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.094776 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/code.name.monkey.retromusic/*]
+I1128 16:25:31.095071  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.097175  206914 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.127666 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.127835 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/code.name.monkey.retromusic]
+I1128 16:25:31.128133  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.130160  206943 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.159560 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.159747 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/code.name.monkey.retromusic" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.160085  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.162082  206969 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.185944 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.186114 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/code.name.monkey.retromusic" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.186393  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.188599  206993 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.211983 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.221906 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/code.name.monkey.retromusic/. /data/data/code.name.monkey.retromusic/]
+I1128 16:25:31.222277  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.224115  207018 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.261971 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.262189 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/code.name.monkey.retromusic]
+I1128 16:25:31.262486  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.264471  207042 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.294358 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.297672 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/code.name.monkey.retromusic]
+I1128 16:25:31.298059  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.300045  207067 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.328622  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.330918  207088 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET retro music (code.name.monkey.retromusic): ok marker_before=True marker_gone=True 
+I1128 16:25:31.367115  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.369439  207118 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.398144  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.400589  207139 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.431742 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.431954 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.android.settings]
+I1128 16:25:31.432373  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.434894  207168 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.476999 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.477164 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.settings" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.477460  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.479218  207195 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.502066 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.502490 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.settings" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.504873  207217 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.530844 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.531050 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.settings]
+I1128 16:25:31.531380  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.533003  207246 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.561861 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.562041 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.android.settings/*]
+I1128 16:25:31.562383  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.564177  207267 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.593403 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.593587 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.android.settings]
+I1128 16:25:31.593894  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.595456  207295 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.623962 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.630479 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.android.settings" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.630854  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.632681  207323 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.654551 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.654695 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.android.settings" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.654994  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.656508  207348 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.676538 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.676714 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.android.settings/. /data/data/com.android.settings/]
+I1128 16:25:31.676977  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.678615  207372 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.703284 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.703457 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.android.settings]
+I1128 16:25:31.703721  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.705119  207392 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.735743 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.735917 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.android.settings]
+I1128 16:25:31.736196  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.737793  207423 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.761782  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.763082  207446 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET settings (com.android.settings): ok marker_before=True marker_gone=True 
+I1128 16:25:31.790896  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.792430  207470 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.822723  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.824296  207500 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.851594 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.851766 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.simplemobiletools.calendar.pro]
+I1128 16:25:31.852024  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.853496  207522 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.888440 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.890680 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.calendar.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.890969  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.892459  207547 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.912454 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.912619 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.calendar.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:31.913104  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.914653  207571 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.940576 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.940831 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.calendar.pro]
+I1128 16:25:31.941277  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.943367  207598 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:31.972426 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:31.972606 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.simplemobiletools.calendar.pro/*]
+I1128 16:25:31.972900  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:31.974330  207624 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.005804 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.005991 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.calendar.pro]
+I1128 16:25:32.006314  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.007748  207648 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.036613 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.036777 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.calendar.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.037073  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.038505  207662 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.063657 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.063924 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.calendar.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.064388  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.068332  207698 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.101728 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.101963 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.simplemobiletools.calendar.pro/. /data/data/com.simplemobiletools.calendar.pro/]
+I1128 16:25:32.127853  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.129468  207725 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.163202 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.163642 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.simplemobiletools.calendar.pro]
+I1128 16:25:32.165986  207738 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.207051 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.207273 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.simplemobiletools.calendar.pro]
+I1128 16:25:32.240597  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.242277  207774 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.271948  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.273517  207802 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET simple calendar pro (com.simplemobiletools.calendar.pro): ok marker_before=True marker_gone=True 
+I1128 16:25:32.312139  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.313908  207832 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.344248  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.345656  207851 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.376248 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.376446 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.simplemobiletools.draw.pro]
+I1128 16:25:32.376772  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.378275  207875 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.412043 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.412178 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.draw.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.412450  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.414142  207901 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.441143 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.441302 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.draw.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.441604  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.442964  207926 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.464097 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.464308 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.draw.pro]
+I1128 16:25:32.464694  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.466291  207951 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.495872 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.496060 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.simplemobiletools.draw.pro/*]
+I1128 16:25:32.496429  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.498108  207977 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.527477 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.527647 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.draw.pro]
+I1128 16:25:32.527941  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.529455  208001 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.560384 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.563071 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.draw.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.563472  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.565204  208026 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.590737 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.590917 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.draw.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.591307  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.592914  208041 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.620206 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.620359 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.simplemobiletools.draw.pro/. /data/data/com.simplemobiletools.draw.pro/]
+I1128 16:25:32.620638  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.622293  208080 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.647194 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.647397 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.simplemobiletools.draw.pro]
+I1128 16:25:32.647751  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.649279  208101 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.678879 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.679049 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.simplemobiletools.draw.pro]
+I1128 16:25:32.679339  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.711582  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.713542  208152 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET simple draw pro (com.simplemobiletools.draw.pro): ok marker_before=True marker_gone=True 
+I1128 16:25:32.742797  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.744344  208175 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.774361  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.775780  208202 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.804517 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.804708 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.simplemobiletools.gallery.pro]
+I1128 16:25:32.804998  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.806478  208227 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.840317 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.840471 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.gallery.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.840833  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.842506  208252 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.864588 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.864768 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.gallery.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.865051  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.866509  208275 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.887164 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.887344 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.gallery.pro]
+I1128 16:25:32.887643  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.889199  208304 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.913423 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.913605 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.simplemobiletools.gallery.pro/*]
+I1128 16:25:32.914085  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.916029  208328 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.941171 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.941338 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.gallery.pro]
+I1128 16:25:32.941566  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.943224  208353 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.969242 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.969397 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.gallery.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.969648  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.970937  208378 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:32.990938 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:32.991088 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.gallery.pro" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:32.991368  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:32.992685  208406 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.014122 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.014292 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.simplemobiletools.gallery.pro/. /data/data/com.simplemobiletools.gallery.pro/]
+I1128 16:25:33.014627  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.016163  208431 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.043440 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.043668 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.simplemobiletools.gallery.pro]
+I1128 16:25:33.043966  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.045372  208455 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.070842 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.073694 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.simplemobiletools.gallery.pro]
+I1128 16:25:33.098647  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.100374  208481 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.155936  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.157489  208504 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET simple gallery pro (com.simplemobiletools.gallery.pro): ok marker_before=True marker_gone=True 
+I1128 16:25:33.185820  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.187273  208533 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.220052  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.221803  208556 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.252506 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.252694 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop com.simplemobiletools.smsmessenger]
+I1128 16:25:33.252981  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.254409  208581 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.289502 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.290487 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.smsmessenger" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.317489  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.319429  208611 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.341889 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.342067 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.smsmessenger" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.342423  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.343817  208635 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.368242 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.368434 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.smsmessenger]
+I1128 16:25:33.368818  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.370283  208663 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.396912 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.397164 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/com.simplemobiletools.smsmessenger/*]
+I1128 16:25:33.397531  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.399222  208687 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.427609 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.430116 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/com.simplemobiletools.smsmessenger]
+I1128 16:25:33.430864  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.433104  208713 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.461621 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.461837 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/com.simplemobiletools.smsmessenger" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.462229  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.463995  208737 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.488404 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.488574 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/com.simplemobiletools.smsmessenger" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.488900  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.490480  208761 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.515433 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.527307 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/com.simplemobiletools.smsmessenger/. /data/data/com.simplemobiletools.smsmessenger/]
+I1128 16:25:33.527665  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.529147  208789 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.558531 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.558721 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/com.simplemobiletools.smsmessenger]
+I1128 16:25:33.586955  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.588825  208814 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.617640 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.618752 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/com.simplemobiletools.smsmessenger]
+I1128 16:25:33.619089  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.620819  208839 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.645804  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.647540  208863 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET simple sms messenger (com.simplemobiletools.smsmessenger): ok marker_before=True marker_gone=True 
+I1128 16:25:33.678587  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.679953  208893 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.707571  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.715910  208912 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.744117 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.744287 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop org.tasks]
+I1128 16:25:33.744566  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.746030  208931 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.781413 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.781597 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/org.tasks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.781965  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.783498  208962 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.806715 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.819163 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/org.tasks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.819530  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.821031  208989 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.841405 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.841584 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/org.tasks]
+I1128 16:25:33.841919  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.843683  209016 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.871238 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.871412 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/org.tasks/*]
+I1128 16:25:33.871745  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.873270  209039 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.899909 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.900074 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/org.tasks]
+I1128 16:25:33.900385  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.902010  209065 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.928076 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.928802 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/org.tasks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.929227  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.930946  209090 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.952685 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.952845 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/org.tasks" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:33.953111  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:33.954519  209117 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:33.974334 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:33.974488 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/org.tasks/. /data/data/org.tasks/]
+I1128 16:25:34.001918  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.003717  209139 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.037541 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.039691 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/org.tasks]
+I1128 16:25:34.039957  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.041444  209160 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.068222 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.068422 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/org.tasks]
+I1128 16:25:34.068775  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.070454  209190 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.121407  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.123338  209216 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET tasks (org.tasks): ok marker_before=True marker_gone=True 
+I1128 16:25:34.156362  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.157989  209240 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.185854  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.187464  209265 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.214061 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.214252 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell am force-stop org.videolan.vlc]
+I1128 16:25:34.214616  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.216344  209289 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.250671 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.250832 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/org.videolan.vlc" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:34.251116  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.252959  209316 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.275028 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.275173 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/org.videolan.vlc" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:34.275483  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.276987  209340 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.297617 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.297794 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/org.videolan.vlc]
+I1128 16:25:34.298077  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.299749  209358 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.326522 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.326685 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell rm -rf /data/data/org.videolan.vlc/*]
+I1128 16:25:34.326976  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.328276  209391 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.358650 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.362934 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell ls -1 /data/data/org.videolan.vlc]
+I1128 16:25:34.363314  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.365095  209415 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.393002 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.393263 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/android_world/snapshots/org.videolan.vlc" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:34.393606  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.395103  209436 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.419764 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.420074 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell 
+  if [ -d "/data/data/org.videolan.vlc" ]; then
+      echo "Exists"
+  else
+      echo "Does not exist"
+  fi
+  ]
+I1128 16:25:34.420563  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.422109  209465 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.442931 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.443142 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell cp -a /data/data/android_world/snapshots/org.videolan.vlc/. /data/data/org.videolan.vlc/]
+I1128 16:25:34.443604  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.445204  209488 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.476414 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.477632 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell restorecon -RD /data/data/org.videolan.vlc]
+I1128 16:25:34.477961  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.479500  209515 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.516192 8476606336 adb_call_parser.py:98] AdbRequest command type: generic
+I1128 16:25:34.516535 8476606336 adb_controller.py:128] Executing ADB command: [adb -P 5037 -s emulator-5558 shell chmod 777 -R /data/data/org.videolan.vlc]
+I1128 16:25:34.517000  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.519029  209541 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+I1128 16:25:34.547052  200551 fork_posix.cc:71] Other threads are currently calling into gRPC, skipping fork() handlers
+I1128 16:25:34.548711  209563 ev_poll_posix.cc:588] FD from fork parent still in poll list: fd(19, generation: 1)
+RESET vlc (org.videolan.vlc): ok marker_before=True marker_gone=True 
+I1128 16:25:34.583380 8476606336 a11y_grpc_wrapper.py:234] gRPC server stopped
+I1128 16:25:34.583550 8476606336 environment.py:119] Cleaning up AndroidEnv...
+I1128 16:25:34.585775 8476606336 environment.py:122] Done cleaning up AndroidEnv.
+RESET SUMMARY ok 23, failed 0, no snapshot or no package 0
