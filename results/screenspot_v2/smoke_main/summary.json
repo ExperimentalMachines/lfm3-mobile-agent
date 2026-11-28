@@ -1,0 +1,93 @@
+{
+ "n": 20,
+ "hits": 18,
+ "accuracy": 90.0,
+ "ci95_wilson": [
+  69.9,
+  97.2
+ ],
+ "by_type": {
+  "text": {
+   "n": 9,
+   "hits": 9,
+   "accuracy": 100.0,
+   "ci95_wilson": [
+    70.1,
+    100.0
+   ]
+  },
+  "icon": {
+   "n": 11,
+   "hits": 9,
+   "accuracy": 81.8,
+   "ci95_wilson": [
+    52.3,
+    94.9
+   ]
+  }
+ },
+ "by_source": {
+  "ios": {
+   "n": 10,
+   "hits": 9,
+   "accuracy": 90.0,
+   "ci95_wilson": [
+    59.6,
+    98.2
+   ]
+  },
+  "android": {
+   "n": 8,
+   "hits": 7,
+   "accuracy": 87.5,
+   "ci95_wilson": [
+    52.9,
+    97.8
+   ]
+  },
+  "shop": {
+   "n": 2,
+   "hits": 2,
+   "accuracy": 100.0,
+   "ci95_wilson": [
+    34.2,
+    100.0
+   ]
+  }
+ },
+ "misses_by_reason": {
+  "outside_bbox": 2
+ },
+ "actions": {
+  "click": 20
+ },
+ "retried": 0,
+ "mean_latency_s": 2.88,
+ "complete": true,
+ "meta": {
+  "dataset": {
+   "repo": "OS-Copilot/ScreenSpot-v2",
+   "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+   "split": "mobile",
+   "sha256": {
+    "screenspot_mobile_v2.json": "fdd1595b64179e31407eed5929fa12e80adc6ba2ee372a3802d36da379ea1825",
+    "screenspotv2_image.zip": "750555b8b06e3898634c610cd904600feb7ec7ca530e625a00c1416a73d829ee"
+   }
+  },
+  "model": "main",
+  "prompt": "agent",
+  "max_pixels": 774400,
+  "max_tokens": 512,
+  "attempts": 2,
+  "server": "http://127.0.0.1:8122",
+  "server_model_path": "models/main_q8/LFM3-VL-2B-MobileAgent-Q8_0.gguf",
+  "server_build": "b12110-cd959bae9",
+  "limit": 20,
+  "n_selected": 20,
+  "app_pool_sha256": "9dffb9ee9259b8f13f38831dc456ceadb795994a7693a8fd2b811fdf823b20d5",
+  "script_sha256": "18287c54ea9cd189beb1cbf7da4c09c141b21a2175749478e5029a3d907baece",
+  "agent_format_sha256": "807eccc5fe6fe1df4764b9c987d11dffade993d6955fc5dba26567e0e6fc9c4d",
+  "note": "subset (--limit): harness check only, not a benchmark result",
+  "started_utc": "2026-11-28T20:21:07Z"
+ }
+}

@@ -59,6 +59,7 @@ flags.DEFINE_string("prompt_version", "v1", "LFM agent: v1 (models v1-v3) | v4 (
 flags.DEFINE_boolean("installed_apps", False, "GUI-Owl agent: append the device's installed-app list (mirrors LFM3 v4)")
 flags.DEFINE_integer("guiowl_max_pixels", 0, "0 = full resolution (native)")
 flags.DEFINE_integer("maiui_images", 1, "MAI-UI history_n (screenshots in context; official default 3, matched 1)")
+flags.DEFINE_float("temperature", 0.0, "LFM agent: sampling temperature (0 = greedy, the reported harness; >0 only for pass@k diagnostics)")
 flags.DEFINE_integer("maiui_max_pixels", 1048576, "MAI-UI screenshot pixel budget (matched to --guiowl_max_pixels)")
 
 
@@ -90,7 +91,8 @@ def main(argv):
                                runtime_feedback=F.runtime_feedback, force_think=F.force_think, guards=F.guards,
                                prompt_version=F.prompt_version, history_steps=F.history_steps,
                                nochange_notes=F.nochange_notes, change_rule=F.change_rule, note_waits=F.note_waits,
-                               done_check=F.done_check, done_check_max_blocks=F.done_check_max_blocks)
+                               done_check=F.done_check, done_check_max_blocks=F.done_check_max_blocks,
+                               temperature=F.temperature)
     agent.transition_pause = None
     ckpt = F.checkpoint_dir or checkpointer_lib.create_run_directory(F.output_path)
     print(f"Writing to {ckpt}", flush=True)

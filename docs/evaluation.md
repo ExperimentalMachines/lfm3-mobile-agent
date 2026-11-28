@@ -5,7 +5,8 @@ early-stop rate, multi-part probes) are explained in [rounds.md](rounds.md#how-a
 
 **Contents:** [Fairness at a glance](#fairness-at-a-glance) · [AndroidWorld](#androidworld) ·
 [MobileWorld](#mobileworld) · [AndroidControl](#androidcontrol-offline) ·
-[General knowledge](#general-knowledge-retention) · [Speed](#speed)
+[General knowledge](#general-knowledge-retention) · [Speed](#speed) ·
+[AndroidLens](#androidlens-english-offline-long-tasks) · [ScreenSpot-v2](#screenspot-v2-mobile-offline-grounding-held-out)
 
 ---
 
@@ -205,3 +206,32 @@ Unscored steps stay in the history.
   `hint_suspect`).
 - **Not a test of online failures:** with ground-truth history, early stops are rare (Main: 0.26%). It does not
   measure the online false-`complete` failure, which happens on the model's own off-track history.
+
+## ScreenSpot-v2 mobile (offline grounding, held-out)
+
+**Held-out only:** never used to choose a checkpoint, recipe or prompt. Added by the round-15 amendment of 2026-11-29
+20:12 ([preregistration](preregistrations/round-15-verified-own-rollouts.md)); one run at the end for Main, the round-15
+finalist, GUI-Owl-1.5-2B and MAI-UI-2B.
+
+| Item | Setting |
+|---|---|
+| Source | [OS-Copilot/ScreenSpot-v2](https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2) @ `5efbb1f1` (Apache-2.0), mobile split: 501 samples (290 text, 211 icon) on 248 screenshots (iOS 238, Android 211, shop 52) |
+| Data | `--prepare` downloads the pinned files, checks sha256, and keeps only the mobile images in `data/screenspot_v2/` (gitignored) |
+| Task | One screenshot and one element description; the model must tap the element |
+| Score | Hit if the first tap point lies inside the target box (`[x, y, w, h]` pixels, edges included). Non-tap or unparseable replies are misses. Accuracy overall, text vs icon, per source |
+| Code | [`eval/screenspot/score_screenspot.py`](../eval/screenspot/score_screenspot.py); output `results/screenspot_v2/<label>/` (`predictions.jsonl`, `summary.json`) |
+
+**Per-model input:** each model's own format and its documented image budget.
+
+| | Main / finalist | GUI-Owl-1.5-2B | MAI-UI-2B |
+|---|---|---|---|
+| Prompt | Agent prompt v4, goal "Tap ‹instruction›.", empty history, installed-app list as in the offline evals | Its official ScreenSpot-v2 grounding prompt (X-PLUG/MobileAgent `c4cd0a8`) | Its official grounding agent prompt (Tongyi-MAI/MAI-UI `3deabf1`) |
+| Point | `point_2d`, 0–1000 grid | `left_click` / `mouse_move`, 0–1000 grid | `<answer>` coordinate, 0–999 grid |
+| Image | ≤ 880×880 px area | ≤ 1,048,576 px | ≤ 1,048,576 px |
+| Retries | 1 (unparseable) | 0 | up to 3 (official) |
+
+- The grounding prompts are what each comparison model's own code uses for ScreenSpot-v2. `--prompt agent` sends
+  their agent prompts instead.
+- The image budgets are smaller than the comparison models' published grounding settings, so expect scores below their
+  reported numbers.
+- A `--limit N` run (N evenly spaced samples) only checks the harness and is not a result.
