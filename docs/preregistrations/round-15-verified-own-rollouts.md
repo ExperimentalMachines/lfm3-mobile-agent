@@ -220,3 +220,19 @@ round 2 targets; fixed before the round-2 build and before any round-1 result).
 - **Mix:** new rows x2 + an equal number of replay rows of Main's data, lr 1e-4, one pass, LoRA continued from Main
   (same recipe as round 1 otherwise).
 - **Review** as fixed in the 20:34 entry: rewritten intents for teacher and recovery rows, sample review, ≤ 3 % wrong.
+
+**2026-11-29 21:34 Asia/Manila (05:34 PST), round-2 decision rules, fixed as gate A starts** (round-1 candidate served
+05:33 PST; gate A launched 05:34; no gate-A result exists). Independent assessments of the round-2 plan:
+`results/agy/r15_round2_value.md` (Gemini 3.8 Flash; Codex's pending). Both point at the same gap: 220 of 388 failed
+Main attempts were false "done"; the round-2 plan had ~5 % of rows on it. Changes already made: premature-done
+continuations (`run_recovery.py --mode done`) replace injected mistakes on the teacher; device profile chosen per
+instance (attempts of one instance stay comparable for forks).
+
+Gate A's pass rule (step 5) is unchanged. Additional rules for round 2, applied to gate A's numbers:
+
+| Gate-A outcome | Round 2 |
+|---|---|
+| Candidate's false "done" on held-out tasks is not lower than Main's | Stop adding plain successes beyond what is collected; premature-done continuations + fork rows ≥ 35 % of new rows; replay share 60 % |
+| Held-out templates gain ≥ 10 points but the held-out apps (Catima, openScale) gain ≤ 0 | The gain is app-specific: new task types on NEW apps (subagent-written, validated) before more instances on the 9 apps |
+| Gate A fails (< +10 points on held-out templates) | No round-2 training at scale; diagnose first (row filters, LoRA capacity, pool-to-benchmark transfer), and report |
+| Gate A passes | Round 2 as planned (with the changes above); AndroidWorld held-out seeds for the round-1 candidate |
