@@ -52,6 +52,9 @@ ap.add_argument("--match", type=float, default=3.0, help="max mean abs diff (0-2
 ap.add_argument("--exclude", nargs="*", default=[], help="JSON lists of {episode_id, step_idx} rows reviewers marked wrong")
 ap.add_argument("--intents", nargs="*", default=[], help="JSON lists of {episode_id, step_idx, intent} rewritten intents")
 ap.add_argument("--rec_cap", type=int, default=10, help="max verified recovery attempts per template")
+ap.add_argument("--dedup", type=int, default=0,
+                help="keep at most N rows per cluster of (template, same action, same screen); 0 = off (round 1). "
+                     "Round-1 data had 59%% near-duplicate rows (2026-11-29)")
 a = ap.parse_args()
 
 eps = []
@@ -323,6 +326,34 @@ for r in rows:
             continue
     _kept.append(r)
 rows = _kept
+
+# de-duplication (round 2): same template, same action (taps within 40 units), same screen (status bar cropped, 36x80
+# grey thumbnails, mean diff <= 3) form one cluster; keep at most --dedup rows per cluster, rarer kinds first
+if a.dedup:
+    _pref = {"recovery": 0, "fork": 1, "teacher": 2, "success": 3}
+    rows.sort(key=lambda r: _pref.get(r["kind"], 9))
+    _clusters, _kept = defaultdict(list), []
+    for r in rows:
+        act_ = json.loads(r["gt_action"])
+        key_ = (r["template"], act_["action_type"], act_.get("app_name"), act_.get("text"), act_.get("direction"),
+                act_.get("goal_status"))
+        im_ = Image.open(io.BytesIO(r["images"][0]["bytes"])).convert("L")
+        w_, h_ = im_.size
+        th_ = np.asarray(im_.crop((0, int(h_ * 0.04), w_, h_)).resize((36, 80)), dtype=np.float32)
+        pt_ = act_.get("point_2d")
+        for c_ in _clusters[key_]:
+            if (pt_ is None or (abs(pt_[0] - c_["pt"][0]) <= 40 and abs(pt_[1] - c_["pt"][1]) <= 40)) \
+                    and float(np.abs(th_ - c_["th"]).mean()) <= 3.0:
+                if c_["n"] < a.dedup:
+                    c_["n"] += 1
+                    _kept.append(r)
+                else:
+                    stats["rows_dropped_duplicate"] += 1
+                break
+        else:
+            _clusters[key_].append({"pt": pt_, "th": th_, "n": 1})
+            _kept.append(r)
+    rows = _kept
 
 # review outcomes: drop rows reviewers marked wrong; apply rewritten intents (teacher rows)
 _ex, _ex_ep = set(), set()
