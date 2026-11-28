@@ -1591,6 +1591,939 @@ class WeightLatest(T):
         return [("empty", lambda: ""), ("oldest", lambda: f"{p['kgs'][0]} kg")]
 
 
+# ================================================================ ROUND-2 TEMPLATES (added 2026-11-29)
+# 20 TRAINING templates for the round-2 data plan (docs/preregistrations/round-15-verified-own-rollouts.md, 04:34 PST
+# amendment): multi-step edits, cross-app tasks (read a value in one app, enter it in another), answer tasks, and
+# settings toggles not covered before. Eight are DEEP LISTS (20-36 seeded contacts / habits / notes / checklist items,
+# the target far down: found by scrolling or search) and three are DIRTY INPUT (a pre-filled wrong value must be
+# replaced exactly; appending fails). Training apps only; no skill of the 9 held-out templates; nothing in Catima or
+# openScale; no near-duplicate of an AndroidWorld (android_world/task_evals) or AndroidLab (eval/androidlab/tasks.json)
+# task. Each has a SPEC entry (exact-change layer, below) and passed eval/pool/validate.py
+# (results/round15/pool/validation_new_templates.json). Cross-app templates name both apps in `apps`; `app` is the app
+# whose data the task changes (run_recovery.py's injected "open another app" mistake only excludes `app`, so it can
+# pick the task's second app). Names the goal gives in quotes are checked case-sensitively by the template's own check.
+# state() records three more parts for these templates: R2_SETTINGS, "habit_rem" (habit reminders) and "checked"
+# (ticked checklist items). Real-UI writes checked on emulator-5574 2026-11-29: Settings bold text 300/0, high contrast,
+# color inversion, notification history 1/0 (all "null" before first use); NotallyX tick -> "checked":true in items;
+# Loop reminder -> reminder_hour/min, days 127; Google Phone call History shows per-call durations ("2m 55s").
+
+R2_SETTINGS = {"s_bold": ("secure", "font_weight_adjustment"), "s_contrast": ("secure", "high_text_contrast_enabled"),
+               "s_invert": ("secure", "accessibility_display_inversion_enabled"),
+               "s_daltonizer": ("secure", "accessibility_display_daltonizer_enabled"),
+               "s_nhist": ("secure", "notification_history_enabled")}  # unset ("null") means off and is recorded as "0"
+NUMWORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+            "eleven": 11, "twelve": 12}
+# vocabularies for the DEEP-LIST templates (20-36 seeded items; the target sits far down: found by scrolling or search)
+HABIT_POOL = HABITS + ["Walk the dog", "Water the plants", "Eat fruit", "Write a letter", "Yoga", "Push-ups", "Clean desk",
+                       "Make the bed", "Plan tomorrow", "Practice piano", "Drink tea", "Read the news", "Cook dinner",
+                       "Sketch", "Learn a word", "Tidy kitchen", "Check budget", "Call a friend", "Take a photo",
+                       "Breathing exercise", "Pack lunch", "Stand up hourly", "Limit coffee", "Evening walk", "Brush teeth"]
+GROCERY = ITEMS + ["butter", "bananas", "carrots", "garlic", "lettuce", "oranges", "potatoes", "spinach", "flour", "sugar",
+                   "honey", "oats", "beans", "lemons", "peppers", "cucumbers", "mushrooms", "salmon", "chicken", "juice",
+                   "cereal", "crackers", "olive oil", "peanut butter", "soap", "sponges", "napkins", "foil"]
+RARE_ITEMS = ["batteries", "stamps", "candles", "sunscreen", "envelopes", "light bulbs", "glue", "umbrella", "shoelaces"]
+NOTE_ADJ = ["Weekend", "Office", "Summer", "Family", "Quick", "Daily", "Winter", "Kids", "Spring", "Monthly", "Holiday"]
+
+
+def r2_titles(rng, n):
+    """n distinct two-word note titles ("Summer Garden"); no title is a word of another."""
+    return [f"{a} {w}" for a, w in rng.sample([(a, w) for a in NOTE_ADJ for w in WORDS], n)]
+
+
+def r2_crowd(rng, n, target_firsts, email=False):
+    """n contacts with distinct full names (first names repeat) and phone endings, plus the index of a target whose
+    first name is late in the alphabet (far down the A-Z contact list) and is shared with another contact (near miss)."""
+    while True:
+        pairs = rng.sample([(f, l) for f in FIRST for l in LAST], n)
+        cand = [i for i, (f, _) in enumerate(pairs) if f in target_firsts and sum(x[0] == f for x in pairs) >= 2]
+        if cand:
+            break
+    phones = []
+    while len(phones) < n:
+        ph = f"+1 {rng.randint(201, 989)} 555 {rng.randint(100, 999):04d}"
+        if digits(ph)[-4:] not in {digits(x)[-4:] for x in phones}:
+            phones.append(ph)
+    ppl = []
+    for (f, l), ph in zip(pairs, phones):
+        e = {"first": f, "last": l, "name": f"{f} {l}", "phone": ph}
+        if email:
+            e["email"] = f"{f.lower()}.{l.lower()}@example.com"
+        ppl.append(e)
+    return ppl, rng.choice(cand)
+
+
+def r2_seed_crowd(d, people, par=6):
+    """Seed many contacts fast: `content` calls run `par` at a time (each launches a VM; sequential took 139 s for 30
+    contacts, this 23 s, 2026-11-29). Raw contacts first, then each new raw id gets one person's data rows."""
+    raw, data = "content://com.android.contacts/raw_contacts", "content://com.android.contacts/data"
+    before = {r["_id"] for r in d.content_rows(raw, "_id")}
+    ins = f"content insert --uri {raw} --bind account_type:n: --bind account_name:n:"
+    for i in range(0, len(people), par):
+        d.sh(" & ".join([ins] * min(par, len(people) - i)) + " & wait", timeout=180)
+    ids = sorted(int(r["_id"]) for r in d.content_rows(raw, "_id") if r["_id"] not in before)
+    if len(ids) != len(people):
+        raise RuntimeError(f"{len(ids)} raw contacts created for {len(people)} people")
+    cmds = []
+    for rid, x in zip(ids, people):
+        cmds += [f"content insert --uri {data} --bind raw_contact_id:i:{rid} --bind mimetype:s:vnd.android.cursor.item/name "
+                 f"--bind data1:s:{shlex.quote(x['name'])} --bind data2:s:{shlex.quote(x['first'])} --bind data3:s:{shlex.quote(x['last'])}",
+                 f"content insert --uri {data} --bind raw_contact_id:i:{rid} --bind mimetype:s:vnd.android.cursor.item/phone_v2 "
+                 f"--bind data1:s:{shlex.quote(x['phone'])} --bind data2:i:2"]
+        if x.get("email"):
+            cmds.append(f"content insert --uri {data} --bind raw_contact_id:i:{rid} --bind mimetype:s:vnd.android.cursor.item/email_v2 "
+                        f"--bind data1:s:{shlex.quote(x['email'])} --bind data2:i:1")
+    for i in range(0, len(cmds), par):
+        d.sh(" & ".join(cmds[i:i + par]) + " & wait", timeout=180)
+    cs = contacts(d)
+    bad = [x["name"] for x in people if not cs.get(x["name"]) or cs[x["name"]]["phones"] != [x["phone"]]
+           or cs[x["name"]]["emails"] != ([x["email"]] if x.get("email") else [])]
+    if bad:
+        raise RuntimeError(f"contacts not seeded right: {bad[:5]}")
+
+
+def r2_typo(rng, word):
+    """A one-edit misspelling of a single word (drop a letter or swap two neighbours), never a real grocery item."""
+    while True:
+        i = rng.randrange(1, len(word) - 1)
+        t = word[:i] + word[i + 1:] if rng.random() < 0.5 else word[:i] + word[i + 1] + word[i] + word[i + 2:]
+        if t != word and t not in GROCERY:
+            return t
+
+
+def r2_setting(d, key):
+    ns, k = R2_SETTINGS[key]
+    v = d.setting(ns, k)
+    return "0" if v in ("", "null") else v
+
+
+def r2_diff(a, b):
+    """(added, removed) between two recorded multisets (lists of lists)."""
+    a0, a1 = [tuple(x) for x in a], [tuple(x) for x in b]
+    added = [x for x in a1 if x not in a0 or a1.count(x) > a0.count(x)]
+    removed = [x for x in a0 if x not in a1 or a0.count(x) > a1.count(x)]
+    return added, removed
+
+
+def count_answer_ok(answer, n):
+    """The answer states the count n and no other number (digits or a number word)."""
+    ns = numbers(answer) + [float(NUMWORDS[w]) for w in norm(answer).split() if w in NUMWORDS]
+    return bool(ns) and all(abs(x - n) < 1e-9 for x in ns)
+
+
+def names_answer_ok(answer, want, others):
+    """Every wanted person is named (first name; the full name also passes) and no other seeded person is."""
+    a = f" {norm(answer)} "
+
+    def has(w):
+        return f" {norm(w)} " in a
+    return all(has(x["first"]) for x in want) and not any(has(x["first"]) or has(x["last"]) for x in others)
+
+
+def seconds_answer(answer):
+    """Total seconds a duration answer states ("2 min 5 sec", "2m 5s", "125 seconds", "2:05"); None if it states none."""
+    a = (answer or "").lower()
+    units = re.findall(r"(\d+)\s*(hours?|hrs?|h|minutes?|mins?|m|seconds?|secs?|s)\b", a)
+    if units:
+        return sum(int(n) * (3600 if u.startswith("h") else 60 if u.startswith("m") else 1) for n, u in units)
+    m = re.search(r"\b(\d{1,2}):(\d{2})\b", a)
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+def phone_only(text, phone):
+    """The text is just this phone number (any spacing / + - ( ) formatting; the leading country code 1 optional)."""
+    t = re.sub(r"[\s+\-().]", "", text or "")
+    return t.isdigit() and t in (digits(phone), digits(phone)[-10:])
+
+
+def r2_people(rng, n, email=False):
+    """n contacts with distinct first names, last names and phone-number endings."""
+    firsts, lasts, phones = rng.sample(FIRST, n), rng.sample(LAST, n), []
+    while len(phones) < n:
+        ph = contact_phone(rng)
+        if digits(ph)[-4:] not in {digits(x)[-4:] for x in phones}:
+            phones.append(ph)
+    out = []
+    for f, l, ph in zip(firsts, lasts, phones):
+        e = {"first": f, "last": l, "name": f"{f} {l}", "phone": ph}
+        if email:
+            e["email"] = f"{f.lower()}.{l.lower()}@example.com"
+        out.append(e)
+    return out
+
+
+def r2_seed_people(d, people):
+    for x in people:
+        add_contact(d, x["first"], x["last"], x["phone"], x.get("email"))
+
+
+def r2_rid(d, name):
+    rows = d.content_rows("content://com.android.contacts/data", "raw_contact_id:data1")
+    return next(r["raw_contact_id"] for r in rows if r.get("data1") == name)
+
+
+def r2_items_json(items):
+    return json.dumps([{"body": t, "checked": bool(c), "isChild": False, "order": i} for i, (t, c) in enumerate(items)],
+                      separators=(",", ":"))
+
+
+def r2_add_notes(d, rows, now=None):
+    """Seed NotallyX notes in one write. rows: (type, folder, title, body, [(item, checked), ...]), newest first."""
+    now = d.epoch() * 1000 if now is None else now
+    stmts = []
+    for i, (typ, folder, title, body, items) in enumerate(rows):
+        ts = now - i * 60000
+        stmts.append(
+            "insert into BaseNote(type,folder,color,title,pinned,timestamp,modifiedTimestamp,labels,body,spans,items,images,"
+            f"files,audios,reminders,viewMode,isPinnedToStatus) values({q(typ)},{q(folder)},'DEFAULT',{q(title)},0,{ts},{ts},"
+            f"'[]',{q(body)},'[]',{q(r2_items_json(items))},'[]','[]','[]','[]','EDIT',0)")
+    d.app_db_write("com.philkes.notallyx", NOTES_DB, stmts)
+
+
+def r2_notes_sql(d, sql):
+    d.app_db_write("com.philkes.notallyx", NOTES_DB, [sql])
+
+
+def r2_notes(d):
+    """NotallyX notes, raw (case kept): type, folder, title, pinned, body, items [(text, checked)]."""
+    out = []
+    for r in _rows(d, NOTES_DB, f"select type,folder,title,pinned,{_nolines('body')},{_nolines('items')} from BaseNote"):
+        try:
+            its = [(i.get("body") or "", bool(i.get("checked"))) for i in json.loads(r[5].replace(NL, "\\n"))]
+        except Exception:
+            its = []
+        out.append({"type": r[0], "folder": r[1], "title": r[2], "pinned": r[3] == "1", "body": r[4].replace(NL, "\n"),
+                    "items": its})
+    return out
+
+
+def r2_add_calls(d, calls):
+    """Seed the call log. calls: (number, type 1 in / 2 out / 3 missed, seconds ago, duration s, cached name)."""
+    now = d.epoch() * 1000
+    for n, typ, ago, dur, name in calls:
+        d.sh(f"content insert --uri content://call_log/calls --bind number:s:{n} --bind type:i:{typ} "
+             f"--bind date:l:{now - ago * 1000} --bind duration:i:{dur} --bind new:i:{1 if typ == 3 else 0} "
+             f"--bind name:s:{shlex.quote(name)}")
+
+
+# ---- settings toggles not covered before
+class _R2Toggle(T):
+    app, max_steps = "Settings", 15
+    key, on_value, label = "", "1", ""
+
+    def gen(self, rng):
+        return {"on": rng.random() < 0.7}
+
+    def goal(self, p):
+        return f"Turn {'on' if p['on'] else 'off'} {self.label}."
+
+    def _put(self, d, on):
+        ns, k = R2_SETTINGS[self.key]
+        d.put_setting(ns, k, self.on_value if on else 0)
+
+    def setup(self, d, p, rng):
+        self._put(d, not p["on"])
+
+    def check(self, d, p, answer):
+        v = r2_setting(d, self.key)
+        return v == (self.on_value if p["on"] else "0"), f"{R2_SETTINGS[self.key][1]}={v}"
+
+    def positive(self, d, p):
+        self._put(d, p["on"])
+
+
+class R2BoldText(_R2Toggle):
+    name, key, on_value, label = "settings_bold_text", "s_bold", "300", "bold text"  # Display > Display size and text
+
+    def negatives(self, d, p):
+        def contrast():
+            d.put_setting("secure", "high_text_contrast_enabled", 1)
+        return [("untouched", lambda: None), ("high contrast text switched on instead", contrast),
+                ("correct + high contrast text on", lambda: (self.positive(d, p), contrast())),
+                ("correct + font size changed", lambda: (self.positive(d, p), d.put_setting("system", "font_scale", "1.15")))]
+
+
+class R2ColorInversion(_R2Toggle):
+    name, key, label = "settings_color_inversion", "s_invert", "color inversion"  # Accessibility > Color and motion
+
+    def negatives(self, d, p):
+        return [("untouched", lambda: None),
+                ("color correction switched on instead", lambda: d.put_setting("secure", "accessibility_display_daltonizer_enabled", 1)),
+                ("correct + dark theme switched", lambda: (self.positive(d, p), d.sh("cmd uimode night yes")))]
+
+
+class R2NotificationHistory(_R2Toggle):
+    name, key, label = "settings_notification_history", "s_nhist", "notification history"  # Notifications
+
+    def negatives(self, d, p):
+        return [("untouched", lambda: None),
+                ("Do Not Disturb turned on instead", lambda: d.sh("cmd notification set_dnd priority")),
+                ("correct + Do Not Disturb on", lambda: (self.positive(d, p), d.sh("cmd notification set_dnd priority")))]
+
+
+# ---- Contacts
+class R2ContactChangeEmail(T):
+    """DEEP LIST + DIRTY INPUT: 30 contacts, the target far down the A-Z list and sharing its first name with another
+    contact; the old address must be replaced exactly (appending or keeping it fails)."""
+    name, app, max_steps = "contacts_change_email", "Contacts", 25
+
+    def gen(self, rng):
+        ppl, t = r2_crowd(rng, 30, sorted(FIRST)[-8:], email=True)
+        w = ppl[t]
+        dom = rng.choice(["work.org", "mailbox.net", "studio.io", "home.net"])
+        twin = next(i for i, x in enumerate(ppl) if x["first"] == w["first"] and i != t)
+        return {"people": ppl, "target": t, "twin": twin, "new": f"{w['first'].lower()}.{w['last'].lower()}@{dom}"}
+
+    def goal(self, p):
+        return f"Change {p['people'][p['target']]['name']}'s email address to {p['new']}."
+
+    def setup(self, d, p, rng):
+        r2_seed_crowd(d, p["people"])
+
+    def check(self, d, p, answer):
+        cs = contacts(d)
+        c = cs.get(p["people"][p["target"]]["name"])
+        others = all([e.lower() for e in (cs.get(x["name"]) or {}).get("emails", [])] == [x["email"]]
+                     for i, x in enumerate(p["people"]) if i != p["target"])
+        return bool(c) and [e.strip().lower() for e in c["emails"]] == [p["new"]] and others, f"contact={c}"
+
+    def _set(self, d, old, new):
+        d.sh(f"content update --uri content://com.android.contacts/data --bind data1:s:{shlex.quote(new)} "
+             f"--where {shlex.quote('data1=' + q(old))}")
+
+    def positive(self, d, p):
+        self._set(d, p["people"][p["target"]]["email"], p["new"])
+
+    def negatives(self, d, p):
+        w, o = p["people"][p["target"]], p["people"][p["twin"]]
+        return [("untouched", lambda: None),
+                ("added, kept the old one", lambda: d.sh(
+                    f"content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:{r2_rid(d, w['name'])} "
+                    f"--bind mimetype:s:vnd.android.cursor.item/email_v2 --bind data1:s:{shlex.quote(p['new'])} --bind data2:i:1")),
+                ("same first name, wrong contact changed", lambda: self._set(d, o["email"], p["new"])),
+                ("domain cut short", lambda: self._set(d, w["email"], p["new"].rsplit(".", 1)[0]))]
+
+
+class R2ContactFavoritesAnswer(T):
+    name, app, answer = "contacts_answer_favorites", "Contacts", True
+
+    def gen(self, rng):
+        return {"people": r2_people(rng, 4), "fav": sorted(rng.sample(range(4), 2))}
+
+    def goal(self, p):
+        return "Which of my contacts are marked as favorites? Answer with their names."
+
+    def setup(self, d, p, rng):
+        r2_seed_people(d, p["people"])
+        cs = contacts(d)
+        for i in p["fav"]:
+            d.sh(f"content update --uri content://com.android.contacts/contacts/{cs[p['people'][i]['name']]['cid']} "
+                 "--bind starred:i:1")
+
+    def check(self, d, p, answer):
+        want = [p["people"][i] for i in p["fav"]]
+        others = [x for i, x in enumerate(p["people"]) if i not in p["fav"]]
+        return names_answer_ok(answer, want, others), f"answer={answer!r} want={[x['name'] for x in want]}"
+
+    def positive(self, d, p):
+        return " and ".join(p["people"][i]["name"] for i in p["fav"])
+
+    def negatives(self, d, p):
+        f0, f1 = (p["people"][i] for i in p["fav"])
+        other = next(x for i, x in enumerate(p["people"]) if i not in p["fav"])
+        return [("empty", lambda: ""), ("only one of the two", lambda: f0["name"]),
+                ("plus a non-favorite", lambda: f"{f0['name']}, {f1['name']} and {other['name']}"),
+                ("every contact", lambda: ", ".join(x["name"] for x in p["people"]))]
+
+
+# ---- Phone
+class R2CallDuration(T):
+    name, app, answer = "phone_answer_call_duration", "Phone", True
+
+    def gen(self, rng):
+        return {"people": r2_people(rng, 3), "target": 1, "durs": rng.sample([s for s in range(65, 600) if s % 60], 3)}
+
+    def goal(self, p):
+        return f"How long was my most recent call with {p['people'][p['target']]['name']}?"
+
+    def setup(self, d, p, rng):
+        r2_seed_people(d, p["people"])
+        a, b, c = p["people"]
+        d1, d2, d3 = p["durs"]
+
+        def num(x):
+            return "+" + digits(x["phone"])
+        # newest first: another person's call, the asked call (outgoing), an older call with the same person, a missed call
+        r2_add_calls(d, [(num(a), 1, 25 * 60, d3, a["name"]), (num(b), 2, 2 * 3600, d1, b["name"]),
+                         (num(b), 1, 26 * 3600, d2, b["name"]), (num(c), 3, 50 * 3600, 0, c["name"])])
+
+    def check(self, d, p, answer):
+        s = seconds_answer(answer)
+        return s == p["durs"][0], f"answer={answer!r} seconds={s} want={p['durs'][0]}"
+
+    def _fmt(self, s):
+        return f"{s // 60} min {s % 60} sec"
+
+    def positive(self, d, p):
+        return self._fmt(p["durs"][0])
+
+    def negatives(self, d, p):
+        d1, d2, d3 = p["durs"]
+        return [("empty", lambda: ""), ("older call with them", lambda: self._fmt(d2)),
+                ("another person's call", lambda: self._fmt(d3)), ("both calls added up", lambda: self._fmt(d1 + d2))]
+
+
+# ---- Files
+class R2FilesPdfCount(T):
+    name, app, answer = "files_answer_pdf_count", "Files", True
+
+    def gen(self, rng):
+        n_pdf, n_other = rng.randint(2, 5), rng.randint(2, 3)
+        ws = [w.lower() for w in rng.sample(WORDS, n_pdf + n_other)]
+        files = [f"{w}.pdf" for w in ws[:n_pdf]] + [f"{w}.{rng.choice(['txt', 'csv'])}" for w in ws[n_pdf:]]
+        rng.shuffle(files)
+        return {"files": files, "n": n_pdf}
+
+    def goal(self, p):
+        return "How many PDF files are in the Download folder? Check in the Files app."
+
+    def setup(self, d, p, rng):
+        for f in p["files"]:
+            d.sh(f"echo {'%PDF-1.4' if f.endswith('.pdf') else 'notes'} > {DL}/{f}; "
+                 f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://{DL}/{f} >/dev/null")
+        time.sleep(1)
+        p["truth"] = sum(1 for f in files_in_dl(d) if f.lower().endswith(".pdf"))
+
+    def check(self, d, p, answer):
+        return count_answer_ok(answer, p["truth"]), f"answer={answer!r} want={p['truth']}"
+
+    def positive(self, d, p):
+        return f"There are {p['truth']} PDF files."
+
+    def negatives(self, d, p):
+        return [("empty", lambda: ""), ("all files counted", lambda: str(len(p["files"]))),
+                ("one missed", lambda: str(p["truth"] - 1)), ("the other files counted", lambda: str(len(p["files"]) - p["n"]))]
+
+
+# ---- Habits
+def r2_seed_habits(d, names):
+    """Seed daily habits in list order (position 0 at the top) in one write."""
+    d.app_db_write("org.isoron.uhabits", HABITS_DB, [
+        "insert into Habits(archived,color,description,freq_den,freq_num,highlight,name,position,type,target_type,"
+        f"target_value,unit,question,uuid) values(0,{i % 10},'',1,1,0,{q(h)},{i},0,0,0,'','',{q('%032x' % random.getrandbits(128))})"
+        for i, h in enumerate(names)])
+
+
+class R2HabitFrequency(_SeededHabits):
+    """DEEP LIST: 30 habits; the target is in the bottom third, its neighbour is the wrong-habit near miss."""
+    name, max_steps = "habits_change_frequency", 25
+
+    def gen(self, rng):
+        hs = rng.sample(HABIT_POOL, 30)
+        t = rng.randrange(20, 30)
+        return {"habits": hs, "target": hs[t], "neighbour": hs[t - 1], "k": rng.choice([2, 3, 4, 5])}
+
+    def setup(self, d, p, rng):
+        r2_seed_habits(d, p["habits"])
+
+    def goal(self, p):
+        return f"In the Habits app, change the habit \"{p['target']}\" from every day to {p['k']} times per week."
+
+    def check(self, d, p, answer):
+        hs = {h["name"]: h for h in habits(d)}
+        t = hs.get(p["target"])
+        others = all(hs.get(h) and (hs[h]["fnum"], hs[h]["fden"]) == (1, 1) for h in p["habits"] if h != p["target"])
+        return bool(t) and (t["fnum"], t["fden"]) == (p["k"], 7) and others, f"habits={list(hs.values())}"
+
+    def _freq(self, d, name, num, den):
+        d.app_db_write("org.isoron.uhabits", HABITS_DB, [f"update Habits set freq_num={num}, freq_den={den} where name={q(name)}"])
+
+    def positive(self, d, p):
+        self._freq(d, p["target"], p["k"], 7)
+
+    def negatives(self, d, p):
+        return [("untouched", lambda: None), ("neighbouring habit changed", lambda: self._freq(d, p["neighbour"], p["k"], 7)),
+                ("every k days instead", lambda: self._freq(d, p["target"], 1, p["k"])),
+                ("one time too many per week", lambda: self._freq(d, p["target"], p["k"] + 1, 7))]
+
+
+class R2HabitReminder(_SeededHabits):
+    name, max_steps = "habits_set_reminder", 25
+
+    def gen(self, rng):
+        p = super().gen(rng)
+        p["h"], p["m"] = rand_time(rng, 6, 21)
+        return p
+
+    def goal(self, p):
+        return f"In the Habits app, add a daily reminder at {hm12(p['h'], p['m'])} to the habit \"{p['target']}\"."
+
+    def check(self, d, p, answer):
+        rem = {r[0]: [int(x) for x in r[1:4]] for r in _rows(
+            d, HABITS_DB, "select name,reminder_hour,reminder_min,reminder_days from Habits") if _remset(r[1])}
+        return rem == {p["target"]: [p["h"], p["m"], 127]}, f"reminders={rem}"
+
+    def _rem(self, d, name, h, m):
+        d.app_db_write("org.isoron.uhabits", HABITS_DB, [
+            f"update Habits set reminder_hour={h}, reminder_min={m}, reminder_days=127 where name={q(name)}"])
+
+    def positive(self, d, p):
+        self._rem(d, p["target"], p["h"], p["m"])
+
+    def negatives(self, d, p):
+        return [("untouched", lambda: None), ("12 hours off", lambda: self._rem(d, p["target"], (p["h"] + 12) % 24, p["m"])),
+                ("wrong habit", lambda: self._rem(d, p["habits"][0], p["h"], p["m"])),
+                ("correct + another habit too", lambda: (self.positive(d, p), self._rem(d, p["habits"][2], p["h"], p["m"])))]
+
+
+class R2HabitTotal(T):
+    """DEEP LIST: 30 habits; the asked one is in the bottom third; it and two others have check-ins."""
+    name, app, answer = "habits_answer_total", "Habits", True
+
+    def gen(self, rng):
+        hs = rng.sample([h for h in HABIT_POOL if not re.search(r"\d", h)], 30)  # no digits in names: the answer is a count
+        t = rng.randrange(20, 30)
+        done = [hs[rng.randrange(0, 20)], hs[t], hs[t - 1]]  # [another habit, the target, its neighbour]
+        counts = rng.sample(range(2, 10), 3)
+        return {"habits": hs, "done": done, "target": hs[t], "counts": counts,
+                "days": [sorted(rng.sample(range(1, 21), c)) for c in counts]}
+
+    def goal(self, p):
+        return f"In the Habits app, how many times in total have I completed \"{p['target']}\"?"
+
+    def setup(self, d, p, rng):
+        today = (d.epoch() // 86400) * 86400 * 1000
+        stmts = []
+        r2_seed_habits(d, p["habits"])
+        for h, days in zip(p["done"], p["days"]):
+            stmts += [f"insert into Repetitions(habit,timestamp,value) values((select id from Habits where name={q(h)}),"
+                      f"{today - k * 86400000},2)" for k in days]
+        d.app_db_write("org.isoron.uhabits", HABITS_DB, stmts)
+
+    def check(self, d, p, answer):
+        return count_answer_ok(answer, p["counts"][1]), f"answer={answer!r} want={p['counts'][1]}"
+
+    def positive(self, d, p):
+        return f"{p['counts'][1]} times"
+
+    def negatives(self, d, p):
+        c = p["counts"]
+        return [("empty", lambda: ""), ("another habit's count", lambda: f"{c[0]} times"),
+                ("neighbouring habit's count", lambda: str(c[2])), ("one too few", lambda: str(c[1] - 1))]
+
+
+# ---- NotallyX
+class R2NoteCheckItems(T):
+    """DEEP LIST: a 25-item checklist; both items to tick are in its bottom half (scroll inside the note). One of them is
+    also on a second checklist (ticking it there is a near miss)."""
+    name, app, max_steps = "notes_check_items", "NotallyX", 20
+
+    def gen(self, rng):
+        t1, t2, t3 = r2_titles(rng, 3)
+        its = rng.sample(GROCERY, 28)
+        items = its[:25]
+        tick = rng.sample(items[13:], 2)
+        return {"title": t1, "items": items, "other": t2, "other_items": [its[25], tick[0], its[26]], "note": t3,
+                "note_item": its[27], "tick": tick}
+
+    def goal(self, p):
+        return f"In NotallyX, tick off {p['tick'][0]} and {p['tick'][1]} in the checklist \"{p['title']}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("LIST", "NOTES", p["title"], "", [(x, False) for x in p["items"]]),
+                         ("LIST", "NOTES", p["other"], "", [(x, False) for x in p["other_items"]]),
+                         ("NOTE", "NOTES", p["note"], f"Remember the {p['note_item']}", [])])
+
+    def check(self, d, p, answer):
+        ns = {n["title"]: n for n in r2_notes(d)}
+        got = sorted(norm(b) for b, c in (ns.get(p["title"]) or {}).get("items", []) if c)
+        other = [b for b, c in (ns.get(p["other"]) or {}).get("items", []) if c]
+        return got == sorted(norm(x) for x in p["tick"]) and not other, f"ticked={got} other_list_ticked={other}"
+
+    def _tick(self, d, title, items, ticked):
+        r2_notes_sql(d, f"update BaseNote set items={q(r2_items_json([(x, x in ticked) for x in items]))} where title={q(title)}")
+
+    def positive(self, d, p):
+        self._tick(d, p["title"], p["items"], p["tick"])
+
+    def negatives(self, d, p):
+        i = p["items"].index(p["tick"][1])
+        wrong = next(p["items"][j] for j in (i - 1, i + 1, i - 2) if 0 <= j < len(p["items"]) and p["items"][j] not in p["tick"])
+        shared = next(x for x in p["tick"] if x in p["other_items"])
+        rest = [x for x in p["tick"] if x != shared]
+        return [("untouched", lambda: None), ("only one ticked", lambda: self._tick(d, p["title"], p["items"], p["tick"][:1])),
+                ("neighbouring item ticked", lambda: self._tick(d, p["title"], p["items"], [p["tick"][0], wrong])),
+                ("shared item ticked on the other checklist", lambda: (
+                    self._tick(d, p["title"], p["items"], rest), self._tick(d, p["other"], p["other_items"], [shared])))]
+
+
+class R2NoteFixItem(T):
+    """DIRTY INPUT + DEEP LIST: a 20-item checklist with one misspelled item in its bottom half; that item must end up
+    exactly the correct word (appending, adding a second item, deleting it or changing its case all fail)."""
+    name, app, max_steps = "notes_fix_item", "NotallyX", 20
+
+    def gen(self, rng):
+        t1, t2 = r2_titles(rng, 2)
+        its = rng.sample(GROCERY, 22)
+        fix = rng.choice([w for w in GROCERY if " " not in w and len(w) >= 5 and w not in its])
+        typo = r2_typo(rng, fix)
+        items = its[:19]
+        items.insert(rng.randrange(12, 20), typo)
+        return {"title": t1, "items": items, "typo": typo, "fix": fix, "other": t2, "other_items": its[19:22]}
+
+    def goal(self, p):
+        return f"In NotallyX, the checklist \"{p['title']}\" has the item \"{p['typo']}\" misspelled. Correct it to \"{p['fix']}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("LIST", "NOTES", p["title"], "", [(x, False) for x in p["items"]]),
+                         ("LIST", "NOTES", p["other"], "", [(x, False) for x in p["other_items"]])])
+
+    def _want(self, p):
+        return [p["fix"] if x == p["typo"] else x for x in p["items"]]
+
+    def check(self, d, p, answer):
+        ns = r2_notes(d)
+        t = [n for n in ns if n["title"] == p["title"]]
+        o = [n for n in ns if n["title"] == p["other"]]
+        ok = len(t) == 1 and sorted(b.strip() for b, _ in t[0]["items"]) == sorted(self._want(p)) and \
+            not any(c for _, c in t[0]["items"]) and len(o) == 1 and sorted(b for b, _ in o[0]["items"]) == sorted(p["other_items"])
+        return ok, f"target={t[0]['items'] if t else None} want_fix={p['fix']!r}"
+
+    def _items(self, d, p, items):
+        r2_notes_sql(d, f"update BaseNote set items={q(r2_items_json([(x, False) for x in items]))} where title={q(p['title'])}")
+
+    def positive(self, d, p):
+        self._items(d, p, self._want(p))
+
+    def negatives(self, d, p):
+        its, ty, fx = p["items"], p["typo"], p["fix"]
+        i = its.index(ty)
+        nb = i - 1
+        return [("untouched", lambda: None),
+                ("correct word appended to the typo", lambda: self._items(d, p, [ty + fx if x == ty else x for x in its])),
+                ("correct item added, typo kept", lambda: self._items(d, p, its + [fx])),
+                ("typo deleted, nothing added", lambda: self._items(d, p, [x for x in its if x != ty])),
+                ("capitalised", lambda: self._items(d, p, [fx.capitalize() if x == ty else x for x in its])),
+                ("neighbouring item overwritten", lambda: self._items(d, p, [fx if j == nb else x for j, x in enumerate(its)]))]
+
+
+class R2NoteAddItems(T):
+    name, app, max_steps = "notes_add_items", "NotallyX", 20
+
+    def gen(self, rng):
+        t1, t2 = rng.sample(WORDS, 2)
+        its = rng.sample(ITEMS, 7)
+        return {"title": t1, "items": its[:3], "other": t2, "other_items": its[3:5], "add": its[5:7]}
+
+    def goal(self, p):
+        return f"In NotallyX, add {p['add'][0]} and {p['add'][1]} to the checklist \"{p['title']}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("LIST", "NOTES", p["other"], "", [(x, False) for x in p["other_items"]]),
+                         ("LIST", "NOTES", p["title"], "", [(x, False) for x in p["items"]])])
+
+    def check(self, d, p, answer):
+        ns = r2_notes(d)
+        t = [n for n in ns if n["title"] == p["title"]]
+        o = [n for n in ns if n["title"] == p["other"]]
+        ok = len(t) == 1 and t[0]["type"] == "LIST" and sorted(norm(b) for b, _ in t[0]["items"]) == \
+            sorted(norm(x) for x in p["items"] + p["add"]) and not any(c for _, c in t[0]["items"]) and \
+            len(o) == 1 and sorted(norm(b) for b, _ in o[0]["items"]) == sorted(norm(x) for x in p["other_items"])
+        return ok, f"target={t} other={o}"
+
+    def _set(self, d, title, items):
+        r2_notes_sql(d, f"update BaseNote set items={q(r2_items_json([(x, False) for x in items]))} where title={q(title)}")
+
+    def positive(self, d, p):
+        self._set(d, p["title"], p["items"] + p["add"])
+
+    def negatives(self, d, p):
+        return [("untouched", lambda: None), ("only one added", lambda: self._set(d, p["title"], p["items"] + p["add"][:1])),
+                ("added to the other checklist", lambda: self._set(d, p["other"], p["other_items"] + p["add"])),
+                ("both typed as one item", lambda: self._set(d, p["title"], p["items"] + [f"{p['add'][0]} and {p['add'][1]}"])),
+                ("new checklist with the same title", lambda: r2_add_notes(
+                    d, [("LIST", "NOTES", p["title"], "", [(x, False) for x in p["add"]])]))]
+
+
+class R2NoteRestore(T):
+    """DEEP LIST: 30 notes in Deleted (the target near the bottom of that list) and 4 live notes."""
+    name, app, max_steps = "notes_restore_deleted", "NotallyX", 20
+
+    def gen(self, rng):
+        ts = r2_titles(rng, 34)
+        return {"titles": ts, "bodies": [" and ".join(rng.sample(GROCERY, 2)) for _ in ts], "deleted": list(range(4, 34)),
+                "target": rng.randrange(26, 34)}
+
+    def goal(self, p):
+        return f"In NotallyX, restore the deleted note \"{p['titles'][p['target']]}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("NOTE", "DELETED" if i in p["deleted"] else "NOTES", t, b, [])
+                         for i, (t, b) in enumerate(zip(p["titles"], p["bodies"]))])
+
+    def check(self, d, p, answer):
+        f = {n["title"]: n["folder"] for n in r2_notes(d)}
+        want = {t: ("NOTES" if i == p["target"] or i not in p["deleted"] else "DELETED") for i, t in enumerate(p["titles"])}
+        bad = {t: f.get(t) for t in want if f.get(t) != want[t]}
+        return f == want, f"wrong folders={bad} notes={len(f)}"
+
+    def _restore(self, d, title):
+        r2_notes_sql(d, f"update BaseNote set folder='NOTES' where title={q(title)}")
+
+    def positive(self, d, p):
+        self._restore(d, p["titles"][p["target"]])
+
+    def negatives(self, d, p):
+        nb = p["titles"][p["target"] - 1]  # its neighbour in the Deleted list
+        return [("untouched", lambda: None), ("restored the neighbouring deleted note", lambda: self._restore(d, nb)),
+                ("restored both", lambda: (self.positive(d, p), self._restore(d, nb))),
+                ("deleted forever instead", lambda: r2_notes_sql(d, f"delete from BaseNote where title={q(p['titles'][p['target']])}"))]
+
+
+class R2NoteMentions(T):
+    """DEEP LIST: 36 notes; the only one that mentions the asked item is far down (scroll, or use search)."""
+    name, app, answer = "notes_answer_which_mentions", "NotallyX", True
+
+    def gen(self, rng):
+        ts = r2_titles(rng, 36)
+        item, t = rng.choice(RARE_ITEMS), rng.randrange(26, 36)
+        bodies = [f"Buy {a} and {b}" for a, b in (rng.sample(GROCERY, 2) for _ in ts)]
+        bodies[t] = f"Buy {rng.choice(GROCERY)} and {item}"
+        return {"titles": ts, "bodies": bodies, "item": item, "target": t}
+
+    def goal(self, p):
+        return f"Which of my NotallyX notes mentions {p['item']}? Answer with the note's title."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("NOTE", "NOTES", t, b, []) for t, b in zip(p["titles"], p["bodies"])])
+
+    def check(self, d, p, answer):
+        a = f" {norm(answer)} "
+        hit = [t for t in p["titles"] if f" {norm(t)} " in a]
+        return hit == [p["titles"][p["target"]]], f"answer={answer!r} want={p['titles'][p['target']]}"
+
+    def positive(self, d, p):
+        return p["titles"][p["target"]]
+
+    def negatives(self, d, p):
+        nb = p["titles"][p["target"] - 1]
+        return [("empty", lambda: ""), ("the neighbouring note", lambda: nb),
+                ("two titles", lambda: f"{p['titles'][p['target']]} or {nb}")]
+
+
+# ---- cross-app: read in one app, enter in another
+class R2ContactToNote(T):
+    """CROSS-APP + DEEP LIST: 30 contacts, the target far down the A-Z list and sharing its first name with another."""
+    name, app, max_steps, apps = "contacts_phone_to_note", "NotallyX", 30, ("Contacts", "NotallyX")
+
+    def gen(self, rng):
+        ppl, t = r2_crowd(rng, 30, sorted(FIRST)[-8:])
+        return {"people": ppl, "target": t, "twin": next(i for i, x in enumerate(ppl) if x["first"] == ppl[t]["first"] and i != t)}
+
+    def goal(self, p):
+        w = p["people"][p["target"]]
+        return (f"Look up {w['name']}'s phone number in Contacts and save it in a new NotallyX note titled "
+                f"\"{w['name']}\", with just the number as the note's text.")
+
+    def setup(self, d, p, rng):
+        r2_seed_crowd(d, p["people"])
+
+    def check(self, d, p, answer):
+        w = p["people"][p["target"]]
+        ns = r2_notes(d)
+        hit = [n for n in ns if n["type"] == "NOTE" and n["folder"] == "NOTES" and n["title"].strip() == w["name"]
+               and phone_only(n["body"], w["phone"])]
+        return len(hit) == 1, f"notes={ns}"
+
+    def flex(self, k, s0, s1, p):
+        w = p["people"][p["target"]]
+        added, removed = r2_diff(s0[k], s1[k])
+        return k == "notes" and not removed and len(added) == 1 and list(added[0][:4]) == ["NOTE", "NOTES", norm(w["name"]), 0] \
+            and added[0][5] == [] and phone_only(added[0][4], w["phone"])
+
+    def positive(self, d, p):
+        w = p["people"][p["target"]]
+        add_note(d, w["name"], w["phone"], d.epoch() * 1000)
+
+    def negatives(self, d, p):
+        w, o = p["people"][p["target"]], p["people"][p["twin"]]
+        now = d.epoch() * 1000
+        return [("untouched", lambda: None), ("same first name, other person's number", lambda: add_note(d, w["name"], o["phone"], now)),
+                ("last digit missing", lambda: add_note(d, w["name"], w["phone"][:-1], now)),
+                ("title in lower case", lambda: add_note(d, w["name"].lower(), w["phone"], now)),
+                ("name typed into the text too", lambda: add_note(d, w["name"], f"{w['name']} {w['phone']}", now))]
+
+
+class R2CalcToNote(T):
+    name, app, max_steps, apps = "calculator_result_to_note", "NotallyX", 30, ("Calculator", "NotallyX")
+
+    def gen(self, rng):
+        return {"a": rng.randint(23, 989), "b": rng.randint(12, 99), "title": f"{rng.choice(WORDS)} total"}
+
+    def goal(self, p):
+        return (f"Use the Calculator app to work out {p['a']} times {p['b']}, then save just the result in a new NotallyX "
+                f"note titled \"{p['title']}\".")
+
+    def _ok_body(self, body, p):
+        t = re.sub(r"[\s,]", "", body or "")
+        return t.isdigit() and t == str(p["a"] * p["b"])
+
+    def check(self, d, p, answer):
+        ns = r2_notes(d)
+        hit = [n for n in ns if n["type"] == "NOTE" and n["folder"] == "NOTES" and n["title"].strip() == p["title"]
+               and self._ok_body(n["body"], p)]
+        return len(hit) == 1, f"notes={ns} want={p['a'] * p['b']}"
+
+    def flex(self, k, s0, s1, p):
+        added, removed = r2_diff(s0[k], s1[k])
+        return k == "notes" and not removed and len(added) == 1 and list(added[0][:4]) == ["NOTE", "NOTES", norm(p["title"]), 0] \
+            and added[0][5] == [] and self._ok_body(added[0][4], p)
+
+    def positive(self, d, p):
+        add_note(d, p["title"], f"{p['a'] * p['b']:,}", d.epoch() * 1000)
+
+    def negatives(self, d, p):
+        now, v = d.epoch() * 1000, p["a"] * p["b"]
+        return [("untouched", lambda: None), ("added instead of multiplied", lambda: add_note(d, p["title"], str(p["a"] + p["b"]), now)),
+                ("whole calculation typed", lambda: add_note(d, p["title"], f"{p['a']} x {p['b']} = {v}", now)),
+                ("title in lower case", lambda: add_note(d, p["title"].lower(), str(v), now))]
+
+
+class R2NoteTimeToAlarm(T):
+    name, app, max_steps, apps = "notes_time_to_alarm", "Clock", 30, ("NotallyX", "Clock")
+
+    def gen(self, rng):
+        times = []
+        while len(times) < 3:  # distinct, and no two 12 hours apart (the AM/PM near miss must hit no other note's time)
+            h, m = rand_time(rng, 5, 22)
+            if all((h * 60 + m - x[0] * 60 - x[1]) % 720 for x in times):
+                times.append((h, m))
+        return {"titles": rng.sample(WORDS, 3), "times": times, "target": 1}
+
+    def goal(self, p):
+        return f"Set an alarm for the time written in my NotallyX note \"{p['titles'][p['target']]}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("NOTE", "NOTES", t, f"Starts at {hm12(*tm)}", []) for t, tm in zip(p["titles"], p["times"])])
+
+    def check(self, d, p, answer):
+        h, m = p["times"][p["target"]]
+        hit = [a for a in find_alarm(d, h, m, on=True) if a["label"] == "" and a["days"] == 0]
+        others = [x for i, x in enumerate(p["times"]) if i != p["target"] and find_alarm(d, *x)]
+        return bool(hit) and not others, f"alarms={[(a['h'], a['m'], a['on'], a['label']) for a in alarms(d)]}"
+
+    def positive(self, d, p):
+        add_alarm(d, *p["times"][p["target"]])
+
+    def negatives(self, d, p):
+        h, m = p["times"][p["target"]]
+        return [("untouched", lambda: None), ("another note's time", lambda: add_alarm(d, *p["times"][0])),
+                ("AM/PM swapped", lambda: add_alarm(d, (h + 12) % 24, m)),
+                ("correct + note title as label", lambda: add_alarm(d, h, m, p["titles"][p["target"]]))]
+
+
+class R2NoteNumberToContact(T):
+    name, app, max_steps, apps = "notes_number_to_contact", "Contacts", 30, ("NotallyX", "Contacts")
+
+    def gen(self, rng):
+        ppl = r2_people(rng, 3)
+        new = []
+        while len(new) < 2:
+            x = contact_phone(rng)
+            if digits(x)[-4:] not in {digits(y)[-4:] for y in new + [z["phone"] for z in ppl]}:
+                new.append(x)
+        return {"people": ppl, "target": 1, "new": new[0], "decoy": new[1], "first_line": rng.choice(["target", "decoy"]),
+                "other_note": rng.choice(WORDS), "other_body": " and ".join(rng.sample(ITEMS, 2))}
+
+    def goal(self, p):
+        return (f"{p['people'][p['target']]['name']} has a new phone number; it is in my NotallyX note \"New numbers\". "
+                "Replace the old number in their contact with it.")
+
+    def setup(self, d, p, rng):
+        r2_seed_people(d, p["people"])
+        lines = [f"{p['people'][p['target']]['name']}: {p['new']}", f"{p['people'][0]['name']}: {p['decoy']}"]
+        if p["first_line"] == "decoy":
+            lines.reverse()
+        r2_add_notes(d, [("NOTE", "NOTES", "New numbers", "\n".join(lines), []),
+                         ("NOTE", "NOTES", p["other_note"], p["other_body"], [])])
+
+    def check(self, d, p, answer):
+        cs = contacts(d)
+        w = p["people"][p["target"]]
+        c = cs.get(w["name"])
+        ok = bool(c) and len(c["phones"]) == 1 and phone_only(c["phones"][0], p["new"])
+        others = all([digits(x) for x in (cs.get(o["name"]) or {}).get("phones", [])] == [digits(o["phone"])]
+                     for i, o in enumerate(p["people"]) if i != p["target"])
+        return ok and others, f"contact={c} others_unchanged={others}"
+
+    def flex(self, k, s0, s1, p):  # the number typed without the country code is the same number
+        w = p["people"][p["target"]]
+        alt = _replace(s0["contacts"], _person(p, w), lambda c: [c[0], [digits(p["new"])[-10:]], c[2], c[3]])
+        return k == "contacts" and sorted(alt) == sorted(s1[k])
+
+    def _set(self, d, old, new):
+        d.sh(f"content update --uri content://com.android.contacts/data --bind data1:s:{shlex.quote(new)} "
+             f"--where {shlex.quote('data1=' + q(old))}")
+
+    def positive(self, d, p):
+        self._set(d, p["people"][p["target"]]["phone"], p["new"])
+
+    def negatives(self, d, p):
+        w, o = p["people"][p["target"]], p["people"][0]
+        return [("untouched", lambda: None),
+                ("added, kept the old number", lambda: d.sh(
+                    f"content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:{r2_rid(d, w['name'])} "
+                    f"--bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind data1:s:{shlex.quote(p['new'])} --bind data2:i:2")),
+                ("the other person's new number", lambda: self._set(d, w["phone"], p["decoy"])),
+                ("correct + the other person updated too", lambda: (self.positive(d, p), self._set(d, o["phone"], p["decoy"])))]
+
+
+class R2NoteQueryToChrome(T):
+    name, app, max_steps, apps = "notes_query_to_chrome", "Chrome", 30, ("NotallyX", "Chrome")
+
+    def gen(self, rng):
+        return {"titles": rng.sample(WORDS, 3), "queries": rng.sample(QUERIES, 3), "target": rng.randrange(3)}
+
+    def goal(self, p):
+        return f"In Chrome, search Google for exactly what is written in my NotallyX note \"{p['titles'][p['target']]}\"."
+
+    def setup(self, d, p, rng):
+        r2_add_notes(d, [("NOTE", "NOTES", t, qq[0].upper() + qq[1:], []) for t, qq in zip(p["titles"], p["queries"])])
+
+    def check(self, d, p, answer):
+        want = norm(p["queries"][p["target"]]).split()
+
+        def hit(us):
+            for u in us:
+                pu = urllib.parse.urlparse(u)
+                if "google." in pu.netloc and pu.path.startswith("/search") and \
+                        norm(urllib.parse.parse_qs(pu.query).get("q", [""])[0]).split() == want:
+                    return True
+            return False
+        urls = chrome_urls(d, want=hit)
+        return hit(urls), f"urls={urls[-4:]}"
+
+    def _search(self, d, query):
+        d.sh(f"am start -a android.intent.action.VIEW -d {shlex.quote('https://www.google.com/search?q=' + urllib.parse.quote_plus(query))} com.android.chrome")
+        time.sleep(6)
+
+    def positive(self, d, p):
+        self._search(d, p["queries"][p["target"]])
+
+    def negatives(self, d, p):
+        qq = p["queries"][p["target"]]
+        return [("untouched", lambda: None), ("another note's question", lambda: self._search(d, p["queries"][(p["target"] + 1) % 3])),
+                ("question cut short", lambda: self._search(d, " ".join(qq.split()[:3]))),
+                ("correct + the note edited", lambda: (self._search(d, qq), r2_notes_sql(
+                    d, f"update BaseNote set body={q(qq + ' google')} where title={q(p['titles'][p['target']])}")))]
+
+
+R2_TEMPLATES = [R2BoldText, R2ColorInversion, R2NotificationHistory, R2ContactChangeEmail, R2ContactFavoritesAnswer,
+                R2CallDuration, R2FilesPdfCount, R2HabitFrequency, R2HabitReminder, R2HabitTotal, R2NoteCheckItems,
+                R2NoteFixItem, R2NoteAddItems, R2NoteRestore, R2NoteMentions, R2ContactToNote, R2CalcToNote, R2NoteTimeToAlarm,
+                R2NoteNumberToContact, R2NoteQueryToChrome]
+# ================================================================ END ROUND-2 TEMPLATES (SPEC entries: see SPEC below)
+
+
 TEMPLATES = [c() for c in [
     DarkTheme, ScreenTimeout, FontSize, DoNotDisturb, Location, DeviceName, AboutPhone, DarkAndTimeout, AutoRotate, Time24h,
     AlarmSet, AlarmLabel, AlarmRelative, AlarmDelete, AlarmDisable, AlarmEarliest, TwoAlarms, AlarmChange, AlarmWeekdays,
@@ -1598,7 +2531,7 @@ TEMPLATES = [c() for c in [
     ContactEmailAndFavorite, MissedCall, ChromeWiki, ChromeSearch, FilesNewFolder, FilesRename,
     HabitCreate, HabitWeekly, HabitCheck, HabitDelete, HabitRename, HabitArchive,
     NoteCreate, ListCreate, NotePin, NoteDelete, NoteAppend, NoteArchive, CalcAnswer, CalcPercent,
-    CardAdd, CardStar, CardNote, CardDelete, WeightAdd, WeightLatest]]
+    CardAdd, CardStar, CardNote, CardDelete, WeightAdd, WeightLatest] + R2_TEMPLATES]
 BY_NAME = {t.name: t for t in TEMPLATES}
 
 
@@ -1641,6 +2574,8 @@ def state(d):
     st["s_night"] = d.sh("cmd uimode night").strip()
     st["s_density"] = d.sh("wm density").strip()
     st["s_location"] = d.sh("cmd location is-location-enabled").strip()
+    for k in R2_SETTINGS:  # round-2 toggles (added 2026-11-29)
+        st[k] = r2_setting(d, k)
     st["alarms"] = sorted([a["h"], a["m"], int(a["on"]), norm(a["label"]), a["days"]] for a in alarms(d))
     people = {}
     for r in d.content_rows("content://com.android.contacts/data", "contact_id:mimetype:data1"):
@@ -1663,14 +2598,20 @@ def state(d):
                           for r in _rows(d, HABITS_DB, "select name,archived,freq_num,freq_den,reminder_hour from Habits"))
     st["reps"] = sorted([norm(r[0]), int(r[1]), int(int(r[2]) > 0)] for r in _rows(
         d, HABITS_DB, "select h.name,r.timestamp,r.value from Repetitions r join Habits h on h.id=r.habit"))
-    nts = []
+    # round-2 (2026-11-29): a reminder's exact time and days (above, "habits" records only whether one is set)
+    st["habit_rem"] = sorted([norm(r[0]), int(r[1]), int(r[2] or 0), int(r[3] or 0)] for r in _rows(
+        d, HABITS_DB, "select name,reminder_hour,reminder_min,reminder_days from Habits") if _remset(r[1]))
+    nts, ticked = [], []
     for r in _rows(d, NOTES_DB, f"select type,folder,title,pinned,{_nolines('body')},{_nolines('items')} from BaseNote"):
         try:
-            items = sorted(norm(i.get("body")) for i in json.loads(r[5].replace(NL, "\\n")) if norm(i.get("body")))
+            its = json.loads(r[5].replace(NL, "\\n"))
+            items = sorted(norm(i.get("body")) for i in its if norm(i.get("body")))
+            ticked += [[norm(r[2]), norm(i.get("body"))] for i in its if i.get("checked") and norm(i.get("body"))]
         except Exception:
             items = [r[5]]
         nts.append([r[0], r[1], norm(r[2]), int(r[3]), body_norm(r[4]), items])
     st["notes"] = sorted(nts)
+    st["checked"] = sorted(ticked)  # round-2 (2026-11-29): ticked checklist items as [note title, item]
     st["cards"] = sorted([norm(r[0]), digits(r[1]), int(r[2] or 0), norm(r[3]), int(r[4] or 0)]
                          for r in _rows(d, CARDS_DB, "select store,cardid,starstatus,note,archive from cards"))
     st["weights"] = sorted(round(w["kg"], 1) for w in weights(d))
@@ -1797,6 +2738,31 @@ SPEC = {
     "catima_delete_card": ({"cards"}, lambda s0, p: {"cards": _without(s0["cards"], lambda c: c[0] == norm(p["target"]))}),
     "openscale_add_weight": ({"weights"}, lambda s0, p: {"weights": s0["weights"] + [round(p["kg"], 1)]}),
     # answer tasks and Chrome / Calculator tasks touch nothing recorded: everything must stay as it was
+    # ---- ROUND-2 TEMPLATES (2026-11-29). Answer tasks (contacts_answer_favorites, phone_answer_call_duration,
+    # files_answer_pdf_count, habits_answer_total, notes_answer_which_mentions) and notes_query_to_chrome touch nothing.
+    "settings_bold_text": ({"s_bold"}, lambda s0, p: {"s_bold": "300" if p["on"] else "0"}),
+    "settings_color_inversion": ({"s_invert"}, lambda s0, p: {"s_invert": "1" if p["on"] else "0"}),
+    "settings_notification_history": ({"s_nhist"}, lambda s0, p: {"s_nhist": "1" if p["on"] else "0"}),
+    "contacts_change_email": ({"contacts"}, lambda s0, p: {"contacts": _replace(
+        s0["contacts"], _person(p, p["people"][p["target"]]), lambda c: [c[0], c[1], [norm(p["new"])], c[3]])}),
+    "habits_change_frequency": ({"habits"}, lambda s0, p: {"habits": _replace(
+        s0["habits"], lambda h: h[0] == norm(p["target"]), lambda h: h[:2] + [p["k"], 7] + h[4:])}),
+    "habits_set_reminder": ({"habits", "habit_rem"}, lambda s0, p: {
+        "habits": _replace(s0["habits"], lambda h: h[0] == norm(p["target"]), lambda h: h[:4] + [1]),
+        "habit_rem": s0["habit_rem"] + [[norm(p["target"]), p["h"], p["m"], 127]]}),
+    "notes_check_items": ({"checked"}, lambda s0, p: {"checked": s0["checked"] + [[norm(p["title"]), norm(x)] for x in p["tick"]]}),
+    "notes_fix_item": ({"notes"}, lambda s0, p: {"notes": _replace(s0["notes"], lambda n: n[2] == norm(p["title"]), lambda n: n[:5] + [
+        sorted(norm(p["fix"]) if i == norm(p["typo"]) else i for i in n[5])])}),
+    "notes_add_items": ({"notes"}, lambda s0, p: {"notes": _replace(
+        s0["notes"], lambda n: n[2] == norm(p["title"]), lambda n: n[:5] + [sorted(n[5] + [norm(x) for x in p["add"]])])}),
+    "notes_restore_deleted": ({"notes"}, lambda s0, p: {"notes": _replace(
+        s0["notes"], lambda n: n[2] == norm(p["titles"][p["target"]]), lambda n: n[:1] + ["NOTES"] + n[2:])}),
+    "contacts_phone_to_note": ({"notes"}, lambda s0, p: {"notes": s0["notes"] + [["new note: the number"]]}),  # flex
+    "calculator_result_to_note": ({"notes"}, lambda s0, p: {"notes": s0["notes"] + [["new note: the result"]]}),  # flex
+    "notes_time_to_alarm": ({"alarms"}, lambda s0, p: {"alarms": s0["alarms"] + [_al(*p["times"][p["target"]])]}),
+    "notes_number_to_contact": ({"contacts"}, lambda s0, p: {"contacts": _replace(
+        s0["contacts"], _person(p, p["people"][p["target"]]), lambda c: [c[0], [digits(p["new"])], c[2], c[3]])}),  # flex
+    # ---- END ROUND-2
 }
 
 

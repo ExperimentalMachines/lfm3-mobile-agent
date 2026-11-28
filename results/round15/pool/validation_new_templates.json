@@ -1,0 +1,1656 @@
+{
+ "settings_bold_text": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: s_bold: want 0 got 300 | own check: False font_weight_adjustment=300"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "font_weight_adjustment=0"
+   },
+   {
+    "k": 0,
+    "case": "negative: high contrast text switched on instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: s_bold: want 0 got 300; side effect s_contrast: 0 -> 1 | own check: False font_weight_adjustment=300"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + high contrast text on",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_contrast: 0 -> 1 | own check: True font_weight_adjustment=0"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + font size changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_font: null -> 1.15 | own check: True font_weight_adjustment=0"
+   }
+  ],
+  "ok": true
+ },
+ "settings_color_inversion": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: s_invert: want 1 got 0 | own check: False accessibility_display_inversion_enabled=0"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "accessibility_display_inversion_enabled=1"
+   },
+   {
+    "k": 0,
+    "case": "negative: color correction switched on instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: s_invert: want 1 got 0; side effect s_daltonizer: 0 -> 1 | own check: False accessibility_display_inversion_enabled=0"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + dark theme switched",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_night: Night mode: no -> Night mode: yes | own check: True accessibility_display_inversion_enabled=1"
+   }
+  ],
+  "ok": true
+ },
+ "settings_notification_history": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: s_nhist: want 0 got 1 | own check: False notification_history_enabled=1"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notification_history_enabled=0"
+   },
+   {
+    "k": 0,
+    "case": "negative: Do Not Disturb turned on instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_zen: 0 -> 1; s_nhist: want 0 got 1 | own check: False notification_history_enabled=1"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + Do Not Disturb on",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_zen: 0 -> 1 | own check: True notification_history_enabled=0"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_change_email": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter example com'], 0], ['aisha duarte',  got [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter exam"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Victor Brandt', 'phones': ['+1 311 555 0501'], 'emails': ['victor.brandt@studio.io'], 'starred': False, 'cid': '30'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: added, kept the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter example com'], 0], ['aisha duarte',  got [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter exam"
+   },
+   {
+    "k": 0,
+    "case": "negative: same first name, wrong contact changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter example com'], 0], ['aisha duarte',  got [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter exam"
+   },
+   {
+    "k": 0,
+    "case": "negative: domain cut short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter example com'], 0], ['aisha duarte',  got [['aisha berg', ['13615550588'], ['aisha berg example com'], 0], ['aisha carter', ['12435550743'], ['aisha carter exam"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_answer_favorites": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=['Leila Reyes', 'Aisha Silva']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='Leila Reyes and Aisha Silva' want=['Leila Reyes', 'Aisha Silva']"
+   },
+   {
+    "k": 0,
+    "case": "negative: only one of the two",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='Leila Reyes' want=['Leila Reyes', 'Aisha Silva']"
+   },
+   {
+    "k": 0,
+    "case": "negative: plus a non-favorite",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='Leila Reyes, Aisha Silva and Kenji Kowal' want=['Leila Reyes', 'Aisha Silva']"
+   },
+   {
+    "k": 0,
+    "case": "negative: every contact",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='Leila Reyes, Aisha Silva, Kenji Kowal, Daniel Carter' want=['Leila Reyes', 'Aisha Silva']"
+   }
+  ],
+  "ok": true
+ },
+ "phone_answer_call_duration": {
+  "app": "Phone",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' seconds=None want=175"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='2 min 55 sec' seconds=175 want=175"
+   },
+   {
+    "k": 0,
+    "case": "negative: older call with them",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='9 min 40 sec' seconds=580 want=175"
+   },
+   {
+    "k": 0,
+    "case": "negative: another person's call",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='3 min 29 sec' seconds=209 want=175"
+   },
+   {
+    "k": 0,
+    "case": "negative: both calls added up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='12 min 35 sec' seconds=755 want=175"
+   }
+  ],
+  "ok": true
+ },
+ "files_answer_pdf_count": {
+  "app": "Files",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=2"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='There are 2 PDF files.' want=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: all files counted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='5' want=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: one missed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='1' want=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: the other files counted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='3' want=2"
+   }
+  ],
+  "ok": true
+ },
+ "habits_change_frequency": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 3, 7, 0], ['clean desk', 0, 1, 1, 0], ['cold shower', 0, 1, 1,  got [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 1, 1, 0], ['clean desk', 0, 1, 1,"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Drink tea', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 2, 'name': 'Eat fruit', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'Journal', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 4, 'name': 'Learn Spanish', 'archived': False, 'fnum': 1, 'fden': 1}"
+   },
+   {
+    "k": 0,
+    "case": "negative: neighbouring habit changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 3, 7, 0], ['clean desk', 0, 1, 1, 0], ['cold shower', 0, 1, 1,  got [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 1, 1, 0], ['clean desk', 0, 1, 1,"
+   },
+   {
+    "k": 0,
+    "case": "negative: every k days instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 3, 7, 0], ['clean desk', 0, 1, 1, 0], ['cold shower', 0, 1, 1,  got [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 1, 3, 0], ['clean desk', 0, 1, 1,"
+   },
+   {
+    "k": 0,
+    "case": "negative: one time too many per week",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 3, 7, 0], ['clean desk', 0, 1, 1, 0], ['cold shower', 0, 1, 1,  got [['breathing exercise', 0, 1, 1, 0], ['brush teeth', 0, 1, 1, 0], ['call a friend', 0, 4, 7, 0], ['clean desk', 0, 1, 1,"
+   }
+  ],
+  "ok": true
+ },
+ "habits_set_reminder": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['cold shower', 0, 1, 1, 1], ['stretch', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]] got [['cold shower', 0, 1, 1, 0], ['stretch', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]]; habit_rem: want [['cold shower', 7, 45, 127]] got [] | own check: False reminders={}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "reminders={'Cold shower': [7, 45, 127]}"
+   },
+   {
+    "k": 0,
+    "case": "negative: 12 hours off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habit_rem: want [['cold shower', 7, 45, 127]] got [['cold shower', 19, 45, 127]] | own check: False reminders={'Cold shower': [19, 45, 127]}"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong habit",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['cold shower', 0, 1, 1, 1], ['stretch', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]] got [['cold shower', 0, 1, 1, 0], ['stretch', 0, 1, 1, 1], ['take vitamins', 0, 1, 1, 0]]; habit_rem: want [['cold shower', 7, 45, 127]] got [['stretch', 7, 45, 127]] | own check: False rem"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + another habit too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['cold shower', 0, 1, 1, 1], ['stretch', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]] got [['cold shower', 0, 1, 1, 1], ['stretch', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 1]]; habit_rem: want [['cold shower', 7, 45, 127]] got [['cold shower', 7, 45, 127], ['take vitamins', "
+   }
+  ],
+  "ok": true
+ },
+ "habits_answer_total": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=8"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='8 times' want=8"
+   },
+   {
+    "k": 0,
+    "case": "negative: another habit's count",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='3 times' want=8"
+   },
+   {
+    "k": 0,
+    "case": "negative: neighbouring habit's count",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='6' want=8"
+   },
+   {
+    "k": 0,
+    "case": "negative: one too few",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='7' want=8"
+   }
+  ],
+  "ok": true
+ },
+ "notes_check_items": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: checked: want [['winter trip', 'yogurt'], ['winter trip', 'eggs']] got [] | own check: False ticked=[] other_list_ticked=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "ticked=['eggs', 'yogurt'] other_list_ticked=[]"
+   },
+   {
+    "k": 0,
+    "case": "negative: only one ticked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: checked: want [['winter trip', 'yogurt'], ['winter trip', 'eggs']] got [['winter trip', 'yogurt']] | own check: False ticked=['yogurt'] other_list_ticked=[]"
+   },
+   {
+    "k": 0,
+    "case": "negative: neighbouring item ticked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: checked: want [['winter trip', 'yogurt'], ['winter trip', 'eggs']] got [['winter trip', 'chicken'], ['winter trip', 'yogurt']] | own check: False ticked=['chicken', 'yogurt'] other_list_ticked=[]"
+   },
+   {
+    "k": 0,
+    "case": "negative: shared item ticked on the other checklist",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: checked: want [['winter trip', 'yogurt'], ['winter trip', 'eggs']] got [['winter budget', 'yogurt'], ['winter trip', 'eggs']] | own check: False ticked=['eggs'] other_list_ticked=['yogurt']"
+   }
+  ],
+  "ok": true
+ },
+ "notes_fix_item": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'honey', 'mushrooms', 'oats', 'pas got [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'hone"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target=[('salmon', False), ('spinach', False), ('bananas', False), ('mushrooms', False), ('sponges', False), ('oats', False), ('soap', False), ('honey', False), ('potatoes', False), ('crackers', False), ('peppers', False), ('flour', False), ('chicken', False), ('tomatoes', False), ('yogurt', False),"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct word appended to the typo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'honey', 'mushrooms', 'oats', 'pas got [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'hone"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct item added, typo kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'honey', 'mushrooms', 'oats', 'pas got [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'hone"
+   },
+   {
+    "k": 0,
+    "case": "negative: typo deleted, nothing added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'honey', 'mushrooms', 'oats', 'pas got [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'hone"
+   },
+   {
+    "k": 0,
+    "case": "negative: capitalised",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target=[('salmon', False), ('spinach', False), ('bananas', False), ('mushrooms', False), ('sponges', False), ('oats', False), ('soap', False), ('honey', False), ('potatoes', False), ('crackers', False), ('peppers', False), ('flour', False), ('chicken', False), ('Tomatoes', False), ('yogurt', False),"
+   },
+   {
+    "k": 0,
+    "case": "negative: neighbouring item overwritten",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'chicken', 'crackers', 'flour', 'honey', 'mushrooms', 'oats', 'pas got [['LIST', 'NOTES', 'kids travel', 0, '', ['apples', 'bananas', 'butter', 'carrots', 'crackers', 'flour', 'honey', 'mushro"
+   }
+  ],
+  "ok": true
+ },
+ "notes_add_items": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'cheese', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] got [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'coffee', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] | o"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target=[{'type': 'LIST', 'folder': 'NOTES', 'title': 'Ideas', 'pinned': False, 'body': '', 'items': [('coffee', False), ('bread', False), ('tomatoes', False), ('pasta', False), ('cheese', False)]}] other=[{'type': 'LIST', 'folder': 'NOTES', 'title': 'Meeting', 'pinned': False, 'body': '', 'items': ["
+   },
+   {
+    "k": 0,
+    "case": "negative: only one added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'cheese', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] got [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'te"
+   },
+   {
+    "k": 0,
+    "case": "negative: added to the other checklist",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'cheese', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] got [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'coffee', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['cheese', 'onions', 'p"
+   },
+   {
+    "k": 0,
+    "case": "negative: both typed as one item",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'cheese', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] got [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'coffee', 'pasta and cheese', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['o"
+   },
+   {
+    "k": 0,
+    "case": "negative: new checklist with the same title",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'cheese', 'coffee', 'pasta', 'tomatoes']], ['LIST', 'NOTES', 'meeting', 0, '', ['onions', 'tea']]] got [['LIST', 'NOTES', 'ideas', 0, '', ['bread', 'coffee', 'tomatoes']], ['LIST', 'NOTES', 'ideas', 0, '', ['cheese', 'pasta']], ['L"
+   }
+  ],
+  "ok": true
+ },
+ "notes_restore_deleted": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coffee', []], ['NOTE', 'DELETED', got [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coff"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "wrong folders={} notes=34"
+   },
+   {
+    "k": 0,
+    "case": "negative: restored the neighbouring deleted note",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coffee', []], ['NOTE', 'DELETED', got [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coff"
+   },
+   {
+    "k": 0,
+    "case": "negative: restored both",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coffee', []], ['NOTE', 'DELETED', got [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coff"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted forever instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coffee', []], ['NOTE', 'DELETED', got [['NOTE', 'DELETED', 'daily plants', 0, 'garlic and lemons', []], ['NOTE', 'DELETED', 'daily study', 0, 'spinach and coff"
+   }
+  ],
+  "ok": true
+ },
+ "notes_answer_which_mentions": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=Office Study"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='Office Study' want=Office Study"
+   },
+   {
+    "k": 0,
+    "case": "negative: the neighbouring note",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='Quick Packing' want=Office Study"
+   },
+   {
+    "k": 0,
+    "case": "negative: two titles",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='Office Study or Quick Packing' want=Office Study"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_phone_to_note": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the number']] got [] | own check: False notes=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Nora Carter', 'pinned': False, 'body': '+1 910 555 0406', 'items': []}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: same first name, other person's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the number']] got [['NOTE', 'NOTES', 'nora carter', 0, '1 553 555 0811', []]] | own check: False notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Nora Carter', 'pinned': False, 'body': '+1 553 555 0811', 'items': []}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: last digit missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the number']] got [['NOTE', 'NOTES', 'nora carter', 0, '1 910 555 040', []]] | own check: False notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Nora Carter', 'pinned': False, 'body': '+1 910 555 040', 'items': []}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: title in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'nora carter', 'pinned': False, 'body': '+1 910 555 0406', 'items': []}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: name typed into the text too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the number']] got [['NOTE', 'NOTES', 'nora carter', 0, 'nora carter 1 910 555 0406', []]] | own check: False notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Nora Carter', 'pinned': False, 'body': 'Nora Carter +1 910 555 0406', 'items': []}]"
+   }
+  ],
+  "ok": true
+ },
+ "calculator_result_to_note": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the result']] got [] | own check: False notes=[] want=24736"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books total', 'pinned': False, 'body': '24,736', 'items': []}] want=24736"
+   },
+   {
+    "k": 0,
+    "case": "negative: added instead of multiplied",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the result']] got [['NOTE', 'NOTES', 'books total', 0, '805', []]] | own check: False notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books total', 'pinned': False, 'body': '805', 'items': []}] want=24736"
+   },
+   {
+    "k": 0,
+    "case": "negative: whole calculation typed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['new note: the result']] got [['NOTE', 'NOTES', 'books total', 0, '773 x 32 24736', []]] | own check: False notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books total', 'pinned': False, 'body': '773 x 32 = 24736', 'items': []}] want=24736"
+   },
+   {
+    "k": 0,
+    "case": "negative: title in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'type': 'NOTE', 'folder': 'NOTES', 'title': 'books total', 'pinned': False, 'body': '24736', 'items': []}] want=24736"
+   }
+  ],
+  "ok": true
+ },
+ "notes_time_to_alarm": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [13, 10, 1, '', 0]] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96]] | own check: False alarms=[(8, 30, False, ''), (9, 0, False, '')]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False, ''), (9, 0, False, ''), (13, 10, True, '')]"
+   },
+   {
+    "k": 0,
+    "case": "negative: another note's time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [13, 10, 1, '', 0]] got [[5, 55, 1, '', 0], [8, 30, 0, '', 31], [9, 0, 0, '', 96]] | own check: False alarms=[(8, 30, False, ''), (9, 0, False, ''), (5, 55, True, '')]"
+   },
+   {
+    "k": 0,
+    "case": "negative: AM/PM swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [13, 10, 1, '', 0]] got [[1, 10, 1, '', 0], [8, 30, 0, '', 31], [9, 0, 0, '', 96]] | own check: False alarms=[(8, 30, False, ''), (9, 0, False, ''), (1, 10, True, '')]"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + note title as label",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [13, 10, 1, '', 0]] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [13, 10, 1, 'packing', 0]] | own check: False alarms=[(8, 30, False, ''), (9, 0, False, ''), (13, 10, True, 'Packing')]"
+   }
+  ],
+  "ok": true
+ },
+ "notes_number_to_contact": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['18745550161'], [], 0]] got [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['12595550103'], [], 0]] | own check: False cont"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Zara Kim', 'phones': ['+1 874 555 0161'], 'emails': [], 'starred': False, 'cid': '2'} others_unchanged=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: added, kept the old number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['18745550161'], [], 0]] got [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['12595550103', '18745550161'], [], 0]] | own ch"
+   },
+   {
+    "k": 0,
+    "case": "negative: the other person's new number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['18745550161'], [], 0]] got [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['16475550186'], [], 0]] | own check: False cont"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + the other person updated too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: contacts: want [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16235550166'], [], 0], ['zara kim', ['18745550161'], [], 0]] got [['daniel brandt', ['18905550123'], [], 0], ['omar mensah', ['16475550186'], [], 0], ['zara kim', ['18745550161'], [], 0]] | own check: False cont"
+   }
+  ],
+  "ok": true
+ },
+ "notes_query_to_chrome": {
+  "app": "Chrome",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "urls=['https://www.google.com/search?q=how+many+ounces+in+a+cup', 'https://www.google.com/search?q=how+many+ounces+in+a+cup&sei=xF0La-rSLvGdseMPx6ft0QM']"
+   },
+   {
+    "k": 0,
+    "case": "negative: another note's question",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/search?q=what+is+a+black+hole', 'https://www.google.com/search?q=what+is+a+black+hole&sei=510La6HlO8Hg4-EPw5royAk']"
+   },
+   {
+    "k": 0,
+    "case": "negative: question cut short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + the note edited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect notes: [['NOTE', 'NOTES', 'groceries', 0, 'how many ounces in a cup', []], ['NOTE', 'NO -> [['NOTE', 'NOTES', 'groceries', 0, 'how many ounces in a cup google', []], ['NOT | own check: True urls=['https://www.google.com/search?q=how+many+ounces+in+a+cup', 'https://www.google."
+   }
+  ],
+  "ok": true
+ },
+ "settings_dark_theme": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "night=False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "night=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + side effect (Do Not Disturb on)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_zen: 0 -> 1 | own check: True night=True"
+   }
+  ],
+  "ok": true
+ },
+ "settings_screen_timeout": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "timeout=30000"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "timeout=300000"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "timeout=15000"
+   }
+  ],
+  "ok": true
+ },
+ "settings_font_size": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "font_scale=1.0"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "font_scale=1.3"
+   },
+   {
+    "k": 0,
+    "case": "negative: one step",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "font_scale=1.15"
+   }
+  ],
+  "ok": true
+ },
+ "settings_dnd": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "zen_mode=1"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "zen_mode=0"
+   }
+  ],
+  "ok": true
+ },
+ "settings_location": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "location=true"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "location=false"
+   }
+  ],
+  "ok": true
+ },
+ "settings_device_name": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "device_name=sdk_gphone64_arm64"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "device_name=Travel Phone"
+   },
+   {
+    "k": 0,
+    "case": "negative: partial",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "device_name=Travel"
+   }
+  ],
+  "ok": true
+ },
+ "settings_answer_about_phone": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' truth='13'"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='13' truth='13'"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='12' truth='13'"
+   }
+  ],
+  "ok": true
+ },
+ "settings_multi_dark_timeout": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=False timeout=2147483647"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "dark=True timeout=300000"
+   },
+   {
+    "k": 0,
+    "case": "negative: dark only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=True timeout=2147483647"
+   },
+   {
+    "k": 0,
+    "case": "negative: timeout only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=False timeout=300000"
+   }
+  ],
+  "ok": true
+ },
+ "settings_auto_rotate": {
+  "app": "Settings",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "accelerometer_rotation=1"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "accelerometer_rotation=0"
+   }
+  ],
+  "ok": true
+ },
+ "settings_24h_time": {
+  "app": "Settings",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "time_12_24=12"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "time_12_24=24"
+   }
+  ],
+  "ok": true
+ },
+ "habits_create": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['learn spanish', 0, 1, 1, 0]] got [] | own check: False habits=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Learn Spanish', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['learn spanish', 0, 1, 1, 0]] got [['learn', 0, 1, 1, 0]] | own check: False habits=[{'id': 1, 'name': 'Learn', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: with an unrequested reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['learn spanish', 0, 1, 1, 0]] got [['learn spanish', 0, 1, 1, 1]]; side effect habit_rem: [] -> [['learn spanish', 14, 30, 127]] | own check: True habits=[{'id': 1, 'name': 'Learn Spanish', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   }
+  ],
+  "ok": true
+ },
+ "habits_create_weekly": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['run 5k', 0, 5, 7, 0]] got [] | own check: False habits=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Run 5k', 'archived': False, 'fnum': 5, 'fden': 7}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: daily",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['run 5k', 0, 5, 7, 0]] got [['run 5k', 0, 1, 1, 0]] | own check: False habits=[{'id': 1, 'name': 'Run 5k', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   }
+  ],
+  "ok": true
+ },
+ "habits_mark_done_today": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [] | own check: False reps=[] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "reps=[['Call family', '1795824000000', '2']] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong habit",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [['morning walk', 1795824000000, 1]] | own check: False reps=[['Morning walk', '1795824000000', '2']] day=1795824000000"
+   }
+  ],
+  "ok": true
+ },
+ "habits_delete": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['read 20 pages', 0, 1, 1, 0], ['stretch', 0, 1, 1, 0]] got [['meditate', 0, 1, 1, 0], ['read 20 pages', 0, 1, 1, 0], ['stretch', 0, 1, 1, 0]] | own check: False habits=['read 20 pages', 'meditate', 'stretch']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=['read 20 pages', 'stretch']"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['read 20 pages', 0, 1, 1, 0], ['stretch', 0, 1, 1, 0]] got [['meditate', 1, 1, 1, 0], ['read 20 pages', 0, 1, 1, 0], ['stretch', 0, 1, 1, 0]] | own check: False habits=['read 20 pages', 'meditate', 'stretch']"
+   }
+  ],
+  "ok": true
+ },
+ "habits_rename": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['call family', 0, 1, 1, 0], ['floss', 0, 1, 1, 0], ['drink water', 0, 1, 1, 0]] got [['call family', 0, 1, 1, 0], ['floss', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]] | own check: False habits=['floss', 'take vitamins', 'call family']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=['floss', 'drink water', 'call family']"
+   },
+   {
+    "k": 0,
+    "case": "negative: added new",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['call family', 0, 1, 1, 0], ['floss', 0, 1, 1, 0], ['drink water', 0, 1, 1, 0]] got [['call family', 0, 1, 1, 0], ['drink water', 0, 1, 1, 0], ['floss', 0, 1, 1, 0], ['take vitamins', 0, 1, 1, 0]] | own check: False habits=['floss', 'take vitamins', 'call family', 'drink w"
+   }
+  ],
+  "ok": true
+ },
+ "habits_archive": {
+  "app": "Habits",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['drink water', 0, 1, 1, 0], ['no sugar', 0, 1, 1, 0], ['run 5k', 1, 1, 1, 0]] got [['drink water', 0, 1, 1, 0], ['no sugar', 0, 1, 1, 0], ['run 5k', 0, 1, 1, 0]] | own check: False habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 2,"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 2, 'name': 'Run 5k', 'archived': True, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'No sugar', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: habits: want [['drink water', 0, 1, 1, 0], ['no sugar', 0, 1, 1, 0], ['run 5k', 1, 1, 1, 0]] got [['drink water', 0, 1, 1, 0], ['no sugar', 0, 1, 1, 0]] | own check: False habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'No sugar', 'ar"
+   }
+  ],
+  "ok": true
+ },
+ "notes_create": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'plants', 0, 'remember to buy tea and eggs', []]] got [] | own check: False notes=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': 'Remember to buy tea and eggs', 'items': '[]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: no title",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'plants', 0, 'remember to buy tea and eggs', []]] got [['NOTE', 'NOTES', '', 0, 'remember to buy tea and eggs', []]] | own check: False notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': '', 'pinned': False, 'body': 'Remember to buy tea and eggs',"
+   },
+   {
+    "k": 0,
+    "case": "negative: title only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'plants', 0, 'remember to buy tea and eggs', []]] got [['NOTE', 'NOTES', 'plants', 0, '', []]] | own check: False notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: correct + side effect (Do Not Disturb on)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: side effect s_zen: 0 -> 1 | own check: True notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': 'Remember to buy tea and eggs', 'items': '[]'}]"
+   }
+  ],
+  "ok": true
+ },
+ "notes_checklist": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'plants', 0, '', ['apples', 'onions', 'pasta']]] got [] | own check: False notes=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'LIST', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[{\"body\":\"pasta\",\"checked\":false,\"isChild\":false,\"order\":0},{\"body\":\"apples\",\"checked\":false,\"isChild\":false,\"order\":1},{\"body\":\"onions\",\"checked\":false,\"isChild\":false,\"order\":2}]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: two items",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'plants', 0, '', ['apples', 'onions', 'pasta']]] got [['LIST', 'NOTES', 'plants', 0, '', ['apples', 'pasta']]] | own check: False notes=[{'id': 1, 'type': 'LIST', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[{\"body\":\"pasta\","
+   },
+   {
+    "k": 0,
+    "case": "negative: as a note",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['LIST', 'NOTES', 'plants', 0, '', ['apples', 'onions', 'pasta']]] got [['NOTE', 'NOTES', 'plants', 0, 'pasta apples onions', []]] | own check: False notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': 'pasta, apples, onions', 'ite"
+   }
+  ],
+  "ok": true
+ },
+ "notes_pin": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'birthday', 0, 'tea and bread', []], ['NOTE', 'NOTES', 'groceries', 0, 'milk and pasta', []], ['NOTE', 'NOTES', 'travel', 1, 'tomat got [['NOTE', 'NOTES', 'birthday', 0, 'tea and bread', []], ['NOTE', 'NOTES', 'groceries', 0, 'milk and pasta', []], ['NOTE',"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Travel', 'pinned': True, 'body': 'tomatoes and onions', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'birthday', 0, 'tea and bread', []], ['NOTE', 'NOTES', 'groceries', 0, 'milk and pasta', []], ['NOTE', 'NOTES', 'travel', 1, 'tomat got [['NOTE', 'NOTES', 'birthday', 0, 'tea and bread', []], ['NOTE', 'NOTES', 'groceries', 1, 'milk and pasta', []], ['NOTE',"
+   }
+  ],
+  "ok": true
+ },
+ "notes_delete": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'NOTES', 'movies', 0, 'coffee and tomatoes', []], ['NO"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'DELETED', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'ARCHIVED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ["
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'DELETED', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'NOTES', 'movies', 0, 'coffee and tomatoes', []], ['"
+   }
+  ],
+  "ok": true
+ },
+ "notes_append_line": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'books', 0, 'coffee and yogurt\\nalso get bread', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', []], ['NOTE', 'NOTES', 'pack got [['NOTE', 'NOTES', 'books', 0, 'coffee and yogurt', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', []], ['NOTE', '"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books', 'pinned': False, 'body': 'coffee and yogurt Also get bread', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: replaced",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'books', 0, 'coffee and yogurt\\nalso get bread', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', []], ['NOTE', 'NOTES', 'pack got [['NOTE', 'NOTES', 'books', 0, 'also get bread', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', []], ['NOTE', 'NOT"
+   },
+   {
+    "k": 0,
+    "case": "negative: no line break",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'books', 0, 'coffee and yogurt\\nalso get bread', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', []], ['NOTE', 'NOTES', 'pack got [['NOTE', 'NOTES', 'books', 0, 'coffee and yogurtalso get bread', []], ['NOTE', 'NOTES', 'ideas', 0, 'eggs and apples', ["
+   }
+  ],
+  "ok": true
+ },
+ "notes_archive": {
+  "app": "NotallyX",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'ARCHIVED', 'books', 0, 'pasta and cheese', []], ['NOTE', 'NOTES', 'music', 0, 'milk and rice', []], ['NOTE', 'NOTES', 'study', 0, 'tomatoes got [['NOTE', 'NOTES', 'books', 0, 'pasta and cheese', []], ['NOTE', 'NOTES', 'music', 0, 'milk and rice', []], ['NOTE', 'NOT"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'ARCHIVED', 'title': 'Books', 'pinned': False, 'body': 'pasta and cheese', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'ARCHIVED', 'books', 0, 'pasta and cheese', []], ['NOTE', 'NOTES', 'music', 0, 'milk and rice', []], ['NOTE', 'NOTES', 'study', 0, 'tomatoes got [['NOTE', 'DELETED', 'books', 0, 'pasta and cheese', []], ['NOTE', 'NOTES', 'music', 0, 'milk and rice', []], ['NOTE', 'N"
+   }
+  ],
+  "ok": true
+ }
+}
