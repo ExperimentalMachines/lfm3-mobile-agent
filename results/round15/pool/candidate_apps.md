@@ -1,0 +1,65 @@
+# Candidate complex apps for the practice pool
+
+Checked 2026-11-29. Sources: the F-Droid `index-v2.json` downloaded that day (versions, licenses, ABIs), each app's source repo (DB names and Room/drift schema JSON), and the app lists of AndroidWorld, AndroidLab, MobileWorld, CATBench, MobileAgentBench and A3. Nothing was installed or run, so every "verify" note below still needs a check on the emulator.
+
+## Shortlist
+
+| App | Package | Category | Why complex | State access | Offline? | Benchmark overlap risk | 3 example tasks with exact checks |
+|---|---|---|---|---|---|---|---|
+| **AnkiDroid** | `com.ichi2.anki` | Flashcards / education | Deck tree with sub-decks, note editor with note-type and deck pickers, card browser with multi-select, tags, suspend and move, deck options (nested), study screen | SQLite `collection.anki2`. The folder is the `deckPath` pref: `~/AnkiDroid` or `/sdcard/Android/data/com.ichi2.anki/files/AnkiDroid`. Tables: `notes(id, mid, tags, flds 0x1f-separated)`, `cards(nid, did, ord, queue, due, ivl)`, `decks(id, name)` (sub-decks separated by 0x1f), `notetypes`, `tags`, `revlog`. A content provider `content://com.ichi2.anki.flashcards` also works | Yes. First run offers "Get started" without AnkiWeb | **Low-medium.** Not in any agent benchmark checked. It is a common GUI-*testing* subject (Themis, DroidAgent, EpiDroid) | 1) Create deck `Spanish::Verbs` and add a Basic note `hablar`/`to speak` in it: `decks.name='Spanish\x1fVerbs'`, `notes.flds='hablar\x1fto speak'`, `cards.did` = that deck. 2) Tag every note in seeded deck `Biology` with `exam`: `notes.tags LIKE '% exam %'` for all its notes. 3) Suspend the card whose front is `mitochondria`: `cards.queue=-1` |
+| **Simple Time Tracker** | `com.razeeman.util.simpletimetracker` | Time tracking | Activity grid, records list with edit and delete, manual record with date/time pickers, tags, categories, goals per activity, colour and icon pickers, statistics, a long nested settings tree | Room `databases/simpleTimeTrackerDB`. Tables: `recordTypes(name, color, hidden)`, `records(type_id, time_started, time_ended, comment)`, `categories`, `recordTypeCategory`, `recordTags`, `recordToRecordTag`, `recordTypeGoals(owner_id, range, type, value, days_of_week)`, `runningRecords` | Yes. **No INTERNET permission** | **Low.** No benchmark found. Loosely related to Clock's stopwatch only | 1) Create activity `Reading` in a new category `Leisure`: a `recordTypes` row plus a `recordTypeCategory` link to `categories.name='Leisure'`. 2) Add a manual `Work` record yesterday 09:00-11:30 with comment `report`: `time_ended-time_started=9000000` ms, plus the comment. 3) Set a daily 2 h goal on `Exercise`: a `recordTypeGoals` row for that `owner_id` with value 7200 |
+| **Track & Graph** | `com.samco.trackandgraph` | Personal data tracking | Groups, trackers (numeric or duration, default values, labels), data-point dialog with value, label and note, six graph types with many config fields, reminders, function node editor | Room `databases/trackandgraph_database`. Tables: `groups_table`, `group_items_table`, `features_table(name)`, `trackers_table(type, default_value)`, `data_points_table(epoch_milli, feature_id, value, label, note)`, `graphs_and_stats_table2`, `pie_charts_table2`, `line_graphs_table3`, `reminders_table` | Yes (INTERNET is only for optional Lua packages) | **Low.** No benchmark found. It does overlap our own pool (Loop, openScale) in "log a value" tasks | 1) Create group `Health` holding a numeric tracker `Water`: rows in `groups_table`, `features_table` and `group_items_table`. 2) Log `3` for `Water` with label `glass` and note `after run`: one `data_points_table` row. 3) Add a pie chart of tracker `Mood` over the last month: a `graphs_and_stats_table2` row plus a `pie_charts_table2` row with that `feature_id` |
+| **MedTimer** | `com.futsch1.medtimer` | Medication reminders | Medicine form (stock, unit, colour, icon, notes, expiry), several reminder kinds (daily, cyclic on/off days, interval, weekdays, day of month), stock and refill sizes, tags, a taken/skipped event log, settings | Room `databases/medTimer`. Tables: `Medicine(medicineName, amount, unit, notes)`, `Reminder(medicineRelId, timeInMinutes, amount, days, consecutiveDays, pauseDays, active)`, `ReminderEvent(status, …)`, `Tag`, `MedicineToTag` | Yes. **No INTERNET permission** | **Low.** No benchmark found. Its reminders sit near Clock alarms | 1) Add medicine `Ibuprofen` with 20 pills in stock: `Medicine.amount=20`. 2) Add an 08:30 reminder for 1 pill: `Reminder.timeInMinutes=510`, `amount='1'`. 3) Make that reminder cyclic, 21 days on and 7 off: `consecutiveDays=21`, `pauseDays=7` |
+| **Cavity** | `com.louis.app.cavity` | Collection inventory (wine cellar) | Nested entity creation (region, then wine, then bottle), bottle form with vintage, apogee, price, size, storage location, grape-percentage editor and reviews, friends, tasting sessions, history, search | Room `databases/cavity.db`. Tables: `county`, `wine(name, color, county_id)`, `bottle(wine_id, vintage, apogee, price, consumed, storage_location)`, `grape`, `q_grape(bottle_id, grape_id, percentage)`, `friend`, `history_entry`, `tasting`, `tag_bottle_xref` | Yes. The account is optional and only used for cloud backup; the app opens on Home | **Low.** No benchmark has an inventory or collection app | 1) Add a red wine `Les Fiefs` in a new region `Bordeaux`: `wine.color` plus `county.name`. 2) Add a 2018 bottle at 25 with 60% Merlot and 40% Cabernet: one `bottle` row and two `q_grape` rows. 3) Give the 2018 bottle to friend `Alice`: `bottle.consumed=1` plus a `history_entry` row linked to `Alice` |
+| **Flex: Gym Workout Log** | `com.presley.flexify` | Strength-workout log | Plans with weekday pickers and per-exercise set counts, set logging (reps, weight, duration), exercise editor with categories, history with bulk edit, graphs, body-weight log, timers, settings | drift SQLite `/data/data/com.presley.flexify/files/flex.sqlite`. Tables: `plans(title, days)`, `plan_exercises`, `exercises(name, category_id)`, `workouts`, `exercise_sets(exercise_id, reps, load_kg, timestamp)`, `body_weights(weight_kg)`, `settings` | Yes. **No INTERNET permission** | **Low-medium.** OpenTracks (AndroidWorld) is GPS activity recording. A sets-and-reps log is a different flow | 1) Create plan `Push Day` on Mon and Thu with Bench Press and Overhead Press: `plans.title`, `days`, two `plan_exercises` rows. 2) Log Bench Press at 8 reps x 60 kg: an `exercise_sets` row with `reps=8`, `load_kg=60`. 3) Add body weight 72.5 kg: a `body_weights` row |
+| **Autu Mandu** | `org.juanro.autumandu` | Vehicle log | Car form, refuelling form (volume, price, mileage, station, fuel type, partial or full), recurring other costs, reminders by time or distance, tyres, trips, reports | Room `databases/data.db`. Tables: `car(car__name, initial_mileage)`, `refueling(date, mileage, volume, price, partial, station_id, car_id)`, `other_cost(title, price, recurrence_interval)`, `reminder(title, after_time_span_unit, after_time_span_count, after_distance)`, `station` | Yes (WebDAV sync is optional) | **Medium.** It is close to finance: costs are entered with a price and a date | 1) Add car `Golf` at 50,000 km: a `car` row. 2) Log a refuel of 45.2 L for 68.10 at 51,230 km at a new station `Shell`: one `refueling` row plus one `station` row. 3) Add a reminder `Oil change` every 12 months or 15,000 km: `after_time_span_count=12`, `after_distance=15000` |
+| **Food You** | `com.maksimowiczm.foodyou` | Calorie and food diary | Product form with about 40 nutrient fields, recipes built from ingredients, meals with time windows, a diary per meal and day, goals, settings | Room `databases/open_source_database.db`. Tables: `Product(name, energy, proteins, …)`, `Recipe(name, servings)`, `RecipeIngredient`, `Meal(name, fromHour, toHour)`, `Measurement(mealId, epochDay, productId, quantity)`, `ManualDiaryEntry` | Partly. Manual entry works offline. Open Food Facts and USDA search need the network. Verify the first-run screens | **Low-medium.** Its "Recipe" is a nutrition recipe, not a cookbook like Broccoli | 1) Create product `Oat bar` with 380 kcal and 8 g protein per 100 g: `Product.energy`, `proteins`. 2) Log 50 g of `Oat bar` at Breakfast today: a `Measurement` row with that meal and today's `epochDay`. 3) Create recipe `Porridge` for 2 servings with 2 ingredients: one `Recipe` row and two `RecipeIngredient` rows |
+
+Also viable but weaker:
+- **LibreFit** (`org.librefit.app`): a Compose and Room gym log (`databases/librefit_database`), with no INTERNET permission. Use it in place of Flex if Flutter's accessibility tree turns out too sparse. It is a young app (v0.5.0).
+- **Aisleron** (`com.aisleron`): shops, aisles and products (`databases/aisleron.db`). It is only moderately complex, and its shopping lists sit close to checklist tasks.
+
+## Install facts (F-Droid, 2026-11-29)
+
+| App | Version | License | APK ABIs | minSdk | F-Droid |
+|---|---|---|---|---|---|
+| AnkiDroid | 2.25.3 | AGPL-3.0-or-later | universal, plus per-ABI x86_64 and arm64 | 24 | https://f-droid.org/packages/com.ichi2.anki/ |
+| Simple Time Tracker | 1.61 | GPL-3.0-or-later | no native code | 21 | https://f-droid.org/packages/com.razeeman.util.simpletimetracker/ |
+| Track & Graph | 10.5.1 | GPL-3.0-or-later | universal | 24 | https://f-droid.org/packages/com.samco.trackandgraph/ |
+| MedTimer | 1.26.5 | MIT | universal | 28 | https://f-droid.org/packages/com.futsch1.medtimer/ |
+| Cavity | 1.11.1 | GPL-3.0-only | universal | 24 | https://f-droid.org/packages/com.louis.app.cavity/ |
+| Flex | 2.2.47 | MIT | separate x86_64 and arm64 APKs | 24 | https://f-droid.org/packages/com.presley.flexify/ |
+| Autu Mandu | 6.1.0 | Apache-2.0 | universal | 26 | https://f-droid.org/packages/org.juanro.autumandu/ |
+| Food You | 3.4.9 | GPL-3.0-or-later | universal | 28 | https://f-droid.org/packages/com.maksimowiczm.foodyou/ |
+| LibreFit | 0.5.0 | GPL-3.0-or-later | universal | 26 | https://f-droid.org/packages/org.librefit.app/ |
+| Aisleron | 2026.6.3 | AGPL-3.0-or-later | universal | 24 | https://f-droid.org/packages/com.aisleron/ |
+
+## Checked and rejected
+
+| App or category | Reason |
+|---|---|
+| Finance apps: My Expenses, Oinkoin, OpenMoneyBox, Finance Manager (PFA) | **All four are already in CATBench's Finance category** (with Pro Expense as the AndroidWorld baseline). Money Manager Ex is the same category. Leave finance out so Pro Expense and Bluecoins stay a clean transfer test |
+| Recipe apps (Tournant, Sift, openCook, …) | Near-duplicates of Broccoli (AndroidWorld) |
+| jtx Board | Journals, notes and tasks: a direct overlap with Tasks.org, Joplin and Markor, and with CATBench's Tasks and Notes categories |
+| Easy Diary (Room `diaries`, `tags`) | Checkable, but a diary is too close to the notes apps (Joplin, Markor, CATBench Notes) |
+| Waistline | Stores its data in WebView IndexedDB (`www/assets/js/db-handler.js`), not SQLite, so there is no simple exact checker |
+| KeePassDX and other password managers | The KDBX file is encrypted, so checking it requires decryption |
+| KitchenOwl, Grocy, kitshn, Nextcloud Cookbook | They need a server |
+| FitoTrack, RunnerUp | GPS activity tracking: a near-duplicate of OpenTracks |
+
+## Top 4 picks
+
+1. **AnkiDroid**: the richest UI of the set (deck tree, note editor, card browser, deck options), with exact SQLite checks on notes, cards and decks.
+2. **Simple Time Tracker**: many nested screens and pickers, clean Room tables, and no network permission at all.
+3. **MedTimer**: long forms with several reminder schedule types and stock fields, each a single column to check, and no network permission.
+4. **Cavity**: a new domain (collection inventory) whose tasks chain several entities (region, wine, bottle, grapes, friend), all in plain Room tables.
+
+Next in line: Track & Graph. It is mature and complex, but it repeats the "log a value" pattern from Loop and openScale.
+
+## Caveats for the checker builder
+
+- **AnkiDroid collation:** the `decks`, `notetypes`, `tags` and `deck_config` name columns use `COLLATE unicase`. Android's `sqlite3` binary does not have that collation, so a `WHERE name=…` or `ORDER BY name` on them fails. Add `COLLATE BINARY` to the comparison. Deck options live in protobuf blobs; read them through the content provider instead.
+- **AnkiDroid storage prompt:** the F-Droid build asks for all-files access on first run. Pre-set the `deckPath` pref, or grant the permission, during pool setup.
+- **Flex is a Flutter app:** its uiautomator tree may be thinner than a native app's. Check that before relying on accessibility labels.
+- **WAL files:** most of these apps use Room in WAL mode. Run `sqlite3` on the device as root (as `eval/pool/device.py` already does) rather than pulling only the main `.db` file.
+- **Not yet verified on a device:** the DB paths and first-run screens come from the source code, not from a running app. Confirm each with `ls /data/data/<pkg>/databases/` after one launch.

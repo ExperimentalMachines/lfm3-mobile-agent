@@ -283,3 +283,31 @@ no gate-A result yet).
 | The teacher may carry benchmark habits | Stated as a caveat; a teacher-free twin is trained if round 2 shows a benchmark gain |
 | Held-out evaluation too small | Target ≥ 150 held-out instances across ≥ 8 held-out apps/sites (Catima, openScale, MedTimer, Cavity, OpenWeights, ExecuServe, 4 held-out websites); paired by instance; 95 % CI clustered by template (bootstrap) plus McNemar; reported separately for pool apps, new offline apps, web |
 | Mix balance | No app above 15 % of new rows; the 4 most frequent round-1 apps (Settings, Notes, Clock, Contacts) together at most 35 % |
+
+**2026-11-29 22:18 Asia/Manila (06:18 PST), apps, categories and action space** (owner: booking sites, Google Flights,
+browser use, file search, maps, galleries, consent/EULA forms, drawing, messaging, dating, meeting apps; fundamental
+controls such as typing, zooming, swiping, holding; "I leave it to you to know what to train and test on without
+contamination"). Literature basis: `results/round15/literature_generalization.md` (app/task diversity beats rows per app;
+MobileWeave-4B gained on all three benchmarks from 18 simulated apps; changed device settings cost a 2B agent ~20 points;
+continuations at 25-35 % of the mix). Independent checks: `results/agy/r15_simulated_apps_check.md` (scope 3 apps, not 8).
+
+**Contamination rule:** train on a category only through OUR apps/sites (or apps no benchmark uses); never on a
+benchmark's app, site or task templates. For every benchmark task we report whether its category occurs in training
+(e.g. AndroidWorld's gallery, drawing, files, maps tasks), so overlap is disclosed, not hidden.
+
+| | Train | Held out (evaluation only) |
+|---|---|---|
+| Simulated apps (ours, Flask + SQLite, exact DB checks; first-run Terms/consent flows on ~half the seeds) | Cartwheel (shopping), Wayfare (flights + hotels) | Forkful (food delivery: a category not trained) |
+| Real offline apps | 9 pool apps, AnkiDroid, Simple Time Tracker | Catima, openScale, MedTimer, Cavity, OpenWeights, ExecuServe |
+| Real websites (URL-checked) | amazon, booking.com, Google Flights, YouTube, Wikipedia, Google Maps, GitHub, Stack Overflow, IMDb, DuckDuckGo, BBC | eBay, Kayak, OpenStreetMap, Vimeo |
+
+**Round 2** (target start of training ~10:00 PST): the action space stays as is; data = de-duplicated round-1 rows,
+premature-done + real-mistake continuations (25-35 %), device profiles, new pool task types, AnkiDroid + Simple Time
+Tracker, Cartwheel + Wayfare, training websites. Each new source enters only after its validation and a teacher canary.
+
+**Round 3** (prepared tonight, trained after round 2's result): action space v5 adds AndroidWorld's own `double_tap`,
+`swipe` (from a point) and `drag_and_drop` (and `input_text.clear_text`), which also unlocks the teacher's drag/double-tap
+demonstrations that are discarded today; the phone app's executor must support them first. New simulated apps that need
+them: messaging (long-press reactions, swipe to reply), dating (swipe cards, range sliders), gallery + drawing (multi-select
+by long-press, drag strokes, double-tap zoom); a meetings/scheduling app held out. Pinch-zoom: not in AndroidWorld's
+action set; apps offer double-tap / button zoom instead. Tool use (background web search): deferred (agy risk review).
