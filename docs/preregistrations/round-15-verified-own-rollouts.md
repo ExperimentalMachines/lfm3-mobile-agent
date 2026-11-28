@@ -333,3 +333,19 @@ diagnostic** with the corrected mix, from Main: de-duplicated round-1 rows (≤ 
 and real-mistake continuations collected by then, no new plain successes, repeat 1x, replay 60 %; evaluated with gate A
 (same rules), the paired AndroidControl SOP (premature-status rate), and the held-out apps. AndroidWorld seed 7 (Main vs
 round-1 candidate) keeps running in the background as an independent benchmark check, not used for decisions.
+
+**2026-11-29 07:42 Asia/Manila (PHT), diagnostic training: two variants, fixed before training.** Collected by 07:40:
+68 verified real-mistake continuations, 21 verified premature-done continuations (of 113 attempts: from Main's
+false-done states the teacher, too, often stops wrongly). The 06:32 spec (all continuations + de-duplicated round-1 rows)
+gives 908 rows, but premature-done (88 rows) + forks (58) are only 16 % of them, below the 05:34 rule (≥ 35 %).
+
+| Variant | New rows | Status |
+|---|---|---|
+| **A (primary, follows the 05:34 rule)** | all premature-done continuation rows + all forks (= 35 %) + real-mistake continuation rows (whole attempts, fixed order) up to 65 %; no plain successes, no teacher demos, no injected mistakes | primary |
+| **B (exploratory)** | all 908 de-duplicated rows (round-1 successes, teacher, forks, all continuations) | labelled exploratory: tests whether round-1's plain successes (which carried the held-out-app gain) bring back the stopping bias |
+
+Both: intents of continuation rows rewritten (Haiku subagent, from the teacher's reasoning), a Haiku image review of a
+sample (≤ 3 % wrong, else excluded and re-sampled), repeat 1x, replay 60 % of the total, lr 1e-4, LoRA r64/a128 from Main,
+one pass. Evaluation: gate A (same rules; Main's gate-A attempts reused, same harness), paired AndroidControl SOP
+(premature-status), and the held-out apps. Expected if the diagnosis is right: A lowers false "done" vs round 1; B keeps
+the held-out-app gain with less false "done" than round 1.
