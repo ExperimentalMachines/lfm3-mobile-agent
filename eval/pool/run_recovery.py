@@ -94,7 +94,7 @@ def load(dirs):
                 continue
             e["_dir"] = d
             eps.append(e)
-    return eps
+    return sorted(eps, key=lambda e: (e["id"], e["_dir"]))  # same job order in every shard
 
 
 def img_path(e, s):
@@ -105,8 +105,8 @@ def real_jobs(main_eps, succ_eps, match):
     """(failed attempt, mistake index j): longest shared prefix with any verified success, on matching screens."""
     succ = defaultdict(list)
     for e in succ_eps:
-        if e["success"]:
-            succ[(e["template"], e["id"].split("__")[1])].append(e)
+        if e["success"] and not e.get("teacher"):  # Main paths only: teacher attempts reach apps another way (drawer
+            succ[(e["template"], e["id"].split("__")[1])].append(e)  # swipe), so every split would look like a mistake
     jobs, seen = [], set()
     for f in main_eps:
         if f["success"] or f.get("teacher"):
@@ -125,6 +125,11 @@ def real_jobs(main_eps, succ_eps, match):
                 best = j
         if best is None or best + 1 >= len(f["steps"]):
             continue  # need the recorded screen after the mistake to verify the replay
+        m = f["steps"][best]["action"]
+        if m["action_type"] == "open_app" and str(m.get("app_name", "")).lower() == str(BY_NAME[key[0]].app).lower():
+            continue  # opening the task's own app is a valid alternative path, not a mistake
+        if any(same_action(m, s["steps"][best]["action"]) for s in succ[key] if len(s["steps"]) > best):
+            continue  # some verified success took this same action here: not a mistake
         sig = (key, tuple(json.dumps(f["steps"][k]["action"], sort_keys=True) for k in range(best + 1)))
         if sig in seen:
             continue

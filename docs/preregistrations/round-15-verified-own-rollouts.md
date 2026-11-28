@@ -187,3 +187,15 @@ device profile (Pixel 6, Android 13, English). 26 of 36 training task types have
 
 Measurement: gate A's held-out templates and apps carry no teacher, recovery or injected rows; a "recovered" count
 (held-out attempts with a wrong turn that still succeed) is reported for Main and each candidate.
+
+**2026-11-29 20:56 Asia/Manila (04:56 PST), AndroidLab scoring corrected** (from building the harness,
+`eval/androidlab/README.md`; no AndroidLab result exists yet). The 20:12 entry called AndroidLab rule-checked; that holds
+for 93 of the 138 tasks. The other 45 are questions that AndroidLab grades with an LLM judge (GLM-4 or GPT-4o).
+
+| Point | Rule |
+|---|---|
+| Fairness guard (20:12 entry) | Computed on the **93 rule-checked tasks**, paired, same −6.9-point margin |
+| 45 question tasks | Reported separately. Judge: an independent Claude subagent, blind to which model answered, comparing each answer with AndroidLab's reference answer; the same judge prompt for every model, fixed before the run |
+| Grading from the final screen | AndroidLab checks operation tasks from the final screen's UI tree, not stored app data; this applies equally to all four models. Numbers are comparable only within our harness, not with AndroidLab's published table |
+| Repeats | AndroidLab ends a task after six identical actions in a row; kept as is for every model |
+| Device date | The harness sets the task date (2024-05-10) itself and logs the device date per task |
