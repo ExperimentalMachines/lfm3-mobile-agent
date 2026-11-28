@@ -35,6 +35,9 @@ PROFILES = {
     "small": {"size": "720x1600", "density": 320},    # small / budget phone
     "dense": {"density": 500},                        # same panel, larger UI ("display size: large")
     "large_font": {"font_scale": "1.3"},              # accessibility font size
+    "dark": {"night": True},                          # system dark theme (apps that follow it change every colour)
+    "small_dark": {"size": "720x1600", "density": 320, "night": True},
+    "dialogs": {"ask_permissions": True},             # apps ask for notifications again on launch (fresh-install pop-ups)
 }
 
 
@@ -129,6 +132,12 @@ class Dev:
             self.sh(f"wm density {pr['density']}")
         if "font_scale" in pr:
             self.put_setting("system", "font_scale", pr["font_scale"])
+        if pr.get("night"):
+            self.sh("cmd uimode night yes")
+        if pr.get("ask_permissions"):  # revoke + clear the user-set flags, so the next launch asks again
+            for pkg in sorted(set(LABELS.values())):
+                self.sh(f"pm revoke {pkg} android.permission.POST_NOTIFICATIONS 2>/dev/null; "
+                        f"pm clear-permission-flags {pkg} android.permission.POST_NOTIFICATIONS user-set user-fixed 2>/dev/null; true")
         if pr:
             time.sleep(3)  # let apps and the launcher re-lay out
             self.home()

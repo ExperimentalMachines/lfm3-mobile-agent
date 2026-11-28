@@ -269,3 +269,17 @@ result (due ~06:40 PST) is applied with the 21:34 rules before anything below is
   other sites/apps; their apps never).
 - **Compute:** a Colab session idle > 20 min is stopped; Azure VMs are deallocated when no work is queued; every stop
   and start is logged here.
+
+**2026-11-29 21:58 Asia/Manila (05:58 PST), plan changes after agy's review** (`results/agy/r15_overnight_plan_review.md`;
+no gate-A result yet).
+
+| Review point | Decision |
+|---|---|
+| Wallpapers / alternative launchers add nothing in-app (apps run full screen; apps are opened by name) | **Dropped** |
+| More task types on the 9 pool apps deepen memorisation | Kept only for skills the agent lacks: deep lists (target far down a 30-60 item list), replacing pre-filled text exactly, cross-app transfer; stock apps capped in the mix (below) |
+| Unaddressed failures: pop-ups / permission dialogs, dirty input, deep lists | `dialogs` device profile (apps ask for notification permission again on launch); dirty-input and deep-list templates |
+| Live commercial sites are "benchmark-adjacent" | Kept: we report no web benchmark and train on no benchmark site; checks normalise URLs; a site with a bot wall or login wall is dropped; stable sites preferred |
+| Stock apps (Clock, Contacts, Settings, Chrome, Files) are in AndroidWorld and AndroidLab | AndroidWorld and AndroidLab results are **reported split**: tasks in stock apps the pool trains on vs all other apps; a generalisation claim rests on the second group |
+| The teacher may carry benchmark habits | Stated as a caveat; a teacher-free twin is trained if round 2 shows a benchmark gain |
+| Held-out evaluation too small | Target ≥ 150 held-out instances across ≥ 8 held-out apps/sites (Catima, openScale, MedTimer, Cavity, OpenWeights, ExecuServe, 4 held-out websites); paired by instance; 95 % CI clustered by template (bootstrap) plus McNemar; reported separately for pool apps, new offline apps, web |
+| Mix balance | No app above 15 % of new rows; the 4 most frequent round-1 apps (Settings, Notes, Clock, Contacts) together at most 35 % |
