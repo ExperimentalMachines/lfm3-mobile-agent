@@ -179,6 +179,7 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
     if {k: src["params"].get(k) for k in want} != want:
         return None, "params differ from the source attempt"
     dev.restore()
+    dev.apply_profile(src.get("profile", "default"))  # the source attempt's device profile
     p = json.loads(json.dumps(p0))
     prepare(t, dev, p, random.Random(src["id"]))  # the source attempt's setup seed: same start state
     env.reset()
@@ -264,7 +265,7 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
     if ended_by.startswith(("unusable", "teacher_unparseable")):
         ok = False
     ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": "maiui8b",
-          "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
+          "profile": src.get("profile", "default"), "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
                        "mistake": steps[mistake_at]["action_str"]},
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps + extra_steps, "duration_s": round(time.time() - t0, 1),

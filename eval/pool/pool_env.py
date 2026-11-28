@@ -89,15 +89,14 @@ class PoolEnv:
         raise last
 
     def screen_size(self):
-        """Device screen size in pixels (override size if set), cached; was hardcoded 1080x2400 until 2026-11-29."""
-        if getattr(self, "_size", None) is None:
-            try:
-                out = self.dev.sh("wm size") or ""
-            except Exception:
-                out = ""
-            m = re.findall(r"(\d+)x(\d+)", out if isinstance(out, str) else out.decode())
-            self._size = (int(m[-1][0]), int(m[-1][1])) if m else tuple(self.screenshot().shape[1::-1])
-        return self._size
+        """Device screen size in pixels (override size if set; device profiles change it per attempt, so not cached);
+        was hardcoded 1080x2400 until 2026-11-29."""
+        try:
+            out = self.dev.sh("wm size") or ""
+        except Exception:
+            out = ""
+        m = re.findall(r"(\d+)x(\d+)", out if isinstance(out, str) else out.decode())
+        return (int(m[-1][0]), int(m[-1][1])) if m else tuple(self.screenshot().shape[1::-1])
 
     def get_state(self, wait_to_stabilize: bool = False) -> State:
         a = self.screenshot()

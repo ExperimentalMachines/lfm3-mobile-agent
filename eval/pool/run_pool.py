@@ -11,6 +11,7 @@ Usage:
       --instances 2 --temps 0,0.7,0.7,0.7 --out results/round15/rollouts/main_q8
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -25,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "train"))
 sys.path.insert(0, os.path.join(ROOT, "android_world"))
 
 import agent_format as af  # noqa: E402
-from device import LABELS, Dev  # noqa: E402
+from device import LABELS, PROFILES, Dev  # noqa: E402
 from lfm_agent import LFMScreenAgent  # noqa: E402
 from pool_env import PoolEnv  # noqa: E402
 from tasks import BY_NAME, TEMPLATES, prepare, settle_check  # noqa: E402
@@ -56,10 +57,16 @@ class PoolAgent(LFMScreenAgent):
         return res, rec
 
 
-def run_attempt(dev, env, agent, t, p0, temp, out_dir, ep_id):
+def pick_profile(ep_id, profiles):
+    """Deterministic per attempt, so a replay (run_recovery.py) can reproduce it."""
+    return profiles[int(hashlib.md5(ep_id.encode()).hexdigest(), 16) % len(profiles)]
+
+
+def run_attempt(dev, env, agent, t, p0, temp, out_dir, ep_id, profile="default"):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     dev.restore()
+    dev.apply_profile(profile)
     p = json.loads(json.dumps(p0))
     prepare(t, dev, p, random.Random(ep_id))
     goal = t.goal(p)
@@ -100,7 +107,7 @@ def run_attempt(dev, env, agent, t, p0, temp, out_dir, ep_id):
     except Exception as e:
         ok, info = None, f"check_error: {type(e).__name__}: {e}"
     ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal,
-          "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
+          "profile": profile, "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps, "duration_s": round(time.time() - t0, 1), "steps": steps}
     json.dump(ep, open(os.path.join(out_dir, f"{ep_id}.json"), "w"), indent=1, default=str)
     return ep
@@ -119,7 +126,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--label", default="main_q8")
     ap.add_argument("--shard", default="0/1", help="i/n: run every n-th job starting at i (parallel emulators)")
+    ap.add_argument("--profiles", default="default", help="device profiles to draw from per attempt (device.PROFILES)")
     a = ap.parse_args()
+    profiles = a.profiles.split(",")
+    assert all(x in PROFILES for x in profiles), f"unknown profile in {profiles}"
 
     dev = Dev(a.serial)
     env = PoolEnv(dev)
@@ -148,7 +158,7 @@ def main():
         if ep_id in done:
             continue
         try:
-            ep = run_attempt(dev, env, agent, t, p0, temp, a.out, ep_id)
+            ep = run_attempt(dev, env, agent, t, p0, temp, a.out, ep_id, pick_profile(ep_id, profiles))
         except Exception as e:
             print(f"ERR {ep_id}: {type(e).__name__}: {e}\n{traceback.format_exc()[-600:]}", flush=True)
             continue

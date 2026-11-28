@@ -30,6 +30,14 @@ DESKCLOCK_DB = "/data/user_de/0/com.google.android.deskclock/databases/alarms.db
 SDK = os.environ.get("ANDROID_HOME", "/opt/homebrew/share/android-commandlinetools")
 
 
+PROFILES = {
+    "default": {},                                    # Pixel 6 AVD: 1080x2400 at 420 dpi, font 1.0
+    "small": {"size": "720x1600", "density": 320},    # small / budget phone
+    "dense": {"density": 500},                        # same panel, larger UI ("display size: large")
+    "large_font": {"font_scale": "1.3"},              # accessibility font size
+}
+
+
 class Dev:
     def __init__(self, serial: str, avd: str | None = None):
         self.serial = serial
@@ -110,6 +118,20 @@ class Dev:
 
     def force_stop(self, pkg: str) -> None:
         self.sh(f"am force-stop {pkg}")
+
+    def apply_profile(self, name: str) -> None:
+        """Round-2 device profile (prereg 2026-11-29 04:34 PST), applied after restore() and before task setup. The
+        read-only relaunch clears it again. Checkers read device state, so they apply unchanged."""
+        pr = PROFILES[name]
+        if "size" in pr:
+            self.sh(f"wm size {pr['size']}")
+        if "density" in pr:
+            self.sh(f"wm density {pr['density']}")
+        if "font_scale" in pr:
+            self.put_setting("system", "font_scale", pr["font_scale"])
+        if pr:
+            time.sleep(3)  # let apps and the launcher re-lay out
+            self.home()
 
     def home(self) -> None:
         self.sh("input keyevent KEYCODE_HOME")

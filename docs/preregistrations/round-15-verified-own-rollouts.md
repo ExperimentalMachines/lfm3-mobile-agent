@@ -199,3 +199,24 @@ for 93 of the 138 tasks. The other 45 are questions that AndroidLab grades with 
 | Grading from the final screen | AndroidLab checks operation tasks from the final screen's UI tree, not stored app data; this applies equally to all four models. Numbers are comparable only within our harness, not with AndroidLab's published table |
 | Repeats | AndroidLab ends a task after six identical actions in a row; kept as is for every model |
 | Device date | The harness sets the task date (2024-05-10) itself and logs the device date per task |
+
+**2026-11-29 21:23 Asia/Manila (05:23 PST), round-2 data targets and build settings** (owner asked how many rows
+round 2 targets; fixed before the round-2 build and before any round-1 result).
+
+| Source | Target rows (reviewed) |
+|---|---|
+| Main verified successes, new instances 4-19 (and later) | ~800-900 |
+| Recovery (real + injected mistakes; `eval/pool/run_recovery.py`) | ~500-600 |
+| New task types (subagent-written, validated) | ~250-350 |
+| Teacher demonstrations on never-solved instances | ~150-200 |
+| Main-vs-Main forks | ~100-150 |
+| **Total** | **~2,000-2,500** (round 1: 801) |
+
+- **Device profiles** (`eval/pool/device.py` PROFILES: default, small 720x1600 @ 320 dpi, dense 500 dpi, large font
+  1.3): new Main collection draws a profile per attempt (`run_pool.py --profiles`), at least 1/3 non-default.
+  Gate A stays on the default profile.
+- **Builder:** cap 20 verified trajectories per template (round 1: 10, which trimmed easy templates; 4-5x more
+  instances now), recovery cap 10 attempts per template, 2 per instance as before.
+- **Mix:** new rows x2 + an equal number of replay rows of Main's data, lr 1e-4, one pass, LoRA continued from Main
+  (same recipe as round 1 otherwise).
+- **Review** as fixed in the 20:34 entry: rewritten intents for teacher and recovery rows, sample review, ≤ 3 % wrong.
