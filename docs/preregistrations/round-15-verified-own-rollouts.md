@@ -349,3 +349,12 @@ sample (≤ 3 % wrong, else excluded and re-sampled), repeat 1x, replay 60 % of 
 one pass. Evaluation: gate A (same rules; Main's gate-A attempts reused, same harness), paired AndroidControl SOP
 (premature-status), and the held-out apps. Expected if the diagnosis is right: A lowers false "done" vs round 1; B keeps
 the held-out-app gain with less false "done" than round 1.
+
+**2026-11-29 07:50 Asia/Manila (PHT), review of the continuation rows and one deviation.** Haiku reviews: 3/45 and
+3/45 wrong (no-progress detours inside verified continuations: a no-op "PM" tap, Settings dead-ends) -> new builder
+filter for continuation rows (drop cycles: steps that end back on an earlier screen; drop taps that change nothing;
+183 rows removed). A fresh sample of the filtered variant A: 2/45 wrong (4.4 %; excluded). **Deviation:** trained at an
+estimated ~3-5 % instead of re-sampling until ≤ 3 % (time); all 8 reviewed-wrong rows are excluded. Final variant A:
+284 rows (45 premature-done, 59 forks = 36.6 %; 180 real-mistake continuation rows) + 426 replay rows (60 %), repeat 1x.
+Variant B (794 rows) is trained only if a second GPU becomes free (Colab allows two sessions; the other one serves the
+round-1 candidate for the AndroidWorld run).
