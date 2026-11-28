@@ -141,6 +141,26 @@ def real_jobs(main_eps, succ_eps, match):
     return jobs
 
 
+def done_jobs(main_eps, per_instance):
+    """Premature "done": a failed Main attempt that ended by saying done (or answering) while the checker says it is
+    not done is the largest failure mode (220 of 388 failures in main_q8_v2). Replay its steps up to that point
+    WITHOUT the final done/answer; the teacher continues from the same screen. A verified continuation teaches "not
+    done yet: do X" on exactly the screens where Main stops too early."""
+    jobs, per = [], defaultdict(int)
+    for f in main_eps:  # sorted by id: the greedy attempt (a0) of an instance comes first
+        if f["success"] or f.get("teacher") or not str(f["ended_by"]).startswith(("status:complete", "answer")):
+            continue
+        j = len(f["steps"]) - 1
+        if j < 1 or f["steps"][j]["action"]["action_type"] not in ("status", "answer"):
+            continue
+        key = (f["template"], f["id"].split("__")[1])
+        if per[key] >= per_instance:
+            continue
+        per[key] += 1
+        jobs.append({"kind": "done", "template": key[0], "inst": key[1], "src": f, "j": j})
+    return jobs
+
+
 def inject_jobs(succ_eps, per_instance, seed):
     rng = random.Random(seed)
     by = defaultdict(list)
@@ -185,7 +205,7 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
     env.reset()
     goal = t.goal(p)
     hist_teacher, hist_ours, steps = [], [], []
-    n_replay = job["j"] + 1 if job["kind"] == "real" else job["j"]
+    n_replay = job["j"] + 1 if job["kind"] == "real" else job["j"]  # done: steps before the final done; inject: k steps
     for k in range(n_replay):  # replay the source attempt's own steps, checking every screen
         s = src["steps"][k]
         st = env.get_state(wait_to_stabilize=True)
@@ -200,12 +220,12 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
                       "action": s["action"], "action_str": af.action_to_str(s["action"])})
         hist_teacher.append(to_teacher_step(s.get("intent", ""), s["action"]))
         hist_ours.append((s.get("intent", ""), af.action_to_str(s["action"])))
-    if job["kind"] == "real":  # the screen after the mistake must be the one F saw
+    if job["kind"] in ("real", "done"):  # real: the screen after the mistake; done: the screen where F said done
         st = env.get_state(wait_to_stabilize=True)
-        nxt = src["steps"][job["j"] + 1]
+        nxt = src["steps"][job["j"] + 1] if job["kind"] == "real" else src["steps"][job["j"]]
         diff = float(np.abs(thumb_img(Image.fromarray(st.pixels)) - thumb_file(img_path(src, nxt))).mean())
         if diff > match:
-            return None, f"screen after the mistake differs ({diff:.1f})"
+            return None, f"screen after the replay differs ({diff:.1f})"
     else:  # one injected wrong action
         st = env.get_state(wait_to_stabilize=True)
         H, W = st.pixels.shape[:2]
@@ -266,7 +286,8 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
         ok = False
     ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": "maiui8b",
           "profile": src.get("profile", "default"), "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
-                       "mistake": steps[mistake_at]["action_str"]},
+                       "mistake": ("premature " + src["steps"][job["j"]]["action_str"]) if job["kind"] == "done"
+                       else steps[mistake_at]["action_str"]},
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps + extra_steps, "duration_s": round(time.time() - t0, 1),
           "steps": steps}
@@ -278,7 +299,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--serial", default="emulator-5576")
     ap.add_argument("--server", default="http://127.0.0.1:18082")
-    ap.add_argument("--mode", choices=["real", "inject"], required=True)
+    ap.add_argument("--mode", choices=["real", "inject", "done"], required=True)
     ap.add_argument("--main_dirs", nargs="+", required=True, help="Main rollouts (failed attempts to recover)")
     ap.add_argument("--succ_dirs", nargs="+", required=True, help="dirs with verified successes (Main and teacher)")
     ap.add_argument("--out", required=True)
@@ -290,7 +311,8 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     main_eps, succ_eps = load(a.main_dirs), load(a.succ_dirs)
-    jobs = real_jobs(main_eps, succ_eps, 3.0) if a.mode == "real" else inject_jobs(succ_eps, a.per_instance, 15)
+    jobs = {"real": lambda: real_jobs(main_eps, succ_eps, 3.0), "inject": lambda: inject_jobs(succ_eps, a.per_instance, 15),
+            "done": lambda: done_jobs(main_eps, a.per_instance)}[a.mode]()
     si, sn = (int(x) for x in a.shard.split("/"))
     jobs = jobs[si::sn][:a.limit or None]
     temps = [float(x) for x in a.temps.split(",")]
@@ -301,7 +323,7 @@ def main():
     env = PoolEnv(dev)
     n = ok = skipped = 0
     for job in jobs:
-        tag = "r" if job["kind"] == "real" else "j"
+        tag = {"real": "r", "inject": "j", "done": "d"}[job["kind"]]
         base = f"{job['template']}__{job['inst']}__{tag}{job['src']['id'].split('__')[-1]}s{job['j']}"
         for k, tp in enumerate(temps):
             ep_id = f"{base}t{k}"

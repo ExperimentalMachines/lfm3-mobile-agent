@@ -58,8 +58,10 @@ class PoolAgent(LFMScreenAgent):
 
 
 def pick_profile(ep_id, profiles):
-    """Deterministic per attempt, so a replay (run_recovery.py) can reproduce it."""
-    return profiles[int(hashlib.md5(ep_id.encode()).hexdigest(), 16) % len(profiles)]
+    """Deterministic per INSTANCE (template + instance; all its attempts share it), so attempts of one instance stay
+    comparable for fork rows (agy cross-check 2026-11-29) and a replay (run_recovery.py) can reproduce it."""
+    key = ep_id.rsplit("__", 1)[0]
+    return profiles[int(hashlib.md5(key.encode()).hexdigest(), 16) % len(profiles)]
 
 
 def run_attempt(dev, env, agent, t, p0, temp, out_dir, ep_id, profile="default"):
