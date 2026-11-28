@@ -1,0 +1,318 @@
+"""Round 15, round-2 recovery data (docs/preregistrations/round-15-verified-own-rollouts.md, amendment 2026-11-29
+04:34 PST). Teaches what to do AFTER a mistake, which the round-1 data almost never shows (2 of 801 rows).
+
+Two job kinds, both replayed on a fresh reset with the original attempt's setup seed:
+  real   : a failed Main attempt F and a verified success S of the same instance share their first j actions on
+           matching screens; F's action j is its first mistake. Replay F's actions 0..j (every screen must match F's
+           recorded one, also the screen after the mistake), then the teacher continues.
+  inject : a verified success S; replay its first k actions, then one injected wrong action (open another app, scroll,
+           back or home: mistakes whose intent can be written literally), then the teacher continues.
+The teacher (MAI-UI, as in run_teacher.py) gets the replayed steps as its own history, so it knows what was done.
+Every step is recorded exactly as our model sees it (resized screenshot, v4 user text whose history includes the
+replayed steps and the mistake). Replayed steps carry "replayed": true and are never training targets; only the
+teacher's steps after the mistake can become rows, and only if the exact checker verifies the final state.
+
+Usage: python eval/pool/run_recovery.py --serial emulator-5576 --server http://127.0.0.1:18082 --mode real \
+         --main_dirs results/round15/rollouts/main_q8_v2 ... --succ_dirs <Main + teacher dirs> --out <dir> [--shard i/n]
+"""
+import argparse
+import glob
+import json
+import os
+import random
+import sys
+import time
+from collections import defaultdict
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import run_teacher as rt  # noqa: E402  (sets up the other import paths)
+import agent_format as af  # noqa: E402
+from device import LABELS, Dev  # noqa: E402
+from pool_env import PoolEnv  # noqa: E402
+from tasks import BY_NAME, prepare, settle_check  # noqa: E402
+
+INV_SCROLL = {"down": "up", "up": "down", "left": "right", "right": "left"}  # our content direction -> finger swipe
+
+
+def thumb_img(img):
+    return np.asarray(img.convert("L").resize((72, 160)), dtype=np.float32)
+
+
+def thumb_file(path):
+    return thumb_img(Image.open(path))
+
+
+def same_action(x, y):
+    if not x or not y or x.get("action_type") != y.get("action_type"):
+        return False
+    if "point_2d" in x and "point_2d" in y:
+        return abs(x["point_2d"][0] - y["point_2d"][0]) <= 40 and abs(x["point_2d"][1] - y["point_2d"][1]) <= 40
+    return {k: v for k, v in x.items() if k != "action_type"} == {k: v for k, v in y.items() if k != "action_type"}
+
+
+def to_exec(a, W, H):
+    t = a["action_type"]
+    if t in ("click", "long_press"):
+        x, y = af.norm_to_px(a["point_2d"], W, H)
+        return rt.Act(action_type=t, x=x, y=y)
+    return rt.Act(action_type=t, text=a.get("text"), direction=a.get("direction"), app_name=a.get("app_name"))
+
+
+def to_teacher_step(intent, a):
+    """Our action -> a MAI-UI history entry (thinking + action_json with [0,1] coordinates)."""
+    t = a["action_type"]
+    if t in ("click", "long_press"):
+        j = {"action": t, "coordinate": [a["point_2d"][0] / 1000, a["point_2d"][1] / 1000]}
+    elif t == "input_text":
+        j = {"action": "type", "text": a.get("text", "")}
+    elif t == "scroll":
+        j = {"action": "swipe", "direction": INV_SCROLL.get(a.get("direction"), "up")}
+    elif t == "open_app":
+        j = {"action": "open", "text": a.get("app_name", "")}
+    elif t in ("navigate_back", "navigate_home", "keyboard_enter"):
+        j = {"action": "system_button", "button": {"navigate_back": "back", "navigate_home": "home", "keyboard_enter": "enter"}[t]}
+    else:
+        j = {"action": "wait"}
+    return {"thinking": intent, "action_json": j}
+
+
+def load(dirs):
+    eps = []
+    for d in dirs:
+        for f in glob.glob(os.path.join(d, "*.json")):
+            try:
+                e = json.load(open(f))
+            except Exception:
+                continue
+            if e.get("split") != "train" or e.get("success") is None or str(e.get("ended_by", "")).startswith("agent_error"):
+                continue
+            if not all(s.get("action") and s.get("img") for s in e["steps"]):
+                continue
+            e["_dir"] = d
+            eps.append(e)
+    return eps
+
+
+def img_path(e, s):
+    return os.path.join(e["_dir"], s["img"])
+
+
+def real_jobs(main_eps, succ_eps, match):
+    """(failed attempt, mistake index j): longest shared prefix with any verified success, on matching screens."""
+    succ = defaultdict(list)
+    for e in succ_eps:
+        if e["success"]:
+            succ[(e["template"], e["id"].split("__")[1])].append(e)
+    jobs, seen = [], set()
+    for f in main_eps:
+        if f["success"] or f.get("teacher"):
+            continue
+        key = (f["template"], f["id"].split("__")[1])
+        best = None
+        for s in succ.get(key, []):
+            j = 0
+            while j < min(len(f["steps"]), len(s["steps"])) and same_action(f["steps"][j]["action"], s["steps"][j]["action"]):
+                j += 1
+            if j >= min(len(f["steps"]), len(s["steps"])):
+                continue  # no split inside both attempts
+            if float(np.abs(thumb_file(img_path(f, f["steps"][j])) - thumb_file(img_path(s, s["steps"][j]))).mean()) > match:
+                continue  # different screens at the split: not the same situation
+            if best is None or j > best:
+                best = j
+        if best is None or best + 1 >= len(f["steps"]):
+            continue  # need the recorded screen after the mistake to verify the replay
+        sig = (key, tuple(json.dumps(f["steps"][k]["action"], sort_keys=True) for k in range(best + 1)))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        jobs.append({"kind": "real", "template": key[0], "inst": key[1], "src": f, "j": best})
+    return jobs
+
+
+def inject_jobs(succ_eps, per_instance, seed):
+    rng = random.Random(seed)
+    by = defaultdict(list)
+    for e in succ_eps:
+        if e["success"] and not e.get("teacher") and len(e["steps"]) >= 3:
+            by[(e["template"], e["id"].split("__")[1])].append(e)
+    jobs = []
+    for key, es in sorted(by.items()):
+        e = sorted(es, key=lambda x: x["id"])[0]
+        for _ in range(per_instance):
+            k = rng.randint(1, len(e["steps"]) - 2)  # after >= 1 real step, before the last one
+            t = BY_NAME[key[0]]
+            others = sorted(lab for lab in LABELS if lab.lower() != str(t.app).lower())
+            kind = rng.choice(["open_app", "scroll", "navigate_back", "navigate_home"])
+            if kind == "open_app":
+                app = rng.choice(others)
+                a, intent = {"action_type": "open_app", "app_name": app}, f"Open the {app} app."
+            elif kind == "scroll":
+                d = rng.choice(["down", "up"])
+                a, intent = {"action_type": "scroll", "direction": d}, f"Scroll {d}."
+            elif kind == "navigate_back":
+                a, intent = {"action_type": "navigate_back"}, "Go back."
+            else:
+                a, intent = {"action_type": "navigate_home"}, "Go to the home screen."
+            jobs.append({"kind": "inject", "template": key[0], "inst": key[1], "src": e, "j": k, "inject": a,
+                         "inject_intent": intent})
+    return jobs
+
+
+def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
+    t = BY_NAME[job["template"]]
+    src = job["src"]
+    t0 = time.time()
+    p0 = t.gen(random.Random(f"{t.name}-pool-{int(job['inst'][1:])}"))
+    if {k: v for k, v in src["params"].items() if not k.startswith("_")} != json.loads(json.dumps(p0, default=str)):
+        return None, "params differ from the source attempt"
+    dev.restore()
+    p = json.loads(json.dumps(p0))
+    prepare(t, dev, p, random.Random(src["id"]))  # the source attempt's setup seed: same start state
+    env.reset()
+    goal = t.goal(p)
+    hist_teacher, hist_ours, steps = [], [], []
+    n_replay = job["j"] + 1 if job["kind"] == "real" else job["j"]
+    for k in range(n_replay):  # replay the source attempt's own steps, checking every screen
+        s = src["steps"][k]
+        st = env.get_state(wait_to_stabilize=True)
+        raw = Image.fromarray(st.pixels).convert("RGB")
+        diff = float(np.abs(thumb_img(raw) - thumb_file(img_path(src, s))).mean())
+        if diff > match:
+            return None, f"replay screen mismatch at step {k} ({diff:.1f})"
+        H, W = st.pixels.shape[:2]
+        env.execute_action(to_exec(s["action"], W, H))
+        time.sleep(2.0)
+        steps.append({"i": k, "replayed": True, "from": src["id"], "img": None, "intent": s.get("intent", ""),
+                      "action": s["action"], "action_str": af.action_to_str(s["action"])})
+        hist_teacher.append(to_teacher_step(s.get("intent", ""), s["action"]))
+        hist_ours.append((s.get("intent", ""), af.action_to_str(s["action"])))
+    if job["kind"] == "real":  # the screen after the mistake must be the one F saw
+        st = env.get_state(wait_to_stabilize=True)
+        nxt = src["steps"][job["j"] + 1]
+        diff = float(np.abs(thumb_img(Image.fromarray(st.pixels)) - thumb_file(img_path(src, nxt))).mean())
+        if diff > match:
+            return None, f"screen after the mistake differs ({diff:.1f})"
+    else:  # one injected wrong action
+        st = env.get_state(wait_to_stabilize=True)
+        H, W = st.pixels.shape[:2]
+        a = job["inject"]
+        env.execute_action(to_exec(a, W, H))
+        time.sleep(2.0)
+        steps.append({"i": len(steps), "replayed": True, "injected": True, "img": None, "intent": job["inject_intent"],
+                      "action": a, "action_str": af.action_to_str(a)})
+        hist_teacher.append(to_teacher_step(job["inject_intent"], a))
+        hist_ours.append((job["inject_intent"], af.action_to_str(a)))
+    mistake_at = len(steps) - 1
+    ended_by = "max_steps"
+    budget = max(4, t.max_steps - len(steps)) + extra_steps
+    for _ in range(budget):
+        i = len(steps)
+        st = env.get_state(wait_to_stabilize=True)
+        raw = Image.fromarray(st.pixels).convert("RGB")
+        H, W = st.pixels.shape[:2]
+        h2, w2 = af.smart_resize(raw.height, raw.width, max_pixels=1048576)
+        parsed, reply = rt.query(server, goal, raw.resize((w2, h2), Image.BICUBIC), hist_teacher, temp)
+        if parsed is None:
+            ended_by = "teacher_unparseable"
+            break
+        ours, ex = rt.to_ours(parsed["action_json"], W, H)
+        if ours is None:
+            ended_by = f"unusable: {ex}"
+            break
+        intent = rt.intent_of(parsed.get("thinking", ""), ours)
+        img_name = f"{ep_id}_s{i:02d}.jpg"
+        af.resize_screenshot(raw, af.MAX_PIXELS).save(os.path.join(out_dir, img_name), quality=92)
+        text = af.user_text(goal, hist_ours, apps=rt.APPS, history_steps=af.HISTORY_STEPS)
+        steps.append({"i": i, "img": img_name, "text": text, "history": list(hist_ours), "content": reply[-600:],
+                      "reasoning": parsed.get("thinking", "")[-600:], "intent": intent, "action": ours,
+                      "action_str": af.action_to_str(ours), "error": None, "teacher_action": parsed["action_json"]})
+        hist_teacher.append(parsed)
+        hist_ours.append((intent, af.action_to_str(ours)))
+        if ours["action_type"] == "status":
+            ended_by = f"status:{ours['goal_status']}"
+            break
+        try:
+            env.execute_action(ex)
+        except Exception as e:
+            steps[-1]["error"] = f"execute_failed: {e}"
+        time.sleep(1.0)
+        if ours["action_type"] == "answer":
+            ended_by = "answer"
+            break
+    answer = env.interaction_cache
+    try:
+        Image.fromarray(env.screenshot()).resize((540, 1200)).save(os.path.join(out_dir, f"{ep_id}_final.jpg"), quality=85)
+    except Exception:
+        pass
+    try:
+        ok, info = settle_check(t, dev, p, answer)
+    except Exception as e:
+        ok, info = None, f"check_error: {type(e).__name__}: {e}"
+    if ended_by.startswith(("unusable", "teacher_unparseable")):
+        ok = False
+    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": "maiui8b",
+          "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
+                       "mistake": steps[mistake_at]["action_str"]},
+          "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
+          "n_steps": len(steps), "max_steps": t.max_steps + extra_steps, "duration_s": round(time.time() - t0, 1),
+          "steps": steps}
+    json.dump(ep, open(os.path.join(out_dir, f"{ep_id}.json"), "w"), indent=1, default=str)
+    return ep, None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--serial", default="emulator-5576")
+    ap.add_argument("--server", default="http://127.0.0.1:18082")
+    ap.add_argument("--mode", choices=["real", "inject"], required=True)
+    ap.add_argument("--main_dirs", nargs="+", required=True, help="Main rollouts (failed attempts to recover)")
+    ap.add_argument("--succ_dirs", nargs="+", required=True, help="dirs with verified successes (Main and teacher)")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--temps", default="0,0.7")
+    ap.add_argument("--match", type=float, default=5.0, help="max mean abs diff of 72x160 grey thumbnails on replay")
+    ap.add_argument("--extra_steps", type=int, default=5)
+    ap.add_argument("--per_instance", type=int, default=1, help="inject: injected mistakes per solved instance")
+    ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    main_eps, succ_eps = load(a.main_dirs), load(a.succ_dirs)
+    jobs = real_jobs(main_eps, succ_eps, 3.0) if a.mode == "real" else inject_jobs(succ_eps, a.per_instance, 15)
+    si, sn = (int(x) for x in a.shard.split("/"))
+    jobs = jobs[si::sn][:a.limit or None]
+    temps = [float(x) for x in a.temps.split(",")]
+    os.makedirs(a.out, exist_ok=True)
+    done = {f[:-5] for f in os.listdir(a.out) if f.endswith(".json")}
+    print(f"{a.mode}: {len(jobs)} jobs in shard {a.shard}", flush=True)
+    dev = Dev(a.serial)
+    env = PoolEnv(dev)
+    n = ok = skipped = 0
+    for job in jobs:
+        tag = "r" if job["kind"] == "real" else "j"
+        base = f"{job['template']}__{job['inst']}__{tag}{job['src']['id'].split('__')[-1]}s{job['j']}"
+        for k, tp in enumerate(temps):
+            ep_id = f"{base}t{k}"
+            if ep_id in done:
+                continue
+            try:
+                ep, why = run_job(dev, env, a.server, job, tp, a.out, ep_id, a.match, a.extra_steps)
+            except Exception as e:
+                print(f"ERR {ep_id}: {type(e).__name__}: {e}", flush=True)
+                break
+            if ep is None:
+                skipped += 1
+                print(f"SKIP {ep_id}: {why}", flush=True)
+                break  # the replay does not reproduce: no point retrying at another temperature
+            n += 1
+            ok += bool(ep["success"])
+            print(f"[{time.strftime('%H:%M:%S')}] {ep_id} T={tp} mistake={ep['recovery']['mistake']} {ep['ended_by']} "
+                  f"steps={ep['n_steps']} success={ep['success']} ({ep['duration_s']}s) | {ok}/{n} skipped {skipped}", flush=True)
+            if ep["success"]:
+                break
+
+
+if __name__ == "__main__":
+    main()

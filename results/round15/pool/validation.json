@@ -1,0 +1,1639 @@
+{
+ "settings_dark_theme": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "night=False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "night=True"
+   }
+  ],
+  "ok": true
+ },
+ "settings_screen_timeout": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "timeout=30000"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "timeout=300000"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "timeout=15000"
+   }
+  ],
+  "ok": true
+ },
+ "settings_font_size": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "font_scale=1.0"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "font_scale=1.3"
+   },
+   {
+    "k": 0,
+    "case": "negative: one step",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "font_scale=1.15"
+   }
+  ],
+  "ok": true
+ },
+ "settings_dnd": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "zen_mode=1"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "zen_mode=0"
+   }
+  ],
+  "ok": true
+ },
+ "settings_location": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "location=true"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "location=false"
+   }
+  ],
+  "ok": true
+ },
+ "settings_device_name": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "device_name=sdk_gphone64_arm64"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "device_name=Travel Phone"
+   },
+   {
+    "k": 0,
+    "case": "negative: partial",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "device_name=Travel"
+   }
+  ],
+  "ok": true
+ },
+ "settings_answer_about_phone": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' truth='13'"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='13' truth='13'"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='12' truth='13'"
+   }
+  ],
+  "ok": true
+ },
+ "settings_multi_dark_timeout": {
+  "app": "Settings",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=False timeout=2147483647"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "dark=True timeout=300000"
+   },
+   {
+    "k": 0,
+    "case": "negative: dark only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=True timeout=2147483647"
+   },
+   {
+    "k": 0,
+    "case": "negative: timeout only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "dark=False timeout=300000"
+   }
+  ],
+  "ok": true
+ },
+ "settings_auto_rotate": {
+  "app": "Settings",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "accelerometer_rotation=1"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "accelerometer_rotation=0"
+   }
+  ],
+  "ok": true
+ },
+ "settings_24h_time": {
+  "app": "Settings",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "time_12_24=12"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "time_12_24=24"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_set": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (21, 45, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: am/pm swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (9, 45, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: disabled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False)]"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_label": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False, ''), (9, 0, False, '')]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False, ''), (9, 0, False, ''), (6, 40, True, 'Pick up kids')]"
+   },
+   {
+    "k": 0,
+    "case": "negative: no label",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False, ''), (9, 0, False, ''), (6, 40, True, '')]"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_relative": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (8, 44, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: 30 min off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (9, 14, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: 12 h off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (20, 44, True)]"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_delete": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "gone=False others_kept=True"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "gone=True others_kept=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: disabled not deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "gone=False others_kept=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted all",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "gone=True others_kept=False"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "gone=False others_kept=False"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_disable": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target=[] others_on=True"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target=[{'id': 4, 'h': 8, 'm': 20, 'on': False, 'label': '', 'days': 0}] others_on=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target=[] others_on=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: all off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target=[{'id': 4, 'h': 8, 'm': 20, 'on': False, 'label': '', 'days': 0}] others_on=False"
+   }
+  ],
+  "ok": true
+ },
+ "clock_answer_earliest_alarm": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=5:30 AM"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='5:30 AM' want=5:30 AM"
+   },
+   {
+    "k": 0,
+    "case": "negative: second",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='7:15 AM' want=5:30 AM"
+   },
+   {
+    "k": 0,
+    "case": "negative: default",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='8:30 AM' want=5:30 AM"
+   }
+  ],
+  "ok": true
+ },
+ "clock_multi_two_alarms": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (14, 15, True), (7, 10, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: first only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (14, 15, True)]"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_change": {
+  "app": "Clock",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (14, 45, True)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (19, 50, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: added new, kept old",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False), (9, 0, False), (14, 45, True)]"
+   }
+  ],
+  "ok": true
+ },
+ "clock_alarm_weekdays": {
+  "app": "Clock",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False, 31), (9, 0, False, 96)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "alarms=[(8, 30, False, 31), (9, 0, False, 96), (5, 5, True, 31)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: no repeat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False, 31), (9, 0, False, 96), (5, 5, True, 0)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: every day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "alarms=[(8, 30, False, 31), (9, 0, False, 96)]"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_edit_phone": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Daniel Kim', 'phones': ['+1 278 555 0113'], 'emails': [], 'starred': False, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Daniel Kim', 'phones': ['+1 702 555 0169'], 'emails': [], 'starred': False, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: added, kept old",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Daniel Kim', 'phones': ['+1 278 555 0113', '+1 702 555 0169'], 'emails': [], 'starred': False, 'cid': '2'}"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_add_email": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': [], 'starred': False, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': ['grace.brandt@example.com'], 'starred': False, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong contact",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': [], 'starred': False, 'cid': '2'}"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_delete": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contacts=['Elena Petrov', 'James Novak', 'Kenji Walsh']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contacts=['James Novak', 'Kenji Walsh']"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contacts=['Elena Petrov', 'James Novak']"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_favorite": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': False, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': True, 'cid': '2'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': False, 'cid': '2'}"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_answer_phone": {
+  "app": "Contacts",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=+1 407 555 0108"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='+1 407 555 0108' want=+1 407 555 0108"
+   },
+   {
+    "k": 0,
+    "case": "negative: other person",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='+1 699 555 0135' want=+1 407 555 0108"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_rename_last": {
+  "app": "Contacts",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contacts=['Grace Nasser', 'James Tanaka', 'Maria Sharma']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contacts=['Grace Lopez', 'James Tanaka', 'Maria Sharma']"
+   }
+  ],
+  "ok": true
+ },
+ "contacts_multi_email_favorite": {
+  "app": "Contacts",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Ivan Brandt', 'phones': ['+1 343 555 0110'], 'emails': [], 'starred': False, 'cid': '2'} starred=False"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "contact={'name': 'Ivan Brandt', 'phones': ['+1 343 555 0110'], 'emails': ['ivan.brandt@example.com'], 'starred': True, 'cid': '2'} starred=True"
+   },
+   {
+    "k": 0,
+    "case": "negative: email only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Ivan Brandt', 'phones': ['+1 343 555 0110'], 'emails': ['ivan.brandt@example.com'], 'starred': False, 'cid': '2'} starred=False"
+   },
+   {
+    "k": 0,
+    "case": "negative: favorite only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "contact={'name': 'Ivan Brandt', 'phones': ['+1 343 555 0110'], 'emails': [], 'starred': True, 'cid': '2'} starred=True"
+   }
+  ],
+  "ok": true
+ },
+ "phone_answer_missed_call": {
+  "app": "Phone",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=7035554710"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='(703) 555-4710' want=7035554710"
+   },
+   {
+    "k": 0,
+    "case": "negative: older missed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='7665552371' want=7035554710"
+   },
+   {
+    "k": 0,
+    "case": "negative: outgoing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='9455558501' want=7035554710"
+   }
+  ],
+  "ok": true
+ },
+ "chrome_wikipedia": {
+  "app": "Chrome",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "urls=['https://en.m.wikipedia.org/wiki/Tokyo', 'https://en.wikipedia.org/wiki/Tokyo']"
+   },
+   {
+    "k": 0,
+    "case": "negative: other article",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.m.wikipedia.org/wiki/Banana', 'https://en.wikipedia.org/wiki/Banana']"
+   }
+  ],
+  "ok": true
+ },
+ "chrome_search": {
+  "app": "Chrome",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "urls=['https://www.google.com/search?q=symptoms+of+dehydration', 'https://www.google.com/search?q=symptoms+of+dehydration&sei=CK0Ka82FCeCehvcP14bPyA4', 'https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dsymptoms%2Bof%2Bdehydration%26sei%3DCK0Ka82FCeCehvcP14bPyA4&q=EgSIn"
+   },
+   {
+    "k": 0,
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/search?q=symptoms+of', 'https://www.google.com/search?q=symptoms+of&sei=Hq0Ka_39ItHe2roPsuio0Qc']"
+   }
+  ],
+  "ok": true
+ },
+ "files_new_folder": {
+  "app": "Files",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "downloads=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "downloads=['Gifts 2024']"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "downloads=['New folder']"
+   }
+  ],
+  "ok": true
+ },
+ "files_rename": {
+  "app": "Files",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "downloads=['garden_notes.txt', 'readme.txt']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "downloads=['ideas_notes.txt', 'readme.txt']"
+   },
+   {
+    "k": 0,
+    "case": "negative: copied",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "downloads=['garden_notes.txt', 'ideas_notes.txt', 'readme.txt']"
+   },
+   {
+    "k": 0,
+    "case": "negative: no extension",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "downloads=['ideas_notes', 'readme.txt']"
+   }
+  ],
+  "ok": true
+ },
+ "habits_create": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Learn Spanish', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Learn', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   }
+  ],
+  "ok": true
+ },
+ "habits_create_weekly": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Run 5k', 'archived': False, 'fnum': 5, 'fden': 7}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: daily",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Run 5k', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   }
+  ],
+  "ok": true
+ },
+ "habits_mark_done_today": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reps=[] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "reps=[['Call family', '1795824000000', '2']] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong habit",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reps=[['Morning walk', '1795824000000', '2']] day=1795824000000"
+   }
+  ],
+  "ok": true
+ },
+ "habits_delete": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=['read 20 pages', 'meditate', 'stretch']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=['read 20 pages', 'stretch']"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=['read 20 pages', 'meditate', 'stretch']"
+   }
+  ],
+  "ok": true
+ },
+ "habits_rename": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=['floss', 'take vitamins', 'call family']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=['floss', 'drink water', 'call family']"
+   },
+   {
+    "k": 0,
+    "case": "negative: added new",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=['floss', 'take vitamins', 'call family', 'drink water']"
+   }
+  ],
+  "ok": true
+ },
+ "habits_archive": {
+  "app": "Habits",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 2, 'name': 'Run 5k', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'No sugar', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 2, 'name': 'Run 5k', 'archived': True, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'No sugar', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "habits=[{'id': 1, 'name': 'Drink water', 'archived': False, 'fnum': 1, 'fden': 1}, {'id': 3, 'name': 'No sugar', 'archived': False, 'fnum': 1, 'fden': 1}]"
+   }
+  ],
+  "ok": true
+ },
+ "notes_create": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': 'Remember to buy tea and eggs', 'items': '[]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: no title",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': '', 'pinned': False, 'body': 'Remember to buy tea and eggs', 'items': '[]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: title only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[]'}]"
+   }
+  ],
+  "ok": true
+ },
+ "notes_checklist": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'LIST', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[{\"body\":\"pasta\",\"checked\":false,\"isChild\":false,\"order\":0},{\"body\":\"apples\",\"checked\":false,\"isChild\":false,\"order\":1},{\"body\":\"onions\",\"checked\":false,\"isChild\":false,\"order\":2}]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: two items",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'LIST', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': '', 'items': '[{\"body\":\"pasta\",\"checked\":false,\"isChild\":false,\"order\":0},{\"body\":\"apples\",\"checked\":false,\"isChild\":false,\"order\":1}]'}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: as a note",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes=[{'id': 1, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Plants', 'pinned': False, 'body': 'pasta, apples, onions', 'items': '[]'}]"
+   }
+  ],
+  "ok": true
+ },
+ "notes_pin": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Travel', 'pinned': False, 'body': 'tomatoes and onions', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Travel', 'pinned': True, 'body': 'tomatoes and onions', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Travel', 'pinned': False, 'body': 'tomatoes and onions', 'items': '[]'}"
+   }
+  ],
+  "ok": true
+ },
+ "notes_delete": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=3"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'DELETED', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'ARCHIVED', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=2"
+   }
+  ],
+  "ok": true
+ },
+ "notes_append_line": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books', 'pinned': False, 'body': 'coffee and yogurt', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books', 'pinned': False, 'body': 'coffee and yogurt Also get bread', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: replaced",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books', 'pinned': False, 'body': 'Also get bread', 'items': '[]'}"
+   }
+  ],
+  "ok": true
+ },
+ "notes_archive": {
+  "app": "NotallyX",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'NOTES', 'title': 'Books', 'pinned': False, 'body': 'pasta and cheese', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'ARCHIVED', 'title': 'Books', 'pinned': False, 'body': 'pasta and cheese', 'items': '[]'}"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'DELETED', 'title': 'Books', 'pinned': False, 'body': 'pasta and cheese', 'items': '[]'}"
+   }
+  ],
+  "ok": true
+ },
+ "calculator_answer": {
+  "app": "Calculator",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=591"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='591' want=591"
+   },
+   {
+    "k": 0,
+    "case": "negative: off by one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='592' want=591"
+   }
+  ],
+  "ok": true
+ },
+ "calculator_percent": {
+  "app": "Calculator",
+  "split": "heldout_template",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=110.6"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='110.6' want=110.6"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='9.028571428571428' want=110.6"
+   }
+  ],
+  "ok": true
+ },
+ "catima_add_card": {
+  "app": "Catima",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "cards=[{'id': 1, 'store': 'TechHub', 'cardid': '3915386614', 'star': False, 'note': ''}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=[{'id': 1, 'store': 'TechHub', 'cardid': '391538661', 'star': False, 'note': ''}]"
+   }
+  ],
+  "ok": true
+ },
+ "catima_star_card": {
+  "app": "Catima",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=[{'id': 1, 'store': 'FreshMart', 'cardid': '7967355585', 'star': False, 'note': ''}, {'id': 2, 'store': 'GreenGrocer', 'cardid': '2254210143', 'star': False, 'note': ''}, {'id': 3, 'store': 'CoffeeCorner', 'cardid': '3913541424', 'star': False, 'note': ''}]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "cards=[{'id': 1, 'store': 'FreshMart', 'cardid': '7967355585', 'star': False, 'note': ''}, {'id': 2, 'store': 'GreenGrocer', 'cardid': '2254210143', 'star': True, 'note': ''}, {'id': 3, 'store': 'CoffeeCorner', 'cardid': '3913541424', 'star': False, 'note': ''}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=[{'id': 1, 'store': 'FreshMart', 'cardid': '7967355585', 'star': True, 'note': ''}, {'id': 2, 'store': 'GreenGrocer', 'cardid': '2254210143', 'star': False, 'note': ''}, {'id': 3, 'store': 'CoffeeCorner', 'cardid': '3913541424', 'star': False, 'note': ''}]"
+   }
+  ],
+  "ok": true
+ },
+ "catima_card_note": {
+  "app": "Catima",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "card={'id': 2, 'store': 'CinemaMax', 'cardid': '7895386714', 'star': False, 'note': ''}"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "card={'id': 2, 'store': 'CinemaMax', 'cardid': '7895386714', 'star': False, 'note': 'Expires in March'}"
+   }
+  ],
+  "ok": true
+ },
+ "catima_delete_card": {
+  "app": "Catima",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=['freshmart', 'booknook', 'coffeecorner']"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "cards=['freshmart', 'coffeecorner']"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards=['freshmart', 'booknook', 'coffeecorner']"
+   }
+  ],
+  "ok": true
+ },
+ "openscale_add_weight": {
+  "app": "openScale",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "weights=[]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "weights=[{'mid': 1, 'ts': 1795854894000, 'kg': 59.7}]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "weights=[{'mid': 1, 'ts': 1795854894000, 'kg': 60.7}]"
+   }
+  ],
+  "ok": true
+ },
+ "openscale_answer_latest_weight": {
+  "app": "openScale",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='' want=86.6"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer='86.6 kg' want=86.6"
+   },
+   {
+    "k": 0,
+    "case": "negative: oldest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer='61.6 kg' want=86.6"
+   }
+  ],
+  "ok": true
+ }
+}

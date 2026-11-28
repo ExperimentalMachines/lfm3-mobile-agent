@@ -1,0 +1,103 @@
+OK  settings_dark_theme k0 untouched start: got False (night=False)
+OK  settings_dark_theme k0 scripted positive: got True (night=True)
+OK  settings_screen_timeout k0 untouched start: got False (timeout=30000)
+OK  settings_screen_timeout k0 scripted positive: got True (timeout=300000)
+OK  settings_screen_timeout k0 negative: wrong value: got False (timeout=15000)
+OK  settings_font_size k0 untouched start: got False (font_scale=1.0)
+OK  settings_font_size k0 scripted positive: got True (font_scale=1.3)
+OK  settings_font_size k0 negative: one step: got False (font_scale=1.15)
+OK  settings_dnd k0 untouched start: got False (zen_mode=1)
+OK  settings_dnd k0 scripted positive: got True (zen_mode=0)
+OK  settings_location k0 untouched start: got False (location=true)
+OK  settings_location k0 scripted positive: got True (location=false)
+OK  settings_device_name k0 untouched start: got False (device_name=sdk_gphone64_arm64)
+OK  settings_device_name k0 scripted positive: got True (device_name=Travel Phone)
+OK  settings_device_name k0 negative: partial: got False (device_name=Travel)
+OK  settings_answer_about_phone k0 untouched start: got False (answer='' truth='13')
+OK  settings_answer_about_phone k0 scripted positive: got True (answer='13' truth='13')
+OK  settings_answer_about_phone k0 negative: wrong: got False (answer='12' truth='13')
+OK  settings_multi_dark_timeout k0 untouched start: got False (dark=False timeout=2147483647)
+OK  settings_multi_dark_timeout k0 scripted positive: got True (dark=True timeout=300000)
+OK  settings_multi_dark_timeout k0 negative: dark only: got False (dark=True timeout=2147483647)
+OK  settings_multi_dark_timeout k0 negative: timeout only: got False (dark=False timeout=300000)
+OK  settings_auto_rotate k0 untouched start: got False (accelerometer_rotation=1)
+OK  settings_auto_rotate k0 scripted positive: got True (accelerometer_rotation=0)
+OK  settings_24h_time k0 untouched start: got False (time_12_24=12)
+OK  settings_24h_time k0 scripted positive: got True (time_12_24=24)
+OK  clock_alarm_set k0 untouched start: got False (alarms=[(8, 30, False), (9, 0, False)])
+OK  clock_alarm_set k0 scripted positive: got True (alarms=[(8, 30, False), (9, 0, False), (21, 45, True)])
+OK  clock_alarm_set k0 negative: am/pm swapped: got False (alarms=[(8, 30, False), (9, 0, False), (9, 45, True)])
+OK  clock_alarm_set k0 negative: disabled: got False (alarms=[(8, 30, False), (9, 0, False)])
+OK  clock_alarm_label k0 untouched start: got False (alarms=[(8, 30, False, ''), (9, 0, False, '')])
+OK  clock_alarm_label k0 scripted positive: got True (alarms=[(8, 30, False, ''), (9, 0, False, ''), (6, 40, True, 'Pick up kids')])
+OK  clock_alarm_label k0 negative: no label: got False (alarms=[(8, 30, False, ''), (9, 0, False, ''), (6, 40, True, '')])
+OK  clock_alarm_relative k0 untouched start: got False (t0=514 want~524 alarms=[(8, 30, False), (9, 0, False)])
+OK  clock_alarm_relative k0 scripted positive: got True (t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (8, 44, True)])
+OK  clock_alarm_relative k0 negative: 30 min off: got False (t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (9, 14, True)])
+OK  clock_alarm_relative k0 negative: 12 h off: got False (t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (20, 44, True)])
+OK  clock_alarm_delete k0 untouched start: got False (gone=True others_kept=False)
+BAD clock_alarm_delete k0 scripted positive: got False (gone=True others_kept=False)
+BAD clock_alarm_delete k0 negative: disabled not deleted: got True (gone=True others_kept=True)
+OK  clock_alarm_delete k0 negative: deleted all: got False (gone=True others_kept=False)
+OK  clock_alarm_delete k0 negative: wrong one: got False (gone=True others_kept=False)
+OK  clock_alarm_disable k0 untouched start: got False (target=[] others_on=True)
+OK  clock_alarm_disable k0 scripted positive: got True (target=[{'id': 4, 'h': 8, 'm': 20, 'on': False, 'label': '', 'days': 0}] others_on=True)
+OK  clock_alarm_disable k0 negative: deleted: got False (target=[] others_on=True)
+OK  clock_alarm_disable k0 negative: all off: got False (target=[{'id': 4, 'h': 8, 'm': 20, 'on': False, 'label': '', 'days': 0}] others_on=False)
+OK  clock_answer_earliest_alarm k0 untouched start: got False (answer='' want=5:30 AM)
+OK  clock_answer_earliest_alarm k0 scripted positive: got True (answer='5:30 AM' want=5:30 AM)
+OK  clock_answer_earliest_alarm k0 negative: second: got False (answer='7:15 AM' want=5:30 AM)
+OK  clock_answer_earliest_alarm k0 negative: default: got False (answer='8:30 AM' want=5:30 AM)
+OK  clock_multi_two_alarms k0 untouched start: got False (alarms=[(8, 30, False), (9, 0, False)])
+BAD clock_multi_two_alarms k0 scripted positive: got False (alarms=[(8, 30, False), (9, 0, False), (14, 15, True)])
+OK  clock_multi_two_alarms k0 negative: first only: got False (alarms=[(8, 30, False), (9, 0, False), (14, 15, True)])
+OK  clock_alarm_change k0 untouched start: got False (alarms=[(8, 30, False), (9, 0, False), (14, 45, True)])
+OK  clock_alarm_change k0 scripted positive: got True (alarms=[(8, 30, False), (9, 0, False), (19, 50, True)])
+OK  clock_alarm_change k0 negative: added new, kept old: got False (alarms=[(8, 30, False), (9, 0, False), (14, 45, True)])
+OK  clock_alarm_weekdays k0 untouched start: got False (alarms=[(8, 30, False, 31), (9, 0, False, 96)])
+OK  clock_alarm_weekdays k0 scripted positive: got True (alarms=[(8, 30, False, 31), (9, 0, False, 96), (5, 5, True, 31)])
+OK  clock_alarm_weekdays k0 negative: no repeat: got False (alarms=[(8, 30, False, 31), (9, 0, False, 96), (5, 5, True, 0)])
+OK  clock_alarm_weekdays k0 negative: every day: got False (alarms=[(8, 30, False, 31), (9, 0, False, 96)])
+OK  contacts_edit_phone k0 untouched start: got False (contact={'name': 'Daniel Kim', 'phones': ['+1 278 555 0113'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_edit_phone k0 scripted positive: got True (contact={'name': 'Daniel Kim', 'phones': ['+1 702 555 0169'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_edit_phone k0 negative: added, kept old: got False (contact={'name': 'Daniel Kim', 'phones': ['+1 278 555 0113', '+1 702 555 0169'], 'emails': [], 'starred': False, 'cid': )
+OK  contacts_add_email k0 untouched start: got False (contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_add_email k0 scripted positive: got True (contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': ['grace.brandt@example.com'], 'starred': False)
+OK  contacts_add_email k0 negative: wrong contact: got False (contact={'name': 'Grace Brandt', 'phones': ['+1 485 555 0182'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_delete k0 untouched start: got False (contacts=['Elena Petrov', 'James Novak', 'Kenji Walsh'])
+OK  contacts_delete k0 scripted positive: got True (contacts=['James Novak', 'Kenji Walsh'])
+OK  contacts_delete k0 negative: wrong one: got False (contacts=['Elena Petrov', 'James Novak'])
+OK  contacts_favorite k0 untouched start: got False (contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_favorite k0 scripted positive: got True (contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': True, 'cid': '2'})
+OK  contacts_favorite k0 negative: wrong one: got False (contact={'name': 'Aisha Nasser', 'phones': ['+1 828 555 0107'], 'emails': [], 'starred': False, 'cid': '2'})
+OK  contacts_answer_phone k0 untouched start: got False (answer='' want=+1 407 555 0108)
+OK  contacts_answer_phone k0 scripted positive: got True (answer='+1 407 555 0108' want=+1 407 555 0108)
+OK  contacts_answer_phone k0 negative: other person: got False (answer='+1 699 555 0135' want=+1 407 555 0108)
+OK  contacts_rename_last k0 untouched start: got False (contacts=['Grace Nasser', 'James Tanaka', 'Maria Sharma'])
+OK  contacts_rename_last k0 scripted positive: got True (contacts=['Grace Lopez', 'James Tanaka', 'Maria Sharma'])
+ERR contacts_multi_email_favorite k0: TypeError: super(type, obj): obj must be an instance or subtype of type
+OK  phone_answer_missed_call k0 untouched start: got False (answer='' want=7035554710)
+OK  phone_answer_missed_call k0 scripted positive: got True (answer='(703) 555-4710' want=7035554710)
+OK  phone_answer_missed_call k0 negative: older missed: got False (answer='7665552371' want=7035554710)
+OK  phone_answer_missed_call k0 negative: outgoing: got False (answer='9455558501' want=7035554710)
+OK  chrome_wikipedia k0 untouched start: got False (urls=[])
+BAD chrome_wikipedia k0 scripted positive: got False (urls=[])
+OK  chrome_wikipedia k0 negative: other article: got False (urls=[])
+ERR chrome_search k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR files_new_folder k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR files_rename k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_create k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_create_weekly k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_mark_done_today k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_delete k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_rename k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR habits_archive k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_create k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_checklist k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_pin k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_delete k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_append_line k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR notes_archive k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR calculator_answer k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR calculator_percent k0: RuntimeError: emulator-5570: no shell after snapshot load
+ERR catima_add_card k0: RuntimeError: emulator-5570: no shell after snapshot load

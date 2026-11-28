@@ -1,0 +1,199 @@
+{
+ "clock_alarm_relative": {
+  "app": "Clock",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False)]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (8, 44, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: 30 min off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [9, 14, 1, '', 0]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (9, 14, True)]"
+   },
+   {
+    "k": 0,
+    "case": "negative: 12 h off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [20, 44, 1, '', 0]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (20, 44, True)]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False)]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (8, 44, True)]"
+   },
+   {
+    "k": 1,
+    "case": "negative: 30 min off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [9, 14, 1, '', 0]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (9, 14, True)]"
+   },
+   {
+    "k": 1,
+    "case": "negative: 12 h off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: alarms: want [[8, 30, 0, '', 31], [9, 0, 0, '', 96], ['relative']] got [[8, 30, 0, '', 31], [9, 0, 0, '', 96], [20, 44, 1, '', 0]] | own check: False t0=514 want~524 alarms=[(8, 30, False), (9, 0, False), (20, 44, True)]"
+   }
+  ],
+  "ok": true
+ },
+ "habits_mark_done_today": {
+  "app": "Habits",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [] | own check: False reps=[] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "reps=[['Call family', '1795824000000', '2']] day=1795824000000"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong habit",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [['morning walk', 1795824000000, 1]] | own check: False reps=[['Morning walk', '1795824000000', '2']] day=1795824000000"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [] | own check: False reps=[] day=1795824000000"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "reps=[['Floss', '1795824000000', '2']] day=1795824000000"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong habit",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: reps: want [['today']] got [['morning walk', 1795824000000, 1]] | own check: False reps=[['Morning walk', '1795824000000', '2']] day=1795824000000"
+   }
+  ],
+  "ok": true
+ },
+ "notes_delete": {
+  "app": "NotallyX",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'NOTES', 'movies', 0, 'coffee and tomatoes', []], ['NO"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'DELETED', 'title': 'Movies', 'pinned': False, 'body': 'coffee and tomatoes', 'items': '[]'} live=2"
+   },
+   {
+    "k": 0,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'ARCHIVED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ["
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'DELETED', 'movies', 0, 'coffee and tomatoes', []], ['NOTE', 'NOTES', 'study', 0, ' got [['NOTE', 'DELETED', 'chores', 0, 'milk and tomatoes', []], ['NOTE', 'NOTES', 'movies', 0, 'coffee and tomatoes', []], ['"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NOTE', 'NOTES', 'packing', 0, 'tea and onions', []], ['NOTE', 'DELETED', 'recipes', 0, 'ri got [['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NOTE', 'NOTES', 'packing', 0, 'tea and onions', []], ['NOTE',"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "target={'id': 2, 'type': 'NOTE', 'folder': 'DELETED', 'title': 'Recipes', 'pinned': False, 'body': 'rice and apples', 'items': '[]'} live=2"
+   },
+   {
+    "k": 1,
+    "case": "negative: archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NOTE', 'NOTES', 'packing', 0, 'tea and onions', []], ['NOTE', 'DELETED', 'recipes', 0, 'ri got [['NOTE', 'ARCHIVED', 'recipes', 0, 'rice and apples', []], ['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NO"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "EXACT FAIL: notes: want [['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NOTE', 'NOTES', 'packing', 0, 'tea and onions', []], ['NOTE', 'DELETED', 'recipes', 0, 'ri got [['NOTE', 'DELETED', 'packing', 0, 'tea and onions', []], ['NOTE', 'NOTES', 'budget', 0, 'yogurt and coffee', []], ['NOTE"
+   }
+  ],
+  "ok": true
+ }
+}
