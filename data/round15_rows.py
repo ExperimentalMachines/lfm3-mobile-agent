@@ -335,8 +335,12 @@ if a.dedup:
     _clusters, _kept = defaultdict(list), []
     for r in rows:
         act_ = json.loads(r["gt_action"])
+        # taps/long-presses: the goal is part of the key (the same position can be a different item in another
+        # instance: "tap Omar" vs "tap Sofia"); other steps (open app, done, scroll, back, wait) collapse across
+        # instances (agy code review 2026-11-29)
+        goal_ = r["messages"][1]["content"].split("\n")[0] if act_["action_type"] in af.POINT_TYPES else ""
         key_ = (r["template"], act_["action_type"], act_.get("app_name"), act_.get("text"), act_.get("direction"),
-                act_.get("goal_status"))
+                act_.get("goal_status"), goal_)
         im_ = Image.open(io.BytesIO(r["images"][0]["bytes"])).convert("L")
         w_, h_ = im_.size
         th_ = np.asarray(im_.crop((0, int(h_ * 0.04), w_, h_)).resize((36, 80)), dtype=np.float32)
