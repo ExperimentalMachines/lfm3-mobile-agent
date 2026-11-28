@@ -18,21 +18,11 @@ import urllib.request
 
 from tasks import T
 
-EMU_HOST = "10.0.2.2"      # the host machine, as seen from the Android emulator
-SIMAPPS = {                # key -> launcher label (what the agent's open_app uses), port, split
-    "shop": {"label": "Cartwheel", "port": 18501, "split": "train"},
-    "travel": {"label": "Wayfare", "port": 18502, "split": "train"},
-    "food": {"label": "Forkful", "port": 18503, "split": "heldout_app"},
-}
-SIM_LABELS = {v["label"]: k for k, v in SIMAPPS.items()}
+from simapps_cfg import EMU_HOST, SIM_LABELS, SIMAPPS, emu_url  # noqa: E402,F401
 
 
 def host_url(app, path="/"):
     return f"http://127.0.0.1:{SIMAPPS[app]['port']}{path}"
-
-
-def emu_url(app, path="/"):
-    return f"http://{EMU_HOST}:{SIMAPPS[app]['port']}{path}"
 
 
 def _req(url, payload=None, timeout=20):

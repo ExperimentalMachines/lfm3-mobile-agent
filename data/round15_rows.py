@@ -201,7 +201,7 @@ _n0 = len(train)
 train = [e for e in train if not e["success"] or (ends_right(e) and _typed_ok(e) and _review2_ok(e))]
 _review_dropped = _n0 - len(train)
 
-# teacher process filter (prereg 2026-11-29 19:00): drop a verified teacher demo longer than 2x the median steps of
+# teacher process filter (prereg 2026-11-29 03:00 PHT): drop a verified teacher demo longer than 2x the median steps of
 # verified attempts of its template (Main's and the teacher's), and any teacher demo with an execution error
 med = defaultdict(list)
 for e in train:

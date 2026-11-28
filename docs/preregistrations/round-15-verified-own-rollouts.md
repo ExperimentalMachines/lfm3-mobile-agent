@@ -1,6 +1,6 @@
 # Preregistration: round 15, training on the agent's own verified attempts
 
-Registered 2026-11-29 08:30 Asia/Manila (2026-11-28 16:30 PST), before any round-15 measurement or training.
+Registered 2026-11-28 16:30 Asia/Manila (PHT; the Mac's clock prints it as "PST"), before any round-15 measurement or training.
 
 Owner (2026-11-28): "I will not fix them by hand and we have no more claude api credits so it would be a claude subagent
 or agy subagent. I want you to resolve this in full, but first I need you to confirm that this would be the absolute best
@@ -79,7 +79,7 @@ offline evaluation ≈ 100 units of the 204. Rollouts and AndroidWorld run on th
 
 ## Amendments (dated, append-only)
 
-**2026-11-29 09:00 Asia/Manila (2026-11-28 17:00 PST), before any result of steps 0-2 was seen:**
+**2026-11-28 17:00 Asia/Manila (PHT), before any result of steps 0-2 was seen:**
 
 | Change | Why |
 |---|---|
@@ -89,7 +89,7 @@ offline evaluation ≈ 100 units of the 204. Rollouts and AndroidWorld run on th
 | `open_app` in the pool resolves names against the launcher labels (as the phone app does) | android_world's name table knows only its own apps (`eval/pool/pool_env.py`); every other action copies android_world's actuation |
 | Fork rows defined | For a failed attempt of an instance with a verified success: the last step whose screen (72×160 grey thumbnail without the status bar, mean abs diff ≤ 3) matches a successful attempt's screen where the actions differ; target = the successful attempt's action (`data/round15_rows.py`) |
 
-**2026-11-29 13:40 Asia/Manila (2026-11-28 21:40 PST), step 0 result (descriptive, as registered):**
+**2026-11-28 21:40 Asia/Manila (PHT), step 0 result (descriptive, as registered):**
 
 | AndroidWorld seed 30, Main, greedy, fresh verified per-task resets | Successes / 116 |
 |---|---|
@@ -109,7 +109,7 @@ instances refuse console snapshot loads, so every reset is a relaunch from `pool
 alarm and a changed setting. Eleven pilot attempts that ended on infrastructure errors (screenshot timeout; the step-0
 server stopping) were deleted and re-run.
 
-**2026-11-29 15:45 Asia/Manila (2026-11-28 23:45 PST), checker audit (step 1, before any training):** an independent
+**2026-11-28 23:45 Asia/Manila (PHT), checker audit (step 1, before any training):** an independent
 Claude subagent judged 63 real attempts (one success and one failure per template) from their screens
 (`results/round15/review/audit_v1.json`): 58 agree, 1 unclear (notes_pin: the app saves the pin when the note is left),
 **4 checker passes were wrong** (4 of 27 sampled successes): clock_alarm_disable (two extra alarms created),
@@ -121,7 +121,7 @@ setup; anything a template may not touch must be unchanged; the four checks abov
 background before its database is read). Checkers are re-validated with new "extra change" negatives, and the rollouts
 are collected again (`main_q8_v2`); `main_q8_pilot` / `main_q8_ext` are archived as descriptive data only.
 
-**2026-11-29 19:00 Asia/Manila (2026-11-29 03:00 PST), before training, owner's direction ("Identify the best possible
+**2026-11-29 03:00 Asia/Manila (PHT), before training, owner's direction ("Identify the best possible
 teacher ... and review workflow"; two Colab accounts: one trains, one serves collection):**
 
 | Change | Detail |
@@ -132,7 +132,7 @@ teacher ... and review workflow"; two Colab accounts: one trains, one serves col
 | Training mix | New rows (Main's verified successes + fork rows + teacher rows available at launch) repeated 3×, plus an equal number of rows of Main's own training data (replay = 50%); continue from Main with a new LoRA r64/α128, lr 1e-4, one pass over the mix. Teacher demos verified after launch go to the next round |
 | Continuous collection | While training runs, the emulators keep collecting (more Main instances, teacher on unsolved ones); every later round trains on everything collected so far |
 
-**2026-11-29 19:41 Asia/Manila (03:41 PST), round-1 training data fixed after an independent row review (owner: "sample
+**2026-11-29 03:41 Asia/Manila (PHT; the Mac's clock prints it as "PST"), round-1 training data fixed after an independent row review (owner: "sample
 and review those rows up to a satisfactory extent"); no training result exists yet.** Reviews by Claude subagents from
 the screenshots (`results/round15/review/rows_v1`, `rows_v2`, `rows_teacher_v1`, `rows_final_check`):
 
@@ -147,7 +147,7 @@ the screenshots (`results/round15/review/rows_v1`, `rows_v2`, `rows_teacher_v1`,
 steps (MAI-UI-8B), 83 Main-vs-Main fork rows; 53 reviewer-flagged rows/attempts excluded. Mix: ×3 + 2,403 replay rows of
 Main's data (50 %), lr 1e-4, LoRA r64/α128 from Main, one pass (~150 steps × 32), Colab A100 (account A).
 
-**2026-11-29 20:12 Asia/Manila (04:12 PST), two more held-out benchmarks** (owner: "Aren't we over-optimizing for those
+**2026-11-29 04:12 Asia/Manila (PHT; the Mac's clock prints it as "PST"), two more held-out benchmarks** (owner: "Aren't we over-optimizing for those
 two benchmarks? ... add another 1-2 ... to make it fair"). Fixed before the round-15 candidate exists.
 
 Why: every version so far was *chosen* on AndroidWorld seed 30, and the round-15 practice pool shares five stock apps
@@ -169,7 +169,7 @@ Rules:
   non-inferiority margin).
 - **Harness smoke test first** (Main only, ≤ 3 AndroidLab tasks, ≤ 20 ScreenSpot samples); not counted.
 
-**2026-11-29 20:34 Asia/Manila (04:34 PST), round-2 data plan: recovery, screen sizes, more tasks, review as a fixed
+**2026-11-29 04:34 Asia/Manila (PHT; the Mac's clock prints it as "PST"), round-2 data plan: recovery, screen sizes, more tasks, review as a fixed
 step** (owner: "how about recovery? ... if we make a mistake, everything will fall apart"; "the sample reviewer should
 also be there afterwards"). Fixed before any round-2 data or round-1 result exists.
 
@@ -188,19 +188,19 @@ device profile (Pixel 6, Android 13, English). 26 of 36 training task types have
 Measurement: gate A's held-out templates and apps carry no teacher, recovery or injected rows; a "recovered" count
 (held-out attempts with a wrong turn that still succeed) is reported for Main and each candidate.
 
-**2026-11-29 20:56 Asia/Manila (04:56 PST), AndroidLab scoring corrected** (from building the harness,
-`eval/androidlab/README.md`; no AndroidLab result exists yet). The 20:12 entry called AndroidLab rule-checked; that holds
+**2026-11-29 04:56 Asia/Manila (PHT; the Mac's clock prints it as "PST"), AndroidLab scoring corrected** (from building the harness,
+`eval/androidlab/README.md`; no AndroidLab result exists yet). The 04:12 entry called AndroidLab rule-checked; that holds
 for 93 of the 138 tasks. The other 45 are questions that AndroidLab grades with an LLM judge (GLM-4 or GPT-4o).
 
 | Point | Rule |
 |---|---|
-| Fairness guard (20:12 entry) | Computed on the **93 rule-checked tasks**, paired, same −6.9-point margin |
+| Fairness guard (04:12 entry) | Computed on the **93 rule-checked tasks**, paired, same −6.9-point margin |
 | 45 question tasks | Reported separately. Judge: an independent Claude subagent, blind to which model answered, comparing each answer with AndroidLab's reference answer; the same judge prompt for every model, fixed before the run |
 | Grading from the final screen | AndroidLab checks operation tasks from the final screen's UI tree, not stored app data; this applies equally to all four models. Numbers are comparable only within our harness, not with AndroidLab's published table |
 | Repeats | AndroidLab ends a task after six identical actions in a row; kept as is for every model |
 | Device date | The harness sets the task date (2024-05-10) itself and logs the device date per task |
 
-**2026-11-29 21:23 Asia/Manila (05:23 PST), round-2 data targets and build settings** (owner asked how many rows
+**2026-11-29 05:23 Asia/Manila (PHT; the Mac's clock prints it as "PST"), round-2 data targets and build settings** (owner asked how many rows
 round 2 targets; fixed before the round-2 build and before any round-1 result).
 
 | Source | Target rows (reviewed) |
@@ -219,9 +219,9 @@ round 2 targets; fixed before the round-2 build and before any round-1 result).
   instances now), recovery cap 10 attempts per template, 2 per instance as before.
 - **Mix:** new rows x2 + an equal number of replay rows of Main's data, lr 1e-4, one pass, LoRA continued from Main
   (same recipe as round 1 otherwise).
-- **Review** as fixed in the 20:34 entry: rewritten intents for teacher and recovery rows, sample review, ≤ 3 % wrong.
+- **Review** as fixed in the 04:34 entry: rewritten intents for teacher and recovery rows, sample review, ≤ 3 % wrong.
 
-**2026-11-29 21:34 Asia/Manila (05:34 PST), round-2 decision rules, fixed as gate A starts** (round-1 candidate served
+**2026-11-29 05:34 Asia/Manila (PHT; the Mac's clock prints it as "PST"), round-2 decision rules, fixed as gate A starts** (round-1 candidate served
 05:33 PST; gate A launched 05:34; no gate-A result exists). Independent assessments of the round-2 plan:
 `results/agy/r15_round2_value.md` (Gemini 3.8 Flash; Codex's pending). Both point at the same gap: 220 of 388 failed
 Main attempts were false "done"; the round-2 plan had ~5 % of rows on it. Changes already made: premature-done
@@ -237,11 +237,11 @@ Gate A's pass rule (step 5) is unchanged. Additional rules for round 2, applied 
 | Gate A fails (< +10 points on held-out templates) | No round-2 training at scale; diagnose first (row filters, LoRA capacity, pool-to-benchmark transfer), and report |
 | Gate A passes | Round 2 as planned (with the changes above); AndroidWorld held-out seeds for the round-1 candidate |
 
-**2026-11-29 21:55 Asia/Manila (05:55 PST), overnight plan (owner asleep; goal: generalize, do not benchmax)**. Owner's
+**2026-11-29 05:55 Asia/Manila (PHT; the Mac's clock prints it as "PST"), overnight plan (owner asleep; goal: generalize, do not benchmax)**. Owner's
 directives: more held-out apps; more diverse apps, tasks and visuals beyond the 9 pool apps (common realistic apps:
 shopping, browser, email, social, flights, maps, hotels, video; non-standard ones such as the owner's own apps);
 literature-backed; agy evaluates plan and code; Claude Haiku subagents sample the data; no wasted compute. Gate A's
-result (due ~06:40 PST) is applied with the 21:34 rules before anything below is trained.
+result (due ~06:40 PST) is applied with the 05:34 rules before anything below is trained.
 
 *Evaluation (never trained on, never used for choices; run once per finalist):*
 
@@ -270,7 +270,7 @@ result (due ~06:40 PST) is applied with the 21:34 rules before anything below is
 - **Compute:** a Colab session idle > 20 min is stopped; Azure VMs are deallocated when no work is queued; every stop
   and start is logged here.
 
-**2026-11-29 21:58 Asia/Manila (05:58 PST), plan changes after agy's review** (`results/agy/r15_overnight_plan_review.md`;
+**2026-11-29 05:58 Asia/Manila (PHT; the Mac's clock prints it as "PST"), plan changes after agy's review** (`results/agy/r15_overnight_plan_review.md`;
 no gate-A result yet).
 
 | Review point | Decision |
@@ -284,7 +284,7 @@ no gate-A result yet).
 | Held-out evaluation too small | Target ≥ 150 held-out instances across ≥ 8 held-out apps/sites (Catima, openScale, MedTimer, Cavity, OpenWeights, ExecuServe, 4 held-out websites); paired by instance; 95 % CI clustered by template (bootstrap) plus McNemar; reported separately for pool apps, new offline apps, web |
 | Mix balance | No app above 15 % of new rows; the 4 most frequent round-1 apps (Settings, Notes, Clock, Contacts) together at most 35 % |
 
-**2026-11-29 22:18 Asia/Manila (06:18 PST), apps, categories and action space** (owner: booking sites, Google Flights,
+**2026-11-29 06:18 Asia/Manila (PHT; the Mac's clock prints it as "PST"), apps, categories and action space** (owner: booking sites, Google Flights,
 browser use, file search, maps, galleries, consent/EULA forms, drawing, messaging, dating, meeting apps; fundamental
 controls such as typing, zooming, swiping, holding; "I leave it to you to know what to train and test on without
 contamination"). Literature basis: `results/round15/literature_generalization.md` (app/task diversity beats rows per app;
