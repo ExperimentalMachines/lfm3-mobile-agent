@@ -1,0 +1,2182 @@
+{
+ "anki_subdeck_note": {
+  "app": "AnkiDroid",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['golgi apparatus', '0', 'Biology::Genetics', '0', '0', '0', '0', '0', '0']] unexpected []; decks: missing [['Biology::Genetics']] unexpected []; notes: missing [['Basic', 'golgi apparatus\\x1fpackages proteins', '']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: note in the parent deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['golgi apparatus', '0', 'Biology::Genetics', '0', '0', '0', '0', '0', '0']] unexpected [['golgi apparatus', '0', 'Biology', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: top-level deck instead of a sub-deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['golgi apparatus', '0', 'Biology::Genetics', '0', '0', '0', '0', '0', '0']] unexpected [['golgi apparatus', '0', 'Genetics', '0', '0', '0', '0', '0', '0']]; decks: missing [['Biology::Genetics']] unexpected [['Genetics']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: back has a typo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'golgi apparatus\\x1fpackages proteins', '']] unexpected [['Basic', 'golgi apparatus\\x1fpackages protein', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: front and back swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['golgi apparatus', '0', 'Biology::Genetics', '0', '0', '0', '0', '0', '0']] unexpected [['packages proteins', '0', 'Biology::Genetics', '0', '0', '0', '0', '0', '0']]; notes: missing [['Basic', 'golgi apparatus\\x1fpackages proteins', '']] unexpected [['Basic', 'packages proteins\\x1f"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['jugar', '0', 'Spanish::Kitchen', '0', '0', '0', '0', '0', '0']] unexpected []; decks: missing [['Spanish::Kitchen']] unexpected []; notes: missing [['Basic', 'jugar\\x1fto play', '']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: note in the parent deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['jugar', '0', 'Spanish::Kitchen', '0', '0', '0', '0', '0', '0']] unexpected [['jugar', '0', 'Spanish', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: top-level deck instead of a sub-deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['jugar', '0', 'Spanish::Kitchen', '0', '0', '0', '0', '0', '0']] unexpected [['jugar', '0', 'Kitchen', '0', '0', '0', '0', '0', '0']]; decks: missing [['Spanish::Kitchen']] unexpected [['Kitchen']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: back has a typo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'jugar\\x1fto play', '']] unexpected [['Basic', 'jugar\\x1fto pla', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: front and back swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['jugar', '0', 'Spanish::Kitchen', '0', '0', '0', '0', '0', '0']] unexpected [['to play', '0', 'Spanish::Kitchen', '0', '0', '0', '0', '0', '0']]; notes: missing [['Basic', 'jugar\\x1fto play', '']] unexpected [['Basic', 'to play\\x1fjugar', '']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In AnkiDroid, create a new deck \"Biology::Genetics\" (a sub-deck of Biology) and add a Basic note to it with front \"golgi apparatus\" and back \"packages proteins\".",
+  "goal_k1": "In AnkiDroid, create a new deck \"Spanish::Kitchen\" (a sub-deck of Spanish) and add a Basic note to it with front \"jugar\" and back \"to play\"."
+ },
+ "anki_tag_deck": {
+  "app": "AnkiDroid",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'arbre\\x1ftree', 'exam'], ['Basic', 'chien\\x1fdog', 'exam week2'], ['Basic', 'fleur\\x1fflower', 'core exam verbs']] unexpected [['Basic', 'arbre\\x1ftree', ''], ['Basic', 'chien\\x1fdog', 'week2'], ['Basic', 'fleur\\x1fflower', 'core verbs']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: one note missed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'livre\\x1fbook', 'core exam verbs']] unexpected [['Basic', 'livre\\x1fbook', 'core verbs']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: also a note of another deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'leer\\x1fto read', '']] unexpected [['Basic', 'leer\\x1fto read', 'exam']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: misspelled tag",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'arbre\\x1ftree', 'exam'], ['Basic', 'chien\\x1fdog', 'exam week2'], ['Basic', 'fleur\\x1fflower', 'core exam verbs']] unexpected [['Basic', 'arbre\\x1ftree', 'exams'], ['Basic', 'chien\\x1fdog', 'exams week2'], ['Basic', 'fleur\\x1fflower', 'core exams verbs']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Ghana\\x1fAccra', 'core review verbs'], ['Basic', 'Morocco\\x1fRabat', 'review'], ['Basic', 'Nepal\\x1fKathmandu', 'review']] unexpected [['Basic', 'Ghana\\x1fAccra', 'core verbs'], ['Basic', 'Morocco\\x1fRabat', ''], ['Basic', 'Nepal\\x1fKathmandu', '']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: one note missed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Morocco\\x1fRabat', 'review']] unexpected [['Basic', 'Morocco\\x1fRabat', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: also a note of another deck",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'bailar\\x1fto dance', 'core']] unexpected [['Basic', 'bailar\\x1fto dance', 'core review']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: misspelled tag",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Ghana\\x1fAccra', 'core review verbs'], ['Basic', 'Morocco\\x1fRabat', 'review'], ['Basic', 'Nepal\\x1fKathmandu', 'review']] unexpected [['Basic', 'Ghana\\x1fAccra', 'core reviews verbs'], ['Basic', 'Morocco\\x1fRabat', 'reviews'], ['Basic', 'Nepal\\x1fKathmandu', 'reviews']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In AnkiDroid, add the tag \"exam\" to every note in the \"French\" deck.",
+  "goal_k1": "In AnkiDroid, add the tag \"review\" to every note in the \"Geography\" deck."
+ },
+ "anki_suspend_card": {
+  "app": "AnkiDroid",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['plasma', '0', 'Biology', '-1', '0', '0', '0', '0', '0']] unexpected [['plasma', '0', 'Biology', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another card suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['cerrar', '0', 'Spanish', '0', '0', '0', '0', '0', '0'], ['plasma', '0', 'Biology', '-1', '0', '0', '0', '0', '0']] unexpected [['cerrar', '0', 'Spanish', '-1', '0', '0', '0', '0', '0'], ['plasma', '0', 'Biology', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: buried instead of suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['plasma', '0', 'Biology', '-1', '0', '0', '0', '0', '0']] unexpected [['plasma', '0', 'Biology', '-3', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: flagged instead of suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['plasma', '0', 'Biology', '-1', '0', '0', '0', '0', '0']] unexpected [['plasma', '0', 'Biology', '0', '0', '1', '0', '0', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: target plus another suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['cerrar', '0', 'Spanish', '0', '0', '0', '0', '0', '0']] unexpected [['cerrar', '0', 'Spanish', '-1', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['chien', '0', 'French', '-1', '0', '0', '0', '0', '0']] unexpected [['chien', '0', 'French', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another card suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['Egypt', '0', 'Geography', '0', '0', '0', '0', '0', '0'], ['chien', '0', 'French', '-1', '0', '0', '0', '0', '0']] unexpected [['Egypt', '0', 'Geography', '-1', '0', '0', '0', '0', '0'], ['chien', '0', 'French', '0', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: buried instead of suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['chien', '0', 'French', '-1', '0', '0', '0', '0', '0']] unexpected [['chien', '0', 'French', '-3', '0', '0', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: flagged instead of suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['chien', '0', 'French', '-1', '0', '0', '0', '0', '0']] unexpected [['chien', '0', 'French', '0', '0', '1', '0', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: target plus another suspended",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['Egypt', '0', 'Geography', '0', '0', '0', '0', '0', '0']] unexpected [['Egypt', '0', 'Geography', '-1', '0', '0', '0', '0', '0']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In AnkiDroid, suspend the card whose front is \"plasma\".",
+  "goal_k1": "In AnkiDroid, suspend the card whose front is \"chien\"."
+ },
+ "anki_fix_back": {
+  "app": "AnkiDroid",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'escribir\\x1fto write', '']] unexpected [['Basic', 'escribir\\x1fto open', '']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: new back appended to the old",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'escribir\\x1fto write', '']] unexpected [['Basic', 'escribir\\x1fto open to write', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: front changed instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['escribir', '0', 'Spanish', '0', '0', '0', '0', '0', '0']] unexpected [['to write', '0', 'Spanish', '0', '0', '0', '0', '0', '0']]; notes: missing [['Basic', 'escribir\\x1fto write', '']] unexpected [['Basic', 'to write\\x1fto open', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: another note's back changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'escribir\\x1fto write', ''], ['Basic', 'mitosis\\x1fcell division', 'verbs week2']] unexpected [['Basic', 'escribir\\x1fto open', ''], ['Basic', 'mitosis\\x1fto write', 'verbs week2']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Uruguay\\x1fMontevideo', '']] unexpected [['Basic', 'Uruguay\\x1fOttawa', '']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: new back appended to the old",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Uruguay\\x1fMontevideo', '']] unexpected [['Basic', 'Uruguay\\x1fOttawa Montevideo', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: front changed instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "cards: missing [['Uruguay', '0', 'Geography', '0', '0', '0', '0', '0', '0']] unexpected [['Montevideo', '0', 'Geography', '0', '0', '0', '0', '0', '0']]; notes: missing [['Basic', 'Uruguay\\x1fMontevideo', '']] unexpected [['Basic', 'Montevideo\\x1fOttawa', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: another note's back changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "notes: missing [['Basic', 'Uruguay\\x1fMontevideo', ''], ['Basic', 'allele\\x1fvariant of a gene', 'verbs week2']] unexpected [['Basic', 'Uruguay\\x1fOttawa', ''], ['Basic', 'allele\\x1fMontevideo', 'verbs week2']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In AnkiDroid, the note whose front is \"escribir\" has the wrong back. Change its back to \"to write\".",
+  "goal_k1": "In AnkiDroid, the note whose front is \"Uruguay\" has the wrong back. Change its back to \"Montevideo\"."
+ },
+ "anki_answer_back": {
+  "app": "AnkiDroid",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want='to speak' | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='to speak' want='to speak' | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='to speak' want='to speak' | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another card's back",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='to open' want='to speak' | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the front instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='hablar' want='to speak' | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want='car' | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='car' want='car' | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='car' want='car' | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another card's back",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='house' want='car' | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the front instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='voiture' want='car' | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In AnkiDroid, what is written on the back of the card \"hablar\" in the \"Spanish\" deck? Answer with the back text.",
+  "goal_k1": "In AnkiDroid, what is written on the back of the card \"voiture\" in the \"French\" deck? Answer with the back text."
+ },
+ "stt_activity_category": {
+  "app": "Simple Time Tracker",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "categories: missing [['Creative', '<ANY>', '']] unexpected []; type_cat: missing [['Swimming', 'Creative']] unexpected []; types: missing [['Swimming', '<ANY>', '<ANY>', '0', '', '0', '0']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: category created but not assigned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "type_cat: missing [['Swimming', 'Creative']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "negative: put in an existing category",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "categories: missing [['Creative', '<ANY>', '']] unexpected []; type_cat: missing [['Swimming', 'Creative']] unexpected [['Swimming', 'Hobbies']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: activity name in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "type_cat: missing [['Swimming', 'Creative']] unexpected [['swimming', 'Creative']]; types: missing [['Swimming', '<ANY>', '<ANY>', '0', '', '0', '0']] unexpected [['swimming', '5', '', '0', '', '0', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "categories: missing [['Learning', '<ANY>', '']] unexpected []; type_cat: missing [['Meditation', 'Learning']] unexpected []; types: missing [['Meditation', '<ANY>', '<ANY>', '0', '', '0', '0']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: category created but not assigned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "type_cat: missing [['Meditation', 'Learning']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "negative: put in an existing category",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "categories: missing [['Learning', '<ANY>', '']] unexpected []; type_cat: missing [['Meditation', 'Learning']] unexpected [['Meditation', 'Hobbies']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: activity name in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "type_cat: missing [['Meditation', 'Learning']] unexpected [['meditation', 'Learning']]; types: missing [['Meditation', '<ANY>', '<ANY>', '0', '', '0', '0']] unexpected [['meditation', '5', '', '0', '', '0', '0']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Simple Time Tracker, create a new activity \"Swimming\" and put it in a new category \"Creative\".",
+  "goal_k1": "In Simple Time Tracker, create a new activity \"Meditation\" and put it in a new category \"Learning\"."
+ },
+ "stt_manual_record": {
+  "app": "Simple Time Tracker",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Yoga', '29929665', '29929770', 'lesson 7', '0']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: today instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Yoga', '29929665', '29929770', 'lesson 7', '0']] unexpected [['Yoga', '29931105', '29931210', 'lesson 7', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: end time 30 min late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Yoga', '29929665', '29929770', 'lesson 7', '0']] unexpected [['Yoga', '29929665', '29929800', 'lesson 7', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: no comment",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Yoga', '29929665', '29929770', 'lesson 7', '0']] unexpected [['Yoga', '29929665', '29929770', '', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong activity",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Yoga', '29929665', '29929770', 'lesson 7', '0']] unexpected [['Work', '29929665', '29929770', 'lesson 7', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Running', '29928360', '29928405', 'report', '0']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: today instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Running', '29928360', '29928405', 'report', '0']] unexpected [['Running', '29931240', '29931285', 'report', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: end time 30 min late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Running', '29928360', '29928405', 'report', '0']] unexpected [['Running', '29928360', '29928435', 'report', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: no comment",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Running', '29928360', '29928405', 'report', '0']] unexpected [['Running', '29928360', '29928405', '', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong activity",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Running', '29928360', '29928405', 'report', '0']] unexpected [['Work', '29928360', '29928405', 'report', '0']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Simple Time Tracker, add a record for \"Yoga\" yesterday (Friday, November 27) from 11:45 to 13:30 with the comment \"lesson 7\".",
+  "goal_k1": "In Simple Time Tracker, add a record for \"Running\" the day before yesterday (Thursday, November 26) from 14:00 to 14:45 with the comment \"report\"."
+ },
+ "stt_goal": {
+  "app": "Simple Time Tracker",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Music practice', '0', '1', '0', '0', '5400', '1111111']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Music practice', '0', '1', '0', '0', '5400', '1111111']] unexpected [['Music practice', '0', '2', '0', '0', '5400', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: count goal instead of duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Music practice', '0', '1', '0', '0', '5400', '1111111']] unexpected [['Music practice', '0', '1', '1', '0', '90', '1111111']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Music practice', '0', '1', '0', '0', '5400', '1111111']] unexpected [['Music practice', '0', '1', '0', '0', '7200', '1111111']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: goal on another activity",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Music practice', '0', '1', '0', '0', '5400', '1111111']] unexpected [['Work', '0', '1', '0', '0', '5400', '1111111']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Studying', '0', '1', '0', '0', '1800', '1111111']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Studying', '0', '1', '0', '0', '1800', '1111111']] unexpected [['Studying', '0', '2', '0', '0', '1800', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: count goal instead of duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Studying', '0', '1', '0', '0', '1800', '1111111']] unexpected [['Studying', '0', '1', '1', '0', '30', '1111111']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Studying', '0', '1', '0', '0', '1800', '1111111']] unexpected [['Studying', '0', '1', '0', '0', '3600', '1111111']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: goal on another activity",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "goals: missing [['Studying', '0', '1', '0', '0', '1800', '1111111']] unexpected [['Work', '0', '1', '0', '0', '1800', '1111111']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Simple Time Tracker, give the activity \"Music practice\" a daily duration goal of 1 h 30 min.",
+  "goal_k1": "In Simple Time Tracker, give the activity \"Studying\" a daily duration goal of 30 min."
+ },
+ "stt_fix_record": {
+  "app": "Simple Time Tracker",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Studying', '29928375', '29928515', 'tidy up', '0']] unexpected [['Studying', '29928375', '29928495', 'evening', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: comment only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Studying', '29928375', '29928515', 'tidy up', '0']] unexpected [['Studying', '29928375', '29928495', 'tidy up', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: start moved instead of end",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Studying', '29928375', '29928515', 'tidy up', '0']] unexpected [['Studying', '29928395', '29928515', 'tidy up', '0']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: same activity, other day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Studying', '29928375', '29928515', 'tidy up', '0'], ['Studying', '29930190', '29930250', '', '0']] unexpected [['Studying', '29928375', '29928495', 'evening', '0'], ['Studying', '29930190', '29930270', 'tidy up', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Commute', '29922375', '29922470', 'client call', '0']] unexpected [['Commute', '29922375', '29922435', '', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: comment only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Commute', '29922375', '29922470', 'client call', '0']] unexpected [['Commute', '29922375', '29922435', 'client call', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: start moved instead of end",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Commute', '29922375', '29922470', 'client call', '0']] unexpected [['Commute', '29922410', '29922470', 'client call', '0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: same activity, other day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "records: missing [['Commute', '29922375', '29922470', 'client call', '0'], ['Commute', '29930190', '29930250', '', '0']] unexpected [['Commute', '29922375', '29922435', '', '0'], ['Commute', '29930190', '29930285', 'client call', '0']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Simple Time Tracker, the \"Studying\" record on Thursday, November 26 that starts at 14:15 actually ended at 16:35. Change its end time to 16:35 and set its comment to \"tidy up\".",
+  "goal_k1": "In Simple Time Tracker, the \"Commute\" record on Sunday, November 22 that starts at 10:15 actually ended at 11:50. Change its end time to 11:50 and set its comment to \"client call\"."
+ },
+ "stt_answer_total": {
+  "app": "Simple Time Tracker",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' -> Nones want 6300s | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='1 h 45 min' -> 6300s want 6300s | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='1 h 45 min' -> 6300s want 6300s | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the first record",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='55 min' -> 3300s want 6300s | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the day before instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='40 min' -> 2400s want 6300s | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' -> Nones want 7200s | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='2 h' -> 7200s want 7200s | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='2 h' -> 7200s want 7200s | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: only the first record",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='55 min' -> 3300s want 7200s | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the day before instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='40 min' -> 2400s want 7200s | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Simple Time Tracker, how much time in total did I track for \"Work\" yesterday (Friday, November 27)?",
+  "goal_k1": "In Simple Time Tracker, how much time in total did I track for \"Cleaning\" yesterday (Friday, November 27)?"
+ },
+ "med_new_medicine": {
+  "app": "MedTimer",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Prednisone', '45.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: no refill amount",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Prednisone', '45.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['Prednisone', '45.00', '', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: stock and refill swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Prednisone', '45.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['Prednisone', '14.00', '45', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: name in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Prednisone', '45.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['prednisone', '45.00', '14', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: with an unrequested reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Prednisone', '480', '1', 'every', '1', '0', '1', '', '20786', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Montelukast', '28.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: no refill amount",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Montelukast', '28.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['Montelukast', '28.00', '', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: stock and refill swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Montelukast', '28.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['Montelukast', '14.00', '28', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: name in lower case",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "meds: missing [['Montelukast', '28.00', '14', '', '', '<ANY>', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']] unexpected [['montelukast', '28.00', '14', '', '', '-12303292', '0', '0', '3', '0', '0', '0', '0', '0.00', '0.00']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: with an unrequested reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Montelukast', '480', '1', 'every', '1', '0', '1', '', '20786', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In MedTimer, add a new medicine \"Prednisone\" with 45 in stock and a refill amount of 14. Do not add a reminder.",
+  "goal_k1": "In MedTimer, add a new medicine \"Montelukast\" with 28 in stock and a refill amount of 14. Do not add a reminder."
+ },
+ "med_add_reminder": {
+  "app": "MedTimer",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Zinc', '885', '0.5', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: 12 hours off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Zinc', '885', '0.5', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Zinc', '165', '0.5', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF',"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong dosage",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Zinc', '885', '0.5', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Zinc', '885', '1', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', '"
+   },
+   {
+    "k": 0,
+    "case": "negative: on another medicine",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Zinc', '885', '0.5', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Metformin', '885', '0.5', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', '"
+   },
+   {
+    "k": 0,
+    "case": "negative: added twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Zinc', '885', '0.5', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Ibuprofen', '1335', '2', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: 12 hours off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Ibuprofen', '1335', '2', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Ibuprofen', '615', '2', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF',"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong dosage",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Ibuprofen', '1335', '2', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Ibuprofen', '1335', '1', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF'"
+   },
+   {
+    "k": 1,
+    "case": "negative: on another medicine",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Ibuprofen', '1335', '2', 'every', '1', '0', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Omeprazole', '1335', '2', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF"
+   },
+   {
+    "k": 1,
+    "case": "negative: added twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Ibuprofen', '1335', '2', 'every', '1', '0', '1', '', '1795824000001', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In MedTimer, add a daily time-based reminder for \"Zinc\" at 14:45 with a dosage of 0.5.",
+  "goal_k1": "In MedTimer, add a daily time-based reminder for \"Ibuprofen\" at 22:15 with a dosage of 2."
+ },
+ "med_reminder_weekdays": {
+  "app": "MedTimer",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Atorvastatin', '1080', '1', '1110110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Atorvastatin', '1080', '1', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF'"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: one day missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Atorvastatin', '1080', '1', '1110110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Atorvastatin', '1080', '1', '1110100', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OF"
+   },
+   {
+    "k": 0,
+    "case": "negative: one extra day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Atorvastatin', '1080', '1', '1110110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Atorvastatin', '1080', '1', '1111110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OF"
+   },
+   {
+    "k": 0,
+    "case": "negative: another medicine's reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Atorvastatin', '1080', '1', '1110110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00'], ['Ibuprofen', '720', '1', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_A"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Folic acid', '1320', '2', '1100110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Folic acid', '1320', '2', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'O"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: one day missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Folic acid', '1320', '2', '1100110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Folic acid', '1320', '2', '1100100', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', "
+   },
+   {
+    "k": 1,
+    "case": "negative: one extra day",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Folic acid', '1320', '2', '1100110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Folic acid', '1320', '2', '1110110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', "
+   },
+   {
+    "k": 1,
+    "case": "negative: another medicine's reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Fish oil', '480', '0.5', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00'], ['Folic acid', '1320', '2', '1100110', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In MedTimer, change the 18:00 reminder of \"Atorvastatin\" so that it only reminds on Monday, Tuesday, Wednesday, Friday and Saturday.",
+  "goal_k1": "In MedTimer, change the 22:00 reminder of \"Folic acid\" so that it only reminds on Monday, Tuesday, Friday and Saturday."
+ },
+ "med_reminder_cyclic": {
+  "app": "MedTimer",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Paracetamol', '1170', '2', 'every', '5', '7', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Paracetamol', '1170', '2', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'O"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: on and off swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Paracetamol', '1170', '2', 'every', '5', '7', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Paracetamol', '1170', '2', 'every', '7', '5', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'O"
+   },
+   {
+    "k": 0,
+    "case": "negative: pause days not set",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Paracetamol', '1170', '2', 'every', '5', '7', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Paracetamol', '1170', '2', 'every', '5', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'O"
+   },
+   {
+    "k": 0,
+    "case": "negative: another medicine's reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Atorvastatin', '1260', '1', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00'], ['Atorvastatin', '780', '1', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_"
+   },
+   {
+    "k": 0,
+    "case": "negative: reminder disabled too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Paracetamol', '1170', '2', 'every', '5', '7', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Paracetamol', '1170', '2', 'every', '5', '7', '0', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'O"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Melatonin', '1080', '1', 'every', '24', '4', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Melatonin', '1080', '1', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF'"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: on and off swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Melatonin', '1080', '1', 'every', '24', '4', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Melatonin', '1080', '1', 'every', '4', '24', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF"
+   },
+   {
+    "k": 1,
+    "case": "negative: pause days not set",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Melatonin', '1080', '1', 'every', '24', '4', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Melatonin', '1080', '1', 'every', '24', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF"
+   },
+   {
+    "k": 1,
+    "case": "negative: another medicine's reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Levothyroxine', '1080', '2', 'every', '1', '0', '1', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00'], ['Melatonin', '1080', '1', 'every', '24', '4', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_"
+   },
+   {
+    "k": 1,
+    "case": "negative: reminder disabled too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Melatonin', '1080', '1', 'every', '24', '4', '1', '', '<ANY>', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF', 'SAME_AS_MEDICINE', '0.00']] unexpected [['Melatonin', '1080', '1', 'every', '24', '4', '0', '', '20775', '0', '0', 'all', '0', '0', '0', '0', '0', 'OFF', 'OFF"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In MedTimer, make the reminder of \"Paracetamol\" cyclic: 5 active days followed by 7 pause days.",
+  "goal_k1": "In MedTimer, make the reminder of \"Melatonin\" cyclic: 24 active days followed by 4 pause days."
+ },
+ "med_answer_stock": {
+  "app": "MedTimer",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=14 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='14 left' want=14 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='14 left' want=14 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another medicine's stock",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='53' want=14 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the refill amount",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='90' want=14 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=37 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='37 left' want=37 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='37 left' want=37 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another medicine's stock",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='14' want=37 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the refill amount",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='30' want=37 | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In MedTimer, how much \"Iron\" is left in stock?",
+  "goal_k1": "In MedTimer, how much \"Melatonin\" is left in stock?"
+ },
+ "cavity_add_wine": {
+  "app": "Cavity",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "county: missing [['Sauternes']] unexpected []; wine: missing [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Sauternes', '0', '']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: put in an existing region",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "county: missing [['Sauternes']] unexpected []; wine: missing [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Sauternes', '0', '']] unexpected [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Rioja', '0', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong colour",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Sauternes', '0', '']] unexpected [['Clos Haut-Peyraguey', 'Sauternes', 'RED', 'Cuvee Prestige', '1', 'Sauternes', '0', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: organic flag wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Sauternes', '0', '']] unexpected [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '0', 'Sauternes', '0', '']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: cuv\u00e9e missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', 'Cuvee Prestige', '1', 'Sauternes', '0', '']] unexpected [['Clos Haut-Peyraguey', 'Sauternes', 'SWEET', '', '1', 'Sauternes', '0', '']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "county: missing [['Mendoza']] unexpected []; wine: missing [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Mendoza', '0', '']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: put in an existing region",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "county: missing [['Mendoza']] unexpected []; wine: missing [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Mendoza', '0', '']] unexpected [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Rioja', '0', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong colour",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Mendoza', '0', '']] unexpected [['Alta Vista', 'Lujan de Cuyo', 'WHITE', 'Selection', '0', 'Mendoza', '0', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: organic flag wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Mendoza', '0', '']] unexpected [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '1', 'Mendoza', '0', '']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: cuv\u00e9e missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "wine: missing [['Alta Vista', 'Lujan de Cuyo', 'RED', 'Selection', '0', 'Mendoza', '0', '']] unexpected [['Alta Vista', 'Lujan de Cuyo', 'RED', '', '0', 'Mendoza', '0', '']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Cavity, add a sweet wine \"Clos Haut-Peyraguey\" with appellation \"Sauternes\" and cuv\u00e9e \"Cuvee Prestige\", in a new region \"Sauternes\". Mark it as organic.",
+  "goal_k1": "In Cavity, add a red wine \"Alta Vista\" with appellation \"Lujan de Cuyo\" and cuv\u00e9e \"Selection\", in a new region \"Mendoza\"."
+ },
+ "cavity_add_bottles": {
+  "app": "Cavity",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '20"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: one bottle too few",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', '']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong vintage",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '20"
+   },
+   {
+    "k": 0,
+    "case": "negative: default size left",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '20"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong price",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '2018', '<ANY>', '0', '26.00', '\u20ac', '', 'Online', '<ANY>', '', 'MAGNUM', '', '', '', '0', '', '', '1::::0', ''], ['Vina Tondonia', '20"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', ''], ['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', '']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: one bottle too few",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', '']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong vintage",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', ''], ['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', '']] unexpected [['Clos Voug"
+   },
+   {
+    "k": 1,
+    "case": "negative: default size left",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', ''], ['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', '']] unexpected [['Clos Voug"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong price",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', ''], ['Clos Vougeot', '2017', '<ANY>', '0', '19.90', '\u20ac', '', 'Auction', '<ANY>', '', 'SMALL', '', '', '', '0', '', '', '1::::0', '']] unexpected [['Clos Voug"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Cavity, add 4 bottles of \"Vina Tondonia\", vintage 2018, size 1.5 L, bought at \"Online\" for 26 \u20ac each.",
+  "goal_k1": "In Cavity, add 2 bottles of \"Clos Vougeot\", vintage 2017, size 50 cl, bought at \"Auction\" for 19.9 \u20ac each."
+ },
+ "cavity_give_bottle": {
+  "app": "Cavity",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Daniel:::0', '']] unexpected [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '0', '', '', '1::::0"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: other vintage given",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Daniel:::0', ''], ['Vina Tondonia', '2013', '2023', '0', '15.50', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '0', '', '', '1::::0', '']] unexpec"
+   },
+   {
+    "k": 0,
+    "case": "negative: given to another friend",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Daniel:::0', '']] unexpected [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0"
+   },
+   {
+    "k": 0,
+    "case": "negative: drunk with the friend instead of given",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Daniel:::0', '']] unexpected [['Vina Tondonia', '2011', '2021', '0', '22.00', '\u20ac', '', 'Wine Shop', '20745', '', 'NORMAL', '', '', '', '1', '', '', '0:Dani"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Bruno:::0', '']] unexpected [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '0', '', '', '1::::0', "
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: other vintage given",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos du Marquis', '2008', '2018', '0', '35.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '0', '', '', '1::::0', ''], ['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Bruno:::0', '']] unexpec"
+   },
+   {
+    "k": 1,
+    "case": "negative: given to another friend",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Bruno:::0', '']] unexpected [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:"
+   },
+   {
+    "k": 1,
+    "case": "negative: drunk with the friend instead of given",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '1::::0|2:Bruno:::0', '']] unexpected [['Clos du Marquis', '2015', '2025', '0', '42.00', '\u20ac', '', 'Online', '20745', '', 'NORMAL', '', '', '', '1', '', '', '0:Bruno::"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Cavity, give my 2011 bottle of \"Vina Tondonia\" to my friend \"Daniel\".",
+  "goal_k1": "In Cavity, give my 2015 bottle of \"Clos du Marquis\" to my friend \"Bruno\"."
+ },
+ "cavity_answer_price": {
+  "app": "Cavity",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=58 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='58 \u20ac' want=58 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='58 \u20ac' want=58 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another vintage's price",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='19 \u20ac' want=58 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: two prices",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='58 or 19 \u20ac' want=58 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=16.5 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='16.5 \u20ac' want=16.5 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='16.5 \u20ac' want=16.5 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another vintage's price",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='19 \u20ac' want=16.5 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: two prices",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='16.5 or 19 \u20ac' want=16.5 | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Cavity, how much did I pay for my 2010 bottle of \"Clos du Marquis\"?",
+  "goal_k1": "In Cavity, how much did I pay for my 2015 bottle of \"Clos du Marquis\"?"
+ },
+ "cavity_bottle_grapes": {
+  "app": "Cavity",
+  "split": "heldout_app",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Les Fiefs', '2021', '<ANY>', '0', '32.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvignon=80|Merlot=20', '1::::0', '']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: percentages swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Les Fiefs', '2021', '<ANY>', '0', '32.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvignon=80|Merlot=20', '1::::0', '']] unexpected [['Les Fiefs', '2021', '2031', '0', '32.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvigno"
+   },
+   {
+    "k": 0,
+    "case": "negative: second grape missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Les Fiefs', '2021', '<ANY>', '0', '32.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvignon=80|Merlot=20', '1::::0', '']] unexpected [['Les Fiefs', '2021', '2031', '0', '32.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvigno"
+   },
+   {
+    "k": 0,
+    "case": "negative: off by one slider step",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Les Fiefs', '2021', '<ANY>', '0', '32.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvignon=80|Merlot=20', '1::::0', '']] unexpected [['Les Fiefs', '2021', '2031', '0', '32.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Sauvigno"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Tignanello', '2021', '<ANY>', '0', '21.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=45|Syrah=55', '1::::0', '']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: percentages swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Tignanello', '2021', '<ANY>', '0', '21.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=45|Syrah=55', '1::::0', '']] unexpected [['Tignanello', '2021', '2031', '0', '21.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=55|Sy"
+   },
+   {
+    "k": 1,
+    "case": "negative: second grape missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Tignanello', '2021', '<ANY>', '0', '21.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=45|Syrah=55', '1::::0', '']] unexpected [['Tignanello', '2021', '2031', '0', '21.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Syrah=100', '1::::0'"
+   },
+   {
+    "k": 1,
+    "case": "negative: off by one slider step",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "bottle: missing [['Tignanello', '2021', '<ANY>', '0', '21.00', '\u20ac', '', '', '<ANY>', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=45|Syrah=55', '1::::0', '']] unexpected [['Tignanello', '2021', '2031', '0', '21.00', '\u20ac', '', '', '20785', '', 'NORMAL', '', '', '', '0', '', 'Cabernet Franc=50|Sy"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Cavity, add one bottle of \"Les Fiefs\", vintage 2021, price 32 \u20ac, made of 80% Cabernet Sauvignon and 20% Merlot.",
+  "goal_k1": "In Cavity, add one bottle of \"Tignanello\", vintage 2021, price 21 \u20ac, made of 55% Syrah and 45% Cabernet Franc."
+ }
+}
