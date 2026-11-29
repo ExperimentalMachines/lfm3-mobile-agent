@@ -34,8 +34,9 @@ from PIL import Image  # noqa: E402
 import agent_format as af  # noqa: E402
 import gemini_teacher as gem  # noqa: E402
 import maiui_agent as mu  # noqa: E402
-from device import AGENT_LABELS as LABELS, Dev  # noqa: E402  (stock + apps2 apps)
+from device import AGENT_LABELS as LABELS, PROFILES, Dev  # noqa: E402  (stock + apps2 apps)
 from pool_env import PoolEnv, resolve_label  # noqa: E402
+from run_pool import pick_profile  # noqa: E402
 from registry import BY_NAME  # noqa: E402  (all task modules)
 from tasks import prepare, settle_check  # noqa: E402
 
@@ -127,11 +128,13 @@ def query(server, goal, cur_png, history, temperature):
     return None, reply
 
 
-def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=1048576, teacher="maiui8b", thinking="low"):
+def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=1048576, teacher="maiui8b", thinking="low",
+                profile="default"):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     dev.restore()  # clean pool_base start, as run_pool.py does (missing until 2026-11-29 04:45 PST: round-1 teacher
     # attempts started from the previous attempt's leftovers; still checked against the post-setup snapshot p["_s0"])
+    dev.apply_profile(profile)  # device profile (run_pool.pick_profile); teacher attempts before 11-29 21:30 PHT: default
     p = json.loads(json.dumps(p0))
     prepare(t, dev, p, random.Random(ep_id))
     env.reset()
@@ -198,7 +201,7 @@ def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=104857
         ok, info = None, f"check_error: {type(e).__name__}: {e}"
     if ended_by.startswith(("unusable", "teacher_unparseable")):
         ok = False
-    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": teacher if not teacher.startswith("gemini") else f"{gem.MODEL}/{thinking}",
+    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": teacher if not teacher.startswith("gemini") else f"{gem.MODEL}/{thinking}", "profile": profile,
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps, "duration_s": round(time.time() - t0, 1), "steps": steps}
     json.dump(ep, open(os.path.join(out_dir, f"{ep_id}.json"), "w"), indent=1, default=str)
@@ -219,7 +222,10 @@ def main():
     ap.add_argument("--teacher", default="maiui8b", help="maiui8b (server) or gemini (API, gemini_teacher.py)")
     ap.add_argument("--thinking", default="low", help="Gemini thinking level")
     ap.add_argument("--templates", default="", help="only these templates (comma-separated)")
+    ap.add_argument("--profiles", default="default", help="device profiles per instance (run_pool.pick_profile)")
     a = ap.parse_args()
+    profiles = a.profiles.split(",")
+    assert all(x in PROFILES for x in profiles), f"unknown profile in {profiles}"
     seen = defaultdict(list)
     for d in a.main_dirs:
         for f in glob.glob(os.path.join(d, "*.json")):
@@ -251,7 +257,8 @@ def main():
         t = BY_NAME[tm]
         p0 = t.gen(random.Random(f"{t.name}-pool-{int(inst[1:])}"))   # the same instance Main attempted
         try:
-            ep = run_attempt(dev, env, a.server, t, p0, tp, a.out, ep_id, teacher=a.teacher, thinking=a.thinking)
+            ep = run_attempt(dev, env, a.server, t, p0, tp, a.out, ep_id, teacher=a.teacher, thinking=a.thinking,
+                             profile=pick_profile(ep_id, profiles))
         except Exception as e:
             print(f"ERR {ep_id}: {type(e).__name__}: {e}", flush=True)
             continue

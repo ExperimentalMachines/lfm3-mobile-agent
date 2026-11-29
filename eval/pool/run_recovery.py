@@ -191,7 +191,7 @@ def inject_jobs(succ_eps, per_instance, seed):
     return jobs
 
 
-def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
+def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps, teacher="maiui8b", thinking="low"):
     t = BY_NAME[job["template"]]
     src = job["src"]
     t0 = time.time()
@@ -245,22 +245,37 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
         st = env.get_state(wait_to_stabilize=True)
         raw = Image.fromarray(st.pixels).convert("RGB")
         H, W = st.pixels.shape[:2]
-        h2, w2 = af.smart_resize(raw.height, raw.width, max_pixels=1048576)
-        parsed, reply = rt.query(server, goal, raw.resize((w2, h2), Image.BICUBIC), hist_teacher, temp)
-        if parsed is None:
-            ended_by = "teacher_unparseable"
-            break
-        ours, ex = rt.to_ours(parsed["action_json"], W, H)
-        if ours is None:
-            ended_by = f"unusable: {ex}"
-            break
-        intent = rt.intent_of(parsed.get("thinking", ""), ours)
+        gem_model = teacher
+        if teacher == "gemini":  # Gemini sees our history format (replayed steps included), as in run_teacher.py
+            g, reply = rt.gem.query(goal, rt.APPS, hist_ours, af.resize_screenshot(raw, af.MAX_PIXELS), thinking)
+            if g is None:
+                ended_by = "teacher_unparseable"
+                steps.append({"i": i, "teacher_error": str(reply)[:400]})
+                break
+            parsed, gem_model = {"thinking": str(g.get("thought", "")), "action_json": g["action"]}, g.get("_model")
+            ours, ex = rt.gem.to_ours(g["action"], W, H, rt.resolve_label, rt.Act, af.norm_to_px)
+            if ours is None:
+                ended_by = f"unusable: {ex}"
+                break
+            intent = (str(g.get("intent", "")).strip()[:120]) or rt.intent_of("", ours)
+        else:
+            h2, w2 = af.smart_resize(raw.height, raw.width, max_pixels=1048576)
+            parsed, reply = rt.query(server, goal, raw.resize((w2, h2), Image.BICUBIC), hist_teacher, temp)
+            if parsed is None:
+                ended_by = "teacher_unparseable"
+                break
+            ours, ex = rt.to_ours(parsed["action_json"], W, H)
+            if ours is None:
+                ended_by = f"unusable: {ex}"
+                break
+            intent = rt.intent_of(parsed.get("thinking", ""), ours)
         img_name = f"{ep_id}_s{i:02d}.jpg"
         af.resize_screenshot(raw, af.MAX_PIXELS).save(os.path.join(out_dir, img_name), quality=92)
         text = af.user_text(goal, hist_ours, apps=rt.APPS, history_steps=af.HISTORY_STEPS)
         steps.append({"i": i, "img": img_name, "text": text, "history": list(hist_ours), "content": reply[-600:],
                       "reasoning": parsed.get("thinking", "")[-600:], "intent": intent, "action": ours,
-                      "action_str": af.action_to_str(ours), "error": None, "teacher_action": parsed["action_json"]})
+                      "action_str": af.action_to_str(ours), "error": None, "teacher_action": parsed["action_json"],
+                      "teacher_model": gem_model})
         hist_teacher.append(parsed)
         hist_ours.append((intent, af.action_to_str(ours)))
         if ours["action_type"] == "status":
@@ -285,7 +300,8 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps):
         ok, info = None, f"check_error: {type(e).__name__}: {e}"
     if ended_by.startswith(("unusable", "teacher_unparseable")):
         ok = False
-    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": "maiui8b",
+    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal,
+          "teacher": teacher if teacher != "gemini" else f"{rt.gem.MODEL}/{thinking}",
           "profile": src.get("profile", "default"), "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
                        "mistake": ("premature " + src["steps"][job["j"]]["action_str"]) if job["kind"] == "done"
                        else steps[mistake_at]["action_str"]},
@@ -310,10 +326,16 @@ def main():
     ap.add_argument("--per_instance", type=int, default=1, help="inject: injected mistakes per solved instance")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--teacher", default="maiui8b", choices=["maiui8b", "gemini"], help="gemini: gemini_teacher.py (API or agy)")
+    ap.add_argument("--thinking", default="low")
+    ap.add_argument("--templates", default="", help="comma-separated: only jobs of these templates")
     a = ap.parse_args()
     main_eps, succ_eps = load(a.main_dirs), load(a.succ_dirs)
     jobs = {"real": lambda: real_jobs(main_eps, succ_eps, 3.0), "inject": lambda: inject_jobs(succ_eps, a.per_instance, 15),
             "done": lambda: done_jobs(main_eps, a.per_instance)}[a.mode]()
+    if a.templates:
+        keep_t = set(a.templates.split(","))
+        jobs = [j for j in jobs if j["template"] in keep_t]
     si, sn = (int(x) for x in a.shard.split("/"))
     jobs = jobs[si::sn][:a.limit or None]
     temps = [float(x) for x in a.temps.split(",")]
@@ -331,7 +353,7 @@ def main():
             if ep_id in done:
                 continue
             try:
-                ep, why = run_job(dev, env, a.server, job, tp, a.out, ep_id, a.match, a.extra_steps)
+                ep, why = run_job(dev, env, a.server, job, tp, a.out, ep_id, a.match, a.extra_steps, a.teacher, a.thinking)
             except Exception as e:
                 print(f"ERR {ep_id}: {type(e).__name__}: {e}", flush=True)
                 break

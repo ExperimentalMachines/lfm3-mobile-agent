@@ -241,12 +241,34 @@ for (tmpl, inst), es in sorted(by_inst.items()):
     stats["instances_with_success"] += bool(succ)
     stats["instances_mixed"] += bool(succ) and any(not e["success"] for e in es)
 
+def cycle_noop_drops(e, idx):
+    """Steps (among idx) that make no net progress. Cycles: steps i..j-1 when the screen before step j equals the screen
+    before step i (a detour that came back, e.g. scrolling a menu up and down); no-op taps: the screen after the tap is
+    unchanged. Used for continuation rows since review r2 and for demonstrations since 2026-11-29 19:20 PHT (Haiku
+    review of Gemini demonstrations: 6/40 flagged steps, all in one scroll oscillation)."""
+    st_, drop_ = e["steps"], set()
+    for a_i, i in enumerate(idx):
+        for j in reversed(idx[a_i + 1:]):
+            if same_screen(e, st_[i], e, st_[j]):
+                drop_.update(range(i, j))
+                break
+    for i in idx:
+        if (st_[i].get("action") or {}).get("action_type") in af.POINT_TYPES and i + 1 < len(st_) and st_[i + 1].get("img") \
+                and float(np.abs(thumb(e, st_[i]) - thumb(e, st_[i + 1])).mean()) < 0.3:
+            drop_.add(i)
+    return drop_
+
+
 # template caps (shortest trajectories first)
 for tmpl in sorted({k[0] for k in kept_succ}):
     trajs = sorted([e for (t, _), ps in kept_succ.items() if t == tmpl for e in ps], key=lambda e: e["n_steps"])[:a.cap]
     for e in trajs:
         nav = 2 if e.get("teacher") and (e["steps"][0].get("action") or {}).get("action_type") == "scroll" else 0
+        cyc = cycle_noop_drops(e, [i for i, s in enumerate(e["steps"]) if s.get("img")])
         for i, s in enumerate(e["steps"]):
+            if i in cyc:
+                stats["demo_rows_dropped_cycle_or_noop"] += 1
+                continue
             if i < nav:  # the teacher's swipe to the app drawer + icon tap: Main launches apps with open_app (review 3)
                 stats["teacher_launcher_rows_dropped"] += 1
                 continue
@@ -306,17 +328,7 @@ for e in sorted(rec_ok, key=lambda e: (e["n_steps"], e["id"])):
     # review r2 (Haiku, 6/90 wrong): continuation steps that make no net progress. Cycles: steps i..j-1 when the screen
     # before step j equals the screen before step i (a dead-end detour that came back); no-op taps: the screen after the
     # tap is unchanged (stricter than toggles' few-pixel changes)
-    drop_ = set()
-    teach_ = [i for i, s in enumerate(st_) if not s.get("replayed") and i > m_ and s.get("img")]
-    for a_i, i in enumerate(teach_):
-        for j in reversed(teach_[a_i + 1:]):
-            if same_screen(e, st_[i], e, st_[j]):
-                drop_.update(range(i, j))
-                break
-    for i in teach_:
-        if (st_[i].get("action") or {}).get("action_type") in af.POINT_TYPES and i + 1 < len(st_) and st_[i + 1].get("img") \
-                and float(np.abs(thumb(e, st_[i]) - thumb(e, st_[i + 1])).mean()) < 0.3:
-            drop_.add(i)
+    drop_ = cycle_noop_drops(e, [i for i, s in enumerate(st_) if not s.get("replayed") and i > m_ and s.get("img")])
     for i, s in enumerate(st_):
         if s.get("replayed") or i <= m_:
             continue
