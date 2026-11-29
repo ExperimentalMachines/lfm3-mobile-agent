@@ -151,6 +151,8 @@ def main():
     temps = [float(x) for x in a.temps.split(",")]
     os.makedirs(a.out, exist_ok=True)
     done = {f[:-5] for f in os.listdir(a.out) if f.endswith(".json")}
+    if os.environ.get("POOL_SKIP_IDS") and os.path.exists(os.environ["POOL_SKIP_IDS"]):  # attempts done on other hosts
+        done |= set(open(os.environ["POOL_SKIP_IDS"]).read().split())
     jobs = []
     for inst in range(a.inst_offset, a.inst_offset + a.instances):
         for t in ts:

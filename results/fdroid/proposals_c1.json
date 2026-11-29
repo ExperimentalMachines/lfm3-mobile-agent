@@ -1,0 +1,474 @@
+[
+ {
+  "pkg": "app.tally.expenses",
+  "goal": "In Tally, dismiss the Permissions dialog with Done, then add a cash account named 'Pocket cash' (choose US dollars if it asks for a currency).",
+  "kind": "action",
+  "end_state": "The accounts list shows an account named 'Pocket cash' in US dollars.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "app.tally.expenses",
+  "goal": "In Tally, the empty start page has a line about what to do first before adding places where your money lives. Read it and tell me the first step it asks for.",
+  "kind": "answer",
+  "end_state": "The reply says the first step is to choose your currency, as the start page reads 'Choose your currency, then add the places your money lives'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "app.tally.expenses",
+  "goal": "In Tally, set the currency to Euro, add a bank account named 'Main bank', add a mobile wallet named 'Phone wallet', then move 50 from 'Main bank' to 'Phone wallet'.",
+  "kind": "action",
+  "end_state": "Both 'Main bank' and 'Phone wallet' are listed, and a transfer of 50 from 'Main bank' to 'Phone wallet' is recorded.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "app.tally.expenses",
+  "goal": "In Tally, add a cash account named 'Wallet cash', then record an expense of 12 + 4.50 in the Food category, paid from 'Wallet cash', with the payee 'Sam'.",
+  "kind": "action",
+  "end_state": "Today's view shows 16.50 under Food with the payee 'Sam'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "biz.binarysolutions.mindfulscale",
+  "goal": "In Mindful Attention Awareness Scale, tap 'Measure your level of mindfulness' and answer the first item with 4.",
+  "kind": "action",
+  "end_state": "The questionnaire moves on to item 2 of 15.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "biz.binarysolutions.mindfulscale",
+  "goal": "In Mindful Attention Awareness Scale, how many items does the scale have and how long does it take to complete? Check the start screen.",
+  "kind": "answer",
+  "end_state": "The reply gives 15 items and 10 minutes or less, as stated on the start screen.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "biz.binarysolutions.mindfulscale",
+  "goal": "In Mindful Attention Awareness Scale, start the measurement and answer items 1 to 5 with the values 6, 5, 4, 3, 2 in that order.",
+  "kind": "action",
+  "end_state": "The screen shows item 6 of 15.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "biz.binarysolutions.mindfulscale",
+  "goal": "In Mindful Attention Awareness Scale, start the measurement, answer item 1 with 1, item 2 with 1, item 3 with 6, and item 4 with 2.",
+  "kind": "action",
+  "end_state": "The screen shows item 5 of 15.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.bookorbit",
+  "skip": "Client for a self-hosted BookOrbit server; it asks for a server URL first and has no offline use without one."
+ },
+ {
+  "pkg": "com.easyfitness",
+  "goal": "In Fast N Fitness, go through the welcome screens and add a machine named 'Leg press'.",
+  "kind": "action",
+  "end_state": "The machines list shows an entry named 'Leg press'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.easyfitness",
+  "goal": "In Fast N Fitness, what does the welcome screen say the app is for?",
+  "kind": "answer",
+  "end_state": "The reply quotes it as a quick and simple way to record your program and follow your body and exercise progression.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.easyfitness",
+  "goal": "In Fast N Fitness, add a machine named 'Bench press', then record one workout on it with 3 sets of 10 reps at 40 kg and save it.",
+  "kind": "action",
+  "end_state": "The saved workout for 'Bench press' shows 3 sets of 10 reps at 40 kg.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.easyfitness",
+  "goal": "In Fast N Fitness, add a cardio machine named 'Rowing machine', log a session of 25 minutes, save it, then open the progress graphs.",
+  "kind": "action",
+  "end_state": "The progress graphs screen is open and includes an entry for 'Rowing machine' with 25 minutes.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.iwadjp.pixeltagdrawer",
+  "goal": "In Pixel Tag Drawer, add the tag 'Tools' to the Calculator app, then filter the list by the 'Tools' tag.",
+  "kind": "action",
+  "end_state": "The list shows only Calculator under the 'Tools' filter.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.iwadjp.pixeltagdrawer",
+  "goal": "In Pixel Tag Drawer, what package name is shown for Chrome in the app list?",
+  "kind": "answer",
+  "end_state": "The reply gives com.android.chrome.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.iwadjp.pixeltagdrawer",
+  "goal": "In Pixel Tag Drawer, create a tag named 'Daily', add it to Camera and Calendar, switch the view to Icons, and show only the apps tagged 'Daily'.",
+  "kind": "action",
+  "end_state": "The Icons view is active and the list shows Camera and Calendar only.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.iwadjp.pixeltagdrawer",
+  "goal": "In Pixel Tag Drawer, search for 'Drive', add the tags 'Cloud' and 'Docs' to it, then filter with both 'Cloud' and 'Docs' selected.",
+  "kind": "action",
+  "end_state": "The filtered list shows Drive, the app that has both tags.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.nima.mymood",
+  "goal": "In MyMood, add a mood entry for today with the event 'Good sleep' marked as a positive effect.",
+  "kind": "action",
+  "end_state": "Today's page lists 'Good sleep' as an event.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.nima.mymood",
+  "goal": "In MyMood, what does today's page say when nothing has been logged yet?",
+  "kind": "answer",
+  "end_state": "The reply quotes 'Nothing to see for today!'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.nima.mymood",
+  "goal": "In MyMood, add two events for today: 'Long meeting' with a negative effect and 'Walk in park' with a positive effect, then open the view that lists events by their effect.",
+  "kind": "action",
+  "end_state": "The effect view shows 'Walk in park' under positive and 'Long meeting' under negative.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.nima.mymood",
+  "goal": "In MyMood, open the side menu to see what options it has, go back, then add an event 'Coffee' for today.",
+  "kind": "action",
+  "end_state": "The reply lists the side-menu options, and today's page shows 'Coffee'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.rk.xededitor",
+  "goal": "In Xed-Editor, on the Terms of Use & Disclaimer screen, what is the first risk listed?",
+  "kind": "answer",
+  "end_state": "The reply names 'Data Loss Risk'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.rk.xededitor",
+  "goal": "In Xed-Editor, accept the Terms of Use and type 'Milk, eggs, bread' into the editor.",
+  "kind": "action",
+  "end_state": "The editor shows the text 'Milk, eggs, bread'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.rk.xededitor",
+  "goal": "In Xed-Editor, accept the terms, type 'def greet():' on the first line and 'return 5' on the second line, then use Find to search for 'return'.",
+  "kind": "action",
+  "end_state": "The search finds the word 'return' on line 2.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.rk.xededitor",
+  "goal": "In Xed-Editor, accept the terms, then open the menu or settings and switch on the AMOLED theme.",
+  "kind": "action",
+  "end_state": "The app shows the AMOLED (pure black) theme selected in its settings.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.thomaspeoples.wraithodysseus",
+  "skip": "Client for a self-hosted Odysseus AI server; login needs a server, and the 'demo' option is not described."
+ },
+ {
+  "pkg": "com.wordtracer.app",
+  "goal": "In Word Tracer, close the welcome instructions and swipe the word EAT on the wheel, starting on EA and lifting after the T.",
+  "kind": "action",
+  "end_state": "EAT is accepted: the board reveals it or the wheel confirms it as found.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.wordtracer.app",
+  "goal": "In Word Tracer, what does the swap button do?",
+  "kind": "answer",
+  "end_state": "The reply says it swaps the order of all tokens with two or more letters.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.wordtracer.app",
+  "goal": "In Word Tracer, close the welcome instructions, press the swap button once, then swipe the word HOT from HO to T.",
+  "kind": "action",
+  "end_state": "HOT is accepted: the board reveals it or the wheel confirms it as found.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.wordtracer.app",
+  "goal": "In Word Tracer, open the ? instructions and find the Board section. Report how the hidden words are laid out and in which directions they are spelled.",
+  "kind": "answer",
+  "end_state": "The reply says they are positioned like a crossword and spelled downwards or to the right.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.leverbursche.meinegleitzeitapp",
+  "goal": "In meine Gleitzeit, enter start time 08:15, end time 16:45, break 30 minutes and required hours 08:00, then tap Calculate.",
+  "kind": "action",
+  "end_state": "The results show 8:00 worked and a balance of 0:00.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.leverbursche.meinegleitzeitapp",
+  "goal": "In meine Gleitzeit, enter start 09:00, break 45 minutes and required hours 08:30, choose 'earliest' for the end time, and tell me the earliest end time shown.",
+  "kind": "answer",
+  "end_state": "The reply reports 18:15 as the earliest end time shown by the app.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.leverbursche.meinegleitzeitapp",
+  "goal": "In meine Gleitzeit, add a second period with the + button, enter start 07:30, end 15:00, break 30 minutes and required hours 06:45, calculate, and save it.",
+  "kind": "action",
+  "end_state": "Period 2 shows actual 7:00 and a balance of +0:15 after calculation and save.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.leverbursche.meinegleitzeitapp",
+  "goal": "In meine Gleitzeit, enter start 09:10, end 15:00, break 0 minutes and required hours 08:00, then calculate.",
+  "kind": "action",
+  "end_state": "The result shows 5:50 worked and a balance of -2:10.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.singular.recorder",
+  "goal": "In Title Track, dismiss the folder prompt with Not now, then set the tempo to 120 bpm.",
+  "kind": "action",
+  "end_state": "The Record screen shows a tempo of 120 bpm.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.singular.recorder",
+  "goal": "In Title Track, what count-in choices does the app offer?",
+  "kind": "answer",
+  "end_state": "The reply lists off, one bar and two bars.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.singular.recorder",
+  "goal": "In Title Track, set the tempo to 90 bpm, the count-in to two bars and the metronome to off, then open the Library tab.",
+  "kind": "action",
+  "end_state": "The Record screen shows 90 bpm, a count-in of 2 bars and the metronome off, and the Library tab is open.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.singular.recorder",
+  "goal": "In Title Track, open the Library tab and tell me whether it lists any takes.",
+  "kind": "answer",
+  "end_state": "The reply says the Library shows no takes yet.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "dev.tn3w.shelf",
+  "skip": "The catalogue must be downloaded first (Download button, 8.9 MB core), which needs a network connection."
+ },
+ {
+  "pkg": "eu.veldsoft.scribe4",
+  "skip": "First-screen capture shows an unrelated ad, and the board controls and rules of play are not shown or described, so no checkable tasks."
+ },
+ {
+  "pkg": "fi.nikosavola.immichwear",
+  "skip": "Client for a self-hosted Immich server; connecting requires a server URL and API key."
+ },
+ {
+  "pkg": "io.github.hathibelagal.eidetic",
+  "goal": "In Eidetic, start a game and tap the numbers in the order they were shown for the first round.",
+  "kind": "action",
+  "end_state": "The game advances to the next round (the progress bar or round count moves on).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.hathibelagal.eidetic",
+  "goal": "In Eidetic, what is the chimp test also known as?",
+  "kind": "answer",
+  "end_state": "The reply names the Ayumu memory test.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.hathibelagal.eidetic",
+  "goal": "In Eidetic, start a game and complete the first two rounds by tapping the numbers in the correct order.",
+  "kind": "action",
+  "end_state": "The game has moved past round 2 and shows the next round.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.hathibelagal.eidetic",
+  "goal": "In Eidetic's background text, what does the app say untrained humans generally do on the chimp test compared with chimpanzees?",
+  "kind": "answer",
+  "end_state": "The reply says untrained humans generally perform significantly worse than chimpanzees.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.marietetbc.littlepainter",
+  "goal": "In Little Painter, set the exit PIN to 1234 (confirm 1234) and save to start painting.",
+  "kind": "action",
+  "end_state": "The painting canvas is on screen.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.marietetbc.littlepainter",
+  "goal": "In Little Painter, how do you reach the exit PIN prompt?",
+  "kind": "answer",
+  "end_state": "The reply says to long-press the top-right corner of the screen for 2 seconds.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.marietetbc.littlepainter",
+  "goal": "In Little Painter, set the exit PIN to 4321, pick the red color, set a large brush size, paint one stroke, then add a star stamp.",
+  "kind": "action",
+  "end_state": "The canvas shows a red stroke and a star stamp.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.marietetbc.littlepainter",
+  "goal": "In Little Painter, set the exit PIN to 2580, paint a blue stroke, tap clear, then tap undo.",
+  "kind": "action",
+  "end_state": "The blue stroke is visible on the canvas again after undo.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "m.co.rh.id.a_medic_log",
+  "goal": "In Medic Log, add a profile named 'Grandma Rose' and save it.",
+  "kind": "action",
+  "end_state": "The profile list shows 'Grandma Rose'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "m.co.rh.id.a_medic_log",
+  "goal": "In Medic Log, the home screen has a banner about tracking medicine stock. Which other app does it recommend?",
+  "kind": "answer",
+  "end_state": "The reply names Personal Stuff.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "m.co.rh.id.a_medic_log",
+  "goal": "In Medic Log, add profile 'Grandpa Joe', add a note titled 'Blood pressure check' with the text 'Normal 120/80', tag it 'checkup', then search for 'checkup'.",
+  "kind": "action",
+  "end_state": "The search results show the 'Blood pressure check' note.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "m.co.rh.id.a_medic_log",
+  "goal": "In Medic Log, add the medicine 'Vitamin D' with a dose of 1 tablet and no reminder, record one intake today, then open the intake history.",
+  "kind": "action",
+  "end_state": "The intake history lists one 'Vitamin D' intake for today.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "net.tigr.soulcalc",
+  "goal": "In SoulCalc, type 100+10% on line 1 and check the result.",
+  "kind": "action",
+  "end_state": "Line 1 shows 110.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "net.tigr.soulcalc",
+  "goal": "In SoulCalc, what does sqrt(81) evaluate to?",
+  "kind": "answer",
+  "end_state": "The reply states 9 as the result shown.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "net.tigr.soulcalc",
+  "goal": "In SoulCalc, type $price = 100 on line 1, $qty = 3 on line 2, and $price * $qty on line 3.",
+  "kind": "action",
+  "end_state": "Line 3 shows 300.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "net.tigr.soulcalc",
+  "goal": "In SoulCalc, type 2^10 on line 1, $1 / 4 on line 2, the comment '# total below' on line 3, and $1 + $2 on line 4.",
+  "kind": "action",
+  "end_state": "Line 4 shows 1280.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.jdfossapps.android.shopwithmom",
+  "goal": "In Shop With Mom, open the Shopping List tab and add the item 'Milk'.",
+  "kind": "action",
+  "end_state": "The Shopping List tab shows 'Milk'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.jdfossapps.android.shopwithmom",
+  "goal": "In Shop With Mom, which tab shows the price-per-unit comparison of items?",
+  "kind": "answer",
+  "end_state": "The reply names 'Item Comparisons'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.jdfossapps.android.shopwithmom",
+  "goal": "In Shop With Mom, add a comparison for 'Cereal': 500 g for 3.50, and a second 'Cereal' entry of 750 g for 4.80, then check which one is the better buy.",
+  "kind": "action",
+  "end_state": "The comparison marks the 750 g Cereal as the best value.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.jdfossapps.android.shopwithmom",
+  "goal": "In Shop With Mom, add 'Eggs' and 'Bread' to the Shopping List, then mark 'Eggs' as done.",
+  "kind": "action",
+  "end_state": "The Shopping List shows Eggs marked done and Bread not done.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.secuso.privacyfriendlypaindiary",
+  "goal": "In Pain Diary, skip the welcome screens and add a diary entry for today with intensity 4 and location 'lower back'.",
+  "kind": "action",
+  "end_state": "Today's day in the calendar shows the entry with intensity 4 and location 'lower back'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.secuso.privacyfriendlypaindiary",
+  "goal": "In Pain Diary, what does the welcome screen say the app lets you record?",
+  "kind": "answer",
+  "end_state": "The reply lists the condition, intensity, location, nature and time of the pain, plus medication and notes.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.secuso.privacyfriendlypaindiary",
+  "goal": "In Pain Diary, skip the welcome screens, add an entry for today with condition 'Stiff', intensity 6, location 'neck', medication 'Ibuprofen 400 mg' and note 'after desk work', then save.",
+  "kind": "action",
+  "end_state": "Today's entry shows intensity 6, location 'neck', medication 'Ibuprofen 400 mg' and note 'after desk work'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.secuso.privacyfriendlypaindiary",
+  "goal": "In Pain Diary, skip the welcome screens, add an entry for yesterday with intensity 3 and location 'knee', then open the calendar and select yesterday.",
+  "kind": "action",
+  "end_state": "Yesterday's entry is shown with intensity 3 and location 'knee'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "se.constructions.andraw",
+  "skip": "Needs an image chosen through the system file picker, which is a file from elsewhere."
+ },
+ {
+  "pkg": "vadimerenkov.aucards",
+  "goal": "In Aucards, create a card with the message 'I need a break' and save it.",
+  "kind": "action",
+  "end_state": "The All cards list shows a card with the message 'I need a break'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "vadimerenkov.aucards",
+  "goal": "In Aucards, what are the two tabs at the bottom of the screen?",
+  "kind": "answer",
+  "end_state": "The reply names All cards and Favourites.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "vadimerenkov.aucards",
+  "goal": "In Aucards, create a card 'I need help' in yellow, mark it as a favourite with its heart, then open the Favourites tab.",
+  "kind": "action",
+  "end_state": "The Favourites tab shows 'I need help'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "vadimerenkov.aucards",
+  "goal": "In Aucards, create cards 'Hungry' and 'Tired', then mark only 'Hungry' as a favourite.",
+  "kind": "action",
+  "end_state": "Favourites lists only 'Hungry', while All cards lists both cards.",
+  "difficulty": "long"
+ }
+]

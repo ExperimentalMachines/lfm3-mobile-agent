@@ -7,6 +7,7 @@
 # Usage (on the host, in ~/lfm3): bash scripts/training/r15/fdroid_host.sh <main|teacher> <port> <shard_off> <shard_total> <emulator...>
 set -u
 cd ~/lfm3; R=results/round15/rollouts; MODE=$1; PORT=$2; OFF=$3; TOT=$4; shift 4
+export POOL_SKIP_IDS=$HOME/lfm3/data/fdroid/done_ids_$MODE.txt  # attempts finished on any host (fd_sync)
 export ANDROID_HOME=$HOME/android ADB=$HOME/android/platform-tools/adb PATH=$HOME/android/platform-tools:$HOME/android/emulator:$PATH
 PROF=default,default,small,dense,large_font,dark,small_dark,dialogs
 T=$(python3 -c "

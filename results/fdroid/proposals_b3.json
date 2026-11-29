@@ -1,0 +1,498 @@
+[
+ {
+  "pkg": "art.tessell.editor",
+  "goal": "In Tessella, switch on the eraser tool from the editing tools so that it is the active tool.",
+  "kind": "action",
+  "end_state": "The eraser tool is shown as the active editing tool (highlighted), and no polygon has been removed.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "art.tessell.editor",
+  "goal": "In Tessella, open the palette and add a square polygon to the empty canvas. Then select the square by tapping it, recolour it blue with the colour picker, and rotate the canvas by 90 degrees.",
+  "kind": "action",
+  "end_state": "The canvas shows one blue square that is selected, and the view is rotated by about 90 degrees.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "art.tessell.editor",
+  "goal": "In Tessella, add one square to the canvas. Then add a second polygon by clicking one of the square's boundary edges, and use the zoom control to zoom in once.",
+  "kind": "action",
+  "end_state": "The canvas shows two polygons sharing an edge, and the view is zoomed in compared with before.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "art.tessell.editor",
+  "goal": "In Tessella, open the polygon palette and tell me the name of the first polygon shape listed in it.",
+  "kind": "answer",
+  "end_state": "The answer is shown in the palette: the first listed polygon's name is visible on screen, e.g. a shape name such as 'triangle' or 'square', as displayed in the palette itself.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.al.countforme",
+  "goal": "In Count for me, open the Phases tab and set Work to 0:45 and Rounds to 2, then tap START.",
+  "kind": "action",
+  "end_state": "The Phases tab shows Work 0:45 and Rounds 2, the summary line reflects 45 sec work, and the timer has started (START is no longer the active control).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.al.countforme",
+  "goal": "In Count for me, open the Phases tab and read the summary line shown above the START button with the default settings. What total does it show?",
+  "kind": "answer",
+  "end_state": "The summary above START shows '10:00 · 10 cycles · 1 round' (block 10:00, 1 minute cycles, 1 round).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.al.countforme",
+  "goal": "In Count for me, go to the Phases tab and set Prepare to 0:05, Block to 5:00, Cycle to 0:30 and Work to 0:20, turn Halfway on, type the preset name 'Sprint Intro' in the Preset field and tap Save.",
+  "kind": "action",
+  "end_state": "The Preset field shows 'Sprint Intro', Halfway is ON, and the summary line reads '5:00 · 10 cycles · 1 round'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.al.countforme",
+  "goal": "In Count for me, go to the Phases tab, set Rounds to 3 and Rest between rounds to 0:15, leaving Block at 10:00, Cycle at 1:00 and Work at 0:30. What does the summary line above START now say?",
+  "kind": "answer",
+  "end_state": "The summary line reads '10:00 · 10 cycles · 3 rounds', shown above the START button.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.donotnotify.donotnotify",
+  "goal": "In DoNotNotify, read the first onboarding screen and tell me why the app says the next steps are needed.",
+  "kind": "answer",
+  "end_state": "The first onboarding card (Step 1 of 5) shows the answer: some Android phones shut down background apps to save battery, which would silently stop notification blocking, so the next steps protect the app from being killed.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.donotnotify.donotnotify",
+  "goal": "In DoNotNotify, finish the welcome steps by tapping Get started and Next once, without granting any permission, and stop on the next screen.",
+  "kind": "action",
+  "end_state": "The onboarding progress shows Step 2 of 5 (or later), and no permission has been granted.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.donotnotify.donotnotify",
+  "goal": "In DoNotNotify, create a new text rule that blocks notifications containing the word 'sale', save it, then create a second rule that blocks notifications containing the word 'winner'.",
+  "kind": "action",
+  "end_state": "The rules list shows two block rules: one matching the text 'sale' and one matching 'winner'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.donotnotify.donotnotify",
+  "goal": "In DoNotNotify, create a rule that blocks all notifications from the app named 'Calendar' (choose it from the app list), then open the rules list and make sure the rule is shown as a block rule for Calendar.",
+  "kind": "action",
+  "end_state": "The rules list shows one rule for the app 'Calendar' set to block.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.github.iamrezamousavi.mafia",
+  "goal": "In Mafia, add five players named Ana, Ben, Cara, Dan and Eli to the player list, one at a time.",
+  "kind": "action",
+  "end_state": "The player list shows five names: Ana, Ben, Cara, Dan and Eli.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.github.iamrezamousavi.mafia",
+  "goal": "In Mafia, add six players named Ana, Ben, Cara, Dan, Eli and Finn to the player list, then open the role selection with the button at the bottom and tap one role to select it.",
+  "kind": "action",
+  "end_state": "The player list shows all six names and the role-selection button shows one selected role (count changed from 0 to 1).",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.github.iamrezamousavi.mafia",
+  "goal": "In Mafia, look at the button at the bottom of the screen that says the number of selected roles. How many roles are currently selected?",
+  "kind": "answer",
+  "end_state": "The button at the bottom reads 'select roles' with the count in brackets, showing '(0)' when no roles are selected.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.github.iamrezamousavi.mafia",
+  "goal": "In Mafia, add the players Ana, Ben and Cara, then delete Ben from the list, and check the list has Ana and Cara left.",
+  "kind": "action",
+  "end_state": "The player list shows only Ana and Cara.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.groce.app",
+  "goal": "In Groce, add a new item named 'Eggs' to the Needed list.",
+  "kind": "action",
+  "end_state": "The Needed list shows an item named 'Eggs'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.groce.app",
+  "goal": "In Groce, tick the checkbox next to 'Milk' in the Needed list.",
+  "kind": "action",
+  "end_state": "The 'Milk' row in the Needed list is checked (checkbox filled).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.groce.app",
+  "goal": "In Groce, add three items to the Needed list: 'Coffee', 'Pasta' and 'Tomato sauce'. Then tick 'Bread' off the list and open the Needed list again.",
+  "kind": "action",
+  "end_state": "The Needed list contains Coffee, Pasta and Tomato sauce as new items, and 'Bread' is checked off.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.groce.app",
+  "goal": "In Groce, look at the Needed list and tell me which category heading appears first, above the other categories.",
+  "kind": "answer",
+  "end_state": "The Needed list shows 'PRODUCE' as its first category heading, above DAIRY, BAKERY and BEVERAGES.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.minar.randomix",
+  "goal": "In Randomix, read the introduction text on the first screen and report what kinds of things the app chooses randomly between.",
+  "kind": "answer",
+  "end_state": "The intro shows the text: 'An open source app to choose randomly between numbers, answers, options and so on.'",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.minar.randomix",
+  "goal": "In Randomix, tap DONE on the introduction and confirm that the main screen with the random options is shown.",
+  "kind": "action",
+  "end_state": "The introduction is dismissed and the main Randomix screen with its random choice options is visible.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.minar.randomix",
+  "goal": "In Randomix, open the number option, set the range from 1 to 50, and pick a random number three times.",
+  "kind": "action",
+  "end_state": "The last result shown by Randomix is a whole number between 1 and 50, and three picks were made.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.minar.randomix",
+  "goal": "In Randomix, use the coin option to flip a coin, then use the dice option to roll a six-sided die.",
+  "kind": "action",
+  "end_state": "Randomix shows a coin result (heads or tails) and a die result from 1 to 6.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.resolvecommunity.awaydoomscrollin",
+  "goal": "In AwayDoomscrollin', on the Welcome step, find the tile labelled 'Open source'. What does its text say about the source code?",
+  "kind": "answer",
+  "end_state": "The 'Open source' tile says the source code can be reviewed on GitHub.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.resolvecommunity.awaydoomscrollin",
+  "goal": "In AwayDoomscrollin', go to the Welcome step and scroll down to the developer's letter 'I'm one of you'. What did the developer say they noticed about their own habits?",
+  "kind": "answer",
+  "end_state": "The letter's 'What I noticed' box is visible and says the developer realised their short-content habits were taking up too much time.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.resolvecommunity.awaydoomscrollin",
+  "goal": "In AwayDoomscrollin', tap the next-step control at the bottom of the Welcome step to move on to the next onboarding step, without enabling any system or accessibility permission.",
+  "kind": "action",
+  "end_state": "The progress header reads 'Step 2 / 5' or a later step, and no permission has been granted.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.resolvecommunity.awaydoomscrollin",
+  "goal": "In AwayDoomscrollin', scroll through the Welcome step and find the section 'Why not just use a timer?'. Tap the 'Any language' tile and then go back to the top of the Welcome step.",
+  "kind": "action",
+  "end_state": "The Welcome step is shown again at the top, and the 'Any language' tile was tapped without changing any setting.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.thomaskuenneth.mintime",
+  "goal": "In Min Time, set Introduction to 5 min and Main part to 20 min using the + and - buttons, then switch the timer to Count up.",
+  "kind": "action",
+  "end_state": "Introduction shows 5 min, Main part shows 20 min, and 'Count up' is the selected mode.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.thomaskuenneth.mintime",
+  "goal": "In Min Time, set Closing to 3 min and press the play button at the bottom right.",
+  "kind": "action",
+  "end_state": "Closing shows 3 min and the timer has started (the play button has changed to a running state).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.thomaskuenneth.mintime",
+  "goal": "In Min Time, build a 40-minute talk: set Introduction to 5 min, Main part to 30 min and Closing to 5 min using the + and - buttons, and check the total row shows 40 min.",
+  "kind": "action",
+  "end_state": "The three phases show 5 min, 30 min and 5 min, and the total row reads 40 min.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.thomaskuenneth.mintime",
+  "goal": "In Min Time, look at the message under the timer blocks about notifications. What does it say?",
+  "kind": "answer",
+  "end_state": "The message says: 'Notifications are off. Please check notification settings.'",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.wian.inkorb",
+  "goal": "In InkOrb, open the list of balls from the round Ball button in the tutorial and pick the comet ball.",
+  "kind": "action",
+  "end_state": "The ball list closed and the comet ball is the active ball.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.wian.inkorb",
+  "goal": "In InkOrb, read the first tutorial card about choosing a ball. Which button opens the list of balls?",
+  "kind": "answer",
+  "end_state": "The tutorial card (1/5, 'Choosing a ball') says the round 'Ball' button opens the list of balls.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.wian.inkorb",
+  "goal": "In InkOrb, close the tutorial card with the X, pick the rainbow ball from the ball list, pause the simulation with the pause button at the top left, and then resume it with the play button.",
+  "kind": "action",
+  "end_state": "The tutorial is closed, the rainbow ball is the active ball, and the simulation is running again after the pause and resume.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.wian.inkorb",
+  "goal": "In InkOrb, close the tutorial card, choose the comet ball, pause the simulation, open the layers panel and add a new layer named 'Trail A'.",
+  "kind": "action",
+  "end_state": "A layer named 'Trail A' appears in the layers panel, the comet ball is active and the simulation is paused.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.huepping.wortmuehle",
+  "goal": "In Wortmühle, enter the German word DÜRR by tapping the letters D, Ü, R, R in that order, then tap Enter.",
+  "kind": "action",
+  "end_state": "The word DÜRR appears in the found words and the score bar is above 0 / 529.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.huepping.wortmuehle",
+  "goal": "In Wortmühle, look at the two puzzle-size badges at the top left. Which puzzle size is selected by default?",
+  "kind": "answer",
+  "end_state": "The selected badge is the 9-letter puzzle (orange, showing 9); the 8-letter badge is white.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "de.huepping.wortmuehle",
+  "goal": "In Wortmühle, enter the word TÜCKE (tap T, Ü, C, K, E and then Enter), then enter DÜRR (tap D, Ü, R, R and then Enter), then tap Mischen to shuffle the letters.",
+  "kind": "action",
+  "end_state": "Both TÜCKE and DÜRR are in the found words, the score is above 0, and the letters on the mill are in a new order.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "de.huepping.wortmuehle",
+  "goal": "In Wortmühle, enter the word DÜRR and tap Enter, then tap DÜRR in the found words list to open its definition and read it.",
+  "kind": "answer",
+  "end_state": "A definition panel for DÜRR is open and shows its German meaning (dry), shown in the app.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "dev.serwin.AnarchRE",
+  "goal": "In Anarch RE, set SOUND to off in the main menu.",
+  "kind": "action",
+  "end_state": "The main menu shows SOUND set to off (no longer 1 or on).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "dev.serwin.AnarchRE",
+  "goal": "In Anarch RE, read the LANG entry in the main menu. What language setting is currently shown?",
+  "kind": "answer",
+  "end_state": "The LANG entry reads 'SYS', meaning the system language setting is in use.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "dev.serwin.AnarchRE",
+  "goal": "In Anarch RE, change LOOK to 1, go to PLAY, start the game and use the on-screen arrow pad to walk forward for a few seconds.",
+  "kind": "action",
+  "end_state": "The game view is active with the 3D corridor shown, and the player has moved from the start position.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "dev.serwin.AnarchRE",
+  "goal": "In Anarch RE, go to PLAY and start the game, turn left with the on-screen arrow pad, press the A button to jump, and confirm you are in the game view.",
+  "kind": "action",
+  "end_state": "The game view is shown, the player has turned left, and a jump happened (the view moved up briefly).",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "git.gay.gloocannon.forgetmenot",
+  "goal": "In ForgetMeNot, add a to-do titled 'Renew passport' and save it.",
+  "kind": "action",
+  "end_state": "The to-do list shows an item titled 'Renew passport'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "git.gay.gloocannon.forgetmenot",
+  "goal": "In ForgetMeNot, add a to-do titled 'Renew passport', then use the search icon to search for 'passport'. How many results are shown?",
+  "kind": "answer",
+  "end_state": "The search results screen shows the single to-do 'Renew passport' and the result count reads 1.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "git.gay.gloocannon.forgetmenot",
+  "goal": "In ForgetMeNot, add three to-dos titled 'Water plants', 'Call dentist' and 'Pay rent', then mark 'Call dentist' as done.",
+  "kind": "action",
+  "end_state": "The to-do list shows 'Water plants', 'Call dentist' (marked done) and 'Pay rent'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "git.gay.gloocannon.forgetmenot",
+  "goal": "In ForgetMeNot, add a to-do titled 'Buy stamps', add another titled 'Book train', then search for 'train' and open the matching result.",
+  "kind": "action",
+  "end_state": "The search results show 'Book train' and its details screen is open.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.choganhq.chogan",
+  "goal": "In Chogan, open Sudoku from the game list and start a new puzzle.",
+  "kind": "action",
+  "end_state": "A Sudoku board is shown with a new puzzle.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.choganhq.chogan",
+  "goal": "In Chogan, find the game described as 'the Persian fishing card game' and tell me its name.",
+  "kind": "answer",
+  "end_state": "The game list shows the name 'Pasur' for the Persian fishing card game.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.choganhq.chogan",
+  "goal": "In Chogan, open Minesweeper, start a new game and reveal one tile, then go back to the game list.",
+  "kind": "action",
+  "end_state": "The game list is shown again and one tile was revealed in the last Minesweeper game.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.choganhq.chogan",
+  "goal": "In Chogan, open Peg Solitaire, start a new game, make one legal move by moving a peg, and then go back to the game list.",
+  "kind": "action",
+  "end_state": "The game list is shown and a Peg Solitaire game has one move made (one fewer peg in the starting position).",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.patrickric.connectfourstudio",
+  "goal": "In ConnectFour Studio, tap New, then tap column 4 to drop a disc, and check the board shows the computer's reply.",
+  "kind": "action",
+  "end_state": "The board shows your disc in column 4 and one computer reply disc, and the Info panel shows the move number increased.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.patrickric.connectfourstudio",
+  "goal": "In ConnectFour Studio, read the Info panel on the right. What level is currently selected?",
+  "kind": "answer",
+  "end_state": "The Info panel shows Level '14 Perfect'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.patrickric.connectfourstudio",
+  "goal": "In ConnectFour Studio, tap New, then play three moves in columns 1, 2 and 3, and then tap Analyze.",
+  "kind": "action",
+  "end_state": "The board shows the played discs and the analysis (Info panel shows Analyze results / Value).",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.patrickric.connectfourstudio",
+  "goal": "In ConnectFour Studio, tap New, play column 4 yourself, then tap Analyze and read the Value shown in the Info panel.",
+  "kind": "answer",
+  "end_state": "The Info panel shows a Value and Source field filled in after the analysis.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "it.danieleverducci.lunatracker",
+  "goal": "In LunaTracker, create a logbook named 'Luna' in the Add logbook dialog and confirm with OK.",
+  "kind": "action",
+  "end_state": "The logbook dropdown at the top shows 'Luna' as the selected logbook.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "it.danieleverducci.lunatracker",
+  "goal": "In LunaTracker, open the Add logbook dialog and tell me what it says you need to create first.",
+  "kind": "answer",
+  "end_state": "The dialog says you need to create at least one logbook, and suggests calling it with your child's name.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "it.danieleverducci.lunatracker",
+  "goal": "In LunaTracker, create a logbook named 'Luna', then log a bottle feed with the bottle button and a solid meal with the bowl button.",
+  "kind": "action",
+  "end_state": "The logbook 'Luna' is selected and two events (a bottle feed and a meal) are listed in its history.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "it.danieleverducci.lunatracker",
+  "goal": "In LunaTracker, create a logbook named 'Luna', log a bottle feed, then open the menu (three lines) and open the history view.",
+  "kind": "action",
+  "end_state": "The history view for 'Luna' is shown with the bottle feed listed.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.broguece.game",
+  "goal": "In Brogue CE Android, start a new game and open the inventory.",
+  "kind": "action",
+  "end_state": "The inventory screen is open for the new character.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.broguece.game",
+  "goal": "In Brogue CE Android, start a new game and read the depth shown in the sidebar. What depth is it?",
+  "kind": "answer",
+  "end_state": "The sidebar shows depth 1 for a new game.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "org.broguece.game",
+  "goal": "In Brogue CE Android, start a new game, walk about 5 steps to the east, open the inventory, and close it again.",
+  "kind": "action",
+  "end_state": "The character has moved east from the start position and the inventory is closed.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "org.broguece.game",
+  "goal": "In Brogue CE Android, start a new game, open the in-game menu and open the help screen, then go back to the game.",
+  "kind": "action",
+  "end_state": "The game screen is shown again after the help screen was opened and closed.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "tibarj.tranquilstopwatch",
+  "goal": "In Tranquil Stopwatch, start the stopwatch, wait a few seconds, then pause it.",
+  "kind": "action",
+  "end_state": "The stopwatch is paused and shows an elapsed time above 0:00:00.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "tibarj.tranquilstopwatch",
+  "goal": "In Tranquil Stopwatch, start the stopwatch and check whether the display shows milliseconds. Do you see milliseconds?",
+  "kind": "answer",
+  "end_state": "The display shows hours, minutes and seconds only (for example 0:00:05); no milliseconds are shown.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "tibarj.tranquilstopwatch",
+  "goal": "In Tranquil Stopwatch, start the stopwatch, pause it, resume it, pause it again, and then reset it.",
+  "kind": "action",
+  "end_state": "The stopwatch is reset to 0:00:00 and is not running.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "tibarj.tranquilstopwatch",
+  "goal": "In Tranquil Stopwatch, start the stopwatch, pause it after a few seconds, reset it, then start it again and leave it running.",
+  "kind": "action",
+  "end_state": "The stopwatch is running again and its elapsed time is small (restarted from 0:00:00).",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.covertwogames.dozeoff.foss",
+  "skip": "Core function changes Doze and battery-optimisation system settings for the app, which is outside the allowed tasks (system settings and permissions)."
+ },
+ {
+  "pkg": "com.labnex.app",
+  "skip": "Client for a GitLab server: sign-in needs a GitLab URL and access token; nothing useful works offline without a server."
+ },
+ {
+  "pkg": "de.schildbach.wallet",
+  "skip": "Bitcoin wallet that needs blockchain network sync and real coins; no meaningful offline task with no account or funds."
+ },
+ {
+  "pkg": "org.stendhalgame.client",
+  "skip": "Multiplayer client that needs a game server; no offline single-player use."
+ },
+ {
+  "pkg": "org.woheller69.tlgemma",
+  "skip": "Translation model must be downloaded over the network on first use (Download model) before any translation works offline."
+ }
+]

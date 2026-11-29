@@ -248,6 +248,8 @@ def main():
         jobs = jobs[:a.limit]
     os.makedirs(a.out, exist_ok=True)
     done = {f[:-5] for f in os.listdir(a.out) if f.endswith(".json")}
+    if os.environ.get("POOL_SKIP_IDS") and os.path.exists(os.environ["POOL_SKIP_IDS"]):  # attempts done on other hosts
+        done |= set(open(os.environ["POOL_SKIP_IDS"]).read().split())
     print(f"{len(todo)} never-solved instances; {len(jobs)} teacher attempts in shard {a.shard}", flush=True)
     dev, n, ok = Dev(a.serial), 0, 0
     env = PoolEnv(dev)
