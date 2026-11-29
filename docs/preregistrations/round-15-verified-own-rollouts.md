@@ -393,3 +393,39 @@ variant B has a held-out template, and no row's text mentions "archive" or "24-h
 over A: plain own successes, teacher demonstrations and injected-mistake continuations (794 rows vs 284). Reading: the
 broader mix transfers navigation to new task types better than the corrective-only mix; AndroidControl stays within
 noise for every candidate. AndroidWorld seed 7 for B runs on az2 (paired with Main's run there).
+
+**2026-11-29 16:38 Asia/Manila (PHT), round-3 preparation: harness fixes, new held-out baseline, mix rules, teachers.**
+
+Harness fixes (each found by a teacher or a check, each re-run on the fix; attempts made under a bug moved to
+`*.invalid_apps2/` or `*.check_crash/` and not used):
+
+| Bug | Effect | Fix |
+|---|---|---|
+| AnkiDroid, Simple Time Tracker, MedTimer, Cavity installed only by the validator | collection/eval attempts on them started without the app | `tasks_apps2._App.setup` installs the task's app (no-op when installed) |
+| The same 4 apps missing from the agent's app list and from `open_app` | the agent could not see or open them (a teacher said "not installed") | `device.AGENT_LABELS` |
+| Pool code drifted on 3 Azure VMs | Main collection under device profiles crashed at launch on 8 of 10 shards | code synced (md5 checked) before every launch |
+| SQLite rows split on newlines | a multi-line comment (our input_text presses Enter) crashed the check | unique row separator; a value's trailing newline is ignored |
+
+New held-out set with headroom (Main, T=0, 3 instances per task type, after the fixes): Cavity 5/15, MedTimer 5/15,
+Forkful 0/27, held-out websites (Kayak, OpenStreetMap) 1/12; 11/69 overall. `results/round15/heldout2/main/`.
+
+Variant B's mix, audited: 9 apps, 28 task types, 80 % of rows from Settings/Clock/NotallyX/Contacts, 259 episodes but
+84 distinct goals (one goal in 13 episodes). Round 3 is built with `data/round15_r3_mix.py`, which enforces: no
+held-out templates; exact duplicate rows dropped; at most 1 demonstration per (task type, instance) and per goal text,
+3 per task type; at most 6 continuations per task type; at most 30 rows per task type; the 4 heavy stock apps at most
+35 % of rows. Applied to B it keeps 221 of 794 rows and cannot reach the stock-app cap (52 %): B was narrow.
+Round-3 targets: demonstrations 45-55 % (own successes at most 30 %, teacher at least 20 %), continuations 25-35 %
+(incl. continuing past done-looking screens), forks ~10 %; by app group: 4 heavy stock apps <= 35 %, other stock
+~15 %, new stock apps ~10-15 %, F-Droid apps ~10 %, web ~15 %, simulated apps ~15 %; plus 60 % replay as before.
+
+New apps: simulated Huddle (messaging + meetings) and Kindred (dating), 21 task types, validated by API (735 cases)
+and live through the UI (42 cases); stock Messages / Photos / Calendar / Camera tasks in progress (excluding any task
+AndroidWorld has).
+
+Teachers: Gemini through the API is unusable at scale (the owner's keys are free tier: 20 requests per day per model;
+gemini-3.8-flash and gemini-4-hydrogen mostly return 503 "high demand"). Through the agy CLI (the owner's account),
+Gemini 4 Hydrogen works (one call per step, ~10-15 s, ~15k tokens, the screenshot viewed as a file): pilot on
+never-solved instances 3/3 on Simple Time Tracker (incl. two 19-20-step records MAI-UI failed), 0/3 on an Amazon sort
+task (loops: our scroll starts at the screen centre and does not scroll the filter sheet). Gemini API terms say the
+service may not be used "to develop models that compete"; whether Gemini-generated rows enter training is the
+owner's decision, pending. Hydrogen now runs on the 42 simulated-app train task types (fresh instance i40 each).

@@ -151,11 +151,17 @@ def _replace_rows(rows, pred, fn):
     return [fn(list(r)) if pred(r) else list(r) for r in rows]
 
 
+_RS = "<~RS~>"  # row separator: values may contain newlines
+
+
 def _sq(d, db, query):
-    out = d.su(f"sqlite3 -separator '{SEP}' {shlex.quote(db)} {shlex.quote(query)}")
+    """Rows of a query. Rows are split on a unique separator (until 2026-11-29 15:55 PHT on newlines, so a value with a
+    newline, e.g. a multi-line comment, broke the row and the check crashed); a value's trailing newline is dropped,
+    because our input_text always presses Enter after typing, which a multi-line field stores as a newline."""
+    out = d.su(f"sqlite3 -separator '{SEP}' -newline '{_RS}' {shlex.quote(db)} {shlex.quote(query)}")
     if "Error" in out:
         raise RuntimeError(f"sql error on {db}: {out[:300]}")
-    return [ln.split(SEP) for ln in out.splitlines() if ln.strip()]
+    return [[c.rstrip("\r\n") for c in row.split(SEP)] for row in out.split(_RS) if row.strip()]
 
 
 def _day0(d):

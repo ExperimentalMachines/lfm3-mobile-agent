@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "train"))
 sys.path.insert(0, os.path.join(ROOT, "android_world"))
 
 import agent_format as af  # noqa: E402
-from device import LABELS, PROFILES, Dev  # noqa: E402
+from device import AGENT_LABELS as LABELS, PROFILES, Dev  # noqa: E402  (stock + apps2 apps)
 from lfm_agent import LFMScreenAgent  # noqa: E402
 from pool_env import PoolEnv  # noqa: E402
 from simapps_cfg import SIM_LABELS  # noqa: E402

@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 
 from simapps_cfg import SIM_LABELS, emu_url  # noqa: E402
-from device import LABELS, Dev
+from device import AGENT_LABELS as LABELS, Dev  # stock apps + per-task apps2 apps
 
 _ESC = ["\\", ";", "|", "`", "\r", " ", "'", '"', "&", "<", ">", "(", ")", "#", "$"]
 

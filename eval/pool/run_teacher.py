@@ -32,8 +32,9 @@ import requests  # noqa: E402
 from PIL import Image  # noqa: E402
 
 import agent_format as af  # noqa: E402
+import gemini_teacher as gem  # noqa: E402
 import maiui_agent as mu  # noqa: E402
-from device import LABELS, Dev  # noqa: E402
+from device import AGENT_LABELS as LABELS, Dev  # noqa: E402  (stock + apps2 apps)
 from pool_env import PoolEnv, resolve_label  # noqa: E402
 from registry import BY_NAME  # noqa: E402  (all task modules)
 from tasks import prepare, settle_check  # noqa: E402
@@ -126,7 +127,7 @@ def query(server, goal, cur_png, history, temperature):
     return None, reply
 
 
-def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=1048576):
+def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=1048576, teacher="maiui8b", thinking="low"):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     dev.restore()  # clean pool_base start, as run_pool.py does (missing until 2026-11-29 04:45 PST: round-1 teacher
@@ -140,22 +141,37 @@ def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=104857
         st = env.get_state(wait_to_stabilize=True)
         raw = Image.fromarray(st.pixels).convert("RGB")
         H, W = st.pixels.shape[:2]
-        h2, w2 = af.smart_resize(raw.height, raw.width, max_pixels=max_pixels)
-        parsed, reply = query(server, goal, raw.resize((w2, h2), Image.BICUBIC), hist_teacher, temp)
-        if parsed is None:
-            ended_by = "teacher_unparseable"
-            break
-        ours, ex = to_ours(parsed["action_json"], W, H)
-        if ours is None:
-            ended_by = f"unusable: {ex}"
-            break
-        intent = intent_of(parsed.get("thinking", ""), ours)
+        if teacher.startswith("gemini"):  # Gemini answers in our action space with its own intent (gemini_teacher.py)
+            g, reply = gem.query(goal, APPS, hist_ours, af.resize_screenshot(raw, af.MAX_PIXELS), thinking)
+            if g is None:
+                ended_by = "teacher_unparseable"
+                steps.append({"i": i, "teacher_error": str(reply)[:400]})
+                break
+            parsed = {"thinking": str(g.get("thought", "")), "action_json": g["action"]}
+            gem_model = g.get("_model")
+            ours, ex = gem.to_ours(g["action"], W, H, resolve_label, Act, af.norm_to_px)
+            if ours is None:
+                ended_by = f"unusable: {ex}"
+                break
+            intent = (str(g.get("intent", "")).strip()[:120]) or intent_of("", ours)
+        else:
+            h2, w2 = af.smart_resize(raw.height, raw.width, max_pixels=max_pixels)
+            parsed, reply = query(server, goal, raw.resize((w2, h2), Image.BICUBIC), hist_teacher, temp)
+            if parsed is None:
+                ended_by = "teacher_unparseable"
+                break
+            ours, ex = to_ours(parsed["action_json"], W, H)
+            if ours is None:
+                ended_by = f"unusable: {ex}"
+                break
+            intent = intent_of(parsed.get("thinking", ""), ours)
         img_name = f"{ep_id}_s{i:02d}.jpg"
         af.resize_screenshot(raw, af.MAX_PIXELS).save(os.path.join(out_dir, img_name), quality=92)
         text = af.user_text(goal, hist_ours, apps=APPS, history_steps=af.HISTORY_STEPS)
         steps.append({"i": i, "img": img_name, "text": text, "history": list(hist_ours), "content": reply[-600:],
                       "reasoning": parsed.get("thinking", "")[-600:], "intent": intent, "action": ours,
-                      "action_str": af.action_to_str(ours), "error": None, "teacher_action": parsed["action_json"]})
+                      "action_str": af.action_to_str(ours), "error": None, "teacher_action": parsed["action_json"],
+                      "teacher_model": gem_model if teacher.startswith("gemini") else teacher})
         hist_teacher.append(parsed)
         hist_ours.append((intent, af.action_to_str(ours)))
         if ours["action_type"] == "answer" and t.answer:
@@ -182,7 +198,7 @@ def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=104857
         ok, info = None, f"check_error: {type(e).__name__}: {e}"
     if ended_by.startswith(("unusable", "teacher_unparseable")):
         ok = False
-    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": "maiui8b",
+    ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal, "teacher": teacher if not teacher.startswith("gemini") else f"{gem.MODEL}/{thinking}",
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps, "duration_s": round(time.time() - t0, 1), "steps": steps}
     json.dump(ep, open(os.path.join(out_dir, f"{ep_id}.json"), "w"), indent=1, default=str)
@@ -193,11 +209,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--serial", default="emulator-5570")
     ap.add_argument("--server", default="http://127.0.0.1:18082")
-    ap.add_argument("--main_dirs", nargs="+", required=True)
+    ap.add_argument("--main_dirs", nargs="+", default=[])
+    ap.add_argument("--fresh", default="", help="OFFSET:N = instances iOFFSET..iOFFSET+N-1 of --templates, without Main attempts "
+                    "(for templates Main almost never solves, e.g. the long simulated-app tasks)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--temps", default="0,0.7")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--teacher", default="maiui8b", help="maiui8b (server) or gemini (API, gemini_teacher.py)")
+    ap.add_argument("--thinking", default="low", help="Gemini thinking level")
+    ap.add_argument("--templates", default="", help="only these templates (comma-separated)")
     a = ap.parse_args()
     seen = defaultdict(list)
     for d in a.main_dirs:
@@ -206,6 +227,12 @@ def main():
             if e.get("split") == "train" and not str(e.get("ended_by", "")).startswith("agent_error"):
                 seen[(e["template"], e["id"].split("__")[1])].append(bool(e.get("success")))
     todo = sorted(k for k, v in seen.items() if v and not any(v))
+    if a.fresh:
+        off, nn = (int(x) for x in a.fresh.split(":"))
+        assert a.templates, "--fresh needs --templates"
+        todo = sorted((tm, f"i{k}") for tm in a.templates.split(",") for k in range(off, off + nn))
+    if a.templates:
+        todo = [k for k in todo if k[0] in set(a.templates.split(","))]
     si, sn = (int(x) for x in a.shard.split("/"))
     temps = [float(x) for x in a.temps.split(",")]
     jobs = [(tm, inst, k, tp) for tm, inst in todo[si::sn] for k, tp in enumerate(temps)]  # shard by instance
@@ -224,7 +251,7 @@ def main():
         t = BY_NAME[tm]
         p0 = t.gen(random.Random(f"{t.name}-pool-{int(inst[1:])}"))   # the same instance Main attempted
         try:
-            ep = run_attempt(dev, env, a.server, t, p0, tp, a.out, ep_id)
+            ep = run_attempt(dev, env, a.server, t, p0, tp, a.out, ep_id, teacher=a.teacher, thinking=a.thinking)
         except Exception as e:
             print(f"ERR {ep_id}: {type(e).__name__}: {e}", flush=True)
             continue

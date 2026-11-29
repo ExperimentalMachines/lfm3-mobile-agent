@@ -23,6 +23,12 @@ LABELS = {
     "Photos": "com.google.android.apps.photos", "Settings": "com.android.settings", "YouTube": "com.google.android.youtube",
     "YT Music": "com.google.android.apps.youtube.music",
 }
+# Round-15 apps NOT in the base snapshot: each apps2 task installs its app in setup (tasks_apps2.install_apps2). They are
+# listed to the agent and launchable by open_app like the stock apps (missing from both until 2026-11-29 15:05 PHT, so
+# earlier apps2 attempts had no app-list entry and no working open_app for their app).
+APPS2_PKGS = {"AnkiDroid": "com.ichi2.anki", "Simple Time Tracker": "com.razeeman.util.simpletimetracker",
+              "MedTimer": "com.futsch1.medtimer", "Cavity": "com.louis.app.cavity"}
+AGENT_LABELS = {**LABELS, **APPS2_PKGS}
 
 DESKCLOCK_DB = "/data/user_de/0/com.google.android.deskclock/databases/alarms.db"
 
