@@ -23,12 +23,20 @@ C exec -s "$S" --timeout 1500 -f scripts/training/r15/colab_bootstrap.py | grep 
 printf 'import os\nos.makedirs("/content/work", exist_ok=True)\nos.makedirs("/content/out", exist_ok=True)\nos.makedirs("/content/srv", exist_ok=True)\nprint("mk ok")\n' > /tmp/r15_mk_$$.py
 C exec -s "$S" --timeout 120 -f /tmp/r15_mk_$$.py | tail -1
 for pair in train/sft_vlm.py:/content/work/sft_vlm.py train/agent_format.py:/content/work/agent_format.py \
-            scripts/training/r15/vm_train.sh:/content/work/vm_train.sh "$ROWS":/content/work/rows.parquet \
+            scripts/training/r15/vm_train.sh:/content/work/vm_train.sh \
             scripts/training/r15/vm_build_llama.sh:/content/work/vm_build_llama.sh scripts/training/r15/vm_post.sh:/content/work/vm_post.sh \
             $HOME/.ssh/r15_colab_to_ec2:/content/srv/r15_ec2_key; do
   C upload -s "$S" "${pair%%:*}" "${pair#*:}" | grep -q -i uploaded || { log "upload failed: ${pair%%:*}"; exit 1; }
 done
-log "uploaded code + rows ($(du -h "$ROWS" | cut -f1))"
+# rows: uploads over ~100 MB fail (2026-11-29), so send 30 MB parts and join them on the VM, checked by sha256
+P=/tmp/r15_rows_$$; mkdir -p $P; split -b 30m "$ROWS" $P/part.
+for f in $P/part.*; do C upload -s "$S" "$f" "/content/work/rows.$(basename $f)" | grep -q -i uploaded || { log "upload failed: $f"; exit 1; }; done
+SHA=$(shasum -a 256 "$ROWS" | cut -c1-64)
+printf 'import glob,hashlib\nps=sorted(glob.glob("/content/work/rows.part.*"))\nb=b"".join(open(p,"rb").read() for p in ps)\nopen("/content/work/rows.parquet","wb").write(b)\nprint("ROWS", len(ps), hashlib.sha256(b).hexdigest())\n' > /tmp/r15_join_$$.py
+got=$(C exec -s "$S" --timeout 300 -f /tmp/r15_join_$$.py | sed -n 's/^ROWS [0-9]* \([0-9a-f]*\)$/\1/p' | tail -1)
+[ "$got" = "$SHA" ] || { log "rows sha mismatch on the VM (${got:-none})"; exit 1; }
+rm -rf $P
+log "uploaded code + rows ($(du -h "$ROWS" | cut -f1), sha256 checked)"
 # let this VM (and only it) open the restricted reverse tunnel to the EC2 pool host
 printf 'import subprocess\nprint("IP", subprocess.run("curl -s --max-time 10 https://checkip.amazonaws.com", shell=True, capture_output=True, text=True).stdout.strip())\n' > /tmp/r15_ip_$$.py
 VMIP=$(C exec -s "$S" --timeout 60 -f /tmp/r15_ip_$$.py | sed -n 's/^IP \([0-9.]*\)$/\1/p' | tail -1)
