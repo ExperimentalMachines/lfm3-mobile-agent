@@ -429,3 +429,13 @@ never-solved instances 3/3 on Simple Time Tracker (incl. two 19-20-step records 
 task (loops: our scroll starts at the screen centre and does not scroll the filter sheet). Gemini API terms say the
 service may not be used "to develop models that compete"; whether Gemini-generated rows enter training is the
 owner's decision, pending. Hydrogen now runs on the 42 simulated-app train task types (fresh instance i40 each).
+
+**2026-11-29 17:40 Asia/Manila (PHT), variant B on AndroidWorld seed 7** (Linux host az2, paired with Main's run on the
+same host; `results/androidworld_linux/paired_seed7_main_vs_r2B.json`): Main 19/116, variant B **13/116**; paired 0
+wins / 6 losses (McNemar p = 0.031); false "complete" 21 vs 21. Losses: SystemBluetoothTurnOff, SystemBluetoothTurnOn,
+SystemWifiTurnOff, NotesIsTodo, NotesMeetingAttendeeCount, TasksIncompleteTasksOnDate. In the Settings losses B taps
+where toggles sit on OUR pool's Settings screens instead of reading this screen (Wi-Fi off: taps the Airplane mode
+toggle and says done; Bluetooth off: taps the same point twice as "the Bluetooth toggle"). Reading: B's gain on our
+held-out task types came with memorized stock-app layouts (25 % of its rows were Settings, goals repeated up to 13x);
+this is the overfitting the round-3 mix rules target (stock apps <= 35 %, one demonstration per goal, device
+profiles). AndroidWorld stays a guard, never a training target.

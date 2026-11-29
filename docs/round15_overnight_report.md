@@ -11,6 +11,9 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 | Variant A (284 corrective rows + replay) | **3** | 57 % | **24** | 20.5 % / **8.5 %** |
 | Variant B (794 rows: all kinds incl. teacher demos) | **7** (p = 0.016) | 50 % | 29 | 20.3 % / 7.3 % |
 
+- **Variant B is worse than Main on AndroidWorld** (seed 7: 13 vs 19 of 116; paired 0 wins / 6 losses, p = 0.031).
+  In the lost Settings tasks it taps where toggles sit on our pool screens (Wi-Fi off -> Airplane mode toggle): memorized
+  layouts from a narrow mix (80 % of rows from 4 stock apps, repeated goals).
 - **Variant B (all row kinds) is the first candidate to move held-out task types**: 0 -> 7 of 54 (7 wins, 0 losses,
   p = 0.016), concentrated in 2 of 9 task types (24-hour time, archive a note); no held-out wording in its rows. It
   fails gate A only on false "done" (25 -> 29). AndroidControl stays within noise for every candidate.
