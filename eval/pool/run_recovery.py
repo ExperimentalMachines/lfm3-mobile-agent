@@ -17,6 +17,7 @@ Usage: python eval/pool/run_recovery.py --serial emulator-5576 --server http://1
 """
 import argparse
 import glob
+import hashlib
 import json
 import os
 import random
@@ -191,13 +192,23 @@ def inject_jobs(succ_eps, per_instance, seed):
     return jobs
 
 
+def _subset(want, got):
+    """Every generated value is in the source attempt's params; setup() may add keys, also inside nested dicts (e.g. a
+    calendar event's "day"), so plain equality rejected every such task (2026-11-29 22:10 PHT)."""
+    if isinstance(want, dict):
+        return isinstance(got, dict) and all(k in got and _subset(v, got[k]) for k, v in want.items())
+    if isinstance(want, list):
+        return isinstance(got, list) and len(want) == len(got) and all(_subset(x, y) for x, y in zip(want, got))
+    return want == got
+
+
 def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps, teacher="maiui8b", thinking="low"):
     t = BY_NAME[job["template"]]
     src = job["src"]
     t0 = time.time()
     p0 = t.gen(random.Random(f"{t.name}-pool-{int(job['inst'][1:])}"))
     want = json.loads(json.dumps(p0, default=str))  # only the generated keys: setup() adds others (people, truth, t0)
-    if {k: src["params"].get(k) for k in want} != want:
+    if not _subset(want, src["params"]):
         return None, "params differ from the source attempt"
     dev.restore()
     dev.apply_profile(src.get("profile", "default"))  # the source attempt's device profile
@@ -302,7 +313,7 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps, tea
         ok = False
     ep = {"id": ep_id, "template": t.name, "app": t.app, "split": t.split, "params": p, "goal": goal,
           "teacher": teacher if teacher != "gemini" else f"{rt.gem.MODEL}/{thinking}",
-          "profile": src.get("profile", "default"), "recovery": {"kind": job["kind"], "from": src["id"], "mistake_step": mistake_at,
+          "profile": src.get("profile", "default"), "recovery": {"kind": job["kind"], "from": src["id"], "from_dir": src["_dir"], "mistake_step": mistake_at,
                        "mistake": ("premature " + src["steps"][job["j"]]["action_str"]) if job["kind"] == "done"
                        else steps[mistake_at]["action_str"]},
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
@@ -347,7 +358,8 @@ def main():
     n = ok = skipped = 0
     for job in jobs:
         tag = {"real": "r", "inject": "j", "done": "d"}[job["kind"]]
-        base = f"{job['template']}__{job['inst']}__{tag}{job['src']['id'].split('__')[-1]}s{job['j']}"
+        src_tag = hashlib.md5(job["src"]["_dir"].encode()).hexdigest()[:4]  # the same attempt id exists on several hosts
+        base = f"{job['template']}__{job['inst']}__{tag}{job['src']['id'].split('__')[-1]}s{job['j']}x{src_tag}"
         for k, tp in enumerate(temps):
             ep_id = f"{base}t{k}"
             if ep_id in done:

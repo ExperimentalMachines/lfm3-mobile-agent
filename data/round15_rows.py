@@ -57,11 +57,16 @@ ap.add_argument("--dedup", type=int, default=0,
                      "Round-1 data had 59%% near-duplicate rows (2026-11-29)")
 a = ap.parse_args()
 
-eps = []
+eps, _ids = [], set()
 for d in a.rollouts:
     for f in sorted(glob.glob(os.path.join(d, "*.json"))):
         e = json.load(open(f))
         e["_dir"] = d
+        if e["id"] in _ids:  # the same attempt id run again on another host or in another run (858 ids at 11-29 22:15
+            # PHT): a different attempt; keep it apart (rows, reviews and episode grouping key on the id; the first
+            # directory listed keeps the plain id, so reviews of earlier builds still apply to it)
+            e["id"] = f"{e['id']}~{hashlib.md5(d.encode()).hexdigest()[:4]}"
+        _ids.add(e["id"])
         eps.append(e)
 train = [e for e in eps if e["split"] == "train" and e["success"] is not None
          and not str(e["ended_by"]).startswith("agent_error")]  # infrastructure failures are not model decisions
@@ -340,7 +345,7 @@ rec_ok = [e for e in rec_eps if e["success"] and ends_right(e) and _typed_ok(e) 
 stats["recovery_attempts"], stats["recovery_verified"] = len(rec_eps), len(rec_ok)
 per_rec, seen_rec = Counter(), set()
 for e in sorted(rec_ok, key=lambda e: (e["n_steps"], e["id"])):
-    k = (e["recovery"]["from"], e["recovery"]["mistake_step"], e["recovery"]["kind"])
+    k = (e["recovery"]["from"], e["recovery"].get("from_dir"), e["recovery"]["mistake_step"], e["recovery"]["kind"])
     if k in seen_rec or per_rec[e["template"]] >= a.rec_cap:
         continue
     seen_rec.add(k)
