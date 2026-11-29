@@ -486,3 +486,22 @@ Gates, C vs Main, greedy:
 
 C replaces Main only if A, B and the AndroidWorld guard all pass. If A passes and the AndroidWorld guard fails again,
 the pool-trained line stops and the report says so.
+
+**2026-11-30 02:18 Asia/Manila (PHT), round 3: data, review, deviations (training started 02:15, no result seen).**
+
+| Item | Value |
+|---|---|
+| Data cut-off | 01:52 (deviation: fixed as "01:30 at the latest"; moved to finish hydrogen's demos on the task types that had none) |
+| Build | 3,951 attempts (3,346 train with a verdict, 543 continuation attempts, 227 verified); 3,694 rows |
+| Mix (`data/round15_r3_mix.py`, rules as fixed) | 1,637 rows, 117 of 144 train task types, 198 demonstrations with 198 distinct goals (≤ 3 per task type, 1 per instance), no held-out task type, no duplicate row |
+| By kind | teacher demos 38 %, own successes 33 %, forks 12 %, continuations 18 % (target 25-35 %: missed, the 6-per-task-type cap binds; not padded) |
+| By app group | stock-4 28 %, simulated 24 %, other stock 16 %, web 15 %, new stock 11 %, F-Droid 5 % (target ~10 %: missed) |
+| Gemini rows | 520 (32 %): 499 demonstration rows, 21 continuation rows; per-row teacher in `rows_r3_mix/teacher_by_row.json` (the parquet rows themselves carry no teacher field; the 22:15 entry said they did) |
+| Review | Haiku ×4 on 134 rows (every kind, every app group): 115 good, 13 minor, 6 wrong; I checked the 6: 4 confirmed (premature answer, a tap on a still-loading screen, a fork across an open dialog, a teacher detour), 2 overturned. 4/134 = 2.99 %, under the "> 3 %" rule, barely; the 4 rows are removed (1,633 rows). `results/round15/review/rows_r3/summary.json` |
+| Training | candidate C = all 1,633 rows + 2,450 replay rows (60 %), Colab A100, as variant B |
+| C-noG | not started: Colab refused a third session while the serving L4 runs; trained after C if the owner wants it |
+
+Deviation in gate A: the agent's app list (part of the prompt) gained the four apps2 apps at 15:05 11-29, after the
+stored `gateA_main` run. Main is re-run side by side with C on the same 6 Azure emulators (`gateA_main_r3` vs
+`gateA_r3C`, `scripts/training/r15/gate_a.sh`), and the pass rule is applied to that pair. Held-out 2 and AndroidWorld
+use the stored Main runs (made after 15:05, on the same hosts: the Mac and ma-pool-az2).
