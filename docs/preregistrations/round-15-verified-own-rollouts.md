@@ -553,3 +553,19 @@ Expert iteration 1 (around 08:00): rows = Main's own judged successes (on-policy
 Main did not solve + forks (same platform), with the round-3 builder's filters and caps; replay 60 %; recipe per R0.
 Verified on the held-out-2 set (vs Main 13/69) and AndroidWorld seed 7 (vs 19/116), plus AndroidControl. It replaces
 Main only if held-out-2 is not worse and AndroidWorld is not significantly worse (p < 0.1) and at least 17/116.
+
+**2026-11-30 05:27 Asia/Manila (PHT), control R0: the training recipe itself loses held-out apps.**
+
+| Model | Held-out 2 (69, paired with Main) | only it | only Main | false "done" |
+|---|---|---|---|---|
+| Main | 13 | | | |
+| C (round 3 data, lr 1e-4) | 8 | 1 | 6 | 13 |
+| **R0 (no new data: 2,450 of Main's own SFT rows, same recipe)** | **9** | 0 | 4 | 12 |
+
+R0 trains on nothing but rows from Main's original training set (`MobileAgent-SFT`, the same v4 prompt with the
+installed-app list in every sampled row) and still loses 4 tasks with none gained. Neither difference is significant
+alone (p = 0.125 each), but with variant B on AndroidWorld (0 gained / 6 lost) all three point the same way: **one more
+LoRA pass (r64/alpha128, lr 1e-4) on top of Main costs unseen-app ability whatever the data.** Every round-15
+candidate was trained this way, so their regressions are at least partly the recipe's. Next: R0b = R0 at lr 2e-5
+(training now); expert iteration uses whichever recipe leaves Main's held-out ability intact, and no candidate is
+trained with the 1e-4 recipe again until a control at that recipe matches Main.
