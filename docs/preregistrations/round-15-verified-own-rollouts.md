@@ -505,3 +505,12 @@ Deviation in gate A: the agent's app list (part of the prompt) gained the four a
 stored `gateA_main` run. Main is re-run side by side with C on the same 6 Azure emulators (`gateA_main_r3` vs
 `gateA_r3C`, `scripts/training/r15/gate_a.sh`), and the pass rule is applied to that pair. Held-out 2 and AndroidWorld
 use the stored Main runs (made after 15:05, on the same hosts: the Mac and ma-pool-az2).
+
+**2026-11-30 02:39 Asia/Manila (PHT), candidate C2: the continuation share (owner, before any result of C).**
+The build had ~700 verified continuation rows (teacher steps after Main's own mistakes: the on-policy, most likely
+transferable kind); the 16:38 cap (6 non-demonstration episodes per task type) kept 288 in C. C2 = the same build with
+that cap at 30 and 60 rows per task type: 2,304 rows (continuations 30 %: 541 real-mistake, 127 premature-"done", 30
+injected; teacher demos 36 %, own successes 25 %, forks 9 %; stock-4 apps 35 %), the 4 reviewed rows removed, 3,456
+replay rows (60 %), trained on the same A100 after C. C vs C2 tests whether the continuation share is what transfers
+(variant B had 32 % continuations and still regressed, so this is a hypothesis). Same gates; held-out 2 and
+AndroidWorld seed 7 as for C. The ~410 continuation rows C2 adds beyond C's reviewed sample get their own Haiku review.
