@@ -30,7 +30,7 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 | New pool task types | 20 (deep lists, pre-filled text to replace, cross-app, answers) | validated live |
 | New offline apps | AnkiDroid, Simple Time Tracker (train); MedTimer, Cavity (held-out); 20 tasks | validated (250 cases); not yet baked into the emulator snapshot |
 | Simulated apps (ours) | Cartwheel shopping, Wayfare flights + hotels (train), Forkful food (held-out); 30 tasks with Terms/consent flows | validated; servers run on pool hosts |
-| Web tasks on real sites | train and held-out sites | `eval/pool/tasks_web.py` |
+| Web tasks on real sites | 24 tasks: 20 train (Amazon, Booking.com, Google Flights, YouTube, Wikipedia, Google Maps, GitHub, IMDb, DuckDuckGo, BBC), 4 held-out (Kayak, OpenStreetMap); dropped Stack Overflow, Vimeo (Cloudflare: emulator clock a day behind), eBay (blocked) | validated 3/3 each |
 | Device profiles | small screen, larger display size, large font, dark, permission pop-ups | per instance |
 | Data pipeline | de-duplication, recovery and premature-done continuations, cycle/no-op filters, Haiku intent rewrite + reviews | `data/round15_rows.py` |
 
@@ -49,6 +49,8 @@ Everything below is also logged, with times, in [the preregistration](preregistr
    clear_text) needs the phone app's executor first.
 
 ## Needs you
+
+- **Emulator clock:** the pool snapshot's clock runs about a day behind, which trips Cloudflare on some sites; resync the clock after each reset (planned fix).
 
 - **Azure CLI login expired** (`! az login`): VMs cannot be deallocated until then (they stay busy instead).
 - **AWS quota requests pending** (us-west-2): SageMaker 1x ml.g6.2xlarge training, EC2 8 vCPU G-family.

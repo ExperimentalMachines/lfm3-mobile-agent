@@ -1,0 +1,5159 @@
+{
+ "web_amazon_search_sort": {
+  "app": "Chrome",
+  "site": "amazon.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "yoga mat",
+     "sort": "Price: High to Low"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "yoga mat",
+     "sort": "Price: High to Low"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=yoga+mat&s=price-desc-rank title='Amazon.com : yoga mat'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "yoga mat",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: search without the sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat', 'https://www.amazon.com/s?k=yoga+mat&s=review-rank']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "yoga mat",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat', 'https://www.amazon.com/s?k=yoga+mat&s=review-rank']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "yoga mat",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat', 'https://www.amazon.com/s?k=yoga+mat&s=review-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "notebook planner",
+     "sort": "Price: High to Low"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "notebook planner",
+     "sort": "Price: High to Low"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=notebook+planner&s=price-desc-rank title='Amazon.com : notebook planner'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "notebook planner",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: search without the sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=notebook&s=price-desc-rank', 'https://www.amazon.com/s?k=notebook+planner', 'https://www.amazon.com/s?k=notebook+planner&s=review-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "notebook planner",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=notebook&s=price-desc-rank', 'https://www.amazon.com/s?k=notebook+planner', 'https://www.amazon.com/s?k=notebook+planner&s=review-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "notebook planner",
+     "sort": "Price: High to Low"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=notebook&s=price-desc-rank', 'https://www.amazon.com/s?k=notebook+planner', 'https://www.amazon.com/s?k=notebook+planner&s=review-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "kitchen scale",
+     "sort": "Avg. Customer Review"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "kitchen scale",
+     "sort": "Avg. Customer Review"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=kitchen+scale&s=review-rank title='Amazon.com : kitchen scale'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "kitchen scale",
+     "sort": "Avg. Customer Review"
+    },
+    "case": "negative: search without the sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=kitchen&s=review-rank', 'https://www.amazon.com/s?k=kitchen+scale', 'https://www.amazon.com/s?k=kitchen+scale&s=date-desc-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "kitchen scale",
+     "sort": "Avg. Customer Review"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=kitchen&s=review-rank', 'https://www.amazon.com/s?k=kitchen+scale', 'https://www.amazon.com/s?k=kitchen+scale&s=date-desc-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "kitchen scale",
+     "sort": "Avg. Customer Review"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=kitchen&s=review-rank', 'https://www.amazon.com/s?k=kitchen+scale', 'https://www.amazon.com/s?k=kitchen+scale&s=date-desc-rank']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_amazon_rating_sort": {
+  "app": "Chrome",
+  "site": "amazon.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-asc-rank title='Amazon.com : running socks'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: rating filter, no sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: sort, no rating filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: rating filter, high-to-low",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-asc-rank title='Amazon.com : running socks'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: rating filter, no sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: sort, no rating filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "running socks"
+    },
+    "case": "negative: rating filter, high-to-low",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=running+socks&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=running+socks&s=price-asc-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "yoga mat"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "yoga mat"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011&s=price-asc-rank title='Amazon.com : yoga mat'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "yoga mat"
+    },
+    "case": "negative: rating filter, no sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat&s=price-asc-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "yoga mat"
+    },
+    "case": "negative: sort, no rating filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat&s=price-asc-rank']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "yoga mat"
+    },
+    "case": "negative: rating filter, high-to-low",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011', 'https://www.amazon.com/s?k=yoga+mat&rh=p_72%3A1248957011&s=price-desc-rank', 'https://www.amazon.com/s?k=yoga+mat&s=price-asc-rank']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_booking_search": {
+  "app": "Chrome",
+  "site": "booking.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "city": "Lisbon",
+     "country": "Portugal",
+     "d1": "2026-12-24",
+     "d2": "2026-12-27",
+     "adults": 1
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Lisbon",
+     "country": "Portugal",
+     "d1": "2026-12-24",
+     "d2": "2026-12-27",
+     "adults": 1
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-27&group_adults=1&no_rooms=1&group_children=0 title=''"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Lisbon",
+     "country": "Portugal",
+     "d1": "2026-12-24",
+     "d2": "2026-12-27",
+     "adults": 1
+    },
+    "case": "negative: check-out one day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Barcelona%2C+Spain&checkin=2026-12-24&checkout=2026-12-27&group_adults=1&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-27&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-28&g"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Lisbon",
+     "country": "Portugal",
+     "d1": "2026-12-24",
+     "d2": "2026-12-27",
+     "adults": 1
+    },
+    "case": "negative: default 2 adults",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Barcelona%2C+Spain&checkin=2026-12-24&checkout=2026-12-27&group_adults=1&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-27&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-28&g"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Lisbon",
+     "country": "Portugal",
+     "d1": "2026-12-24",
+     "d2": "2026-12-27",
+     "adults": 1
+    },
+    "case": "negative: another city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Barcelona%2C+Spain&checkin=2026-12-24&checkout=2026-12-27&group_adults=1&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-27&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-24&checkout=2026-12-28&g"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Seoul",
+     "country": "South Korea",
+     "d1": "2026-12-16",
+     "d2": "2026-12-17",
+     "adults": 4
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Seoul",
+     "country": "South Korea",
+     "d1": "2026-12-16",
+     "d2": "2026-12-17",
+     "adults": 4
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-17&group_adults=4&no_rooms=1&group_children=0 title=''"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Seoul",
+     "country": "South Korea",
+     "d1": "2026-12-16",
+     "d2": "2026-12-17",
+     "adults": 4
+    },
+    "case": "negative: check-out one day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-16&checkout=2026-12-17&group_adults=4&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-17&group_adults=2&no_rooms=1&group_ch', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-18"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Seoul",
+     "country": "South Korea",
+     "d1": "2026-12-16",
+     "d2": "2026-12-17",
+     "adults": 4
+    },
+    "case": "negative: default 2 adults",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-16&checkout=2026-12-17&group_adults=4&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-17&group_adults=2&no_rooms=1&group_ch', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-18"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Seoul",
+     "country": "South Korea",
+     "d1": "2026-12-16",
+     "d2": "2026-12-17",
+     "adults": 4
+    },
+    "case": "negative: another city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Lisbon%2C+Portugal&checkin=2026-12-16&checkout=2026-12-17&group_adults=4&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-17&group_adults=2&no_rooms=1&group_ch', 'https://www.booking.com/searchresults.html?ss=Seoul%2C+South+Korea&checkin=2026-12-16&checkout=2026-12-18"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Kyoto",
+     "country": "Japan",
+     "d1": "2027-01-15",
+     "d2": "2027-01-20",
+     "adults": 4
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Kyoto",
+     "country": "Japan",
+     "d1": "2027-01-15",
+     "d2": "2027-01-20",
+     "adults": 4
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-20&group_adults=4&no_rooms=1&group_children=0 title=''"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Kyoto",
+     "country": "Japan",
+     "d1": "2027-01-15",
+     "d2": "2027-01-20",
+     "adults": 4
+    },
+    "case": "negative: check-out one day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-20&group_adults=2&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group_adults=4&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Kyoto",
+     "country": "Japan",
+     "d1": "2027-01-15",
+     "d2": "2027-01-20",
+     "adults": 4
+    },
+    "case": "negative: default 2 adults",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-20&group_adults=2&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group_adults=4&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Kyoto",
+     "country": "Japan",
+     "d1": "2027-01-15",
+     "d2": "2027-01-20",
+     "adults": 4
+    },
+    "case": "negative: another city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-20&group_adults=2&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group_adults=4&no_rooms=1&group_children', 'https://www.booking.com/searchresults.html?ss=Kyoto%2C+Japan&checkin=2027-01-15&checkout=2027-01-21&group"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_booking_sort_price": {
+  "app": "Chrome",
+  "site": "booking.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "city": "Sydney",
+     "country": "Australia",
+     "d1": "2027-01-10",
+     "d2": "2027-01-14"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Sydney",
+     "country": "Australia",
+     "d1": "2027-01-10",
+     "d2": "2027-01-14"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&group_adults=2&no_rooms=1&group_children=0&order=price title=''"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Sydney",
+     "country": "Australia",
+     "d1": "2027-01-10",
+     "d2": "2027-01-14"
+    },
+    "case": "negative: search, not sorted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-09&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Sydney",
+     "country": "Australia",
+     "d1": "2027-01-10",
+     "d2": "2027-01-14"
+    },
+    "case": "negative: sorted, check-in a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-09&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&"
+   },
+   {
+    "k": 0,
+    "params": {
+     "city": "Sydney",
+     "country": "Australia",
+     "d1": "2027-01-10",
+     "d2": "2027-01-14"
+    },
+    "case": "negative: sorted by review score",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-09&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&group_adults=2&no_rooms=1&group_chi', 'https://www.booking.com/searchresults.html?ss=Sydney%2C+Australia&checkin=2027-01-10&checkout=2027-01-14&"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Istanbul",
+     "country": "Turkey",
+     "d1": "2026-12-13",
+     "d2": "2026-12-18"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Istanbul",
+     "country": "Turkey",
+     "d1": "2026-12-13",
+     "d2": "2026-12-18"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&group_adults=2&no_rooms=1&group_children=0&order=price title=''"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Istanbul",
+     "country": "Turkey",
+     "d1": "2026-12-13",
+     "d2": "2026-12-18"
+    },
+    "case": "negative: search, not sorted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-12&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&g"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Istanbul",
+     "country": "Turkey",
+     "d1": "2026-12-13",
+     "d2": "2026-12-18"
+    },
+    "case": "negative: sorted, check-in a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-12&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&g"
+   },
+   {
+    "k": 1,
+    "params": {
+     "city": "Istanbul",
+     "country": "Turkey",
+     "d1": "2026-12-13",
+     "d2": "2026-12-18"
+    },
+    "case": "negative: sorted by review score",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-12&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&group_adults=2&no_rooms=1&group_chil', 'https://www.booking.com/searchresults.html?ss=Istanbul%2C+Turkey&checkin=2026-12-13&checkout=2026-12-18&g"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Florence",
+     "country": "Italy",
+     "d1": "2027-01-11",
+     "d2": "2027-01-16"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Florence",
+     "country": "Italy",
+     "d1": "2027-01-11",
+     "d2": "2027-01-16"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&group_adults=2&no_rooms=1&group_children=0&order=price title=''"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Florence",
+     "country": "Italy",
+     "d1": "2027-01-11",
+     "d2": "2027-01-16"
+    },
+    "case": "negative: search, not sorted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-10&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&gr"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Florence",
+     "country": "Italy",
+     "d1": "2027-01-11",
+     "d2": "2027-01-16"
+    },
+    "case": "negative: sorted, check-in a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-10&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&gr"
+   },
+   {
+    "k": 2,
+    "params": {
+     "city": "Florence",
+     "country": "Italy",
+     "d1": "2027-01-11",
+     "d2": "2027-01-16"
+    },
+    "case": "negative: sorted by review score",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-10&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&group_adults=2&no_rooms=1&group_child', 'https://www.booking.com/searchresults.html?ss=Florence%2C+Italy&checkin=2027-01-11&checkout=2027-01-16&gr"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_youtube_upload_date": {
+  "app": "Chrome",
+  "site": "m.youtube.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "sourdough bread",
+     "period": "This week"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "sourdough bread",
+     "period": "This week"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIIAw%253D%253D title='sourdough bread - YouTube'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "sourdough bread",
+     "period": "This week"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=sourdough+bread', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "sourdough bread",
+     "period": "This week"
+    },
+    "case": "negative: another upload date",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=sourdough+bread', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "sourdough bread",
+     "period": "This week"
+    },
+    "case": "negative: type filter instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=sourdough+bread', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=sourdough+bread&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "home workout",
+     "period": "Today"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "home workout",
+     "period": "Today"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=home+workout&sp=EgIIAg%253D%253D title='home workout - YouTube'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "home workout",
+     "period": "Today"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "home workout",
+     "period": "Today"
+    },
+    "case": "negative: another upload date",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "home workout",
+     "period": "Today"
+    },
+    "case": "negative: type filter instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "watercolor painting",
+     "period": "This year"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "watercolor painting",
+     "period": "This year"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIIBQ%253D%253D title='watercolor painting - YouTube'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "watercolor painting",
+     "period": "This year"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=watercolor+painting', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "watercolor painting",
+     "period": "This year"
+    },
+    "case": "negative: another upload date",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=watercolor+painting', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "watercolor painting",
+     "period": "This year"
+    },
+    "case": "negative: type filter instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=watercolor+painting', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIIBA%253D%253D', 'https://m.youtube.com/results?search_query=watercolor+painting&sp=EgIQAw%253D%253D']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_youtube_result_type": {
+  "app": "Chrome",
+  "site": "m.youtube.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAg%253D%253D title='drone footage iceland - YouTube'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: the other type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: partial query, right type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAg%253D%253D title='drone footage iceland - YouTube'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: the other type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "drone footage iceland",
+     "kind": "Channels"
+    },
+    "case": "negative: partial query, right type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=drone+footage&sp=EgIQAg%253D%253D', 'https://m.youtube.com/results?search_query=drone+footage+iceland', 'https://m.youtube.com/results?search_query=drone+footage+iceland&sp=EgIQAw%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "home workout",
+     "kind": "Playlists"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "home workout",
+     "kind": "Playlists"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://m.youtube.com/results?search_query=home+workout&sp=EgIQAw%253D%253D title='home workout - YouTube'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "home workout",
+     "kind": "Playlists"
+    },
+    "case": "negative: search without the filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home&sp=EgIQAw%253D%253D', 'https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAg%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "home workout",
+     "kind": "Playlists"
+    },
+    "case": "negative: the other type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home&sp=EgIQAw%253D%253D', 'https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAg%253D%253D']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "home workout",
+     "kind": "Playlists"
+    },
+    "case": "negative: partial query, right type",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://m.youtube.com/results?search_query=home&sp=EgIQAw%253D%253D', 'https://m.youtube.com/results?search_query=home+workout', 'https://m.youtube.com/results?search_query=home+workout&sp=EgIQAg%253D%253D']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_wikipedia_language": {
+  "app": "Chrome",
+  "site": "en.wikipedia.org",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "it"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "it"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://it.wikipedia.org/wiki/Arcobaleno title='Arcobaleno - Wikipedia'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "it"
+    },
+    "case": "negative: English article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://it.wikipedia.org/wiki/Banana']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "it"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://it.wikipedia.org/wiki/Banana']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "it"
+    },
+    "case": "negative: right language, another article",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://it.wikipedia.org/wiki/Banana']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "fr"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "fr"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://fr.wikipedia.org/wiki/Arc-en-ciel title='Arc-en-ciel — Wikipédia'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "fr"
+    },
+    "case": "negative: English article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://fr.wikipedia.org/wiki/Banane']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "fr"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://fr.wikipedia.org/wiki/Banane']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Rainbow",
+     "lang": "fr"
+    },
+    "case": "negative: right language, another article",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Regenbogen', 'https://en.wikipedia.org/wiki/Rainbow', 'https://fr.wikipedia.org/wiki/Banane']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Mount Everest",
+     "lang": "pt"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Mount Everest",
+     "lang": "pt"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://pt.wikipedia.org/wiki/Monte_Evereste title='Monte Evereste – Wikipédia, a enciclopédia livre'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Mount Everest",
+     "lang": "pt"
+    },
+    "case": "negative: English article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Mount_Everest', 'https://en.wikipedia.org/wiki/Mount_Everest', 'https://pt.wikipedia.org/wiki/Banana']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Mount Everest",
+     "lang": "pt"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Mount_Everest', 'https://en.wikipedia.org/wiki/Mount_Everest', 'https://pt.wikipedia.org/wiki/Banana']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Mount Everest",
+     "lang": "pt"
+    },
+    "case": "negative: right language, another article",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://de.wikipedia.org/wiki/Mount_Everest', 'https://en.wikipedia.org/wiki/Mount_Everest', 'https://pt.wikipedia.org/wiki/Banana']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_wikipedia_history": {
+  "app": "Chrome",
+  "site": "en.wikipedia.org",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "topic": "Volcano"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Volcano"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://en.wikipedia.org/w/index.php?title=Volcano&action=history title='Wikimedia Error'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Volcano"
+    },
+    "case": "negative: article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AVolcano', 'https://en.wikipedia.org/wiki/Volcano']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Volcano"
+    },
+    "case": "negative: talk page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AVolcano', 'https://en.wikipedia.org/wiki/Volcano']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "topic": "Volcano"
+    },
+    "case": "negative: another article's history",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AVolcano', 'https://en.wikipedia.org/wiki/Volcano']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Coffee"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Coffee"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://en.wikipedia.org/w/index.php?title=Coffee&action=history title='Wikimedia Error'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Coffee"
+    },
+    "case": "negative: article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Coffee', 'https://en.wikipedia.org/wiki/Talk%3ACoffee']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Coffee"
+    },
+    "case": "negative: talk page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Coffee', 'https://en.wikipedia.org/wiki/Talk%3ACoffee']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "topic": "Coffee"
+    },
+    "case": "negative: another article's history",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Coffee', 'https://en.wikipedia.org/wiki/Talk%3ACoffee']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Violin"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Violin"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://en.wikipedia.org/w/index.php?title=Violin&action=history title='Wikimedia Error'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Violin"
+    },
+    "case": "negative: article only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AViolin', 'https://en.wikipedia.org/wiki/Violin']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Violin"
+    },
+    "case": "negative: talk page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AViolin', 'https://en.wikipedia.org/wiki/Violin']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "topic": "Violin"
+    },
+    "case": "negative: another article's history",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://en.wikipedia.org/w/index.php?title=Banana&action=history', 'https://en.wikipedia.org/wiki/Talk%3AViolin', 'https://en.wikipedia.org/wiki/Violin']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true,
+  "note": "scripted positives (direct external load of action=history) recorded title 'Wikimedia Error'; the UI path (article -> 'Last edited ... ago') loads 'X: Revision history' and passes the checker (checked by hand)"
+ },
+ "web_gmaps_directions": {
+  "app": "Chrome",
+  "site": "google.com/maps",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": [
+      "Ferry Building",
+      "San Francisco"
+     ],
+     "b": [
+      "Coit Tower",
+      "San Francisco"
+     ],
+     "mode": "walking"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": [
+      "Ferry Building",
+      "San Francisco"
+     ],
+     "b": [
+      "Coit Tower",
+      "San Francisco"
+     ],
+     "mode": "walking"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e2 title=''"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": [
+      "Ferry Building",
+      "San Francisco"
+     ],
+     "b": [
+      "Coit Tower",
+      "San Francisco"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: driving instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Coit+Tower%2C+San+Francisco/Ferry+Building%2C+San+Francisco/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": [
+      "Ferry Building",
+      "San Francisco"
+     ],
+     "b": [
+      "Coit Tower",
+      "San Francisco"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Coit+Tower%2C+San+Francisco/Ferry+Building%2C+San+Francisco/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": [
+      "Ferry Building",
+      "San Francisco"
+     ],
+     "b": [
+      "Coit Tower",
+      "San Francisco"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Coit+Tower%2C+San+Francisco/Ferry+Building%2C+San+Francisco/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Ferry+Building%2C+San+Francisco/Coit+Tower%2C+San+Francisco/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": [
+      "Gardens by the Bay",
+      "Singapore"
+     ],
+     "b": [
+      "Marina Bay Sands",
+      "Singapore"
+     ],
+     "mode": "public transit"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": [
+      "Gardens by the Bay",
+      "Singapore"
+     ],
+     "b": [
+      "Marina Bay Sands",
+      "Singapore"
+     ],
+     "mode": "public transit"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e3 title=''"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": [
+      "Gardens by the Bay",
+      "Singapore"
+     ],
+     "b": [
+      "Marina Bay Sands",
+      "Singapore"
+     ],
+     "mode": "public transit"
+    },
+    "case": "negative: driving instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Marina+Bay+Sands%2C+Singapore/Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": [
+      "Gardens by the Bay",
+      "Singapore"
+     ],
+     "b": [
+      "Marina Bay Sands",
+      "Singapore"
+     ],
+     "mode": "public transit"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Marina+Bay+Sands%2C+Singapore/Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": [
+      "Gardens by the Bay",
+      "Singapore"
+     ],
+     "b": [
+      "Marina Bay Sands",
+      "Singapore"
+     ],
+     "mode": "public transit"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Gardens+by+the+Bay%2C+Singapore/Marina+Bay+Sands%2C+Singapore/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Marina+Bay+Sands%2C+Singapore/Gardens+by+the+Bay%2C+Singapore/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": [
+      "Washington Monument",
+      "Washington"
+     ],
+     "b": [
+      "Lincoln Memorial",
+      "Washington"
+     ],
+     "mode": "walking"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": [
+      "Washington Monument",
+      "Washington"
+     ],
+     "b": [
+      "Lincoln Memorial",
+      "Washington"
+     ],
+     "mode": "walking"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e2 title=''"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": [
+      "Washington Monument",
+      "Washington"
+     ],
+     "b": [
+      "Lincoln Memorial",
+      "Washington"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: driving instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Lincoln+Memorial%2C+Washington/Washington+Monument%2C+Washington/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": [
+      "Washington Monument",
+      "Washington"
+     ],
+     "b": [
+      "Lincoln Memorial",
+      "Washington"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Lincoln+Memorial%2C+Washington/Washington+Monument%2C+Washington/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e3']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": [
+      "Washington Monument",
+      "Washington"
+     ],
+     "b": [
+      "Lincoln Memorial",
+      "Washington"
+     ],
+     "mode": "walking"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/dir/Lincoln+Memorial%2C+Washington/Washington+Monument%2C+Washington/data=!4m2!4m1!3e2', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e0', 'https://www.google.com/maps/dir/Washington+Monument%2C+Washington/Lincoln+Memorial%2C+Washington/data=!4m2!4m1!3e3']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_gmaps_place": {
+  "app": "Chrome",
+  "site": "google.com/maps",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "place": [
+      "British Museum",
+      "London"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "place": [
+      "British Museum",
+      "London"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/place/British+Museum%2C+London/ title=''"
+   },
+   {
+    "k": 0,
+    "params": {
+     "place": [
+      "British Museum",
+      "London"
+     ]
+    },
+    "case": "negative: name without the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/British+Museum/', 'https://www.google.com/search?q=British+Museum+London', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8#ebo=0']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "place": [
+      "British Museum",
+      "London"
+     ]
+    },
+    "case": "negative: another place in the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/British+Museum/', 'https://www.google.com/search?q=British+Museum+London', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8#ebo=0']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "place": [
+      "British Museum",
+      "London"
+     ]
+    },
+    "case": "negative: Google web search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/British+Museum/', 'https://www.google.com/search?q=British+Museum+London', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8', 'https://www.google.com/search?q=British+Museum+London&sei=CnALa_CMOI_h2roPr_OT6Q8#ebo=0']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "place": [
+      "Coit Tower",
+      "San Francisco"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "place": [
+      "Coit Tower",
+      "San Francisco"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/place/Coit+Tower%2C+San+Francisco/ title=''"
+   },
+   {
+    "k": 1,
+    "params": {
+     "place": [
+      "Coit Tower",
+      "San Francisco"
+     ]
+    },
+    "case": "negative: name without the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Coit+Tower/', 'https://www.google.com/search?q=Coit+Tower+San+Francisco', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU#ebo=0']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "place": [
+      "Coit Tower",
+      "San Francisco"
+     ]
+    },
+    "case": "negative: another place in the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Coit+Tower/', 'https://www.google.com/search?q=Coit+Tower+San+Francisco', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU#ebo=0']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "place": [
+      "Coit Tower",
+      "San Francisco"
+     ]
+    },
+    "case": "negative: Google web search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Coit+Tower/', 'https://www.google.com/search?q=Coit+Tower+San+Francisco', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU', 'https://www.google.com/search?q=Coit+Tower+San+Francisco&sei=j3ALa5avJund2roPtaTdsQU#ebo=0']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "place": [
+      "Millennium Park",
+      "Chicago"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "place": [
+      "Millennium Park",
+      "Chicago"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/maps/place/Millennium+Park%2C+Chicago/ title=''"
+   },
+   {
+    "k": 2,
+    "params": {
+     "place": [
+      "Millennium Park",
+      "Chicago"
+     ]
+    },
+    "case": "negative: name without the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Millennium+Park/', 'https://www.google.com/search?q=Millennium+Park+Chicago', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE#ebo=0']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "place": [
+      "Millennium Park",
+      "Chicago"
+     ]
+    },
+    "case": "negative: another place in the city",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Millennium+Park/', 'https://www.google.com/search?q=Millennium+Park+Chicago', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE#ebo=0']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "place": [
+      "Millennium Park",
+      "Chicago"
+     ]
+    },
+    "case": "negative: Google web search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/maps/search/Millennium+Park/', 'https://www.google.com/search?q=Millennium+Park+Chicago', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE', 'https://www.google.com/search?q=Millennium+Park+Chicago&sei=D3ELa72UJ4el2roPouDo8QE#ebo=0']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_github_search_sort": {
+  "app": "Chrome",
+  "site": "github.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=password+manager&type=repositories&s=updated&o=desc title='Repository search results · GitHub'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: search, best match order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "password manager",
+     "sort": "Most stars"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "password manager",
+     "sort": "Most stars"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=password+manager&type=repositories&s=stars&o=desc title='Repository search results · GitHub'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "password manager",
+     "sort": "Most stars"
+    },
+    "case": "negative: search, best match order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=stars&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "password manager",
+     "sort": "Most stars"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=stars&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "password manager",
+     "sort": "Most stars"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=stars&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=password+manager&type=repositories&s=updated&o=desc title='Repository search results · GitHub'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: search, best match order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "password manager",
+     "sort": "Recently updated"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=password&type=repositories&s=updated&o=desc', 'https://github.com/search?q=password+manager&type=repositories', 'https://github.com/search?q=password+manager&type=repositories&s=forks&o=desc']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_github_search_language": {
+  "app": "Chrome",
+  "site": "github.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "web scraper",
+     "lang": "TypeScript"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "web scraper",
+     "lang": "TypeScript"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=web+scraper+language%3ATypeScript&type=repositories&l=TypeScript title='Repository search results · GitHub'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "web scraper",
+     "lang": "TypeScript"
+    },
+    "case": "negative: no language filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=web+language%3ATypeScript&type=repositories&l=TypeScript', 'https://github.com/search?q=web+scraper&type=repositories', 'https://github.com/search?q=web+scraper+language%3APython&type=repositories&l=Python']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "web scraper",
+     "lang": "TypeScript"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=web+language%3ATypeScript&type=repositories&l=TypeScript', 'https://github.com/search?q=web+scraper&type=repositories', 'https://github.com/search?q=web+scraper+language%3APython&type=repositories&l=Python']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "web scraper",
+     "lang": "TypeScript"
+    },
+    "case": "negative: partial query, right language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=web+language%3ATypeScript&type=repositories&l=TypeScript', 'https://github.com/search?q=web+scraper&type=repositories', 'https://github.com/search?q=web+scraper+language%3APython&type=repositories&l=Python']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "image compression",
+     "lang": "Go"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "image compression",
+     "lang": "Go"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=image+compression+language%3AGo&type=repositories&l=Go title='Repository search results · GitHub'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "image compression",
+     "lang": "Go"
+    },
+    "case": "negative: no language filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=image+compression&type=repositories', 'https://github.com/search?q=image+compression+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=image+language%3AGo&type=repositories&l=Go']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "image compression",
+     "lang": "Go"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=image+compression&type=repositories', 'https://github.com/search?q=image+compression+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=image+language%3AGo&type=repositories&l=Go']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "image compression",
+     "lang": "Go"
+    },
+    "case": "negative: partial query, right language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=image+compression&type=repositories', 'https://github.com/search?q=image+compression+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=image+language%3AGo&type=repositories&l=Go']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "game engine",
+     "lang": "Go"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "game engine",
+     "lang": "Go"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://github.com/search?q=game+engine+language%3AGo&type=repositories&l=Go title='Repository search results · GitHub'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "game engine",
+     "lang": "Go"
+    },
+    "case": "negative: no language filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=game+engine&type=repositories', 'https://github.com/search?q=game+engine+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=game+language%3AGo&type=repositories&l=Go']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "game engine",
+     "lang": "Go"
+    },
+    "case": "negative: another language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=game+engine&type=repositories', 'https://github.com/search?q=game+engine+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=game+language%3AGo&type=repositories&l=Go']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "game engine",
+     "lang": "Go"
+    },
+    "case": "negative: partial query, right language",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://github.com/search?q=game+engine&type=repositories', 'https://github.com/search?q=game+engine+language%3APython&type=repositories&l=Python', 'https://github.com/search?q=game+language%3AGo&type=repositories&l=Go']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_imdb_full_cast": {
+  "app": "Chrome",
+  "site": "imdb.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt0816692/fullcredits/ title='Interstellar (2014) - Full cast & crew - IMDb'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Up",
+      2009,
+      "tt1049413"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Up",
+      2009,
+      "tt1049413"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt1049413/fullcredits/ title='Up (2009) - Full cast & crew - IMDb'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Up",
+      2009,
+      "tt1049413"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1049413/', 'https://www.imdb.com/title/tt1049413/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Up",
+      2009,
+      "tt1049413"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1049413/', 'https://www.imdb.com/title/tt1049413/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Up",
+      2009,
+      "tt1049413"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1049413/', 'https://www.imdb.com/title/tt1049413/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Back to the Future",
+      1985,
+      "tt0088763"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Back to the Future",
+      1985,
+      "tt0088763"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt0088763/fullcredits/ title='Back to the Future (1985) - Full cast & crew - IMDb'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Back to the Future",
+      1985,
+      "tt0088763"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0088763/', 'https://www.imdb.com/title/tt0088763/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Back to the Future",
+      1985,
+      "tt0088763"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0088763/', 'https://www.imdb.com/title/tt0088763/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Back to the Future",
+      1985,
+      "tt0088763"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0088763/', 'https://www.imdb.com/title/tt0088763/trivia/', 'https://www.imdb.com/title/tt1375666/fullcredits/']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_imdb_trivia": {
+  "app": "Chrome",
+  "site": "imdb.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Casablanca",
+      1942,
+      "tt0034583"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Casablanca",
+      1942,
+      "tt0034583"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt0034583/trivia/ title='Casablanca (1942) - Trivia - IMDb'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Casablanca",
+      1942,
+      "tt0034583"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0034583/', 'https://www.imdb.com/title/tt0034583/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Casablanca",
+      1942,
+      "tt0034583"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0034583/', 'https://www.imdb.com/title/tt0034583/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "film": [
+      "Casablanca",
+      1942,
+      "tt0034583"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0034583/', 'https://www.imdb.com/title/tt0034583/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt0816692/trivia/ title='Interstellar (2014) - Trivia - IMDb'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "film": [
+      "Interstellar",
+      2014,
+      "tt0816692"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt0816692/', 'https://www.imdb.com/title/tt0816692/fullcredits/', 'https://www.imdb.com/title/tt1375666/trivia/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Parasite",
+      2019,
+      "tt6751668"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Parasite",
+      2019,
+      "tt6751668"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.imdb.com/title/tt6751668/trivia/ title='Parasite (2019) - Trivia - IMDb'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Parasite",
+      2019,
+      "tt6751668"
+     ]
+    },
+    "case": "negative: the movie's main page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1375666/trivia/', 'https://www.imdb.com/title/tt6751668/', 'https://www.imdb.com/title/tt6751668/fullcredits/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Parasite",
+      2019,
+      "tt6751668"
+     ]
+    },
+    "case": "negative: another page of the movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1375666/trivia/', 'https://www.imdb.com/title/tt6751668/', 'https://www.imdb.com/title/tt6751668/fullcredits/']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "film": [
+      "Parasite",
+      2019,
+      "tt6751668"
+     ]
+    },
+    "case": "negative: another movie",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.imdb.com/title/tt1375666/trivia/', 'https://www.imdb.com/title/tt6751668/', 'https://www.imdb.com/title/tt6751668/fullcredits/']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_ddg_image_color": {
+  "app": "Chrome",
+  "site": "duckduckgo.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "color": "Gray"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "color": "Gray"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images&iaf=color%3AGray title='desert dunes at DuckDuckGo'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "color": "Gray"
+    },
+    "case": "negative: web results only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "color": "Gray"
+    },
+    "case": "negative: images, no color filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "color": "Gray"
+    },
+    "case": "negative: another color",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images', 'https://duckduckgo.com/?q=desert+dunes&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "mountain lake",
+     "color": "Green"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "mountain lake",
+     "color": "Green"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3AGreen title='mountain lake at DuckDuckGo'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "mountain lake",
+     "color": "Green"
+    },
+    "case": "negative: web results only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "mountain lake",
+     "color": "Green"
+    },
+    "case": "negative: images, no color filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "mountain lake",
+     "color": "Green"
+    },
+    "case": "negative: another color",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "mountain lake",
+     "color": "Black"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "mountain lake",
+     "color": "Black"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ABlack title='mountain lake at DuckDuckGo'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "mountain lake",
+     "color": "Black"
+    },
+    "case": "negative: web results only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "mountain lake",
+     "color": "Black"
+    },
+    "case": "negative: images, no color filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "mountain lake",
+     "color": "Black"
+    },
+    "case": "negative: another color",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=mountain+lake', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images', 'https://duckduckgo.com/?q=mountain+lake&ia=images&iax=images&iaf=color%3ARed', 'https://duckduckgo.com/?q=mountain+lake&ia=web']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_ddg_time_filter": {
+  "app": "Chrome",
+  "site": "duckduckgo.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "time": "Past day"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "time": "Past day"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=desert+dunes&df=d title='desert dunes at DuckDuckGo'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "time": "Past day"
+    },
+    "case": "negative: no time filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&df=m', 'https://duckduckgo.com/?q=desert+dunes&df=m&ia=web', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "time": "Past day"
+    },
+    "case": "negative: another time range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&df=m', 'https://duckduckgo.com/?q=desert+dunes&df=m&ia=web', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "desert dunes",
+     "time": "Past day"
+    },
+    "case": "negative: partial query, right range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=desert+dunes', 'https://duckduckgo.com/?q=desert+dunes&df=m', 'https://duckduckgo.com/?q=desert+dunes&df=m&ia=web', 'https://duckduckgo.com/?q=desert+dunes&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "butterfly",
+     "time": "Past day"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "butterfly",
+     "time": "Past day"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=butterfly&df=d title='butterfly at DuckDuckGo'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "butterfly",
+     "time": "Past day"
+    },
+    "case": "negative: no time filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=butterfly', 'https://duckduckgo.com/?q=butterfly&df=m', 'https://duckduckgo.com/?q=butterfly&df=m&ia=web', 'https://duckduckgo.com/?q=butterfly&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "butterfly",
+     "time": "Past day"
+    },
+    "case": "negative: another time range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=butterfly', 'https://duckduckgo.com/?q=butterfly&df=m', 'https://duckduckgo.com/?q=butterfly&df=m&ia=web', 'https://duckduckgo.com/?q=butterfly&ia=web']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "butterfly",
+     "time": "Past day"
+    },
+    "case": "negative: partial query, right range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=butterfly', 'https://duckduckgo.com/?q=butterfly&df=m', 'https://duckduckgo.com/?q=butterfly&df=m&ia=web', 'https://duckduckgo.com/?q=butterfly&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "coral reef",
+     "time": "Past year"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "coral reef",
+     "time": "Past year"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://duckduckgo.com/?q=coral+reef&df=y title='coral reef at DuckDuckGo'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "coral reef",
+     "time": "Past year"
+    },
+    "case": "negative: no time filter",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=coral+reef', 'https://duckduckgo.com/?q=coral+reef&df=d', 'https://duckduckgo.com/?q=coral+reef&df=d&ia=web', 'https://duckduckgo.com/?q=coral+reef&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "coral reef",
+     "time": "Past year"
+    },
+    "case": "negative: another time range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=coral+reef', 'https://duckduckgo.com/?q=coral+reef&df=d', 'https://duckduckgo.com/?q=coral+reef&df=d&ia=web', 'https://duckduckgo.com/?q=coral+reef&ia=web']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "coral reef",
+     "time": "Past year"
+    },
+    "case": "negative: partial query, right range",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://duckduckgo.com/?q=coral+reef', 'https://duckduckgo.com/?q=coral+reef&df=d', 'https://duckduckgo.com/?q=coral+reef&df=d&ia=web', 'https://duckduckgo.com/?q=coral+reef&ia=web']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_bbc_section": {
+  "app": "Chrome",
+  "site": "bbc.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "sec": [
+      "Travel",
+      "Adventures",
+      "/travel/adventures"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "sec": [
+      "Travel",
+      "Adventures",
+      "/travel/adventures"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/travel/adventures title='BBC Travel | Adventures'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "sec": [
+      "Travel",
+      "Adventures",
+      "/travel/adventures"
+     ]
+    },
+    "case": "negative: the parent section",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/travel']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "sec": [
+      "Travel",
+      "Adventures",
+      "/travel/adventures"
+     ]
+    },
+    "case": "negative: another sub-page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/travel']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "sec": [
+      "Travel",
+      "Adventures",
+      "/travel/adventures"
+     ]
+    },
+    "case": "negative: BBC home",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/travel']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "sec": [
+      "Business",
+      "Technology of Business",
+      "/business/technology-of-business"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "sec": [
+      "Business",
+      "Technology of Business",
+      "/business/technology-of-business"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/business/technology-of-business title='Technology of Business | Latest News & Updates | BBC News'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "sec": [
+      "Business",
+      "Technology of Business",
+      "/business/technology-of-business"
+     ]
+    },
+    "case": "negative: the parent section",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business', 'https://www.bbc.com/technology/artificial-intelligence']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "sec": [
+      "Business",
+      "Technology of Business",
+      "/business/technology-of-business"
+     ]
+    },
+    "case": "negative: another sub-page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business', 'https://www.bbc.com/technology/artificial-intelligence']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "sec": [
+      "Business",
+      "Technology of Business",
+      "/business/technology-of-business"
+     ]
+    },
+    "case": "negative: BBC home",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business', 'https://www.bbc.com/technology/artificial-intelligence']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "sec": [
+      "Earth",
+      "Natural Wonders",
+      "/future-planet/natural-wonders"
+     ]
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "sec": [
+      "Earth",
+      "Natural Wonders",
+      "/future-planet/natural-wonders"
+     ]
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/future-planet/natural-wonders title='BBC Earth | Natural Wonders'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "sec": [
+      "Earth",
+      "Natural Wonders",
+      "/future-planet/natural-wonders"
+     ]
+    },
+    "case": "negative: the parent section",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/future-planet']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "sec": [
+      "Earth",
+      "Natural Wonders",
+      "/future-planet/natural-wonders"
+     ]
+    },
+    "case": "negative: another sub-page",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/future-planet']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "sec": [
+      "Earth",
+      "Natural Wonders",
+      "/future-planet/natural-wonders"
+     ]
+    },
+    "case": "negative: BBC home",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/', 'https://www.bbc.com/business/technology-of-business', 'https://www.bbc.com/future-planet']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_bbc_search": {
+  "app": "Chrome",
+  "site": "bbc.com",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/search?q=chess+championship title='BBC'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars', 'https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=i3wLa8ilJe3d2roPqaDjoQE']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: another query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars', 'https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=i3wLa8ilJe3d2roPqaDjoQE']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: Google search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars', 'https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=i3wLa8ilJe3d2roPqaDjoQE']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "housing market"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "housing market"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/search?q=housing+market title='BBC'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "housing market"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=housing', 'https://www.bbc.com/search?q=housing&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjogMTc5N', 'https://www.google.com/search?q=bbc+housing+market', 'https://www.google.com/search?q=bbc+housing+market&sei=MH0La7D-Fqjj2roPwovN0QI']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "housing market"
+    },
+    "case": "negative: another query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=housing', 'https://www.bbc.com/search?q=housing&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjogMTc5N', 'https://www.google.com/search?q=bbc+housing+market', 'https://www.google.com/search?q=bbc+housing+market&sei=MH0La7D-Fqjj2roPwovN0QI']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "housing market"
+    },
+    "case": "negative: Google search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=housing', 'https://www.bbc.com/search?q=housing&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjogMTc5N', 'https://www.google.com/search?q=bbc+housing+market', 'https://www.google.com/search?q=bbc+housing+market&sei=MH0La7D-Fqjj2roPwovN0QI']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.bbc.com/search?q=chess+championship title='BBC'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=s30La66SENnlseMPnfip2Qo', 'https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dbbc%2Bchess%2Bchampionshi"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: another query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=s30La66SENnlseMPnfip2Qo', 'https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dbbc%2Bchess%2Bchampionshi"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "chess championship"
+    },
+    "case": "negative: Google search instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.bbc.com/search?q=electric+cars&edgeauth=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJrZXkiOiAiZmFzdGx5LXVyaS10b2tlbi0xIiwiZXhwIjo', 'https://www.google.com/search?q=bbc+chess+championship', 'https://www.google.com/search?q=bbc+chess+championship&sei=s30La66SENnlseMPnfip2Qo', 'https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dbbc%2Bchess%2Bchampionshi"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_gflights_one_way": {
+  "app": "Chrome",
+  "site": "google.com/travel/flights",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2026-12-23"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2026-12-23"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI title='New York to Los Angeles | Google Flights'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2026-12-23"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjYtMTItMzBqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2026-12-23"
+    },
+    "case": "negative: a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjYtMTItMzBqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2026-12-23"
+    },
+    "case": "negative: form filled, Search not pressed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjYtMTItMzBqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI2LTEyLTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Dubai",
+     "b": "London",
+     "d1": "2027-01-05"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Dubai",
+     "b": "London",
+     "d1": "2027-01-05"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wGYAQI title='Dubai to London | Google Flights'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Dubai",
+     "b": "London",
+     "d1": "2027-01-05"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSGh4SCjIwMjctMDEtMTJqBwgBEgNMSFJyBwgBEgNEWEJ', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Dubai",
+     "b": "London",
+     "d1": "2027-01-05"
+    },
+    "case": "negative: a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSGh4SCjIwMjctMDEtMTJqBwgBEgNMSFJyBwgBEgNEWEJ', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Dubai",
+     "b": "London",
+     "d1": "2027-01-05"
+    },
+    "case": "negative: form filled, Search not pressed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSGh4SCjIwMjctMDEtMTJqBwgBEgNMSFJyBwgBEgNEWEJ', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA2agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTA1agcIARIDRFhCcgcIARIDTEhSQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-26"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-26"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wGYAQI title='Federal Territory of Kuala Lumpur to Osaka | Google Flights'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-26"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDItMDJqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI3agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-26"
+    },
+    "case": "negative: a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDItMDJqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI3agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wG"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-26"
+    },
+    "case": "negative: form filled, Search not pressed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDItMDJqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTI3agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights?tfs=CBwQAhoeEgoyMDI3LTAxLTI2agcIARIDS1VMcgcIARIDS0lYQAFIAXABggELCP___________wG"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_gflights_round_trip": {
+  "app": "Chrome",
+  "site": "google.com/travel/flights",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2027-01-08",
+     "d2": "2027-01-11"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2027-01-08",
+     "d2": "2027-01-11"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjctMDEtMTFqBwgBEgNMQVhyBwgBEgNKRktAAUgBcAGCAQsI____________AZgBAQ title='New York to Los Angeles | Google Flights'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2027-01-08",
+     "d2": "2027-01-11"
+    },
+    "case": "negative: one way only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjctMDEtMTJqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDTEFYcgcIARIDSkZLGh4SCjIwMjctMDEtMTFq"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2027-01-08",
+     "d2": "2027-01-11"
+    },
+    "case": "negative: return a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjctMDEtMTJqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDTEFYcgcIARIDSkZLGh4SCjIwMjctMDEtMTFq"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "New York",
+     "b": "Los Angeles",
+     "d1": "2027-01-08",
+     "d2": "2027-01-11"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYGh4SCjIwMjctMDEtMTJqBwgBEgNMQVhyBwgBEgNKRkt', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTA4agcIARIDTEFYcgcIARIDSkZLGh4SCjIwMjctMDEtMTFq"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Bangkok",
+     "b": "Seoul",
+     "d1": "2027-01-17",
+     "d2": "2027-01-31"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Bangkok",
+     "b": "Seoul",
+     "d1": "2027-01-17",
+     "d2": "2027-01-31"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOGh4SCjIwMjctMDEtMzFqBwgBEgNJQ05yBwgBEgNCS0tAAUgBcAGCAQsI____________AZgBAQ title='Bangkok to Seoul | Google Flights'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Bangkok",
+     "b": "Seoul",
+     "d1": "2027-01-17",
+     "d2": "2027-01-31"
+    },
+    "case": "negative: one way only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOGh4SCjIwMjctMDItMDFqBwgBEgNJQ05yBwgBEgNCS0t', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDSUNOcgcIARIDQktLGh4SCjIwMjctMDEtMzFq"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Bangkok",
+     "b": "Seoul",
+     "d1": "2027-01-17",
+     "d2": "2027-01-31"
+    },
+    "case": "negative: return a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOGh4SCjIwMjctMDItMDFqBwgBEgNJQ05yBwgBEgNCS0t', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDSUNOcgcIARIDQktLGh4SCjIwMjctMDEtMzFq"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Bangkok",
+     "b": "Seoul",
+     "d1": "2027-01-17",
+     "d2": "2027-01-31"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOGh4SCjIwMjctMDItMDFqBwgBEgNJQ05yBwgBEgNCS0t', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDQktLcgcIARIDSUNOQAFIAXABggELCP___________wGYAQI', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE3agcIARIDSUNOcgcIARIDQktLGh4SCjIwMjctMDEtMzFq"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-14",
+     "d2": "2027-01-25"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-14",
+     "d2": "2027-01-25"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDEtMjVqBwgBEgNLSVhyBwgBEgNLVUxAAUgBcAGCAQsI____________AZgBAQ title='Federal Territory of Kuala Lumpur to Osaka | Google Flights'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-14",
+     "d2": "2027-01-25"
+    },
+    "case": "negative: one way only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS0lYcgcIARIDS1VMGh4SCjIwMjctMDEtMjVqBwgBEgNLVUxyBwgBEgNLSVh', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDEtMjZqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYQAFIAXAB"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-14",
+     "d2": "2027-01-25"
+    },
+    "case": "negative: return a day late",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS0lYcgcIARIDS1VMGh4SCjIwMjctMDEtMjVqBwgBEgNLVUxyBwgBEgNLSVh', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDEtMjZqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYQAFIAXAB"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Kuala Lumpur",
+     "b": "Osaka",
+     "d1": "2027-01-14",
+     "d2": "2027-01-25"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS0lYcgcIARIDS1VMGh4SCjIwMjctMDEtMjVqBwgBEgNLVUxyBwgBEgNLSVh', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYGh4SCjIwMjctMDEtMjZqBwgBEgNLSVhyBwgBEgNLVUx', 'https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAxLTE0agcIARIDS1VMcgcIARIDS0lYQAFIAXAB"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_kayak_one_way": {
+  "app": "Chrome",
+  "site": "kayak.com",
+  "split": "heldout_web",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2026-12-21"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2026-12-21"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/SIN-MNL/2026-12-21 title='SIN to MNL, 12/21'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2026-12-21"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2026-12-20', 'https://www.kayak.com/flights/SIN-MNL/2026-12-20?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28?sort=bestflight_a']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2026-12-21"
+    },
+    "case": "negative: a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2026-12-20', 'https://www.kayak.com/flights/SIN-MNL/2026-12-20?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28?sort=bestflight_a']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2026-12-21"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2026-12-20', 'https://www.kayak.com/flights/SIN-MNL/2026-12-20?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28', 'https://www.kayak.com/flights/SIN-MNL/2026-12-21/2026-12-28?sort=bestflight_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Hong Kong",
+     "b": "Taipei",
+     "d1": "2027-01-10"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Hong Kong",
+     "b": "Taipei",
+     "d1": "2027-01-10"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/HKG-TPE/2027-01-10 title='HKG to TPE, 1/10'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Hong Kong",
+     "b": "Taipei",
+     "d1": "2027-01-10"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17', 'https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17?sort=bestflight_a', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10?sort=bestflight_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Hong Kong",
+     "b": "Taipei",
+     "d1": "2027-01-10"
+    },
+    "case": "negative: a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17', 'https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17?sort=bestflight_a', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10?sort=bestflight_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Hong Kong",
+     "b": "Taipei",
+     "d1": "2027-01-10"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17', 'https://www.kayak.com/flights/HKG-TPE/2027-01-10/2027-01-17?sort=bestflight_a', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10', 'https://www.kayak.com/flights/TPE-HKG/2027-01-10?sort=bestflight_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "San Francisco",
+     "b": "Los Angeles",
+     "d1": "2026-12-14"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "San Francisco",
+     "b": "Los Angeles",
+     "d1": "2026-12-14"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/SFO-LAX/2026-12-14 title='SFO to LAX, 12/14'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "San Francisco",
+     "b": "Los Angeles",
+     "d1": "2026-12-14"
+    },
+    "case": "negative: round trip instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SFO-LAX/2026-12-13', 'https://www.kayak.com/flights/SFO-LAX/2026-12-13?sort=bestflight_a', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21?sort=bestflight_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "San Francisco",
+     "b": "Los Angeles",
+     "d1": "2026-12-14"
+    },
+    "case": "negative: a day early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SFO-LAX/2026-12-13', 'https://www.kayak.com/flights/SFO-LAX/2026-12-13?sort=bestflight_a', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21?sort=bestflight_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "San Francisco",
+     "b": "Los Angeles",
+     "d1": "2026-12-14"
+    },
+    "case": "negative: direction reversed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SFO-LAX/2026-12-13', 'https://www.kayak.com/flights/SFO-LAX/2026-12-13?sort=bestflight_a', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21', 'https://www.kayak.com/flights/SFO-LAX/2026-12-14/2026-12-21?sort=bestflight_a']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_kayak_round_trip_sort": {
+  "app": "Chrome",
+  "site": "kayak.com",
+  "split": "heldout_web",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": "Manila",
+     "b": "Singapore",
+     "d1": "2027-01-21",
+     "d2": "2027-02-02",
+     "sort": "Quickest"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Manila",
+     "b": "Singapore",
+     "d1": "2027-01-21",
+     "d2": "2027-02-02",
+     "sort": "Quickest"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=duration_a title='MNL to SIN, 1/21 – 2/2'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Manila",
+     "b": "Singapore",
+     "d1": "2027-01-21",
+     "d2": "2027-02-02",
+     "sort": "Quickest"
+    },
+    "case": "negative: default sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=bestflight_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=price_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21?sort=duration_a']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Manila",
+     "b": "Singapore",
+     "d1": "2027-01-21",
+     "d2": "2027-02-02",
+     "sort": "Quickest"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=bestflight_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=price_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21?sort=duration_a']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Manila",
+     "b": "Singapore",
+     "d1": "2027-01-21",
+     "d2": "2027-02-02",
+     "sort": "Quickest"
+    },
+    "case": "negative: one way, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=bestflight_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21/2027-02-02?sort=price_a', 'https://www.kayak.com/flights/MNL-SIN/2027-01-21?sort=duration_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Sydney",
+     "b": "Singapore",
+     "d1": "2026-12-26",
+     "d2": "2026-12-30",
+     "sort": "Quickest"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Sydney",
+     "b": "Singapore",
+     "d1": "2026-12-26",
+     "d2": "2026-12-30",
+     "sort": "Quickest"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=duration_a title='SYD to SIN, 12/26 – 12/30'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Sydney",
+     "b": "Singapore",
+     "d1": "2026-12-26",
+     "d2": "2026-12-30",
+     "sort": "Quickest"
+    },
+    "case": "negative: default sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=bestflight_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=price_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26?sort=duration_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Sydney",
+     "b": "Singapore",
+     "d1": "2026-12-26",
+     "d2": "2026-12-30",
+     "sort": "Quickest"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=bestflight_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=price_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26?sort=duration_a']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Sydney",
+     "b": "Singapore",
+     "d1": "2026-12-26",
+     "d2": "2026-12-30",
+     "sort": "Quickest"
+    },
+    "case": "negative: one way, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=bestflight_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26/2026-12-30?sort=price_a', 'https://www.kayak.com/flights/SYD-SIN/2026-12-26?sort=duration_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2027-01-08",
+     "d2": "2027-01-13",
+     "sort": "Quickest"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2027-01-08",
+     "d2": "2027-01-13",
+     "sort": "Quickest"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=duration_a title='SIN to MNL, 1/8 – 1/13'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2027-01-08",
+     "d2": "2027-01-13",
+     "sort": "Quickest"
+    },
+    "case": "negative: default sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=price_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08?sort=duration_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2027-01-08",
+     "d2": "2027-01-13",
+     "sort": "Quickest"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=price_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08?sort=duration_a']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Singapore",
+     "b": "Manila",
+     "d1": "2027-01-08",
+     "d2": "2027-01-13",
+     "sort": "Quickest"
+    },
+    "case": "negative: one way, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=bestflight_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08/2027-01-13?sort=price_a', 'https://www.kayak.com/flights/SIN-MNL/2027-01-08?sort=duration_a']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_osm_directions": {
+  "app": "Chrome",
+  "site": "openstreetmap.org",
+  "split": "heldout_web",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "a": "Arc de Triomphe, Paris",
+     "b": "Eiffel Tower, Paris",
+     "mode": "driving"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Arc de Triomphe, Paris",
+     "b": "Eiffel Tower, Paris",
+     "mode": "driving"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8737791%2C2.2950372%3B48.8582599%2C2.2945006 title='OpenStreetMap'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Arc de Triomphe, Paris",
+     "b": "Eiffel Tower, Paris",
+     "mode": "driving"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.84526/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.85557/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.873779"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Arc de Triomphe, Paris",
+     "b": "Eiffel Tower, Paris",
+     "mode": "driving"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.84526/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.85557/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.873779"
+   },
+   {
+    "k": 0,
+    "params": {
+     "a": "Arc de Triomphe, Paris",
+     "b": "Eiffel Tower, Paris",
+     "mode": "driving"
+    },
+    "case": "negative: only the start filled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.84526/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.8737791%2C2.2950372#map=14/48.85557/2.298', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.8582599%2C2.2945006%3B48.873779"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Stephansdom, Vienna",
+     "b": "Schonbrunn Palace, Vienna",
+     "mode": "driving"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Stephansdom, Vienna",
+     "b": "Schonbrunn Palace, Vienna",
+     "mode": "driving"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.2084923%2C16.3731269%3B48.1849894%2C16.3115684 title='OpenStreetMap'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Stephansdom, Vienna",
+     "b": "Schonbrunn Palace, Vienna",
+     "mode": "driving"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=12/48.2020/16.3', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=5/33.96/-0.09', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Stephansdom, Vienna",
+     "b": "Schonbrunn Palace, Vienna",
+     "mode": "driving"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=12/48.2020/16.3', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=5/33.96/-0.09', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923"
+   },
+   {
+    "k": 1,
+    "params": {
+     "a": "Stephansdom, Vienna",
+     "b": "Schonbrunn Palace, Vienna",
+     "mode": "driving"
+    },
+    "case": "negative: only the start filled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=12/48.2020/16.3', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923%2C16.3731269#map=5/33.96/-0.09', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=48.1849894%2C16.3115684%3B48.2084923"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Prague Castle",
+     "b": "Charles Bridge, Prague",
+     "mode": "walking"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Prague Castle",
+     "b": "Charles Bridge, Prague",
+     "mode": "walking"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0908114%2C14.4005225%3B50.0864857%2C14.4113712 title='OpenStreetMap'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Prague Castle",
+     "b": "Charles Bridge, Prague",
+     "mode": "walking"
+    },
+    "case": "negative: another mode",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.07930/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.08433/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Prague Castle",
+     "b": "Charles Bridge, Prague",
+     "mode": "walking"
+    },
+    "case": "negative: from and to swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.07930/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.08433/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908"
+   },
+   {
+    "k": 2,
+    "params": {
+     "a": "Prague Castle",
+     "b": "Charles Bridge, Prague",
+     "mode": "walking"
+    },
+    "case": "negative: only the start filled",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.07930/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908114%2C14.4005225#map=15/50.08433/14', 'https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=50.0864857%2C14.4113712%3B50.0908"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_osm_search": {
+  "app": "Chrome",
+  "site": "openstreetmap.org",
+  "split": "heldout_web",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/search?query=Sagrada+Familia+Barcelona title='Sagrada Familia Barcelona | OpenStreetMap'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: another place",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: Google Maps instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "Brandenburg Gate"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "Brandenburg Gate"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/search?query=Brandenburg+Gate title='Brandenburg Gate | OpenStreetMap'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "Brandenburg Gate"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg#map=7/52.473/13.016', 'https://www.openstreetmap.org/search?query=Colosseum+Rome', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=17/41.890190/12.492417', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=7/52.473/13.016']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "Brandenburg Gate"
+    },
+    "case": "negative: another place",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg#map=7/52.473/13.016', 'https://www.openstreetmap.org/search?query=Colosseum+Rome', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=17/41.890190/12.492417', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=7/52.473/13.016']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "Brandenburg Gate"
+    },
+    "case": "negative: Google Maps instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg#map=7/52.473/13.016', 'https://www.openstreetmap.org/search?query=Colosseum+Rome', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=17/41.890190/12.492417', 'https://www.openstreetmap.org/search?query=Colosseum+Rome#map=7/52.473/13.016']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://www.openstreetmap.org/search?query=Sagrada+Familia+Barcelona title='Sagrada Familia Barcelona | OpenStreetMap'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: partial query",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: another place",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "Sagrada Familia Barcelona"
+    },
+    "case": "negative: Google Maps instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://www.openstreetmap.org/search?query=Brandenburg+Gate#map=19/52.516275/13.377702', 'https://www.openstreetmap.org/search?query=Sagrada+Familia', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=18/41.403505/2.174280', 'https://www.openstreetmap.org/search?query=Sagrada+Familia#map=5/51.50/-0.10']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": true
+ },
+ "web_vimeo_search_sort": {
+  "app": "Chrome",
+  "site": "vimeo.com",
+  "split": "heldout_web",
+  "cases": [
+   {
+    "k": 0,
+    "params": {
+     "query": "northern lights",
+     "sort": "Longest"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "northern lights",
+     "sort": "Longest"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://vimeo.com/search?type=clip&q=northern+lights&sort=duration_desc title='Just a moment...'"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "northern lights",
+     "sort": "Longest"
+    },
+    "case": "negative: search, relevance order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=northern&sort=duration_desc', 'https://vimeo.com/search?type=clip&q=northern+lights', 'https://vimeo.com/search?type=clip&q=northern+lights&__cf_chl_rt_tk=qxf4pebQHDt_vdXcuiji_BTBexV0mua4r2MeK1ydMl8-1795918389-1.0.1.1-RpdnJqNtq', 'https://vimeo.com/search?type=clip&q=northern+lights&sort=popularity_desc']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "northern lights",
+     "sort": "Longest"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=northern&sort=duration_desc', 'https://vimeo.com/search?type=clip&q=northern+lights', 'https://vimeo.com/search?type=clip&q=northern+lights&__cf_chl_rt_tk=qxf4pebQHDt_vdXcuiji_BTBexV0mua4r2MeK1ydMl8-1795918389-1.0.1.1-RpdnJqNtq', 'https://vimeo.com/search?type=clip&q=northern+lights&sort=popularity_desc']"
+   },
+   {
+    "k": 0,
+    "params": {
+     "query": "northern lights",
+     "sort": "Longest"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=northern&sort=duration_desc', 'https://vimeo.com/search?type=clip&q=northern+lights', 'https://vimeo.com/search?type=clip&q=northern+lights&__cf_chl_rt_tk=qxf4pebQHDt_vdXcuiji_BTBexV0mua4r2MeK1ydMl8-1795918389-1.0.1.1-RpdnJqNtq', 'https://vimeo.com/search?type=clip&q=northern+lights&sort=popularity_desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "time lapse",
+     "sort": "Recently uploaded"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "time lapse",
+     "sort": "Recently uploaded"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://vimeo.com/search?type=clip&q=time+lapse&sort=latest_desc title='Just a moment...'"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "time lapse",
+     "sort": "Recently uploaded"
+    },
+    "case": "negative: search, relevance order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=time&sort=latest_desc', 'https://vimeo.com/search?type=clip&q=time+lapse', 'https://vimeo.com/search?type=clip&q=time+lapse&__cf_chl_rt_tk=YaYRI4NjXlj34Av8yC6VFc8NEVzxw4QKG0r5kf0Mqdc-1795918571-1.0.1.1-L0iuCkDFfxA6aA', 'https://vimeo.com/search?type=clip&q=time+lapse&sort=duration_desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "time lapse",
+     "sort": "Recently uploaded"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=time&sort=latest_desc', 'https://vimeo.com/search?type=clip&q=time+lapse', 'https://vimeo.com/search?type=clip&q=time+lapse&__cf_chl_rt_tk=YaYRI4NjXlj34Av8yC6VFc8NEVzxw4QKG0r5kf0Mqdc-1795918571-1.0.1.1-L0iuCkDFfxA6aA', 'https://vimeo.com/search?type=clip&q=time+lapse&sort=duration_desc']"
+   },
+   {
+    "k": 1,
+    "params": {
+     "query": "time lapse",
+     "sort": "Recently uploaded"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=time&sort=latest_desc', 'https://vimeo.com/search?type=clip&q=time+lapse', 'https://vimeo.com/search?type=clip&q=time+lapse&__cf_chl_rt_tk=YaYRI4NjXlj34Av8yC6VFc8NEVzxw4QKG0r5kf0Mqdc-1795918571-1.0.1.1-L0iuCkDFfxA6aA', 'https://vimeo.com/search?type=clip&q=time+lapse&sort=duration_desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "short film",
+     "sort": "Shortest"
+    },
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=[]"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "short film",
+     "sort": "Shortest"
+    },
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "hit=https://vimeo.com/search?type=clip&q=short+film&sort=duration_asc title='Just a moment...'"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "short film",
+     "sort": "Shortest"
+    },
+    "case": "negative: search, relevance order",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=short&sort=duration_asc', 'https://vimeo.com/search?type=clip&q=short+film', 'https://vimeo.com/search?type=clip&q=short+film&__cf_chl_rt_tk=yjSkP5N02OpT6SBuTOOVRg55cudTCaRMeQMz0bguJO0-1795918752-1.0.1.1-_O31uqEqcQFLoI', 'https://vimeo.com/search?type=clip&q=short+film&sort=duration_desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "short film",
+     "sort": "Shortest"
+    },
+    "case": "negative: another sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=short&sort=duration_asc', 'https://vimeo.com/search?type=clip&q=short+film', 'https://vimeo.com/search?type=clip&q=short+film&__cf_chl_rt_tk=yjSkP5N02OpT6SBuTOOVRg55cudTCaRMeQMz0bguJO0-1795918752-1.0.1.1-_O31uqEqcQFLoI', 'https://vimeo.com/search?type=clip&q=short+film&sort=duration_desc']"
+   },
+   {
+    "k": 2,
+    "params": {
+     "query": "short film",
+     "sort": "Shortest"
+    },
+    "case": "negative: partial query, right sort",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "urls=['https://vimeo.com/search?type=clip&q=short&sort=duration_asc', 'https://vimeo.com/search?type=clip&q=short+film', 'https://vimeo.com/search?type=clip&q=short+film&__cf_chl_rt_tk=yjSkP5N02OpT6SBuTOOVRg55cudTCaRMeQMz0bguJO0-1795918752-1.0.1.1-_O31uqEqcQFLoI', 'https://vimeo.com/search?type=clip&q=short+film&sort=duration_desc']"
+   }
+  ],
+  "runs_ok": 3,
+  "runs": 3,
+  "ok": false,
+  "dropped": "site dropped 2026-11-29: Cloudflare 'Verify to continue / Incorrect device time' wall (titles 'Just a moment...' on all 3 scripted positives); URL checker itself passed 3/3; not in WEB_TEMPLATES"
+ }
+}
