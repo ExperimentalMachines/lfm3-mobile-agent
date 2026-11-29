@@ -38,6 +38,8 @@ from registry import BY_NAME  # noqa: E402  (all task modules: tasks.BY_NAME has
 def canonical(e, action):
     """Teacher answers become the task's canonical answer text (e.g. "570", not "The result of ... is 570")."""
     if e.get("teacher") and action.get("action_type") == "answer":
+        if BY_NAME[e["template"]].answer and str(e["template"]).startswith("fd_"):
+            return action  # app coverage: no canonical answer; the judge checked this one against the screen
         if BY_NAME[e["template"]].answer:
             return {**action, "text": str(BY_NAME[e["template"]].positive(None, e["params"]))}
         return {"action_type": "status", "goal_status": "complete"}  # MAI-UI sometimes ends an action task with "answer"
@@ -52,16 +54,27 @@ ap.add_argument("--match", type=float, default=3.0, help="max mean abs diff (0-2
 ap.add_argument("--exclude", nargs="*", default=[], help="JSON lists of {episode_id, step_idx} rows reviewers marked wrong")
 ap.add_argument("--intents", nargs="*", default=[], help="JSON lists of {episode_id, step_idx, intent} rewritten intents")
 ap.add_argument("--rec_cap", type=int, default=10, help="max verified recovery attempts per template")
+ap.add_argument("--judged", nargs="*", default=[],
+                help="app-coverage verdict files (analysis/fdroid_judge.py; key = <id>__<folder name>): their check is "
+                     "undecided (None) and the judge's 'success' decides; 'failure'/'uncertain' count as failures")
 ap.add_argument("--dedup", type=int, default=0,
                 help="keep at most N rows per cluster of (template, same action, same screen); 0 = off (round 1). "
                      "Round-1 data had 59%% near-duplicate rows (2026-11-29)")
 a = ap.parse_args()
 
+_verdicts = {}
+for f in a.judged:
+    for x in json.load(open(f)):
+        _verdicts[x["key"]] = x["verdict"]
 eps, _ids = [], set()
 for d in a.rollouts:
     for f in sorted(glob.glob(os.path.join(d, "*.json"))):
         e = json.load(open(f))
         e["_dir"] = d
+        if str(e.get("template", "")).startswith("fd_") and e.get("success") is None:  # app coverage: judged
+            v = _verdicts.get(e["id"] + "__" + os.path.basename(d.rstrip("/")))
+            e["success"] = None if v is None else (v == "success")
+            e["judge"] = v
         if e["id"] in _ids:  # the same attempt id run again on another host or in another run (858 ids at 11-29 22:15
             # PHT): a different attempt; keep it apart (rows, reviews and episode grouping key on the id; the first
             # directory listed keeps the plain id, so reviews of earlier builds still apply to it)

@@ -524,3 +524,32 @@ Settings to look for Clock, and a tap whose intent names an icon that is not on 
 replace Main** whatever its gates say. Next round: a whole-device side-effect check (Settings global/secure/system
 tables and the package list before vs after) for every verified episode, and a detour filter for continuations.
 `results/round15/review/rows_r3_C2extra/summary.json`.
+
+**2026-11-30 04:24 Asia/Manila (PHT), owner's pivot: app coverage + expert iteration; what is already known.**
+
+Results since 02:47 (round 3): C on AndroidControl within noise of Main (SOP 0.315 vs 0.311, premature "done" 5.5 %
+= Main's); **C on the new held-out apps 8 vs Main 13 of 69** (paired 1 vs 6, p = 0.125): like variant B on
+AndroidWorld, training on the pool made unseen apps worse. Gate A, C2's evaluations and the continuation collection
+were stopped at the owner's direction (03:20): no more small SFT rounds compared against Main each time. C's
+AndroidWorld seed 7 run continues.
+
+Checked before acting (independent agy reviews, `results/round15/review/agy_levers_2026-11-30.md`):
+- Inference-time guards, a self-asked done check, DPO on own mistakes and own-history RL were all tried in rounds 5-14
+  (`docs/rounds.md`: no gain or failed gates): not repeated.
+- Training/serving parity (C's PyTorch weights vs its served Q8_0 file, 60 of its own training rows): both match the
+  target 70 %, agree 88 %: not the cause (`results/round15/parity/parity_C.json`).
+
+Control R0 (running): C's exact recipe (LoRA r64/alpha128, lr 1e-4, one pass) on 2,450 replay rows only (+1 row), on
+the held-out-2 set on the Mac. If R0 also loses to Main there, the recipe itself damages unseen-app behaviour and the
+next training uses a gentler one (lower lr, more replay); if R0 matches Main, C's loss came from its data.
+
+App coverage (running since 04:00): 250 F-Droid apps outside AndroidWorld and the pool, toured; 440 tasks on 110
+apps written by Claude Haiku from each app's first screen and description; each task installs its app fresh. No
+hand-written checkers: a blinded Haiku judge (goal, last screens, final screen, answer text, app-data change; never
+the agent's claims) decides, calibrated on 63 checker-labelled pool episodes: precision 0.967, recall 0.906. First
+102 judged episodes: Main 12/60 (20 %), MAI-UI 18/33 (55 %), Gemini 4 Hydrogen 5/9 (56 %).
+
+Expert iteration 1 (around 08:00): rows = Main's own judged successes (on-policy) + one teacher demonstration per task
+Main did not solve + forks (same platform), with the round-3 builder's filters and caps; replay 60 %; recipe per R0.
+Verified on the held-out-2 set (vs Main 13/69) and AndroidWorld seed 7 (vs 19/116), plus AndroidControl. It replaces
+Main only if held-out-2 is not worse and AndroidWorld is not significantly worse (p < 0.1) and at least 17/116.
