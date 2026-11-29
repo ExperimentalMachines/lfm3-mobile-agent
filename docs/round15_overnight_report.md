@@ -17,7 +17,10 @@ Everything below is also logged, with times, in [the preregistration](preregistr
   data: 59 % of its rows were near-duplicates, every own-success ends in "done", repeated 3x.
 - **Corrective data fixed that on our tasks** (39 -> 24) and kept the app gain, but **raised premature "done" on
   AndroidControl** (5.5 -> 8.5 %). The stop discipline we teach on pool screens does not transfer cleanly.
-- **AndroidWorld seed 7** (Linux hosts, Main vs round 1, independent of decisions): `results/androidworld_linux/`.
+- **AndroidWorld seed 7** (Linux hosts, independent of decisions): Main **19/116**, round 1 **14/116**; on the 100
+  tasks with identical goals in both runs 15 vs 14 (4 only Main, 3 only round 1; p = 1.0). No benchmark gain from round
+  1; the tasks it lost include three Bluetooth tasks in Settings, a stock app the pool trains heavily.
+  `results/androidworld_linux/paired_seed7_main_vs_r15r1.json`.
 
 ## What was built tonight
 
