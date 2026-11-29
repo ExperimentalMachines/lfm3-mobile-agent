@@ -33,7 +33,7 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 
 ## What I recommend next
 
-1. **Scripted expert demonstrations for our simulated apps.** The teacher solves only 1 of 9 simulated-app tasks
+1. **Scripted expert demonstrations for our simulated apps.** The teacher solves only 3 of 18 simulated-app tasks
    (they are 12-55 steps), so teacher collection there is wasteful. The apps are ours: a script can find each element
    through Chrome's DevTools, tap through the real UI, and the exact checker verifies; unlimited, exact, diverse.
 2. **Fix the stop signal at its source.** Continuation rows end in the teacher's "done"; balance them with rows where
