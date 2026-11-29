@@ -32,8 +32,13 @@ log "uploaded code + rows ($(du -h "$ROWS" | cut -f1))"
 # let this VM (and only it) open the restricted reverse tunnel to the EC2 pool host
 printf 'import subprocess\nprint("IP", subprocess.run("curl -s --max-time 10 https://checkip.amazonaws.com", shell=True, capture_output=True, text=True).stdout.strip())\n' > /tmp/r15_ip_$$.py
 VMIP=$(C exec -s "$S" --timeout 60 -f /tmp/r15_ip_$$.py | sed -n 's/^IP \([0-9.]*\)$/\1/p' | tail -1)
-[ -n "$VMIP" ] && aws ec2 authorize-security-group-ingress --region us-west-2 --group-id "${EC2_SG:?}" \
-  --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$VMIP/32,Description=colab-$RUN-tunnel}]" > /dev/null 2>&1 && log "EC2 tunnel allowed for this VM"
+log "VM IP: ${VMIP:-unknown}"
+if [ -n "$VMIP" ]; then
+  out=$(aws ec2 authorize-security-group-ingress --region us-west-2 --group-id "${EC2_SG:?}" \
+    --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$VMIP/32,Description=colab-$RUN-tunnel}]" 2>&1)
+  if [ $? = 0 ] || echo "$out" | grep -q Duplicate; then log "EC2 tunnel allowed for this VM"
+  else log "WARNING: EC2 security group NOT updated (the served model will be unreachable): $(echo "$out" | head -1 | cut -c1-160)"; fi
+fi
 # resume: the newest checkpoint the guard pulled to the Mac goes back into /content/out/$RUN (sft_vlm resumes from it)
 CK=$(ls results/round15/train/$RUN/checkpoint-*.tar 2>/dev/null | sort -t- -k2 -n | tail -1)
 if [ -n "$CK" ]; then

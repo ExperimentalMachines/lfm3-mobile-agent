@@ -9,7 +9,7 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 | Main | 0 | 47 % | 25 | 19.0 % / 5.5 % |
 | Round 1 (801 rows, own successes x3) | 1 | 58 % | **39** | 20.5 % / 5.8 % |
 | Variant A (284 corrective rows + replay) | **3** | 57 % | **24** | 20.5 % / **8.5 %** |
-| Variant B (794 rows, exploratory) | see `results/round15/gate_a/gate_a_r2B_result.json` | | | `results/round15/gate_b/sop_r2B_q8.log` |
+| Variant B (794 rows, exploratory) | trained (weights in `results/round15/train/r15dB/`); **not evaluated**: AWS login expired, so its serving VM could not be allowed through EC2's firewall | | | |
 
 - **Gate A failed for both** on its +10-point rule; that rule sits on held-out task types where Main scores 0/54, so it
   barely moves.
@@ -53,6 +53,7 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 - **Emulator clock:** the pool snapshot's clock runs about a day behind, which trips Cloudflare on some sites; resync the clock after each reset (planned fix).
 
 - **Azure CLI login expired** (`! az login`): VMs cannot be deallocated until then (they stay busy instead).
+- **`! aws login`** (expired ~10:00): needed to evaluate variant B (its server is up but unreachable; the A100 is stopped at 12:30 if auth is not back). Then: allow the VM's IP in the EC2 security group and the waiting scripts start B's gate A and AndroidWorld seed 7 automatically.
 - **AWS quota requests pending** (us-west-2): SageMaker 1x ml.g6.2xlarge training, EC2 8 vCPU G-family.
 - **Finding in an older harness:** `scripts/androidworld/local_sealed_aw_e.sh` cold-boots without rebuilding per-task
   reset snapshots, so those runs may have had no per-task reset.
