@@ -24,6 +24,9 @@ ap.add_argument("rollouts", nargs="+")
 ap.add_argument("--out", required=True)
 ap.add_argument("--n_success", type=int, default=100)
 ap.add_argument("--seed", type=int, default=29)
+ap.add_argument("--per_kind", type=int, default=0,
+                help="round 3: instead, N rows per row kind (success, teacher, fork, recovery_real/_done/_inject), "
+                     "spread over app groups and task types")
 a = ap.parse_args()
 
 rows = pq.read_table(os.path.join(a.rows_dir, "rows.parquet")).to_pylist()
@@ -50,6 +53,40 @@ for t, rs in sorted(by_t.items()):
             seen.add(k)
             pick.append(r)
 sample = forks + pick
+if a.per_kind:  # round 3 (2026-11-29 22:50 PHT): every kind, round-robin over app groups, then task types
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"))
+    from round15_r3_mix import app_group, rkind
+    sample = []
+    for kind in sorted({rkind(r) for r in rows}):
+        rs = [r for r in rows if rkind(r) == kind]
+        groups = defaultdict(lambda: defaultdict(list))
+        for r in rs:
+            groups[app_group(r["template"])][r["template"]].append(r)
+        order = []
+        for g in groups.values():
+            for t in g.values():
+                rng.shuffle(t)
+            ts = sorted(g)
+            rng.shuffle(ts)
+            g["_order"] = ts
+        k = 0
+        while len(order) < min(a.per_kind, len(rs)):
+            added = False
+            for gname in sorted(groups):
+                g = groups[gname]
+                ts = g["_order"]
+                if not ts:
+                    continue
+                t = ts[k % len(ts)]
+                if g[t]:
+                    order.append(g[t].pop())
+                    added = True
+                if len(order) >= min(a.per_kind, len(rs)):
+                    break
+            k += 1
+            if not added and all(not any(g[t] for t in g["_order"]) for g in groups.values()):
+                break
+        sample += order
 os.makedirs(a.out, exist_ok=True)
 items = []
 for n, r in enumerate(sample):
@@ -81,10 +118,12 @@ for n, r in enumerate(sample):
             rec["main_attempt_check"] = str(e["check_info"])[:200]
         rec["target_taken_from_successful_attempt"] = r["src_episode"]
     else:
-        e = eps.get(r["episode_id"])
+        e = eps.get(r["episode_id"].split("~")[0])
         if e:
             rec["episode_steps"] = e["n_steps"]
             rec["episode_actions"] = [s["action_str"] for s in e["steps"]]
+            if e.get("recovery"):
+                rec["recovery"] = {k: e["recovery"].get(k) for k in ("kind", "mistake", "mistake_step")}
     items.append(rec)
 json.dump(items, open(os.path.join(a.out, "items.json"), "w"), indent=1)
-print(f"{len(items)} rows exported ({len(forks)} fork, {len(pick)} success/teacher over {len(by_t)} templates) -> {a.out}")
+print(f"{len(items)} rows exported -> {a.out}: " + json.dumps(dict(__import__("collections").Counter(x["kind"] for x in items))))
