@@ -29,6 +29,8 @@ LABELS = {
 APPS2_PKGS = {"AnkiDroid": "com.ichi2.anki", "Simple Time Tracker": "com.razeeman.util.simpletimetracker",
               "MedTimer": "com.futsch1.medtimer", "Cavity": "com.louis.app.cavity"}
 AGENT_LABELS = {**LABELS, **APPS2_PKGS}
+# App-coverage tasks (tasks_fdroid.py) install one extra app per episode; set in setup, cleared by tasks.prepare.
+EXTRA_APPS: dict = {}
 
 DESKCLOCK_DB = "/data/user_de/0/com.google.android.deskclock/databases/alarms.db"
 

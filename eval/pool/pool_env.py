@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 from simapps_cfg import SIM_LABELS, emu_url  # noqa: E402
+import device  # noqa: E402  (device.EXTRA_APPS: the app-coverage task's app, per episode)
 from device import AGENT_LABELS as LABELS, Dev  # stock apps + per-task apps2 apps
 
 _ESC = ["\\", ";", "|", "`", "\r", " ", "'", '"', "&", "<", ">", "(", ")", "#", "$"]
@@ -38,6 +39,12 @@ def resolve_label(name: str):
     if not name:
         return None
     n = name.strip().lower()
+    def _norm(x):  # letters and digits only: "TeXeTe Scribe" == "texetescribe"; BOM and punctuation ignored
+        return "".join(ch for ch in x.lower() if ch.isalnum())
+    for lab in device.EXTRA_APPS:
+        a, b = _norm(lab), _norm(n.replace(" app", ""))
+        if a == b or (len(b) >= 4 and (b in a or a in b)) or (set(n.split()) - {"app", "the"} and set(n.split()) - {"app", "the"} <= set(lab.lower().split())):
+            return lab
     for lab in list(LABELS) + list(SIM_LABELS):
         if lab.lower() == n:
             return lab
@@ -154,6 +161,8 @@ class PoolEnv:
                 raise ValueError(f"no installed app named {action.app_name!r}")
             if lab in SIM_LABELS:  # a simulated app: open it in Chrome like an installed web app (simapps_cfg.py)
                 d.sh(f"am start -a android.intent.action.VIEW -d '{emu_url(SIM_LABELS[lab])}' com.android.chrome")
+            elif lab in device.EXTRA_APPS:
+                d.launch(device.EXTRA_APPS[lab])
             else:
                 d.launch(LABELS[lab])
         elif t == "wait":

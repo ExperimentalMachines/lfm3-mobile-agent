@@ -42,8 +42,10 @@ class PoolAgent(LFMScreenAgent):
         self.history = []
         self._prev_small, self._prev_type = None, None
         self._blocks = 0
-        self.apps = sorted(list(LABELS) + (list(SIM_LABELS) if os.environ.get("POOL_SIMAPPS") == "1" else []),
-                           key=str.lower)  # simulated apps listed where their servers run
+        import device as _device
+        self.apps = sorted(list(LABELS) + (list(SIM_LABELS) if os.environ.get("POOL_SIMAPPS") == "1" else [])
+                           + list(_device.EXTRA_APPS), key=str.lower)  # simulated apps where their servers run; the
+        # app-coverage task's app (tasks_fdroid.py)
         self._rec = None
 
     def _query(self, goal, img, extra_messages=None, question=None, **overrides):

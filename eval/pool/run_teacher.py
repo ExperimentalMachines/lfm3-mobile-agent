@@ -145,7 +145,9 @@ def run_attempt(dev, env, server, t, p0, temp, out_dir, ep_id, max_pixels=104857
         raw = Image.fromarray(st.pixels).convert("RGB")
         H, W = st.pixels.shape[:2]
         if teacher.startswith("gemini"):  # Gemini answers in our action space with its own intent (gemini_teacher.py)
-            g, reply = gem.query(goal, APPS, hist_ours, af.resize_screenshot(raw, af.MAX_PIXELS), thinking)
+            import device as _device
+            g, reply = gem.query(goal, sorted(APPS + list(_device.EXTRA_APPS), key=str.lower), hist_ours,
+                                 af.resize_screenshot(raw, af.MAX_PIXELS), thinking)
             if g is None:
                 ended_by = "teacher_unparseable"
                 steps.append({"i": i, "teacher_error": str(reply)[:400]})
@@ -236,7 +238,7 @@ def main():
     if a.fresh:
         off, nn = (int(x) for x in a.fresh.split(":"))
         assert a.templates, "--fresh needs --templates"
-        todo = sorted((tm, f"i{k}") for tm in a.templates.split(",") for k in range(off, off + nn))
+        todo = [(tm, f"i{k}") for tm in a.templates.split(",") for k in range(off, off + nn)]  # given order (breadth-first lists)
     if a.templates:
         todo = [k for k in todo if k[0] in set(a.templates.split(","))]
     si, sn = (int(x) for x in a.shard.split("/"))

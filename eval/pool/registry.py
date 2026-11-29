@@ -13,7 +13,7 @@ for mod, tlist, spec in [("tasks_apps2", "APPS2_TEMPLATES", "APPS2_SPEC"), ("tas
                          ("tasks_web", "WEB_TEMPLATES", "WEB_SPEC"),
                          ("tasks_sim_shop", "SHOP_TEMPLATES", None), ("tasks_sim_travel", "TRAVEL_TEMPLATES", None),
                          ("tasks_sim_food", "FOOD_TEMPLATES", None), ("tasks_sim_chat", "CHAT_TEMPLATES", None),
-                         ("tasks_sim_dating", "DATING_TEMPLATES", None)]:
+                         ("tasks_sim_dating", "DATING_TEMPLATES", None), ("tasks_fdroid", "FDROID_TEMPLATES", None)]:
     try:
         m = importlib.import_module(mod)
     except ModuleNotFoundError:

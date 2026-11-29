@@ -2665,6 +2665,8 @@ def prepare(t, d, p, rng):
         sim_lock(t.simapp)
     else:
         sim_unlock_all()
+    import device as _device
+    _device.EXTRA_APPS.clear()
     t.setup(d, p, rng)
     d.home()
     time.sleep(1.0)
