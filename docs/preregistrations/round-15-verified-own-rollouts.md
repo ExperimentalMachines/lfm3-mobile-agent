@@ -358,3 +358,19 @@ estimated ~3-5 % instead of re-sampling until ≤ 3 % (time); all 8 reviewed-wro
 284 rows (45 premature-done, 59 forks = 36.6 %; 180 real-mistake continuation rows) + 426 replay rows (60 %), repeat 1x.
 Variant B (794 rows) is trained only if a second GPU becomes free (Colab allows two sessions; the other one serves the
 round-1 candidate for the AndroidWorld run).
+
+**2026-11-29 09:31 Asia/Manila (PHT), variant A result** (`results/round15/gate_a/gate_a_r2A_result.json`,
+`results/round15/gate_b/sop_r2A_q8.log`).
+
+| | Main | Round 1 | Variant A |
+|---|---|---|---|
+| Held-out task types (54 pairs) | 0 | 1 | 3 (3 wins / 0 losses vs Main) |
+| Held-out apps (30-31 pairs) | 47 % | 58 % | 57 % (3 / 0) |
+| False "done" on gate A (both sets) | 25 | 39 | 24 |
+| AndroidControl (400 episodes): task success / premature "done" | 19.0 % / 5.5 % | 20.5 % / 5.8 % | 20.5 % / **8.5 %** |
+
+Gate A: **FAIL** (+10 points on held-out task types not reached; apps not worse; false "done" not higher). The diagnosis
+holds on our held-out tasks: corrective data removed round 1's stopping-bias regression (39 -> 24) and kept the app gain.
+It does not hold on AndroidControl, where premature "done" rose 5.5 -> 8.5 %: our continuation rows end in the
+teacher's "done" on pool screens, which may teach ending early on unfamiliar ones. Limits: the held-out task types sit at
+Main's floor (0/54), so the gate's first criterion barely moves; n is small (54 + 30 pairs).
