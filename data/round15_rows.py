@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import agent_format as af  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "eval", "pool"))
-from tasks import BY_NAME  # noqa: E402
+from registry import BY_NAME  # noqa: E402  (all task modules: tasks.BY_NAME has only the base ones)
 
 
 def canonical(e, action):
@@ -86,6 +86,27 @@ def same_screen(e1, s1, e2, s2):
     return float(np.abs(thumb(e1, s1) - thumb(e2, s2)).mean()) <= a.match
 
 
+def _full(e, s, cache):
+    k = (e["_dir"], s["img"])
+    if k not in cache:
+        im = Image.open(os.path.join(e["_dir"], s["img"])).convert("L")
+        w, h = im.size
+        cache[k] = np.asarray(im.crop((0, int(h * 0.04), w, h)), dtype=np.int16)  # full resolution, no status bar
+    return cache[k]
+
+
+def identical(e1, s1, e2, s2, cache=None):
+    """Strict: the same screen at full resolution (at most 20 pixels differ by more than 40 grey levels; JPEG noise is
+    smaller). same_screen() (mean difference of 72x160 thumbnails <= --match) cannot see typed text, a toggled switch or
+    a ticked box, so cycles and no-op taps judged with it dropped real steps (2026-11-29 21:45 PHT: 1017 of the trial
+    build's demonstration rows)."""
+    if not same_screen(e1, s1, e2, s2):
+        return False
+    cache = {} if cache is None else cache
+    x, y = _full(e1, s1, cache), _full(e2, s2, cache)
+    return x.shape == y.shape and int((np.abs(x - y) > 40).sum()) <= 20
+
+
 def changed(e, i):
     """Did step i's action visibly change the screen (compared with the next step's pre-action screen)?"""
     st = e["steps"]
@@ -99,7 +120,7 @@ def detour(e, i):
     st = e["steps"]
     if i + 2 >= len(st) or not st[i + 2].get("img"):
         return False
-    return (st[i + 1].get("action") or {}).get("action_type") == "navigate_back" and same_screen(e, st[i], e, st[i + 2])
+    return (st[i + 1].get("action") or {}).get("action_type") == "navigate_back" and identical(e, st[i], e, st[i + 2])
 
 
 def useful(e, i):
@@ -169,7 +190,7 @@ def _typed_ok(e):
 
 
 def ends_right(e):
-    from tasks import BY_NAME as _B
+    _B = BY_NAME
     want = "answer" if _B[e["template"]].answer else "status:complete"
     return e["ended_by"] == want or (e.get("teacher") and want == "status:complete" and e["ended_by"] == "answer")
 
@@ -242,19 +263,19 @@ for (tmpl, inst), es in sorted(by_inst.items()):
     stats["instances_mixed"] += bool(succ) and any(not e["success"] for e in es)
 
 def cycle_noop_drops(e, idx):
-    """Steps (among idx) that make no net progress. Cycles: steps i..j-1 when the screen before step j equals the screen
-    before step i (a detour that came back, e.g. scrolling a menu up and down); no-op taps: the screen after the tap is
-    unchanged. Used for continuation rows since review r2 and for demonstrations since 2026-11-29 19:20 PHT (Haiku
+    """Steps (among idx) that make no net progress. Cycles: steps i..j-1 when the screen before step j is identical() to
+    the screen before step i (a detour that came back, e.g. scrolling a menu up and down); no-op taps: the screen after
+    the tap is identical(). Used for continuation rows since review r2 and for demonstrations since 2026-11-29 19:20 PHT (Haiku
     review of Gemini demonstrations: 6/40 flagged steps, all in one scroll oscillation)."""
-    st_, drop_ = e["steps"], set()
+    st_, drop_, cache = e["steps"], set(), {}
     for a_i, i in enumerate(idx):
         for j in reversed(idx[a_i + 1:]):
-            if same_screen(e, st_[i], e, st_[j]):
+            if identical(e, st_[i], e, st_[j], cache):
                 drop_.update(range(i, j))
                 break
     for i in idx:
         if (st_[i].get("action") or {}).get("action_type") in af.POINT_TYPES and i + 1 < len(st_) and st_[i + 1].get("img") \
-                and float(np.abs(thumb(e, st_[i]) - thumb(e, st_[i + 1])).mean()) < 0.3:
+                and identical(e, st_[i], e, st_[i + 1], cache):
             drop_.add(i)
     return drop_
 

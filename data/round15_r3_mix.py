@@ -10,9 +10,9 @@ Rules (applied to whole episodes, deterministic):
   4. at most --max_inst demonstration episodes per template;
   5. continuations (real-mistake, injected, premature-done) and forks: at most --max_cont per template;
   6. at most --tmpl_rows rows per template (absolute, so the cap does not shrink with the mix);
-  7. the 4 most-trained stock apps (Settings, Clock, NotallyX, Contacts) at most --stock_cap of all rows, trimming the
-     largest stock template while it keeps more than --min_tmpl_rows; if the cap cannot be reached the manifest says so
-     (the builds are not diverse enough).
+  7. the 4 most-trained stock apps (Settings, Clock, NotallyX, Contacts) at most --stock_cap of all rows, and the
+     simulated apps at most --sim_cap (long episodes in our own visual style), trimming the largest such template while
+     it keeps more than --min_tmpl_rows; if a cap cannot be reached the manifest says so (stock_cap_reached).
 Rules 6-7 drop whole episodes (demonstrations before continuations) from the most-represented templates first. The manifest reports the distribution by kind,
 app group, app and template.
 Usage: python data/round15_r3_mix.py <out_dir> <build_dir> [<build_dir> ...] [--max_inst 3] [--tmpl_rows 30] [--stock_cap 0.35]
@@ -39,11 +39,12 @@ def rkind(r):
     return {"r": "recovery_real", "j": "recovery_inject", "d": "recovery_done"}.get(r["episode_id"].split("__")[-1][0], "?")
 
 
-def app_group(app):
-    if app in STOCK4:
+def app_group(template):
+    """By the template's module (an app such as Chrome has both stock and web templates)."""
+    t = BY_NAME[template]
+    if t.app in STOCK4:
         return "stock4"
-    t = next((x for x in BY_NAME.values() if x.app == app), None)
-    mod = type(t).__module__ if t else ""
+    mod = type(t).__module__
     return {"tasks_web": "web", "tasks_apps2": "fdroid_apps2", "tasks_apps3": "stock_new"}.get(
         mod, "simulated" if mod.startswith("tasks_sim") else "stock_other")
 
@@ -72,6 +73,7 @@ def main():
     ap.add_argument("--tmpl_rows", type=int, default=30)
     ap.add_argument("--min_tmpl_rows", type=int, default=8)
     ap.add_argument("--stock_cap", type=float, default=0.35)
+    ap.add_argument("--sim_cap", type=float, default=0.25, help="simulated apps: long episodes, our own visual style")
     a = ap.parse_args()
     rows, schema = [], None
     for b in a.builds:
@@ -116,10 +118,12 @@ def main():
         for e in keep:
             per_t[info[e]["template"]] += len(eps[e])
         stock = sum(v for t, v in per_t.items() if BY_NAME[t].app in STOCK4)
+        sim = sum(v for t, v in per_t.items() if app_group(t) == "simulated")
         over = [t for t, v in per_t.items() if v > a.tmpl_rows]
-        if not over and stock <= a.stock_cap * n:
+        if not over and stock <= a.stock_cap * n and sim <= a.sim_cap * n:
             break
-        pool = over or [t for t in per_t if BY_NAME[t].app in STOCK4 and per_t[t] > a.min_tmpl_rows]
+        pool = over or [t for t in per_t if per_t[t] > a.min_tmpl_rows and (
+            (stock > a.stock_cap * n and BY_NAME[t].app in STOCK4) or (sim > a.sim_cap * n and app_group(t) == "simulated"))]
         if not pool:
             stock_cap_reached = False
             break
@@ -135,7 +139,7 @@ def main():
     man = {"rows_in": n_in, "rows": N, "episodes": len(keep), "builds": a.builds, "rules": vars(a),
            "stock_cap_reached": stock_cap_reached,
            "by_kind": pct(C(rkind(r) for r in out_rows)),
-           "by_app_group": pct(C(app_group(BY_NAME[r["template"]].app) for r in out_rows)),
+           "by_app_group": pct(C(app_group(r["template"]) for r in out_rows)),
            "by_app": pct(C(BY_NAME[r["template"]].app for r in out_rows)),
            "templates": len({r["template"] for r in out_rows}),
            "distinct_goals": len({info[e]["goal"] for e in keep}),
