@@ -45,7 +45,7 @@ def app_group(template):
     if t.app in STOCK4:
         return "stock4"
     mod = type(t).__module__
-    return {"tasks_web": "web", "tasks_apps2": "fdroid_apps2", "tasks_apps3": "stock_new"}.get(
+    return {"tasks_web": "web", "tasks_apps2": "fdroid_apps2", "tasks_apps3": "stock_new", "tasks_fdroid": "fdroid_new"}.get(
         mod, "simulated" if mod.startswith("tasks_sim") else "stock_other")
 
 

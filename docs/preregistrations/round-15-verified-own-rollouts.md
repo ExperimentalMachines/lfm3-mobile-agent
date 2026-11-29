@@ -569,3 +569,11 @@ LoRA pass (r64/alpha128, lr 1e-4) on top of Main costs unseen-app ability whatev
 candidate was trained this way, so their regressions are at least partly the recipe's. Next: R0b = R0 at lr 2e-5
 (training now); expert iteration uses whichever recipe leaves Main's held-out ability intact, and no candidate is
 trained with the 1e-4 recipe again until a control at that recipe matches Main.
+
+**2026-11-30 06:15 Asia/Manila (PHT), C's AndroidWorld seed 7 run is invalid (frozen emulator display).**
+The run finished "116/116" with 0 successes, but the emulator's display froze: 32 episodes show a black screen
+throughout and almost every other episode one identical frame throughout (97 of 99 multi-step episodes unchanged), so
+the model kept waiting on a screen that never changed. Its setup and reset checks had passed. Main's and variant B's
+seed-7 runs are clean (0 frozen episodes), so B's 13 vs 19 stands. New check before any AndroidWorld number is
+reported: `analysis/aw_screen_check.py` (invalid if > 10 % of multi-step episodes show one unchanged screen). C is not
+re-run: it already lost on the held-out apps (8 vs 13).
