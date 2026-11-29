@@ -439,3 +439,50 @@ toggle and says done; Bluetooth off: taps the same point twice as "the Bluetooth
 held-out task types came with memorized stock-app layouts (25 % of its rows were Settings, goals repeated up to 13x);
 this is the overfitting the round-3 mix rules target (stock apps <= 35 %, one demonstration per goal, device
 profiles). AndroidWorld stays a guard, never a training target.
+
+**2026-11-29 22:15 Asia/Manila (PHT), round 3: data, review, training and gates (fixed before the data cut-off).**
+
+Data, cut off at 01:30 PHT 11-30 at the latest (whatever is verified by then):
+
+| Source | Where | Use |
+|---|---|---|
+| Main, under device profiles | Azure ×10 (all train task types, i20-21), EC2 (37 new task types i22; task types with < 3 verified demos i60-61), Mac (new task types i30-31; AnkiDroid i60-63, its APK is arm64-only) | own successes, forks, recovery sources |
+| Gemini 4 Hydrogen through agy (owner's account) | Mac | demos on the 42 simulated-app task types (i40) and on the 39 task types with no verified demo (i50-51); premature-"done" continuations from Azure's Main failures |
+| MAI-UI-8B (Colab L4, tunnelled) | EC2 | real-mistake continuations (EC2 + Azure sources), premature-"done" continuations (EC2 sources) |
+| Earlier runs | main_q8_v2 / v3, recovery_v1, MAI-UI teacher runs | as in variant B |
+
+Builder fixes since variant B, all found on a trial build at 21:40-22:15:
+
+| Bug | Effect | Fix |
+|---|---|---|
+| Row builder looked templates up in `tasks.BY_NAME` (base module only) | crashed on the new task types | full registry |
+| "Same screen" for cycles and no-op taps was the thumbnail test (mean diff ≤ 3 on 72×160) | typed text and toggles are invisible to it: 1017 demonstration rows (trial) and 183 of 495 continuation rows in B dropped as "no progress" (strict test: 290 and 24) | strict full-resolution `identical()` (≤ 20 pixels differ by > 40 grey levels); typing never matches (0/38) |
+| The same attempt id exists in several runs and hosts with different content (858 ids) | episodes merged, reviews applied to the wrong attempt, recovery outputs overwritten | later duplicates renamed; recovery ids carry a source tag; `main_q8_pilot` and EC2 `main_q8_ext` (older runs of v2's instances) left out, as in B |
+| `run_recovery.py` compared generated params with the source's by equality | every task whose setup adds nested keys (Calendar) was skipped | subset check |
+
+Mix: `data/round15_r3_mix.py` with the 16:38 rules plus simulated apps ≤ 25 % of rows (long episodes in our own visual
+style). Targets as at 16:38; a share that misses its target is reported, not padded. Trial on the 21:40 data: 1380
+rows, 100 task types; stock-4 30 %, simulated 25 %, other stock 16 %, web 15 %, new stock 10 %, F-Droid 4 %;
+demonstrations 76 %, forks 14 %, continuations 10 % (the continuation runs above started at 22:10 to close this gap).
+
+Review before training: Claude Haiku subagents judge a stratified sample of ≥ 120 rows (every kind, every app group;
+the screenshot with the target drawn on it, goal, history). A row is wrong if its target is not a correct next step on
+that screen. More than 3 % wrong: fix the cause (filter or source), rebuild, review again. I check by hand: the mix's
+kinds and app groups, no held-out task type, no repeated goal among demonstrations, no task type over its caps.
+
+Gemini rows: tagged by teacher in every row. The owner has not yet decided on the Gemini terms; candidate **C** is
+trained on all rows, and if a GPU is free, **C-noG** without the Gemini rows, so the owner's decision does not block.
+
+Training: as variant B (new LoRA r64 / α128 on Main 0a159c96, lr 1e-4, one pass, 60 % replay; Colab A100, else L4).
+
+Gates, C vs Main, greedy:
+
+| Gate | Set | Pass |
+|---|---|---|
+| A | held-out task types and apps (base module, 6 instances; Azure az2/az3 vs `gateA_main`) | held-out task types ≥ Main + 10 points; held-out apps not worse; false "complete" not higher |
+| B | AndroidControl high-level step accuracy, 400 episodes | ≥ Main − 2 points |
+| AndroidWorld guard | seed 7 on az2 (Linux), paired with Main's 19/116 | ≥ 17/116 and not worse by paired McNemar at p < 0.1 |
+| Held-out 2 (reported) | MedTimer, Cavity, Forkful, Kayak/OSM; 3 instances per task type, T=0, Mac | vs Main 13/69 (11/69 at 16:38 + Forkful 2/27 after the sim-server fix); paired McNemar |
+
+C replaces Main only if A, B and the AndroidWorld guard all pass. If A passes and the AndroidWorld guard fails again,
+the pool-trained line stops and the report says so.
