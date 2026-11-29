@@ -185,6 +185,9 @@ class _App(T):
         pass
 
     def setup(self, d, p, rng):
+        # The pool snapshot does not hold these apps and the runners restore it before every attempt; until 2026-11-29
+        # 14:00 PHT only validate_apps2.py installed them. No-op when the app is already installed.
+        install_apps2(d, [self.pkg])
         self.seed(d, p, rng)
         p["_a0"] = SNAP[self.pkg](d)
 

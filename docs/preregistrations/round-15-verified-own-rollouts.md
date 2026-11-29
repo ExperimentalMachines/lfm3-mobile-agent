@@ -374,3 +374,22 @@ holds on our held-out tasks: corrective data removed round 1's stopping-bias reg
 It does not hold on AndroidControl, where premature "done" rose 5.5 -> 8.5 %: our continuation rows end in the
 teacher's "done" on pool screens, which may teach ending early on unfamiliar ones. Limits: the held-out task types sit at
 Main's floor (0/54), so the gate's first criterion barely moves; n is small (54 + 30 pairs).
+
+**2026-11-29 14:31 Asia/Manila (PHT), variant B result** (`results/round15/gate_a/gate_a_r2B_result.json`,
+`results/round15/gate_b/sop_r2B_q8.log`). Served on a Colab L4 after the AWS login returned (first merge failed: the
+model needs `trust_remote_code=True`; fixed, same Q8_0 conversion and server settings as variant A).
+
+| | Main | Round 1 | Variant A | Variant B |
+|---|---|---|---|---|
+| Held-out task types (54 pairs) | 0 | 1 | 3 | **7** (7 wins / 0 losses, p = 0.016) |
+| Held-out apps | 44-47 % | 58 % | 57 % | 50 % (32 pairs; 2 / 0) |
+| False "done" on gate A (both sets) | 25 | 39 | 24 | 29 (task types 17 -> 26, apps 8 -> 3) |
+| AndroidControl (400): progress / task success / premature "done" | 0.431 / 19.0 % / 5.5 % | 0.425 / 20.5 % / 5.8 % | 0.420 / 20.5 % / 8.5 % | 0.426 / 20.3 % / 7.3 % |
+
+Gate A: **FAIL** on one criterion only: the +10-point rule on held-out task types passes (0 -> 13 %), apps are not
+worse, but false "done" is higher (25 -> 29). The gain sits in 2 of 9 held-out task types (settings_24h_time 4/6,
+notes_archive 3/6; Main 0/6 each), so the template-clustered 95 % CI is [0.0, 0.315]. Contamination check: no row of
+variant B has a held-out template, and no row's text mentions "archive" or "24-hour"/"24 hour"/"24h". What B adds
+over A: plain own successes, teacher demonstrations and injected-mistake continuations (794 rows vs 284). Reading: the
+broader mix transfers navigation to new task types better than the corrective-only mix; AndroidControl stays within
+noise for every candidate. AndroidWorld seed 7 for B runs on az2 (paired with Main's run there).

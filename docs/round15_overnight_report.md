@@ -9,9 +9,12 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 | Main | 0 | 47 % | 25 | 19.0 % / 5.5 % |
 | Round 1 (801 rows, own successes x3) | 1 | 58 % | **39** | 20.5 % / 5.8 % |
 | Variant A (284 corrective rows + replay) | **3** | 57 % | **24** | 20.5 % / **8.5 %** |
-| Variant B (794 rows, exploratory) | trained (weights in `results/round15/train/r15dB/`); **not evaluated**: AWS login expired, so its serving VM could not be allowed through EC2's firewall | | | |
+| Variant B (794 rows: all kinds incl. teacher demos) | **7** (p = 0.016) | 50 % | 29 | 20.3 % / 7.3 % |
 
-- **Gate A failed for both** on its +10-point rule; that rule sits on held-out task types where Main scores 0/54, so it
+- **Variant B (all row kinds) is the first candidate to move held-out task types**: 0 -> 7 of 54 (7 wins, 0 losses,
+  p = 0.016), concentrated in 2 of 9 task types (24-hour time, archive a note); no held-out wording in its rows. It
+  fails gate A only on false "done" (25 -> 29). AndroidControl stays within noise for every candidate.
+- **Gate A failed for round 1 and variant A** on its +10-point rule; that rule sits on held-out task types where Main scores 0/54, so it
   barely moves.
 - **Round 1 made the stopping bias worse** (false "done" 25 -> 39) while improving transfer to new apps. Cause in the
   data: 59 % of its rows were near-duplicates, every own-success ends in "done", repeated 3x.
@@ -53,7 +56,6 @@ Everything below is also logged, with times, in [the preregistration](preregistr
 - **Emulator clock:** the pool snapshot's clock runs about a day behind, which trips Cloudflare on some sites; resync the clock after each reset (planned fix).
 
 - **Azure CLI login expired** (`! az login`): VMs cannot be deallocated until then (they stay busy instead).
-- **`! aws login`** (expired ~10:00): needed to evaluate variant B (its server is up but unreachable; the A100 is stopped at 12:30 if auth is not back). Then: allow the VM's IP in the EC2 security group and the waiting scripts start B's gate A and AndroidWorld seed 7 automatically.
 - **AWS quota requests pending** (us-west-2): SageMaker 1x ml.g6.2xlarge training, EC2 8 vCPU G-family.
 - **Finding in an older harness:** `scripts/androidworld/local_sealed_aw_e.sh` cold-boots without rebuilding per-task
   reset snapshots, so those runs may have had no per-task reset.
