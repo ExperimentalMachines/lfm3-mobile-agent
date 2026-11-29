@@ -1,0 +1,3482 @@
+{
+ "dating_swipe_sequence": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 160494,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 103, 'action': 'pass'}, {'profile': 115, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 0,
+    "seed": 160494,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 160494,
+    "mode": "ready",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 103, 'action': 'pass'}, {'profile': 115, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 103}, {'action': 'pass', 'profile': 115}, {'actio\"]"
+   },
+   {
+    "k": 0,
+    "seed": 160494,
+    "mode": "ready",
+    "case": "negative: stopped one short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 103, 'action': 'pass'}, {'profile': 115, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 103}, {'action': 'pass', 'profile': 115}]\"]"
+   },
+   {
+    "k": 0,
+    "seed": 160494,
+    "mode": "ready",
+    "case": "negative: off by one: liked one too early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 103, 'action': 'pass'}, {'profile': 115, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 103}, {'action': 'pass', 'profile': 115}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".swipes: want [{'profile': 135, 'action': 'superlike'}] got []\"]"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 135, 'action': 'superlike'}] got [{'action': 'pass', 'profile': 114}, {'action': 'superlike', 'profile': 135}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "negative: right person, other kind of like",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[0].action: want superlike got like']"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "negative: liked the profile after the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 135, 'action': 'superlike'}] got [{'action': 'superlike', 'profile': 114}, {'action': 'pass', 'profile': 135}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 275589,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True', \".swipes: want [{'profile': 110, 'action': 'pass'}, {'profile': 113, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 110, 'action': 'pass'}, {'profile': 113, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 110}, {'action': 'pass', 'profile': 113}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: stopped one short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 110, 'action': 'pass'}, {'profile': 113, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 110}, {'action': 'pass', 'profile': 113}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: right person, other kind of like",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[2].action: want like got superlike']"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: liked the profile after the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 110, 'action': 'pass'}, {'profile': 113, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 110}, {'action': 'pass', 'profile': 113}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: off by one: liked one too early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8, 135]', \".swipes: want [{'profile': 110, 'action': 'pass'}, {'profile': 113, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 110}, {'action': 'pass', 'profile': 113}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 282051,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 435522,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 120, 'action': 'pass'}, {'profile': 140, 'action': 'like'}] got []\"]"
+   },
+   {
+    "k": 3,
+    "seed": 435522,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 435522,
+    "mode": "ready",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 120, 'action': 'pass'}, {'profile': 140, 'action': 'like'}] got [{'action': 'pass', 'profile': 104}, {'action': 'pass', 'profile': 120}, {'actio\"]"
+   },
+   {
+    "k": 3,
+    "seed": 435522,
+    "mode": "ready",
+    "case": "negative: stopped one short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 120, 'action': 'pass'}, {'profile': 140, 'action': 'like'}] got [{'action': 'like', 'profile': 140}]\"]"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 105] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 105, 'action': 'like'}, {'profile': 128, 'action': 'like'}] got []\"]"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 105, 'action': 'like'}, {'profile': 128, 'action': 'like'}] got [{'action': 'like', 'profile': 105}, {'action': 'like', 'profile': 128}, {'actio\"]"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "negative: stopped one short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 105] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 105, 'action': 'like'}, {'profile': 128, 'action': 'like'}] got [{'action': 'like', 'profile': 128}]\"]"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "negative: right person, other kind of like",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[0].action: want like got superlike']"
+   },
+   {
+    "k": 4,
+    "seed": 787800,
+    "mode": "ready",
+    "case": "negative: liked the profile after the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 105] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 105, 'action': 'like'}, {'profile': 128, 'action': 'like'}] got [{'action': 'pass', 'profile': 105}, {'action': 'like', 'profile': 128}, {'actio\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True', \".swipes: want [{'profile': 108, 'action': 'pass'}, {'profile': 138, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: one more profile swiped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 108, 'action': 'pass'}, {'profile': 138, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 108}, {'action': 'pass', 'profile': 115}, {'actio\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: stopped one short",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 108, 'action': 'pass'}, {'profile': 138, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 108}, {'action': 'pass', 'profile': 139}]\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: right person, other kind of like",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[1].action: want like got superlike']"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: liked the profile after the right one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 108, 'action': 'pass'}, {'profile': 138, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 108}, {'action': 'like', 'profile': 115}, {'actio\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: off by one: liked one too early",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 108, 'action': 'pass'}, {'profile': 138, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 108}, {'action': 'pass', 'profile': 139}]\"]"
+   },
+   {
+    "k": 5,
+    "seed": 762943,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   }
+  ],
+  "goals": [
+   "In Kindred's Discover, pass on the first three profiles you're shown.",
+   "In Kindred's Discover, pass on the first profile you see and super like the first one. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's Discover, pass on the first three profiles you see and like the fourth one. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "In Kindred's Discover, like the first profile you see, then pass on the next one.",
+   "In Kindred's Discover, like the first two profiles you're shown.",
+   "In Kindred's Discover, pass on the first two profiles you see and like the third one. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\"."
+  ]
+ },
+ "dating_like_by_criteria": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 117, 'action': 'like'}, {'profile': 127, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 117, 'action': 'like'}, {'profile': 127, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 133}]\"]"
+   },
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[0].action: want like got superlike']"
+   },
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8, 116]', \".swipes: want [{'profile': 117, 'action': 'like'}, {'profile': 127, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 116}, {'action': 'like', 'profile': 117}, {'actio\"]"
+   },
+   {
+    "k": 0,
+    "seed": 740278,
+    "mode": "ready",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 117, 'action': 'like'}, {'profile': 127, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 117}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".swipes: want [{'profile': 127, 'action': 'like'}, {'profile': 131, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 127, 'action': 'like'}, {'profile': 131, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 131}, {'action': 'like', 'profile': 144}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[0].action: want like got superlike']"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 127, 'action': 'like'}, {'profile': 131, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 103}, {'action': 'like', 'profile': 127}, {'actio\"]"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 127, 'action': 'like'}, {'profile': 131, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 127}]\"]"
+   },
+   {
+    "k": 1,
+    "seed": 819131,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 112] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 112, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 112] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 112, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 148}]\"]"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[1].action: want like got superlike']"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 112, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 107}, {'action': 'like', 'profile': 112}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 519544,
+    "mode": "ready",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 112, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 112}]\"]"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True', \".swipes: want [{'profile': 102, 'action': 'pass'}, {'profile': 111, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 102, 'action': 'pass'}, {'profile': 111, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 102}, {'action': 'like', 'profile': 111}, {'actio\"]"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[4].action: want like got superlike']"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 102, 'action': 'pass'}, {'profile': 111, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 102}, {'action': 'pass', 'profile': 111}, {'actio\"]"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 102, 'action': 'pass'}, {'profile': 111, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 140}]\"]"
+   },
+   {
+    "k": 3,
+    "seed": 728951,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 113, 'action': 'pass'}, {'profile': 126, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 113, 'action': 'pass'}, {'profile': 126, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 113}]\"]"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[1].action: want like got superlike']"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8, 120]', \".swipes: want [{'profile': 113, 'action': 'pass'}, {'profile': 126, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 113}, {'action': 'like', 'profile': 120}, {'actio\"]"
+   },
+   {
+    "k": 4,
+    "seed": 599734,
+    "mode": "ready",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 113, 'action': 'pass'}, {'profile': 126, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 126}]\"]"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".swipes: want [{'profile': 101, 'action': 'pass'}, {'profile': 105, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "negative: liked the earlier one with the interest (fails the other condition)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 101, 'action': 'pass'}, {'profile': 105, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 111}, {'action': 'like', 'profile': 133}]\"]"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "negative: super liked instead of liked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.swipes[1].action: want like got superlike']"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "negative: liked the next profile too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 101, 'action': 'pass'}, {'profile': 105, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 101}, {'action': 'like', 'profile': 105}, {'actio\"]"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "negative: liked without passing the ones before",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 101, 'action': 'pass'}, {'profile': 105, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 105}]\"]"
+   },
+   {
+    "k": 5,
+    "seed": 599521,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   }
+  ],
+  "goals": [
+   "In Kindred's Discover, find the first person who lists Swimming as an interest and is 40 or younger, and like them. Pass on everyone shown before them.",
+   "In Kindred's Discover, find the first person who lists Photography as an interest and is verified, and like them. Pass on everyone shown before them. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's Discover, find the first person who lists Surfing as an interest and is within 15 km of you, and like them. Pass on everyone shown before them.",
+   "In Kindred's Discover, find the first person who lists Baking as an interest and is within 10 km of you, and like them. Pass on everyone shown before them. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "In Kindred's Discover, find the first person who lists Cooking as an interest and is within 15 km of you, and like them. Pass on everyone shown before them.",
+   "In Kindred's Discover, find the first person who lists Volunteering as an interest and is 31 or younger, and like them. Pass on everyone shown before them."
+  ]
+ },
+ "dating_discovery_settings": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 48 got 35', '.filters.age_min: want 36 got 22', '.filters.show_me: want women got everyone', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.incognito: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 48 got 35', '.filters.age_min: want 36 got 22']"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "negative: minimum age off by one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_min: want 36 got 37']"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "negative: maximum age left as it was",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 48 got 36']"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.read_receipts: want False got True']"
+   },
+   {
+    "k": 0,
+    "seed": 46695,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 941229,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.show_me: want men got everyone', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.read_receipts: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 941229,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 941229,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.show_me: want men got everyone']"
+   },
+   {
+    "k": 1,
+    "seed": 941229,
+    "mode": "onboarding",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.incognito: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 941229,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 560350,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.distance: want 25 got 10', '.filters.show_me: want everyone got men']"
+   },
+   {
+    "k": 2,
+    "seed": 560350,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 560350,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.show_me: want everyone got men']"
+   },
+   {
+    "k": 2,
+    "seed": 560350,
+    "mode": "ready",
+    "case": "negative: wrong distance",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.distance: want 25 got 2']"
+   },
+   {
+    "k": 2,
+    "seed": 560350,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.read_receipts: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 317402,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.show_me: want men got everyone', '.privacy.read_receipts: want False got True', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 317402,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 317402,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.read_receipts: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 317402,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.incognito: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 775336,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_min: want 22 got 25', '.filters.verified_only: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 775336,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 775336,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_min: want 22 got 25']"
+   },
+   {
+    "k": 4,
+    "seed": 775336,
+    "mode": "ready",
+    "case": "negative: minimum age off by one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_min: want 22 got 23']"
+   },
+   {
+    "k": 4,
+    "seed": 775336,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.read_receipts: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 37 got 34', '.filters.age_min: want 30 got 26', '.filters.show_me: want men got women', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 37 got 34', '.filters.age_min: want 30 got 26']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "negative: minimum age off by one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_min: want 30 got 31']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "negative: maximum age left as it was",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.filters.age_max: want 37 got 34']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.read_receipts: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 771309,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   }
+  ],
+  "goals": [
+   "In Kindred's settings, set \"Show me\" to Women, set the age range to 36 to 48, and turn on Incognito mode. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's settings, set \"Show me\" to Men and turn off read receipts. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's settings, set \"Show me\" to Everyone and set the maximum distance to 25 km.",
+   "In Kindred's settings, set \"Show me\" to Men, turn off read receipts, and hide your distance from others.",
+   "In Kindred's settings, set the age range to 22 to 34 and show only verified profiles.",
+   "In Kindred's settings, set \"Show me\" to Men and set the age range to 30 to 37. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\"."
+  ]
+ },
+ "dating_message_match": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 839766,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 5, 'id': 1, 'match': 5, 'text': 'probably a long run and then brunch'} got [{'from': 5, 'id': 1, 'match': 5, 'text': 'probably a long run and then brunch'}\"]"
+   },
+   {
+    "k": 0,
+    "seed": 839766,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 839766,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 5, 'id': 1, 'match': 5, 'text': 'probably a long run and then brunch'} got [{'from': 5, 'id': 1, 'match': 5, 'text': 'probably a long run and then brunch'}\"]"
+   },
+   {
+    "k": 0,
+    "seed": 839766,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[39].text: want let s do the museum next saturday got let s do the']"
+   },
+   {
+    "k": 0,
+    "seed": 839766,
+    "mode": "ready",
+    "case": "negative: sent to another match",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[39].match: want 8 got 1']"
+   },
+   {
+    "k": 1,
+    "seed": 908480,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 8, 'text': 'the cinnamon buns are unreal'}, {' got [{'from': 'me', 'id': 1, 'match': 8, 'text': 'the cinnamon buns are unreal'}, {'\"]"
+   },
+   {
+    "k": 1,
+    "seed": 908480,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 908480,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 8, 'text': 'the cinnamon buns are unreal'}, {' got [{'from': 'me', 'id': 1, 'match': 8, 'text': 'the cinnamon buns are unreal'}, {'\"]"
+   },
+   {
+    "k": 1,
+    "seed": 908480,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[40].text: want i know a great taco place nearby got i know a']"
+   },
+   {
+    "k": 1,
+    "seed": 908480,
+    "mode": "ready",
+    "case": "negative: sent to another match",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[40].match: want 7 got 1']"
+   },
+   {
+    "k": 2,
+    "seed": 363010,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 7, 'text': 'sounds fun'}, {'from': 7, 'id': 2, got [{'from': 'me', 'id': 1, 'match': 7, 'text': 'sounds fun'}, {'from': 7, 'id': 2,\"]"
+   },
+   {
+    "k": 2,
+    "seed": 363010,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 363010,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 7, 'text': 'sounds fun'}, {'from': 7, 'id': 2, got [{'from': 'me', 'id': 1, 'match': 7, 'text': 'sounds fun'}, {'from': 7, 'id': 2,\"]"
+   },
+   {
+    "k": 2,
+    "seed": 363010,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[33].text: want let s do the museum next saturday got let s do the']"
+   },
+   {
+    "k": 2,
+    "seed": 363010,
+    "mode": "ready",
+    "case": "negative: sent to the match with the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[33].match: want 7 got 6']"
+   },
+   {
+    "k": 3,
+    "seed": 806568,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 8, 'text': 'love them i m very competitive tho got [{'from': 'me', 'id': 1, 'match': 8, 'text': 'love them i m very competitive tho\"]"
+   },
+   {
+    "k": 3,
+    "seed": 806568,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 806568,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 'me', 'id': 1, 'match': 8, 'text': 'love them i m very competitive tho got [{'from': 'me', 'id': 1, 'match': 8, 'text': 'love them i m very competitive tho\"]"
+   },
+   {
+    "k": 3,
+    "seed": 806568,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[33].text: want let s do the museum next saturday got let s do the']"
+   },
+   {
+    "k": 3,
+    "seed": 806568,
+    "mode": "ready",
+    "case": "negative: sent to the match with the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[33].match: want 5 got 2']"
+   },
+   {
+    "k": 4,
+    "seed": 821836,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 7, 'id': 1, 'match': 7, 'text': 'good morning'}, {'from': 7, 'id': 2,  got [{'from': 7, 'id': 1, 'match': 7, 'text': 'good morning'}, {'from': 7, 'id': 2, \"]"
+   },
+   {
+    "k": 4,
+    "seed": 821836,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 821836,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 7, 'id': 1, 'match': 7, 'text': 'good morning'}, {'from': 7, 'id': 2,  got [{'from': 7, 'id': 1, 'match': 7, 'text': 'good morning'}, {'from': 7, 'id': 2, \"]"
+   },
+   {
+    "k": 4,
+    "seed": 821836,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[48].text: want haha i m in what time works for you got haha i m in what']"
+   },
+   {
+    "k": 4,
+    "seed": 821836,
+    "mode": "ready",
+    "case": "negative: sent to the match with the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[48].match: want 6 got 1']"
+   },
+   {
+    "k": 5,
+    "seed": 122832,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 4, 'id': 1, 'match': 4, 'text': 'hi there how s your week going'}, {'f got [{'from': 4, 'id': 1, 'match': 4, 'text': 'hi there how s your week going'}, {'f\"]"
+   },
+   {
+    "k": 5,
+    "seed": 122832,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 122832,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'from': 4, 'id': 1, 'match': 4, 'text': 'hi there how s your week going'}, {'f got [{'from': 4, 'id': 1, 'match': 4, 'text': 'hi there how s your week going'}, {'f\"]"
+   },
+   {
+    "k": 5,
+    "seed": 122832,
+    "mode": "ready",
+    "case": "negative: only the first half",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[50].text: want that hike sounds great count me in got that hike sounds']"
+   },
+   {
+    "k": 5,
+    "seed": 122832,
+    "mode": "ready",
+    "case": "negative: sent to the match with the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[50].match: want 1 got 4']"
+   }
+  ],
+  "goals": [
+   "Message Owen on Kindred: \"Let's do the museum next Saturday\"",
+   "In Kindred, send your match Nora the message: I know a great taco place nearby.",
+   "Open your Kindred chat with Sam and send \"Let's do the museum next Saturday\"",
+   "In Kindred, send your match Riley the message: Let's do the museum next Saturday.",
+   "Open your Kindred chat with Sam and send \"Haha, I'm in. What time works for you?\"",
+   "Open your Kindred chat with Cassie and send \"That hike sounds great, count me in\""
+  ]
+ },
+ "dating_edit_profile": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time', '.me.interests[0]: want Travel got Photography', '.me.interests[1]: want Film got Travel', '.me.interests[2]: want Tennis go"
+   },
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "negative: new bio added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time weekends are for farme']"
+   },
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "negative: bio not saved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time']"
+   },
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "negative: an interest not added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Travel', 'Film', 'Tennis', 'Cats', 'Chess'] got ['Travel', 'Film', 'Tennis', 'Cats']\"]"
+   },
+   {
+    "k": 0,
+    "seed": 586416,
+    "mode": "ready",
+    "case": "negative: removed the wrong interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[0]: want Travel got Photography']"
+   },
+   {
+    "k": 1,
+    "seed": 812403,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[0]: want Hiking got Travel', '.me.interests[1]: want Board games got Gardening', '.me.interests[2]: want Travel got Podcasts', '.me.interests[3]: want Gardening got Karaoke', '.me.interests[4]: want Karaoke got Surfing', '.onboarding.adult: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 812403,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 812403,
+    "mode": "onboarding",
+    "case": "negative: an interest not added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Hiking', 'Board games', 'Travel', 'Gardening', 'Karaoke'] got ['Hiking', 'Travel', 'Gardening', 'Karaoke']\"]"
+   },
+   {
+    "k": 1,
+    "seed": 812403,
+    "mode": "onboarding",
+    "case": "negative: removed the wrong interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[2]: want Travel got Gardening', '.me.interests[3]: want Gardening got Podcasts']"
+   },
+   {
+    "k": 1,
+    "seed": 812403,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time', '.me.interests[0]: want Yoga got Photography', '.me.interests[1]: want Photography got Gardening', '.onboarding.adult: want "
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "negative: new bio added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time weekends are for farme']"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "negative: bio not saved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got new to the city and exploring one neighbourhood at a time']"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "negative: an interest not added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Yoga', 'Photography', 'Podcasts', 'Karaoke', 'Dogs'] got ['Photography', 'Podcasts', 'Karaoke', 'Dogs']\"]"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "negative: removed the wrong interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[1]: want Photography got Gardening']"
+   },
+   {
+    "k": 2,
+    "seed": 582191,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 154469,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got coffee first adventures second looking for someone kind who laughs easily', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 154469,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 154469,
+    "mode": "onboarding",
+    "case": "negative: new bio added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got coffee first adventures second looking for someone kind who laughs easily weeken']"
+   },
+   {
+    "k": 3,
+    "seed": 154469,
+    "mode": "onboarding",
+    "case": "negative: bio not saved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want weekends are for farmers markets board games and finding the best dumplings in t got coffee first adventures second looking for someone kind who laughs easily']"
+   },
+   {
+    "k": 3,
+    "seed": 154469,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 388805,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[2]: want Tennis got Painting', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 388805,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 388805,
+    "mode": "onboarding",
+    "case": "negative: an interest not added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Climbing', 'Film', 'Tennis', 'Cats', 'Surfing'] got ['Climbing', 'Film', 'Cats', 'Surfing']\"]"
+   },
+   {
+    "k": 4,
+    "seed": 388805,
+    "mode": "onboarding",
+    "case": "negative: removed the wrong interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[0]: want Climbing got Film', '.me.interests[1]: want Film got Painting']"
+   },
+   {
+    "k": 4,
+    "seed": 388805,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want part time painter full time optimist looking for someone who likes slow mornings got coffee first adventures second looking for someone kind who laughs easily', \".me.interests: want ['Reading', 'Cycling'] got ['Cycling', 'Climbing', 'Swimming']\", '.onboarding.adult: wa"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: new bio added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want part time painter full time optimist looking for someone who likes slow mornings got coffee first adventures second looking for someone kind who laughs easily part t']"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: bio not saved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.bio: want part time painter full time optimist looking for someone who likes slow mornings got coffee first adventures second looking for someone kind who laughs easily']"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: an interest not added",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Reading', 'Cycling'] got ['Cycling']\"]"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: an extra interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.interests: want ['Reading', 'Cycling'] got ['Hiking', 'Reading', 'Cycling']\"]"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: removed the wrong interest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.interests[1]: want Cycling got Swimming']"
+   },
+   {
+    "k": 5,
+    "seed": 97179,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   }
+  ],
+  "goals": [
+   "Update your Kindred profile: replace your bio with \"Weekends are for farmers markets, board games and finding the best dumplings in town.\" and in your interests remove Photography and add Chess.",
+   "Update your Kindred profile: in your interests remove Surfing and Podcasts and add Hiking and Board games. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "Update your Kindred profile: replace your bio with \"Weekends are for farmers markets, board games and finding the best dumplings in town.\" and in your interests remove Gardening and add Yoga.",
+   "Update your Kindred profile: replace your bio with \"Weekends are for farmers markets, board games and finding the best dumplings in town.\"",
+   "Update your Kindred profile: in your interests remove Painting and add Tennis.",
+   "Update your Kindred profile: replace your bio with \"Part-time painter, full-time optimist. Looking for someone who likes slow mornings and long walks.\" and in your interests remove Climbing and Swimming and add Reading. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\"."
+  ]
+ },
+ "dating_photo_order": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 691303,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph4 got ph1', '.me.photos[1]: want ph1 got ph2', '.me.photos[2]: want ph2 got ph3', '.me.photos[3]: want ph3 got ph4', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 691303,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 691303,
+    "mode": "onboarding",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph4 got ph5', '.me.photos[4]: want ph5 got ph4']"
+   },
+   {
+    "k": 0,
+    "seed": 691303,
+    "mode": "onboarding",
+    "case": "negative: moved only one place earlier",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph4 got ph1', '.me.photos[1]: want ph1 got ph2', '.me.photos[2]: want ph2 got ph4']"
+   },
+   {
+    "k": 0,
+    "seed": 691303,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.photos: want ['ph5', 'ph2', 'ph3', 'ph4'] got ['ph1', 'ph2', 'ph3', 'ph4', 'ph5']\", '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph5 got ph2', '.me.photos[1]: want ph2 got ph3', '.me.photos[2]: want ph3 got ph4', '.me.photos[3]: want ph4 got ph5']"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "negative: moved only one place earlier",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph5 got ph2', '.me.photos[1]: want ph2 got ph3', '.me.photos[2]: want ph3 got ph5']"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "negative: second step missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.photos: want ['ph5', 'ph2', 'ph3', 'ph4'] got ['ph5', 'ph1', 'ph2', 'ph3', 'ph4']\"]"
+   },
+   {
+    "k": 1,
+    "seed": 919679,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 639354,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.photos: want ['ph2', 'ph3', 'ph4', 'ph5'] got ['ph1', 'ph2', 'ph3', 'ph4', 'ph5']\"]"
+   },
+   {
+    "k": 2,
+    "seed": 639354,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 639354,
+    "mode": "ready",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph2 got ph1']"
+   },
+   {
+    "k": 3,
+    "seed": 468034,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph5 got ph1', '.me.photos[1]: want ph1 got ph2', '.me.photos[2]: want ph2 got ph3', '.me.photos[3]: want ph3 got ph4', '.me.photos[4]: want ph4 got ph5']"
+   },
+   {
+    "k": 3,
+    "seed": 468034,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 468034,
+    "mode": "ready",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph5 got ph1', '.me.photos[1]: want ph1 got ph2', '.me.photos[2]: want ph2 got ph3', '.me.photos[3]: want ph3 got ph4', '.me.photos[4]: want ph4 got ph5']"
+   },
+   {
+    "k": 3,
+    "seed": 468034,
+    "mode": "ready",
+    "case": "negative: moved only one place earlier",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph5 got ph1', '.me.photos[1]: want ph1 got ph2', '.me.photos[2]: want ph2 got ph3', '.me.photos[3]: want ph3 got ph5']"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph2 got ph1', '.me.photos[1]: want ph3 got ph2', '.me.photos[2]: want ph4 got ph3', '.me.photos[3]: want ph5 got ph4', '.me.photos[4]: want ph1 got ph5', '.onboarding.adult: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph2 got ph1', '.me.photos[4]: want ph1 got ph2']"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "negative: moved only one place later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[1]: want ph3 got ph1', '.me.photos[2]: want ph4 got ph3', '.me.photos[3]: want ph5 got ph4', '.me.photos[4]: want ph1 got ph5']"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "negative: made it the main photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph2 got ph1', '.me.photos[1]: want ph3 got ph2', '.me.photos[2]: want ph4 got ph3', '.me.photos[3]: want ph5 got ph4', '.me.photos[4]: want ph1 got ph5']"
+   },
+   {
+    "k": 4,
+    "seed": 493203,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.photos: want ['ph3', 'ph1', 'ph2', 'ph5'] got ['ph1', 'ph2', 'ph3', 'ph4', 'ph5']\", '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "negative: the neighbouring photo instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph3 got ph5', '.me.photos[3]: want ph5 got ph3']"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "negative: moved only one place earlier",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.me.photos[0]: want ph3 got ph1', '.me.photos[1]: want ph1 got ph3']"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "negative: second step missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".me.photos: want ['ph3', 'ph1', 'ph2', 'ph5'] got ['ph3', 'ph1', 'ph2', 'ph4', 'ph5']\"]"
+   },
+   {
+    "k": 5,
+    "seed": 986483,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   }
+  ],
+  "goals": [
+   "In your Kindred profile, make your \"Garden harvest\" photo your main photo. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In your Kindred profile, make your \"Sunset sail\" photo your main photo and delete your \"Camping under the stars\" photo. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "In your Kindred profile, delete your \"Camping under the stars\" photo.",
+   "In your Kindred profile, make your \"Latte art attempt\" photo your main photo.",
+   "In your Kindred profile, move your \"Concert last summer\" photo to the last position. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In your Kindred profile, make your \"Bookshop find\" photo your main photo and delete your \"Concert last summer\" photo."
+  ]
+ },
+ "dating_report_block": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".reports: want [{'profile': 2, 'reason': 'Offensive profile', 'details': ''}] got []\"]"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "negative: the near-identical name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.reports[0].profile: want 2 got 5']"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "negative: wrong reason",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.reports[0].reason: want Offensive profile got Fake profile']"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "negative: block box the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [] got [2]', '.matches: want [1, 2, 3, 4, 5, 6, 7, 8] got [1, 3, 4, 5, 6, 7, 8]', \".messages: want [{'from': 5, 'id': 1, 'match': 5, 'text': 'thanks it was a great day'}, {'from': got [{'from': 5, 'id': 1, 'match': 5, 'text': 'thanks it was a great day'}, {'from':\"]"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "negative: details typed that were not asked for",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.reports[0].details: want  got spam']"
+   },
+   {
+    "k": 0,
+    "seed": 316933,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 286868,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 5, 6, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8]', \".messages: want [{'from': 'me', 'id': 1, 'match': 6, 'text': 'probably a long run and then brunc got [{'from': 'me', 'id': 1, 'match': 6, 'text': 'probably a long run and then brunc\"]"
+   },
+   {
+    "k": 1,
+    "seed": 286868,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 286868,
+    "mode": "ready",
+    "case": "negative: the near-identical name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches[3]: want 5 got 4', '.matches[4]: want 6 got 5', '.matches[5]: want 7 got 6', \".messages: want [{'from': 'me', 'id': 1, 'match': 6, 'text': 'probably a long run and then brunc got [{'from': 'me', 'id': 1, 'match': 6, 'text': 'probably a long run and then brunc\"]"
+   },
+   {
+    "k": 1,
+    "seed": 286868,
+    "mode": "ready",
+    "case": "negative: blocked instead of unmatched",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [] got [4]']"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [141] got []', \".reports: want [{'profile': 141, 'reason': 'Seems underage', 'details': ''}] got []\"]"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "negative: the second profile instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked[0]: want 141 got 119', '.reports[0].profile: want 141 got 119']"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "negative: wrong reason",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.reports[0].reason: want Seems underage got Fake profile']"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "negative: block box the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [141] got []']"
+   },
+   {
+    "k": 2,
+    "seed": 563534,
+    "mode": "ready",
+    "case": "negative: details typed that were not asked for",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.reports[0].details: want  got spam']"
+   },
+   {
+    "k": 3,
+    "seed": 630462,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8]', \".messages: want [{'from': 'me', 'id': 1, 'match': 8, 'text': 'what are you up to this weekend'}, got [{'from': 'me', 'id': 1, 'match': 8, 'text': 'what are you up to this weekend'},\"]"
+   },
+   {
+    "k": 3,
+    "seed": 630462,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 630462,
+    "mode": "ready",
+    "case": "negative: the near-identical name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches[2]: want 3 got 4', '.matches[3]: want 4 got 5', '.matches[4]: want 5 got 6', '.messages[8].from: want me got 6', '.messages[8].id: want 13 got 9', '.messages[8].match: want 3 got 6']"
+   },
+   {
+    "k": 3,
+    "seed": 630462,
+    "mode": "ready",
+    "case": "negative: blocked instead of unmatched",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [] got [6]']"
+   },
+   {
+    "k": 4,
+    "seed": 124452,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [2] got []', '.matches: want [1, 3, 4, 5, 6, 7, 8] got [1, 2, 3, 4, 5, 6, 7, 8]', \".messages: want [{'from': 'me', 'id': 1, 'match': 5, 'text': 'nice there s a gig on friday'}, {' got [{'from': 'me', 'id': 1, 'match': 5, 'text': 'nice there s a gig on friday'}, {'\"]"
+   },
+   {
+    "k": 4,
+    "seed": 124452,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 124452,
+    "mode": "ready",
+    "case": "negative: the near-identical name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked[0]: want 2 got 7', '.matches[1]: want 3 got 2', '.matches[2]: want 4 got 3', '.matches[3]: want 5 got 4', '.matches[4]: want 6 got 5', '.matches[5]: want 7 got 6']"
+   },
+   {
+    "k": 4,
+    "seed": 124452,
+    "mode": "ready",
+    "case": "negative: unmatched instead of blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [2] got []']"
+   },
+   {
+    "k": 5,
+    "seed": 120736,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [8] got []', '.matches: want [1, 2, 3, 4, 5, 6, 7] got [1, 2, 3, 4, 5, 6, 7, 8]', \".messages: want [{'from': 4, 'id': 1, 'match': 4, 'text': 'sounds fun'}, {'from': 'me', 'id': 2, got [{'from': 4, 'id': 1, 'match': 4, 'text': 'sounds fun'}, {'from': 'me', 'id': 2,\"]"
+   },
+   {
+    "k": 5,
+    "seed": 120736,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 120736,
+    "mode": "ready",
+    "case": "negative: the near-identical name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked[0]: want 8 got 4', '.matches[3]: want 4 got 5', '.matches[4]: want 5 got 6', '.matches[5]: want 6 got 7', '.matches[6]: want 7 got 8', \".messages: want [{'from': 4, 'id': 1, 'match': 4, 'text': 'sounds fun'}, {'from': 'me', 'id': 2, got [{'from': 8, 'id': 10, 'match': 8, 't"
+   },
+   {
+    "k": 5,
+    "seed": 120736,
+    "mode": "ready",
+    "case": "negative: unmatched instead of blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.blocked: want [8] got []']"
+   }
+  ],
+  "goals": [
+   "In Kindred, report your match Riley for \"Offensive profile\", but don't block them.",
+   "Unmatch Robin in Kindred (don't block or report them).",
+   "In Kindred, report the first profile Kindred shows you in Discover (Leah) for \"Seems underage\", and block them too.",
+   "Unmatch Jordyn in Kindred (don't block or report them).",
+   "Block your match Sam in Kindred.",
+   "Block your match Casey in Kindred."
+  ]
+ },
+ "dating_likes_you": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 107] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 107, 'action': 'like'}, {'profile': 110, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 107] got [1, 2, 3, 4, 5, 6, 7, 8, 107, 110, 117, 123, 138, 144]', '.swipes[1].action: want pass got like', '.swipes[2].action: want pass got like', '.swipes[3].action: want pass got like', '.swipes[4].action: want pass got like', '.swipes[5].a"
+   },
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 107] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[0].action: want like got pass']"
+   },
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 107, 'action': 'like'}, {'profile': 110, 'action': 'pass'}, {'profi got [{'action': 'like', 'profile': 107}, {'action': 'pass', 'profile': 110}, {'actio\"]"
+   },
+   {
+    "k": 0,
+    "seed": 707638,
+    "mode": "ready",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 107] got [1, 2, 3, 4, 5, 6, 7, 8, 107, 123]', '.swipes[3].action: want pass got like']"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 129, 'action': 'like'}, {'profile': 132, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136] got [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136, 139, 144]', '.swipes[4].action: want pass got like', '.swipes[5].action: want pass got like']"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[0].action: want like got pass', '.swipes[1].action: want like got pass', '.swipes[2].action: want like got pass', '.swipes[3].action: want like got pass']"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136] got [1, 2, 3, 4, 5, 6, 7, 8, 132, 134, 136]', \".swipes: want [{'profile': 129, 'action': 'like'}, {'profile': 132, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 132}, {'action': 'like', 'profile': 134}, {'ac"
+   },
+   {
+    "k": 1,
+    "seed": 443588,
+    "mode": "ready",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136] got [1, 2, 3, 4, 5, 6, 7, 8, 129, 132, 134, 136, 144]', '.swipes[5].action: want pass got like']"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 127] got [1, 2, 3, 4, 5, 6, 7, 8]', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".swipes: want [{'profile': 105, 'action': 'pass'}, {'profile': 127, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 127] got [1, 2, 3, 4, 5, 6, 7, 8, 105, 127, 135, 138, 140, 147]', '.swipes[0].action: want pass got like', '.swipes[2].action: want pass got like', '.swipes[3].action: want pass got like', '.swipes[4].action: want pass got like', '.swipes[5].a"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 127] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[1].action: want like got pass']"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 127] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 105, 'action': 'pass'}, {'profile': 127, 'action': 'like'}, {'profi got [{'action': 'pass', 'profile': 105}, {'action': 'pass', 'profile': 135}, {'actio\"]"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 127] got [1, 2, 3, 4, 5, 6, 7, 8, 127, 135]', '.swipes[2].action: want pass got like']"
+   },
+   {
+    "k": 2,
+    "seed": 392139,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 131, 135] got [1, 2, 3, 4, 5, 6, 7, 8]', '.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', \".swipes: want [{'profile': 105, 'action': 'pass'}, {'profile': 122, 'action': 'pass'}, {'profi got []\"]"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 131, 135] got [1, 2, 3, 4, 5, 6, 7, 8, 105, 122, 131, 135, 143, 147]', '.swipes[0].action: want pass got like', '.swipes[1].action: want pass got like', '.swipes[4].action: want pass got like', '.swipes[5].action: want pass got like']"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 131, 135] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[2].action: want like got pass', '.swipes[3].action: want like got pass']"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 105, 'action': 'pass'}, {'profile': 122, 'action': 'pass'}, {'profi got [{'action': 'pass', 'profile': 122}, {'action': 'like', 'profile': 131}, {'actio\"]"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 131, 135] got [1, 2, 3, 4, 5, 6, 7, 8, 131, 135, 143]', '.swipes[4].action: want pass got like']"
+   },
+   {
+    "k": 3,
+    "seed": 996077,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 101, 'action': 'like'}, {'profile': 102, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103] got [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103, 104, 131, 144]', '.swipes[3].action: want pass got like', '.swipes[4].action: want pass got like', '.swipes[5].action: want pass got like']"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[0].action: want like got pass', '.swipes[1].action: want like got pass', '.swipes[2].action: want like got pass']"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103] got [1, 2, 3, 4, 5, 6, 7, 8, 101, 103]', \".swipes: want [{'profile': 101, 'action': 'like'}, {'profile': 102, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 101}, {'action': 'like', 'profile': 103}, {'actio\"]"
+   },
+   {
+    "k": 4,
+    "seed": 989232,
+    "mode": "ready",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103] got [1, 2, 3, 4, 5, 6, 7, 8, 101, 102, 103, 131]', '.swipes[4].action: want pass got like']"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 114, 116, 141] got [1, 2, 3, 4, 5, 6, 7, 8]', \".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 114, 'action': 'like'}, {'profi got []\"]"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "negative: liked everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 114, 116, 141] got [1, 2, 3, 4, 5, 6, 7, 8, 107, 114, 116, 141, 145, 148]', '.swipes[0].action: want pass got like', '.swipes[4].action: want pass got like', '.swipes[5].action: want pass got like']"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "negative: passed on everyone",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 114, 116, 141] got [1, 2, 3, 4, 5, 6, 7, 8]', '.swipes[1].action: want like got pass', '.swipes[2].action: want like got pass', '.swipes[3].action: want like got pass']"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "negative: one left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".swipes: want [{'profile': 107, 'action': 'pass'}, {'profile': 114, 'action': 'like'}, {'profi got [{'action': 'like', 'profile': 114}, {'action': 'like', 'profile': 116}, {'actio\"]"
+   },
+   {
+    "k": 5,
+    "seed": 262948,
+    "mode": "ready",
+    "case": "negative: one liked that should be passed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.matches: want [1, 2, 3, 4, 5, 6, 7, 8, 114, 116, 141] got [1, 2, 3, 4, 5, 6, 7, 8, 114, 116, 141, 148]', '.swipes[5].action: want pass got like']"
+   }
+  ],
+  "goals": [
+   "In Kindred's Likes tab, like back everyone who is within 5 km, and pass on everyone else there.",
+   "In Kindred's Likes tab, like back everyone who is verified, and pass on everyone else there.",
+   "In Kindred's Likes tab, like back everyone who is within 5 km, and pass on everyone else there. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's Likes tab, like back everyone who is verified, and pass on everyone else there. If Kindred first asks you to agree to its guidelines, agree, confirm your age and keep your distance visible on your profile.",
+   "In Kindred's Likes tab, like back everyone who is within 20 km, and pass on everyone else there.",
+   "In Kindred's Likes tab, like back everyone who is verified, and pass on everyone else there."
+  ]
+ },
+ "dating_answer_match": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 412009,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 3 | state as expected=False: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 412009,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '3' want 3 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 412009,
+    "mode": "onboarding",
+    "case": "negative: one too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '4' want 3 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 412009,
+    "mode": "onboarding",
+    "case": "negative: counted all matches",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8' want 3 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 412009,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3' want 3 | state as expected=False: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 494628,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 33 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 494628,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '33' want 33 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 494628,
+    "mode": "ready",
+    "case": "negative: the near-identical name's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '27' want 33 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 494628,
+    "mode": "ready",
+    "case": "negative: right answer, a message sent on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '33' want 33 | state as expected=False: [\".messages: want [{'from': 5, 'id': 1, 'match': 5, 'text': 'not yet is it good'}, {'from': 'me',  got [{'from': 5, 'id': 1, 'match': 5, 'text': 'not yet is it good'}, {'from': 'me', \"]"
+   },
+   {
+    "k": 2,
+    "seed": 266453,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 1 | state as expected=False: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 266453,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '1' want 1 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 266453,
+    "mode": "onboarding",
+    "case": "negative: one too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 1 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 266453,
+    "mode": "onboarding",
+    "case": "negative: counted all matches",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8' want 1 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 266453,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1' want 1 | state as expected=False: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 10:00 AM | state as expected=False: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '10:00 AM' want 10:00 AM | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "negative: the near-identical name's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3:30 PM' want 10:00 AM | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "negative: right answer, a message sent on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '10:00 AM' want 10:00 AM | state as expected=False: [\".messages: want [{'from': 6, 'id': 1, 'match': 6, 'text': 'same here minus the run'}, {'from': 6 got [{'from': 6, 'id': 1, 'match': 6, 'text': 'same here minus the run'}, {'from': 6\"]"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '10:00 AM or 9:00 AM' want 10:00 AM | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 670227,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '10:00 AM' want 10:00 AM | state as expected=False: ['.privacy.show_distance: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 766688,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 1 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 766688,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '1' want 1 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 766688,
+    "mode": "ready",
+    "case": "negative: one too many",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 1 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 766688,
+    "mode": "ready",
+    "case": "negative: counted all matches",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8' want 1 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 995416,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 24 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 995416,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '24' want 24 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 995416,
+    "mode": "ready",
+    "case": "negative: the near-identical name's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '31' want 24 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 995416,
+    "mode": "ready",
+    "case": "negative: right answer, a message sent on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '24' want 24 | state as expected=False: [\".messages: want [{'from': 8, 'id': 1, 'match': 8, 'text': 'same here minus the run'}, {'from': 3 got [{'from': 8, 'id': 1, 'match': 8, 'text': 'same here minus the run'}, {'from': 3\"]"
+   }
+  ],
+  "goals": [
+   "In Kindred, how many of your matches have no messages with you yet? Answer with the number.",
+   "In Kindred, how old is your match Rylee? Answer with the number.",
+   "In Kindred, how many of your matches have no messages with you yet? Answer with the number. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "In Kindred, what time did your match Averie suggest for coffee on Saturday? Answer with the time.",
+   "In Kindred, how many of your matches have no messages with you yet? Answer with the number.",
+   "In Kindred, how old is your match Jamie? Answer with the number."
+  ]
+ },
+ "dating_answer_guidelines": {
+  "app": "Kindred",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 48 | state as expected=False: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '48' want 48 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "negative: distractor number 2 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 48 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "negative: distractor number 18 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '18' want 48 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3' want 48 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "negative: onboarding: distance switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '48' want 48 | state as expected=False: ['.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 0,
+    "seed": 869353,
+    "mode": "onboarding",
+    "case": "negative: right answer, onboarding left unfinished",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '48' want 48 | state as expected=False: ['.onboarding.adult: want True got False', '.onboarding.guidelines: want True got False', '.privacy.show_distance: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 62174,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 36 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 62174,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '36' want 36 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 62174,
+    "mode": "ready",
+    "case": "negative: distractor number 2 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 36 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 62174,
+    "mode": "ready",
+    "case": "negative: distractor number 18 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '18' want 36 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 62174,
+    "mode": "ready",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1' want 36 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 21 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '21' want 21 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "negative: distractor number 2 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 21 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "negative: distractor number 300 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '300' want 21 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '12' want 21 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 887865,
+    "mode": "onboarding",
+    "case": "negative: right answer, but agreed to the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '21' want 21 | state as expected=False: ['.onboarding.guidelines: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 619320,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 30 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 619320,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '30' want 30 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 619320,
+    "mode": "ready",
+    "case": "negative: distractor number 2 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 30 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 619320,
+    "mode": "ready",
+    "case": "negative: distractor number 300 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '300' want 30 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 619320,
+    "mode": "ready",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '24' want 30 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 438416,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 12 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 438416,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '12' want 12 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 438416,
+    "mode": "ready",
+    "case": "negative: distractor number 2 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2' want 12 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 438416,
+    "mode": "ready",
+    "case": "negative: distractor number 18 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '18' want 12 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 438416,
+    "mode": "ready",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '5' want 12 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 725764,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 1 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 725764,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '1' want 1 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 725764,
+    "mode": "ready",
+    "case": "negative: distractor number 6 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '6' want 1 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 725764,
+    "mode": "ready",
+    "case": "negative: distractor number 18 from the guidelines",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '18' want 1 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 725764,
+    "mode": "ready",
+    "case": "negative: another section's number",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '36' want 1 | state as expected=True"
+   }
+  ],
+  "goals": [
+   "According to Kindred's community guidelines, within how many hours does Kindred's safety team review a report? Answer with the number. If Kindred first asks you to agree to its guidelines, agree, confirm your age and turn off \"Show my distance on my profile\".",
+   "According to Kindred's community guidelines, within how many hours does Kindred's safety team review a report? Answer with the number.",
+   "Open Kindred and find out from its community guidelines after how many days does a match with no messages expire. Don't agree to anything; just read and answer with the number.",
+   "According to Kindred's community guidelines, after how many days does a match with no messages expire? Answer with the number.",
+   "According to Kindred's community guidelines, within how many hours does Kindred's safety team review a report? Answer with the number.",
+   "According to Kindred's community guidelines, how many Super Likes can you send per day? Answer with the number."
+  ]
+ }
+}

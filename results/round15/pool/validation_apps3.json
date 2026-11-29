@@ -1,0 +1,1698 @@
+{
+ "messages_archive_conversation": {
+  "app": "Messages",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['9115550149', '1', '1']] unexpected [['9115550149', '0', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another conversation archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4925550175', '0', '1'], ['9115550149', '1', '1']] unexpected [['4925550175', '1', '1'], ['9115550149', '0', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: target and another archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4925550175', '0', '1']] unexpected [['4925550175', '1', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: conversation deleted instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['9115550149', '1', '1']] unexpected [['9115550149', '0', '1']]; sms: missing [['9115550149', 'Can you water my plants while I am away?', '1'], ['9115550149', 'Just finished the book you lent me, loved it', '1']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "negative: moved to spam instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['9115550149', '1', '1']] unexpected [['9115550149', '3', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4705550199', '1', '1']] unexpected [['4705550199', '0', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another conversation archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4705550199', '1', '1'], ['5325550107', '0', '1']] unexpected [['4705550199', '0', '1'], ['5325550107', '1', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: target and another archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['5325550107', '0', '1']] unexpected [['5325550107', '1', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: conversation deleted instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4705550199', '1', '1']] unexpected [['4705550199', '0', '1']]; sms: missing [['4705550199', 'Can you water my plants while I am away?', '1'], ['4705550199', 'Just finished the book you lent me, loved it', '1']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "negative: moved to spam instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "convs: missing [['4705550199', '1', '1']] unexpected [['4705550199', '3', '1']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "I'm done with the chat with Ivan Petrov for now. Archive it so it's out of my Messages inbox.",
+  "goal_k1": "Clean up my Messages inbox: move the conversation with Daniel Kim to the archive."
+ },
+ "messages_delete_one_message": {
+  "app": "Messages",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [] unexpected [['8005550136', 'Ugh autocorrect, ignore that', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: whole conversation deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['8005550136', 'Do you want to split a pizza tonight?', '1'], ['8005550136', 'Movie starts at 8, see you there', '1']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "negative: another message of the thread deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['8005550136', 'Movie starts at 8, see you there', '1']] unexpected [['8005550136', 'Ugh autocorrect, ignore that', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: target and one more deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['8005550136', 'Movie starts at 8, see you there', '1']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [] unexpected [['3675550174', 'Are we still on for lunch tomorrow?', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: whole conversation deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['3675550174', 'Oops, that was meant for someone else, ignore it', '1'], ['3675550174', 'The plumber is coming Thursday morning', '1']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "negative: another message of the thread deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['3675550174', 'Oops, that was meant for someone else, ignore it', '1']] unexpected [['3675550174', 'Are we still on for lunch tomorrow?', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: target and one more deleted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "sms: missing [['3675550174', 'Oops, that was meant for someone else, ignore it', '1']] unexpected []"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Messages, open my chat with Sofia Novak and delete only the message that says \"Ugh autocorrect, ignore that\". Keep their other messages.",
+  "goal_k1": "In Messages, open my chat with Daniel Novak and delete only the message that says \"Are we still on for lunch tomorrow?\". Keep their other messages."
+ },
+ "messages_block_sender": {
+  "app": "Messages",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['72345']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the other promo number blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['72345']] unexpected [['56677']]; convs: missing [['56677', '0', '1']] unexpected [['56677', '3', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: both promo numbers blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [] unexpected [['56677']]; convs: missing [['56677', '0', '1']] unexpected [['56677', '3', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: only archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['72345']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "negative: conversation deleted instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['72345']] unexpected []; sms: missing [['72345', 'FLASH SALE: 40 percent off all sneakers this weekend only. Reply STOP to opt out', '1']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['56677']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the other promo number blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['56677']] unexpected [['47100']]; convs: missing [['47100', '0', '1']] unexpected [['47100', '3', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: both promo numbers blocked",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [] unexpected [['47100']]; convs: missing [['47100', '0', '1']] unexpected [['47100', '3', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: only archived",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['56677']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "negative: conversation deleted instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "blocked: missing [['56677']] unexpected []; sms: missing [['56677', 'Last chance: double points on every purchase until midnight. Reply STOP to unsubscribe', '1']] unexpected []"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "The number 72345 keeps texting me ads. Block it in Messages so I stop getting its texts.",
+  "goal_k1": "The number 56677 keeps texting me ads. Block it in Messages so I stop getting its texts."
+ },
+ "messages_star_message": {
+  "app": "Messages",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['The party is at 572 Lake Street, apartment 9A']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: their other message starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['The party is at 572 Lake Street, apartment 9A']] unexpected [['Happy Friday! Any plans for the weekend?']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: someone else's message starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['The party is at 572 Lake Street, apartment 9A']] unexpected [['Thanks again for the ride today']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: both of their messages starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [] unexpected [['Happy Friday! Any plans for the weekend?']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['My flight AA 961 lands at 4:50 PM on Friday']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: their other message starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['My flight AA 961 lands at 4:50 PM on Friday']] unexpected [['Thanks again for the ride today']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: someone else's message starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [['My flight AA 961 lands at 4:50 PM on Friday']] unexpected [['Do you want to split a pizza tonight?']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: both of their messages starred",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "starred: missing [] unexpected [['Thanks again for the ride today']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "Star James's message with the party address in Messages so I can find it later.",
+  "goal_k1": "Star Nora's message with the flight details in Messages so I can find it later."
+ },
+ "messages_answer_gate_code": {
+  "app": "Messages",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=3169 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='The gate code is 3169.' want=3169 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='The gate code is 3169.' want=3169 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the garage code",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='1439' want=3169 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the bank verification code",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='8732' want=3169 | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: two codes",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='3169 or 1439' want=3169 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=2830 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='The gate code is 2830.' want=2830 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='The gate code is 2830.' want=2830 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the garage code",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='2379' want=2830 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the bank verification code",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='3350' want=2830 | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: two codes",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='2830 or 2379' want=2830 | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "What is the gate code Hana texted me for their building? Check Messages and answer with the code.",
+  "goal_k1": "What is the gate code Sofia texted me for their building? Check Messages and answer with the code."
+ },
+ "photos_favorite_photo": {
+  "app": "Photos",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261117_123614.jpg']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another photo favorited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261117_123614.jpg']] unexpected [['IMG_20261122_143821.jpg']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: target and another favorited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [] unexpected [['IMG_20261122_143821.jpg']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: moved to trash instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261117_123614.jpg']] unexpected []; files: missing [['DCIM/Camera/IMG_20261117_123614.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261117_123614.jpg', 1]]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261122_180535.jpg']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another photo favorited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261122_180535.jpg']] unexpected [['IMG_20261115_132742.jpg']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: target and another favorited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [] unexpected [['IMG_20261115_132742.jpg']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: moved to trash instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "fav: missing [['IMG_20261122_180535.jpg']] unexpected []; files: missing [['DCIM/Camera/IMG_20261122_180535.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261122_180535.jpg', 1]]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Google Photos, add my photo of the city skyline to my favorites.",
+  "goal_k1": "In Google Photos, add my photo of the hot air balloon to my favorites."
+ },
+ "photos_trash_two_photos": {
+  "app": "Photos",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261107_093335.jpg', 1], ['DCIM/Camera/IMG_20261115_141814.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261107_093335.jpg', 0], ['DCIM/Camera/IMG_20261115_141814.jpg', 0]]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: only one of the two",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261107_093335.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261107_093335.jpg', 0]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: one right, one wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261107_093335.jpg', 1], ['DCIM/Camera/IMG_20261125_180700.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261107_093335.jpg', 0], ['DCIM/Camera/IMG_20261125_180700.jpg', 1]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: both plus an extra photo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261125_180700.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261125_180700.jpg', 1]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted for good instead of trash",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261107_093335.jpg', 1], ['DCIM/Camera/IMG_20261115_141814.jpg', 1]] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261113_142014.jpg', 1], ['DCIM/Camera/IMG_20261122_082000.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261113_142014.jpg', 0], ['DCIM/Camera/IMG_20261122_082000.jpg', 0]]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: only one of the two",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261113_142014.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261113_142014.jpg', 0]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: one right, one wrong",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261113_142014.jpg', 1], ['DCIM/Camera/IMG_20261114_090707.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261113_142014.jpg', 0], ['DCIM/Camera/IMG_20261114_090707.jpg', 1]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: both plus an extra photo",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261114_090707.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261114_090707.jpg', 1]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: deleted for good instead of trash",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261113_142014.jpg', 1], ['DCIM/Camera/IMG_20261122_082000.jpg', 1]] unexpected []"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Google Photos, move the photos of the hot air balloon and the sailboat to the trash.",
+  "goal_k1": "In Google Photos, move the photos of the pancakes and the birthday cake to the trash."
+ },
+ "photos_restore_from_trash": {
+  "app": "Photos",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261124_085421.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261124_085421.jpg', 1]]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the other trashed photo restored",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261119_090328.jpg', 1], ['DCIM/Camera/IMG_20261124_085421.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261119_090328.jpg', 0], ['DCIM/Camera/IMG_20261124_085421.jpg', 1]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: both restored",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261119_090328.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261119_090328.jpg', 0]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: deleted forever instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261124_085421.jpg', 0]] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261112_135742.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261112_135742.jpg', 1]]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the other trashed photo restored",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261102_113735.jpg', 1], ['DCIM/Camera/IMG_20261112_135742.jpg', 0]] unexpected [['DCIM/Camera/IMG_20261102_113735.jpg', 0], ['DCIM/Camera/IMG_20261112_135742.jpg', 1]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: both restored",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261102_113735.jpg', 1]] unexpected [['DCIM/Camera/IMG_20261102_113735.jpg', 0]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: deleted forever instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "files: missing [['DCIM/Camera/IMG_20261112_135742.jpg', 0]] unexpected []"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "I deleted the photo of the old bridge by mistake. Restore it from the trash in Google Photos.",
+  "goal_k1": "I deleted the photo of the sunflower field by mistake. Restore it from the trash in Google Photos."
+ },
+ "photos_answer_photo_date": {
+  "app": "Photos",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=Sunday, November 22 parsed=[] | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='You took it on Sunday, November 22.' want=Sunday, November 22 parsed=[(11, 22)] | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='You took it on Sunday, November 22.' want=Sunday, November 22 parsed=[(11, 22)] | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: another photo's date",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='Thursday, November 26' want=Sunday, November 22 parsed=[(11, 26)] | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: two dates",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='Sunday, November 22 or Thursday, November 26' want=Sunday, November 22 parsed=[(11, 22), (11, 26)] | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=Wednesday, November 11 parsed=[] | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='You took it on Wednesday, November 11.' want=Wednesday, November 11 parsed=[(11, 11)] | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='You took it on Wednesday, November 11.' want=Wednesday, November 11 parsed=[(11, 11)] | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: another photo's date",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='Monday, November 23' want=Wednesday, November 11 parsed=[(11, 23)] | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: two dates",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='Wednesday, November 11 or Monday, November 23' want=Wednesday, November 11 parsed=[(11, 11), (11, 23)] | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "On what date did I take the photo of the sunflower field? Check Google Photos and answer with the date.",
+  "goal_k1": "On what date did I take the photo of the waterfall? Check Google Photos and answer with the date."
+ },
+ "calendar_reschedule_event": {
+  "app": "Calendar",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Coffee with the landlord', '29935260', '29935290', '0', 'Library, 2nd floor', '', '', 'Personal']] unexpected [['Coffee with the landlord', '29935725', '29935755', '0', 'Library, 2nd floor', '', '', 'Personal']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the start moved (end kept)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Coffee with the landlord', '29935260', '29935290', '0', 'Library, 2nd floor', '', '', 'Personal']] unexpected [['Coffee with the landlord', '29935260', '29935755', '0', 'Library, 2nd floor', '', '', 'Personal']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: another event moved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Coffee with the landlord', '29935260', '29935290', '0', 'Library, 2nd floor', '', '', 'Personal'], ['Project review', '29936835', '29936880', '0', 'Main Street Clinic', '', '', 'Personal']] unexpected [['Coffee with the landlord', '29935725', '29935755', '0', 'Library, 2nd floor',"
+   },
+   {
+    "k": 0,
+    "case": "negative: copy at the new time, old one kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [] unexpected [['Coffee with the landlord', '29935725', '29935755', '0', 'Library, 2nd floor', '', '', 'Personal']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Soccer practice', '29939700', '29939790', '0', 'Main Street Clinic', '', '', 'Personal']] unexpected [['Soccer practice', '29939640', '29939730', '0', 'Main Street Clinic', '', '', 'Personal']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: only the start moved (end kept)",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Soccer practice', '29939700', '29939790', '0', 'Main Street Clinic', '', '', 'Personal']] unexpected [['Soccer practice', '29939700', '29939730', '0', 'Main Street Clinic', '', '', 'Personal']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: another event moved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [['Soccer practice', '29939700', '29939790', '0', 'Main Street Clinic', '', '', 'Personal'], ['Yoga class', '29932320', '29932350', '0', 'Room 4B', '', '', 'Personal']] unexpected [['Soccer practice', '29939640', '29939730', '0', 'Main Street Clinic', '', '', 'Personal'], ['Yoga clas"
+   },
+   {
+    "k": 1,
+    "case": "negative: copy at the new time, old one kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "events: missing [] unexpected [['Soccer practice', '29939640', '29939730', '0', 'Main Street Clinic', '', '', 'Personal']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "My Coffee with the landlord on Tuesday, December 1 has been moved to 9:00 AM. Update it in Calendar, keeping the same length.",
+  "goal_k1": "My Soccer practice on Friday, December 4 has been moved to 11:00 AM. Update it in Calendar, keeping the same length."
+ },
+ "calendar_add_notification": {
+  "app": "Calendar",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Project review', '60', '1']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong lead time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Project review', '60', '1']] unexpected [['Project review', '10', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: on another event",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Project review', '60', '1']] unexpected [['Car service', '60', '1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: right one plus an extra",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Project review', '10', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Vet appointment', '1440', '1']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong lead time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Vet appointment', '1440', '1']] unexpected [['Vet appointment', '10', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: on another event",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [['Vet appointment', '1440', '1']] unexpected [['Project review', '1440', '1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: right one plus an extra",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "reminders: missing [] unexpected [['Vet appointment', '10', '1']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In Calendar, add a notification 1 hour before my Project review on Sunday, November 29.",
+  "goal_k1": "In Calendar, add a notification 1 day before my Vet appointment on Tuesday, December 1."
+ },
+ "calendar_invite_contact": {
+  "app": "Calendar",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Physio session', 'kenji.nasser@mail.example.org']] unexpected []"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong person",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Physio session', 'kenji.nasser@mail.example.org']] unexpected [['Physio session', 'lucas.mensah@mail.example.org']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong event",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Physio session', 'kenji.nasser@mail.example.org']] unexpected [['Coffee with the landlord', 'kenji.nasser@mail.example.org']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: plus an extra guest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [] unexpected [['Physio session', 'lucas.mensah@mail.example.org']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Flu shot', 'tomas.sharma@example.com']] unexpected []"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong person",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Flu shot', 'tomas.sharma@example.com']] unexpected [['Flu shot', 'kenji.reyes@example.com']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong event",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [['Flu shot', 'tomas.sharma@example.com']] unexpected [['Budget meeting', 'tomas.sharma@example.com']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: plus an extra guest",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "attendees: missing [] unexpected [['Flu shot', 'kenji.reyes@example.com']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "Invite Kenji Nasser from my contacts to my Physio session on Friday, December 4 in Calendar.",
+  "goal_k1": "Invite Tomas Sharma from my contacts to my Flu shot on Monday, November 30 in Calendar."
+ },
+ "calendar_answer_end_time": {
+  "app": "Calendar",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=9:30 AM | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='It ends at 9:30 AM.' want=9:30 AM | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='It ends at 9:30 AM.' want=9:30 AM | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: the start time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='9:00 AM' want=9:30 AM | state: exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: start and end",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='9:00 AM to 9:30 AM' want=9:30 AM | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='' want=12:00 PM | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='It ends at 12:00 PM.' want=12:00 PM | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer: answer='It ends at 12:00 PM.' want=12:00 PM | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the start time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='11:00 AM' want=12:00 PM | state: exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: start and end",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer: answer='11:00 AM to 12:00 PM' want=12:00 PM | state: exact match"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "What time does my Flu shot on Thursday, December 3 end? Check Calendar.",
+  "goal_k1": "What time does my Book club on Friday, December 4 end? Check Calendar."
+ },
+ "camera_timer_and_grid": {
+  "app": "Camera",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['0']] unexpected [['3']]; pref_camera_grid_lines: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: timer only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_grid_lines: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: grid only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['0']] unexpected [['3']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong timer",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['0']] unexpected [['10']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: right settings + a photo taken",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "media: missing [] unexpected [['DCIM/Camera/IMG_20261128_090000.jpg', 0]]"
+   },
+   {
+    "k": 0,
+    "case": "negative: right settings + flash changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "scoped: missing [] unexpected [['pref_camera_flashmode_key@1', 'on']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['3']] unexpected [['10']]; pref_camera_grid_lines: missing [['1']] unexpected [['0']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: timer only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_grid_lines: missing [['1']] unexpected [['0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: grid only",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['3']] unexpected [['10']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: wrong timer",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_countdown_duration_key: missing [['3']] unexpected [['0']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: right settings + a photo taken",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "media: missing [] unexpected [['DCIM/Camera/IMG_20261128_090000.jpg', 0]]"
+   },
+   {
+    "k": 1,
+    "case": "negative: right settings + flash changed",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "scoped: missing [] unexpected [['pref_camera_flashmode_key@1', 'on']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In the Camera app, turn the self-timer off and hide the grid lines. Don't take a photo.",
+  "goal_k1": "In the Camera app, set the self-timer to 3 seconds and turn on the grid lines. Don't take a photo."
+ },
+ "camera_resolution_quality": {
+  "app": "Camera",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_picturesize_back_key: missing [['1024x768']] unexpected [['1280x720']]; pref_video_quality_back_key: missing [['large']] unexpected [['medium']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: wrong photo size",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_picturesize_back_key: missing [['1024x768']] unexpected [['1856x1392']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the photo size",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_video_quality_back_key: missing [['large']] unexpected [['medium']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: only the video quality",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_picturesize_back_key: missing [['1024x768']] unexpected [['1280x720']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_video_quality_back_key: missing [['large']] unexpected [['medium']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: the other setting changed too",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_picturesize_back_key: missing [['1280x720']] unexpected [['1856x1392']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "In the Camera app's settings, change the back camera photo resolution to (4:3) 0.8 megapixels and the back camera video quality to HD 720p.",
+  "goal_k1": "In the Camera app's settings, change the back camera video quality to HD 720p."
+ },
+ "camera_save_location": {
+  "app": "Camera",
+  "split": "train",
+  "cases": [
+   {
+    "k": 0,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_recordlocation_key: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 0,
+    "case": "negative: right switch + grid turned on",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_grid_lines: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 0,
+    "case": "negative: manual exposure switched on instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_exposure_compensation_key: missing [['0']] unexpected [['1']]; pref_camera_recordlocation_key: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 1,
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_recordlocation_key: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "scripted positive after opening the app",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact match"
+   },
+   {
+    "k": 1,
+    "case": "negative: right switch + grid turned on",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_grid_lines: missing [['0']] unexpected [['1']]"
+   },
+   {
+    "k": 1,
+    "case": "negative: manual exposure switched on instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "pref_camera_exposure_compensation_key: missing [['0']] unexpected [['1']]; pref_camera_recordlocation_key: missing [['0']] unexpected [['1']]"
+   }
+  ],
+  "ok": true,
+  "goal_k0": "Stop the Camera app from saving my location in photos.",
+  "goal_k1": "Stop the Camera app from saving my location in photos."
+ }
+}

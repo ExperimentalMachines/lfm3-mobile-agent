@@ -9,9 +9,11 @@ import tasks
 
 TEMPLATES = list(tasks.TEMPLATES)
 LOADED = ["tasks"]
-for mod, tlist, spec in [("tasks_apps2", "APPS2_TEMPLATES", "APPS2_SPEC"), ("tasks_web", "WEB_TEMPLATES", "WEB_SPEC"),
+for mod, tlist, spec in [("tasks_apps2", "APPS2_TEMPLATES", "APPS2_SPEC"), ("tasks_apps3", "APPS3_TEMPLATES", "APPS3_SPEC"),
+                         ("tasks_web", "WEB_TEMPLATES", "WEB_SPEC"),
                          ("tasks_sim_shop", "SHOP_TEMPLATES", None), ("tasks_sim_travel", "TRAVEL_TEMPLATES", None),
-                         ("tasks_sim_food", "FOOD_TEMPLATES", None)]:
+                         ("tasks_sim_food", "FOOD_TEMPLATES", None), ("tasks_sim_chat", "CHAT_TEMPLATES", None),
+                         ("tasks_sim_dating", "DATING_TEMPLATES", None)]:
     try:
         m = importlib.import_module(mod)
     except ModuleNotFoundError:

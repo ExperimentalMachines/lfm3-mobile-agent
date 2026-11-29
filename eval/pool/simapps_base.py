@@ -12,7 +12,9 @@ Contract every app server implements (simapps/<key>/server.py, `python server.py
 No external network, no accounts. Ports: SIMAPPS below.
 """
 import copy
+import fcntl
 import json
+import os
 import time
 import urllib.request
 
@@ -47,6 +49,53 @@ def sim_api(app, action, payload):
 
 def open_in_chrome(d, app, path="/"):
     d.sh(f"am start -a android.intent.action.VIEW -d '{emu_url(app, path)}' com.android.chrome")
+
+
+# ---------------------------------------------------------------- one task per app server at a time
+# Every emulator on a host reaches the SAME server per app (10.0.2.2:<port>), so two concurrent tasks of one simulated
+# app on one host reset each other's data mid-episode (2026-11-29 teacher runs: about half of the Huddle, Kindred and
+# Cartwheel attempts were checked against another seed's state). tasks.prepare() takes this host-wide lock before
+# setup and tasks.settle_check() releases it after the check. flock: released by the OS if the process dies; separate
+# open()s conflict, so threads are covered too. The lock file is per port (validators on temporary ports never wait).
+LOCK_DIR = os.environ.get("SIMAPPS_LOCK_DIR", "/tmp/simapps")
+_HELD = {}
+
+
+def sim_unlock(app):
+    f = _HELD.pop(app, None)
+    if f is not None:
+        try:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        finally:
+            f.close()
+
+
+def sim_unlock_all():
+    for app in list(_HELD):
+        sim_unlock(app)
+
+
+def sim_lock(app, timeout=1800.0):
+    """Wait until no other task on this host uses the app's server, then hold it. A lock this process still holds from
+    an episode that never reached its check is dropped first (one episode at a time per process, so never two locks:
+    no deadlock)."""
+    sim_unlock_all()
+    os.makedirs(LOCK_DIR, exist_ok=True)
+    f = open(os.path.join(LOCK_DIR, f"{app}-{SIMAPPS[app]['port']}.lock"), "a")
+    t0, said = time.time(), False
+    while True:
+        try:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except OSError:
+            if time.time() - t0 > timeout:
+                f.close()
+                raise RuntimeError(f"the {app} server stayed busy for {timeout:.0f} s (another task on this host holds it)")
+            if not said:
+                print(f"simapps: waiting for the {app} server (another emulator's task is using it)", flush=True)
+                said = True
+            time.sleep(2.0)
+    _HELD[app] = f
 
 
 class SimTask(T):

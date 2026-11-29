@@ -1,0 +1,4187 @@
+{
+ "chat_send_message": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].archived: want False got True', \".messages: want [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'yes please'}, {' got [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'yes please'}, {'\", '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[340].text: want i left the keys at the front desk got i left the keys']"
+   },
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'yes please'}, {' got [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'yes please'}, {'\"]"
+   },
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "negative: sent to the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].archived: want False got True', '.messages[340].conv: want 12 got 10']"
+   },
+   {
+    "k": 0,
+    "seed": 910469,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 14, 'from': 27, 'id': 1, 'reaction': 'laugh', 'text': 'i just landed'} got [{'conv': 14, 'from': 27, 'id': 1, 'reaction': 'laugh', 'text': 'i just landed'}\", '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[397].text: want the report is ready for review got the report is']"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 14, 'from': 27, 'id': 1, 'reaction': 'laugh', 'text': 'i just landed'} got [{'conv': 14, 'from': 27, 'id': 1, 'reaction': 'laugh', 'text': 'i just landed'}\"]"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "negative: sent to the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[397].conv: want 4 got 7']"
+   },
+   {
+    "k": 1,
+    "seed": 727469,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 759520,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [19], 'muted': None, 'pin got [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [19], 'muted': None, 'pin\", \".messages: want [{'conv': 9, 'from': 27, 'id': 1, 'reaction': None, 'text': 'how about nine a"
+   },
+   {
+    "k": 2,
+    "seed": 759520,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 759520,
+    "mode": "ready",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[402].text: want running ten minutes late start without me got running ten minutes']"
+   },
+   {
+    "k": 2,
+    "seed": 759520,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 9, 'from': 27, 'id': 1, 'reaction': None, 'text': 'how about nine at t got [{'conv': 9, 'from': 27, 'id': 1, 'reaction': None, 'text': 'how about nine at t\"]"
+   },
+   {
+    "k": 3,
+    "seed": 943054,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'how about nine a got [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'how about nine a\"]"
+   },
+   {
+    "k": 3,
+    "seed": 943054,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 943054,
+    "mode": "ready",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[360].text: want can you send me the address got can you send']"
+   },
+   {
+    "k": 3,
+    "seed": 943054,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'how about nine a got [{'conv': 18, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'how about nine a\"]"
+   },
+   {
+    "k": 3,
+    "seed": 943054,
+    "mode": "ready",
+    "case": "negative: sent to the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [8], 'muted': None, 'pinn got [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [8], 'muted': None, 'pinn\", '.messages[360].conv: want 2 got 23']"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 1, 'from': 29, 'id': 1, 'reaction': None, 'text': 'yes same time as la got [{'conv': 1, 'from': 29, 'id': 1, 'reaction': None, 'text': 'yes same time as la\", '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[374].text: want don t forget to bring your boots got don t forget to']"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 1, 'from': 29, 'id': 1, 'reaction': None, 'text': 'yes same time as la got [{'conv': 1, 'from': 29, 'id': 1, 'reaction': None, 'text': 'yes same time as la\"]"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "negative: sent to the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[374].conv: want 4 got 19']"
+   },
+   {
+    "k": 4,
+    "seed": 350239,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 422714,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 13, 'from': 12, 'id': 1, 'reaction': None, 'text': 'just sent the invo got [{'conv': 13, 'from': 12, 'id': 1, 'reaction': None, 'text': 'just sent the invo\"]"
+   },
+   {
+    "k": 5,
+    "seed": 422714,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 422714,
+    "mode": "ready",
+    "case": "negative: only the first half of the text",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[372].text: want please share your availability for next week got please share your']"
+   },
+   {
+    "k": 5,
+    "seed": 422714,
+    "mode": "ready",
+    "case": "negative: sent twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 13, 'from': 12, 'id': 1, 'reaction': None, 'text': 'just sent the invo got [{'conv': 13, 'from': 12, 'id': 1, 'reaction': None, 'text': 'just sent the invo\"]"
+   },
+   {
+    "k": 5,
+    "seed": 422714,
+    "mode": "ready",
+    "case": "negative: sent to the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[372].conv: want 6 got 12']"
+   }
+  ],
+  "goals": [
+   "In Huddle, send Quinn Lindgren a message saying: I left the keys at the front desk.",
+   "Message Chloe Hadley on Huddle: \"The report is ready for review\"",
+   "Use Huddle to text Dario Holm \"Running ten minutes late, start without me\".",
+   "Message Anika Petrova on Huddle: \"Can you send me the address?\"",
+   "Use Huddle to text Pablo Fontana \"Don't forget to bring your boots\". If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "Message Gideon Webb on Huddle: \"Please share your availability for next week\" If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics."
+  ]
+ },
+ "chat_react_message": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[328].reaction: want sad got None', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[309].reaction: want None got sad', '.messages[328].reaction: want sad got None']"
+   },
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "negative: the right message and the one before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[309].reaction: want None got sad']"
+   },
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "negative: wrong reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[328].reaction: want sad got like']"
+   },
+   {
+    "k": 0,
+    "seed": 450995,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[137].reaction: want like got None', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[134].reaction: want None got like', '.messages[137].reaction: want like got None']"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "negative: the right message and the one before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[134].reaction: want None got like']"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "negative: wrong reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[137].reaction: want like got love']"
+   },
+   {
+    "k": 1,
+    "seed": 49503,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[307].reaction: want like got None', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[287].reaction: want None got like', '.messages[307].reaction: want like got None']"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "negative: the right message and the one before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[287].reaction: want None got like']"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "negative: wrong reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[307].reaction: want like got love']"
+   },
+   {
+    "k": 2,
+    "seed": 808579,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 189114,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[249].reaction: want love got None']"
+   },
+   {
+    "k": 3,
+    "seed": 189114,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 189114,
+    "mode": "ready",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[232].reaction: want None got love', '.messages[249].reaction: want love got None']"
+   },
+   {
+    "k": 3,
+    "seed": 189114,
+    "mode": "ready",
+    "case": "negative: the right message and the one before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[232].reaction: want None got love']"
+   },
+   {
+    "k": 3,
+    "seed": 189114,
+    "mode": "ready",
+    "case": "negative: wrong reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[249].reaction: want love got like']"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[286].reaction: want wow got None', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[279].reaction: want None got wow', '.messages[286].reaction: want wow got None']"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "negative: the right message and the one before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[279].reaction: want None got wow']"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "negative: wrong reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[286].reaction: want wow got like']"
+   },
+   {
+    "k": 4,
+    "seed": 430983,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 932218,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[16].reaction: want None got thanks']"
+   },
+   {
+    "k": 5,
+    "seed": 932218,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 932218,
+    "mode": "ready",
+    "case": "negative: reacted to the message before it",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[16].reaction: want None got thanks']"
+   },
+   {
+    "k": 5,
+    "seed": 932218,
+    "mode": "ready",
+    "case": "negative: swapped for another reaction",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.messages[16].reaction: want None got like']"
+   }
+  ],
+  "goals": [
+   "In the \"Climbing Tuesdays\" group in Huddle, react with a sad face to Olive Barros's message \"I'll book the room.\"",
+   "In your chat with Uma Weber in Huddle, react with a thumbs-up to Uma's message \"Can't today, maybe tomorrow?\"",
+   "In the \"Board game night\" group in Huddle, react with a thumbs-up to Uma Petrova's message \"Of course, leave the key with me.\" If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In your chat with Hugo Zielinski in Huddle, react with a heart to Hugo's message \"Running a bit late, start without me.\" If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In your chat with Jonas Hadley in Huddle, react with a surprised face to Jonas's message \"Can you share your screen?\"",
+   "In Huddle, find Tariq's message \"Of course, leave the key with me.\" in your chat with Tariq Weber and remove your reaction from it."
+  ]
+ },
+ "chat_organize_chats": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[5].pinned: want True got False', '.conversations[8].muted: want 8h got None', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[8].muted: want 8h got None']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: pin applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[5].pinned: want True got False', '.conversations[14].pinned: want False got True']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: wrong mute duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[8].muted: want 8h got 1h']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: mute applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[8].muted: want 8h got None', '.conversations[9].muted: want None got 8h']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[0].pinned: want False got True']"
+   },
+   {
+    "k": 0,
+    "seed": 908901,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[13].archived: want True got False', '.conversations[20].pinned: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[20].pinned: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "negative: archive applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].archived: want False got True', '.conversations[13].archived: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "negative: pin applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[14].pinned: want False got True', '.conversations[20].pinned: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 265728,
+    "mode": "ready",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[1].pinned: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].muted: want 1w got None', '.conversations[13].pinned: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[13].pinned: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "negative: wrong mute duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].muted: want 1w got 1h']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "negative: mute applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[11].muted: want 1w got None', '.conversations[16].muted: want None got 1w']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "negative: unpin applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[13].pinned: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 977168,
+    "mode": "ready",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[0].pinned: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[2].archived: want False got True', '.conversations[17].muted: want None got always', '.conversations[18].archived: want True got False', '.conversations[18].pinned: want False got True', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True "
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[17].muted: want None got always']"
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "negative: archive applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[7].archived: want False got True', '.conversations[18].archived: want True got False', '.conversations[18].pinned: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[0].pinned: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 253809,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[7].muted: want None got 8h', '.conversations[12].archived: want True got False', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[12].archived: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "negative: unmute applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[6].muted: want 8h got None', '.conversations[7].muted: want None got 8h']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "negative: archive applied to the near-identical name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[3].archived: want False got True', '.conversations[12].archived: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[0].pinned: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 701839,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 360728,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[4].pinned: want False got True', '.conversations[14].archived: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 360728,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 360728,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[4].pinned: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 360728,
+    "mode": "ready",
+    "case": "negative: an extra chat pinned",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[0].pinned: want False got True']"
+   }
+  ],
+  "goals": [
+   "In Huddle, pin your chat with Nate Barros and mute your chat with Hugo Haddad for 8 hours. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle, archive your chat with Yara Quiroga and pin your chat with Uma Lindqvist.",
+   "In Huddle, mute your chat with Esme Fontaine for a week and unpin your chat with Sami Chen.",
+   "In Huddle, archive your chat with Quinn Quiroga, move your chat with Rhea Cheng out of the archive, and unmute your chat with Rhea Chen. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, unmute your chat with Wren Barrett and archive your chat with Rhea Mendes. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, archive your chat with Hugo Albright and unpin the \"Climbing Tuesdays\" group. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics."
+  ]
+ },
+ "chat_create_group": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [25], 'muted': None, 'pin got [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [25], 'muted': None, 'pin\", \".messages: want [{'conv': 11, 'from': 29, 'id': 1, 'reaction': None, 'text': 'what time shoul"
+   },
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [10, 35] got [2, 10, 35]']"
+   },
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want ski trip got book club']"
+   },
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[0]: want 10 got 1', '.conversations[22].members[1]: want 35 got 10']"
+   },
+   {
+    "k": 0,
+    "seed": 192512,
+    "mode": "ready",
+    "case": "negative: group created, message not sent",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 11, 'from': 29, 'id': 1, 'reaction': None, 'text': 'what time should w got [{'conv': 11, 'from': 29, 'id': 1, 'reaction': None, 'text': 'what time should w\"]"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': True, 'id': 1, 'kind': 'dm', 'members': [5], 'muted': None, 'pinne got [{'archived': True, 'id': 1, 'kind': 'dm', 'members': [5], 'muted': None, 'pinne\", '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "negative: a member left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [26, 37, 38] got [26, 37]']"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [26, 37, 38] got [1, 26, 37, 38]']"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want supper club got book club']"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[0]: want 26 got 13']"
+   },
+   {
+    "k": 1,
+    "seed": 325685,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': True, 'id': 1, 'kind': 'dm', 'members': [28], 'muted': None, 'pinn got [{'archived': True, 'id': 1, 'kind': 'dm', 'members': [28], 'muted': None, 'pinn\"]"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "negative: a member left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [6, 24, 34, 39] got [6, 24, 34]']"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [6, 24, 34, 39] got [1, 6, 24, 34, 39]']"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want trivia night got book club']"
+   },
+   {
+    "k": 2,
+    "seed": 844816,
+    "mode": "ready",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[0]: want 6 got 5', '.conversations[22].members[1]: want 24 got 6', '.conversations[22].members[2]: want 34 got 24']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [38], 'muted': None, 'pin got [{'archived': False, 'id': 1, 'kind': 'dm', 'members': [38], 'muted': None, 'pin\", '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "negative: a member left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [2, 6, 32] got [2, 6]']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [2, 6, 32] got [1, 2, 6, 32]']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want supper club got book club']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[1]: want 6 got 5', '.conversations[22].members[2]: want 32 got 6']"
+   },
+   {
+    "k": 3,
+    "seed": 567453,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': False, 'id': 1, 'kind': 'group', 'members': [2, 16, 20, 22, 27], ' got [{'archived': False, 'id': 1, 'kind': 'group', 'members': [2, 16, 20, 22, 27], '\", \".messages: want [{'conv': 9, 'from': 34, 'id': 1, 'reaction': None, 'text': 'i made too much "
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: a member left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [5, 20, 38] got [5, 20]']"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [5, 20, 38] got [2, 5, 20, 38]']"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want wedding planning got book club']"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[0]: want 5 got 1', '.conversations[22].members[1]: want 20 got 5']"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: group created, message not sent",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 9, 'from': 34, 'id': 1, 'reaction': None, 'text': 'i made too much sou got [{'conv': 9, 'from': 34, 'id': 1, 'reaction': None, 'text': 'i made too much sou\"]"
+   },
+   {
+    "k": 4,
+    "seed": 256021,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".conversations: want [{'archived': True, 'id': 1, 'kind': 'group', 'members': [1, 11, 12, 32, 34], 'm got [{'archived': True, 'id': 1, 'kind': 'group', 'members': [1, 11, 12, 32, 34], 'm\", \".messages: want [{'conv': 8, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'i m in as long"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "negative: a member left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [2, 20, 27, 38] got [2, 20, 27]']"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "negative: an extra member",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members: want [2, 20, 27, 38] got [1, 2, 20, 27, 38]']"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "negative: wrong group name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].title: want bike repair got book club']"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "negative: member with the same first name instead",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.conversations[22].members[1]: want 20 got 12']"
+   },
+   {
+    "k": 5,
+    "seed": 607254,
+    "mode": "ready",
+    "case": "negative: group created, message not sent",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".messages: want [{'conv': 8, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'i m in as long as got [{'conv': 8, 'from': 'me', 'id': 1, 'reaction': None, 'text': 'i m in as long as\"]"
+   }
+  ],
+  "goals": [
+   "Create a Huddle group called \"Ski trip\" with Uma Barros and Bruno Zielinski, then send \"I'll bring the projector\" in it.",
+   "Create a Huddle group called \"Supper club\" with Hugo Nowak, Iris Mendes and Rhea Vasquez.",
+   "Create a Huddle group called \"Trivia night\" with Zane Lindgren, Grace Tran, Esme Mwangi and Sami Webb. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "Create a Huddle group called \"Supper club\" with Gideon Cheng, Tariq Okafor and Pablo Haddad.",
+   "Create a Huddle group called \"Wedding planning\" with Gideon Ortega, Yara Weber and Yara Webb, then send \"Thanks for the notes, they were really helpful\" in it. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "Create a Huddle group called \"Bike repair\" with Esme Weber, Grace Barrett, Wren Lindgren and Jonas Ortiz, then send \"Please share your availability for next week\" in it."
+  ]
+ },
+ "chat_schedule_meeting": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-13', 'duration': 45, 'id': 1, 'organizer': 7, 'participants': got [{'date': '2026-12-13', 'duration': 45, 'id': 1, 'organizer': 7, 'participants':\"]"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-27 got 2027-01-03']"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 13:30 got 14:00']"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 90 got 15']"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-13', 'duration': 45, 'id': 1, 'organizer': 7, 'participants': got [{'date': '2026-12-13', 'duration': 45, 'id': 1, 'organizer': 7, 'participants':\"]"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [10, 12] got [12]']"
+   },
+   {
+    "k": 0,
+    "seed": 860464,
+    "mode": "ready",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[0]: want 10 got 12', '.meetings[13].participants[1]: want 12 got 36']"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-15', 'duration': 90, 'id': 1, 'organizer': 15, 'participants' got [{'date': '2026-12-15', 'duration': 90, 'id': 1, 'organizer': 15, 'participants'\"]"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-28 got 2027-01-04']"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 15:30 got 16:00']"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 15 got 30']"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-15', 'duration': 90, 'id': 1, 'organizer': 15, 'participants' got [{'date': '2026-12-15', 'duration': 90, 'id': 1, 'organizer': 15, 'participants'\"]"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [16, 23, 38] got [23, 38]']"
+   },
+   {
+    "k": 1,
+    "seed": 168244,
+    "mode": "ready",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[1]: want 23 got 28']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-20', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant got [{'date': '2026-12-20', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant\", '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-29 got 2027-01-05']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 17:45 got 18:15']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 30 got 15']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-20', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant got [{'date': '2026-12-20', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant\"]"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [27, 30] got [30]']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[0]: want 27 got 2', '.meetings[13].participants[1]: want 30 got 27']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: default reminder kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].reminder: want 15 got 10']"
+   },
+   {
+    "k": 2,
+    "seed": 65601,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-10', 'duration': 15, 'id': 1, 'organizer': 21, 'participants' got [{'date': '2026-12-10', 'duration': 15, 'id': 1, 'organizer': 21, 'participants'\"]"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-10 got 2026-12-17']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 13:30 got 14:00']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 90 got 15']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-10', 'duration': 15, 'id': 1, 'organizer': 21, 'participants' got [{'date': '2026-12-10', 'duration': 15, 'id': 1, 'organizer': 21, 'participants'\"]"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [15, 21] got [21]']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[1]: want 21 got 26']"
+   },
+   {
+    "k": 3,
+    "seed": 810230,
+    "mode": "ready",
+    "case": "negative: default reminder kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].reminder: want 0 got 10']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-05', 'duration': 15, 'id': 1, 'organizer': 27, 'participants' got [{'date': '2026-12-05', 'duration': 15, 'id': 1, 'organizer': 27, 'participants'\", '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-16 got 2026-12-23']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 12:00 got 12:30']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 120 got 15']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-05', 'duration': 15, 'id': 1, 'organizer': 27, 'participants' got [{'date': '2026-12-05', 'duration': 15, 'id': 1, 'organizer': 27, 'participants'\"]"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [35, 36] got [36]']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[0]: want 35 got 30', '.meetings[13].participants[1]: want 36 got 35']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: default reminder kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].reminder: want 30 got 10']"
+   },
+   {
+    "k": 4,
+    "seed": 719715,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-02', 'duration': 90, 'id': 1, 'organizer': 17, 'participants' got [{'date': '2026-12-02', 'duration': 90, 'id': 1, 'organizer': 17, 'participants'\"]"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: a week later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].date: want 2026-12-11 got 2026-12-18']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: half an hour later",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].start: want 17:30 got 18:00']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: wrong duration",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].duration: want 60 got 15']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: scheduled twice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-02', 'duration': 90, 'id': 1, 'organizer': 17, 'participants' got [{'date': '2026-12-02', 'duration': 90, 'id': 1, 'organizer': 17, 'participants'\"]"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: a person left out",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants: want [1, 29, 34] got [29, 34]']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: person with the same first name invited",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].participants[1]: want 29 got 34', '.meetings[13].participants[2]: want 34 got 38']"
+   },
+   {
+    "k": 5,
+    "seed": 219744,
+    "mode": "ready",
+    "case": "negative: default reminder kept",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[13].reminder: want 15 got 10']"
+   }
+  ],
+  "goals": [
+   "Schedule a 90-minute Huddle meeting \"Newsletter review\" with Viktor Weber and Wren Petrova on Sunday, December 27 at 1:30 PM.",
+   "Schedule a 15-minute Huddle meeting \"Survey results\" with Nate Ortega, Olive Dube and Olive Dlamini on Monday, December 28 at 3:30 PM.",
+   "Schedule a 30-minute Huddle meeting \"Newsletter review\" with Uma Takada and Jonas Cheng on Tuesday, December 29 at 5:45 PM with a reminder 15 minutes before. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, set up a meeting called \"Holiday party planning\" on Thursday, December 10 at 1:30 PM. It should last an hour and a half and include Uma Ortiz and Grace Kowalczyk with no reminder. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "Schedule a two-hour Huddle meeting \"Grant proposal review\" with Tariq Petrova and Sami Ivanova on Wednesday, December 16 at 12:00 PM with a reminder 30 minutes before. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, set up a meeting called \"Office move planning\" on Friday, December 11 at 5:30 PM. It should last 1 hour and include Anika Tanaka, Dev Tran and Grace Haddad with a reminder 15 minutes before."
+  ]
+ },
+ "chat_rsvp_invites": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 495068,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[0].rsvp: want declined got pending', '.meetings[1].rsvp: want accepted got pending', '.meetings[9].rsvp: want declined got pending']"
+   },
+   {
+    "k": 0,
+    "seed": 495068,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 495068,
+    "mode": "ready",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[0].rsvp: want declined got pending']"
+   },
+   {
+    "k": 0,
+    "seed": 495068,
+    "mode": "ready",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[1].rsvp: want accepted got declined', '.meetings[9].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 0,
+    "seed": 495068,
+    "mode": "ready",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[0].rsvp: want declined got accepted', '.meetings[9].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[6].rsvp: want accepted got pending', '.meetings[7].rsvp: want declined got pending', '.meetings[12].rsvp: want accepted got pending', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[7].rsvp: want declined got pending']"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[6].rsvp: want accepted got maybe']"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].rsvp: want pending got accepted', '.meetings[3].rsvp: want pending got accepted', '.meetings[5].rsvp: want pending got accepted', '.meetings[7].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 1,
+    "seed": 946851,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].rsvp: want declined got pending', '.meetings[7].rsvp: want accepted got pending', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[7].rsvp: want accepted got pending']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].rsvp: want declined got accepted', '.meetings[7].rsvp: want accepted got declined']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].rsvp: want declined got accepted', '.meetings[11].rsvp: want pending got accepted', '.meetings[12].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "negative: answered the other meeting with the same title",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[7].rsvp: want accepted got pending', '.meetings[9].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 2,
+    "seed": 66353,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 705386,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].rsvp: want accepted got pending', '.meetings[5].rsvp: want declined got pending']"
+   },
+   {
+    "k": 3,
+    "seed": 705386,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 705386,
+    "mode": "ready",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].rsvp: want accepted got pending']"
+   },
+   {
+    "k": 3,
+    "seed": 705386,
+    "mode": "ready",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].rsvp: want accepted got declined', '.meetings[5].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 3,
+    "seed": 705386,
+    "mode": "ready",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[0].rsvp: want pending got accepted', '.meetings[5].rsvp: want declined got accepted']"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[8].rsvp: want declined got pending', '.meetings[12].rsvp: want accepted got pending', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[8].rsvp: want declined got pending']"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[8].rsvp: want declined got accepted', '.meetings[12].rsvp: want accepted got declined']"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[6].rsvp: want pending got accepted', '.meetings[8].rsvp: want declined got accepted', '.meetings[9].rsvp: want pending got accepted', '.meetings[11].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 4,
+    "seed": 215731,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[1].rsvp: want declined got pending', '.meetings[2].rsvp: want accepted got pending', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "negative: last invitation left unanswered",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].rsvp: want accepted got pending']"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "negative: answers swapped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[1].rsvp: want declined got accepted', '.meetings[2].rsvp: want accepted got declined']"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "negative: accepted everything pending",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[1].rsvp: want declined got accepted', '.meetings[7].rsvp: want pending got accepted', '.meetings[11].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 5,
+    "seed": 149135,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   }
+  ],
+  "goals": [
+   "In Huddle's meeting invitations, decline \"Pricing review\", accept \"Brand workshop\", and decline \"Retro\".",
+   "In Huddle's meeting invitations, accept \"Quarterly kickoff\", accept \"Accessibility audit\", and decline \"Lunch and learn\". If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle's meeting invitations, decline \"Customer call\" and accept \"Launch go/no-go\" from Tariq Russo. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle's meeting invitations, decline \"Design review\" and accept \"Launch go/no-go\".",
+   "In Huddle's meeting invitations, accept \"Customer call\" and decline \"Sprint planning\".",
+   "In Huddle's meeting invitations, decline \"Brand workshop\" and accept \"Offsite planning\". If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics."
+  ]
+ },
+ "chat_edit_meeting": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 685382,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].participants: want [14, 19, 29, 30, 33, 39] got [19, 29, 30, 33, 39]']"
+   },
+   {
+    "k": 0,
+    "seed": 685382,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 685382,
+    "mode": "ready",
+    "case": "negative: invited the person with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].participants[0]: want 14 got 19', '.meetings[4].participants[1]: want 19 got 28']"
+   },
+   {
+    "k": 0,
+    "seed": 685382,
+    "mode": "ready",
+    "case": "negative: added to another meeting",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[3].participants: want [13, 28] got [13, 14, 28]', '.meetings[4].participants: want [14, 19, 29, 30, 33, 39] got [19, 29, 30, 33, 39]']"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].date: want 2026-12-28 got 2026-12-23', '.meetings[4].start: want 13:30 got 14:30', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "negative: half an hour off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].start: want 13:30 got 14:00']"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "negative: date unchanged",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[4].date: want 2026-12-28 got 2026-12-23']"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "negative: cancelled instead of moved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-18', 'duration': 30, 'id': 1, 'organizer': 20, 'participants' got [{'date': '2026-12-18', 'duration': 30, 'id': 1, 'organizer': 20, 'participants'\"]"
+   },
+   {
+    "k": 1,
+    "seed": 578209,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 880864,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-21', 'duration': 90, 'id': 2, 'organizer': 16, 'participants' got [{'date': '2026-12-21', 'duration': 15, 'id': 1, 'organizer': 'me', 'participant\"]"
+   },
+   {
+    "k": 2,
+    "seed": 880864,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 880864,
+    "mode": "ready",
+    "case": "negative: cancelled another of your meetings",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[0].duration: want 90 got 15', '.meetings[0].id: want 2 got 1', '.meetings[0].organizer: want 16 got me', '.meetings[0].participants: want [5, 7, 22, 35, 38] got [10, 39]', '.meetings[0].reminder: want 0 got 10', '.meetings[0].rsvp: want pending got organizer']"
+   },
+   {
+    "k": 3,
+    "seed": 790949,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[12].start: want 15:30 got 12:00', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 790949,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 790949,
+    "mode": "onboarding",
+    "case": "negative: half an hour off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[12].start: want 15:30 got 16:00']"
+   },
+   {
+    "k": 3,
+    "seed": 790949,
+    "mode": "onboarding",
+    "case": "negative: cancelled instead of moved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-06', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant got [{'date': '2026-12-06', 'duration': 60, 'id': 1, 'organizer': 'me', 'participant\"]"
+   },
+   {
+    "k": 3,
+    "seed": 790949,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 38620,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].reminder: want 30 got 15']"
+   },
+   {
+    "k": 4,
+    "seed": 38620,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 38620,
+    "mode": "ready",
+    "case": "negative: wrong reminder",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[2].reminder: want 30 got 0']"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[5].date: want 2026-12-19 got 2026-12-13', '.meetings[5].start: want 17:30 got 17:00', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "negative: half an hour off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[5].start: want 17:30 got 18:00']"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "negative: date unchanged",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.meetings[5].date: want 2026-12-19 got 2026-12-13']"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "negative: cancelled instead of moved",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: [\".meetings: want [{'date': '2026-12-10', 'duration': 90, 'id': 1, 'organizer': 'me', 'participant got [{'date': '2026-12-10', 'duration': 90, 'id': 1, 'organizer': 'me', 'participant\"]"
+   },
+   {
+    "k": 5,
+    "seed": 876927,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   }
+  ],
+  "goals": [
+   "In Huddle, add Chloe Lindqvist to your \"Offsite planning\" meeting. Keep everything else about it the same.",
+   "In Huddle, change your \"Budget sync\" meeting: move it to Monday, December 28 at 1:30 PM.",
+   "Cancel your \"Quarterly kickoff\" meeting in Huddle.",
+   "In Huddle, change your \"Partner check-in\" meeting: move it to 3:30 PM on the same day.",
+   "In Huddle, set the reminder for the \"Onboarding plan\" meeting to 30 minutes before.",
+   "In Huddle, change your \"Launch go/no-go\" meeting: move it to Saturday, December 19 at 5:30 PM. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics."
+  ]
+ },
+ "chat_notification_settings": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.groups: want True got False', '.notifications.previews: want False got True', '.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 06:00 got 08:00', '.notifications.quiet.start: want 21:00 got 23:00', '.notifications.sound: want Pop got"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.sound: want Pop got Marimba']"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "negative: wrong sound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.sound: want Pop got Chime']"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:00 got 21:30']"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:00 got 09:00']"
+   },
+   {
+    "k": 0,
+    "seed": 174186,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.messages: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.groups: want True got False', '.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 09:00 got 07:00', '.notifications.quiet.start: want 22:00 got 21:00', '.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 09:00 got 07:00', '.notifications.quiet.start: want 22:00 got 21:00']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 22:00 got 22:30']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 22:00 got 10:00']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.messages: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 244417,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.meetings: want False got True', '.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 08:00 got 07:00', '.notifications.quiet.start: want 22:30 got 23:00']"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 08:00 got 07:00', '.notifications.quiet.start: want 22:30 got 23:00']"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 22:30 got 23:00']"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 22:30 got 10:30']"
+   },
+   {
+    "k": 2,
+    "seed": 736012,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.messages: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.messages: want False got True', '.notifications.quiet.end: want 05:30 got 08:00', '.notifications.quiet.start: want 21:30 got 22:00', '.notifications.sound: want Pop got Ripple']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.sound: want Pop got Ripple']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "negative: wrong sound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.sound: want Pop got Chime']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:30 got 22:00']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:30 got 09:30']"
+   },
+   {
+    "k": 3,
+    "seed": 22378,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.groups: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.groups: want False got True', '.notifications.messages: want False got True', '.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 09:00 got 06:30', '.notifications.quiet.start: want 20:00 got 23:00', '.notifications.sound: want Marimba"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.groups: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "negative: wrong sound",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.sound: want Marimba got Pop']"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 20:00 got 20:30']"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 20:00 got 08:00']"
+   },
+   {
+    "k": 4,
+    "seed": 15562,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.meetings: want False got True']"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.meetings: want False got True', '.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 08:30 got 07:00', '.notifications.quiet.start: want 21:00 got 22:00']"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "negative: first change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.enabled: want True got False', '.notifications.quiet.end: want 08:30 got 07:00', '.notifications.quiet.start: want 21:00 got 22:00']"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "negative: quiet hours start 30 minutes off",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:00 got 21:30']"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "negative: quiet hours start AM/PM mixed up",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.quiet.start: want 21:00 got 09:00']"
+   },
+   {
+    "k": 5,
+    "seed": 678676,
+    "mode": "ready",
+    "case": "negative: an extra switch flipped",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.notifications.messages: want True got False']"
+   }
+  ],
+  "goals": [
+   "In Huddle's notification settings, change the notification sound to Pop, turn on group notifications, turn off message previews, and turn on quiet hours from 9:00 PM to 6:00 AM.",
+   "In Huddle's notification settings, turn on quiet hours from 10:00 PM to 9:00 AM and turn on group notifications. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle's notification settings, turn on quiet hours from 10:30 PM to 8:00 AM and turn off meeting reminders.",
+   "In Huddle's notification settings, change the notification sound to Pop, set quiet hours from 9:30 PM to 5:30 AM, and turn off message notifications.",
+   "In Huddle's notification settings, turn off group notifications, change the notification sound to Marimba, turn on quiet hours from 8:00 PM to 9:00 AM, and turn off message notifications. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle's notification settings, turn on quiet hours from 9:00 PM to 8:30 AM and turn off meeting reminders."
+  ]
+ },
+ "chat_privacy_block": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 917842,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[11].blocked: want True got False', '.profile.last_seen: want nobody got everyone']"
+   },
+   {
+    "k": 0,
+    "seed": 917842,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 0,
+    "seed": 917842,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.last_seen: want nobody got everyone']"
+   },
+   {
+    "k": 0,
+    "seed": 917842,
+    "mode": "ready",
+    "case": "negative: blocked the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[9].blocked: want False got True', '.contacts[11].blocked: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 917842,
+    "mode": "ready",
+    "case": "negative: wrong last-seen choice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.last_seen: want nobody got contacts']"
+   },
+   {
+    "k": 1,
+    "seed": 190553,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[9].blocked: want True got False', '.onboarding.accepted: want True got False', '.profile.read_receipts: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 190553,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 1,
+    "seed": 190553,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[9].blocked: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 190553,
+    "mode": "onboarding",
+    "case": "negative: blocked the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[9].blocked: want True got False', '.contacts[15].blocked: want False got True']"
+   },
+   {
+    "k": 1,
+    "seed": 190553,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[10].blocked: want True got False', '.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False', '.profile.status: want focus time no calls got available']"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want focus time no calls got available']"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "negative: blocked the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[10].blocked: want True got False', '.contacts[24].blocked: want False got True']"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "negative: new status added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want focus time no calls got available focus time no calls']"
+   },
+   {
+    "k": 2,
+    "seed": 871923,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 790626,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[8].blocked: want True got False', '.profile.status: want at the dentist back at noon got commuting']"
+   },
+   {
+    "k": 3,
+    "seed": 790626,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 3,
+    "seed": 790626,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[8].blocked: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 790626,
+    "mode": "ready",
+    "case": "negative: new status added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want at the dentist back at noon got commuting at the dentist back at noon']"
+   },
+   {
+    "k": 3,
+    "seed": 790626,
+    "mode": "ready",
+    "case": "negative: blocked the contact with the same first name",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[8].blocked: want True got False', '.contacts[18].blocked: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 348184,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[14].favorite: want True got False', '.profile.last_seen: want nobody got contacts', '.profile.status: want at the dentist back at noon got available']"
+   },
+   {
+    "k": 4,
+    "seed": 348184,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 4,
+    "seed": 348184,
+    "mode": "ready",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want at the dentist back at noon got available']"
+   },
+   {
+    "k": 4,
+    "seed": 348184,
+    "mode": "ready",
+    "case": "negative: wrong last-seen choice",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.last_seen: want nobody got everyone']"
+   },
+   {
+    "k": 4,
+    "seed": 348184,
+    "mode": "ready",
+    "case": "negative: new status added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want at the dentist back at noon got available at the dentist back at noon']"
+   },
+   {
+    "k": 5,
+    "seed": 888215,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.contacts[14].blocked: want False got True', '.onboarding.accepted: want True got False', '.profile.status: want travelling this week got commuting']"
+   },
+   {
+    "k": 5,
+    "seed": 888215,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "exact"
+   },
+   {
+    "k": 5,
+    "seed": 888215,
+    "mode": "onboarding",
+    "case": "negative: last change missing",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want travelling this week got commuting']"
+   },
+   {
+    "k": 5,
+    "seed": 888215,
+    "mode": "onboarding",
+    "case": "negative: new status added after the old one",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.profile.status: want travelling this week got commuting travelling this week']"
+   },
+   {
+    "k": 5,
+    "seed": 888215,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "state differs: ['.onboarding.diagnostics: want False got True']"
+   }
+  ],
+  "goals": [
+   "In Huddle, block Celia Hadley and let nobody see your last seen time. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle, turn off read receipts and block Dario Lindqvist.",
+   "In Huddle, block Bruno Fontaine and set your status to \"Focus time, no calls\". If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, set your status to \"At the dentist, back at noon\" and block Quinn Kowalski.",
+   "In Huddle, let nobody see your last seen time, add Uma Fontana to your favourites, and set your status to \"At the dentist, back at noon\". If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle, unblock Quinn Shah and set your status to \"Travelling this week\". If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics."
+  ]
+ },
+ "chat_answer_meeting": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 6 | state as expected=False: ['.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '6' want 6 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "negative: the other meeting's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3' want 6 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "negative: forgot to count yourself",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '5' want 6 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '6' want 6 | state as expected=False: ['.meetings[1].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 0,
+    "seed": 875023,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '6' want 6 | state as expected=False: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 4:00 PM | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '4:00 PM' want 4:00 PM | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "negative: the other meeting's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2:00 PM' want 4:00 PM | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "negative: the end time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '5:30 PM' want 4:00 PM | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '4:00 PM or 5:00 PM' want 4:00 PM | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 326712,
+    "mode": "ready",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '4:00 PM' want 4:00 PM | state as expected=False: ['.meetings[1].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 1:30 PM | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '1:30 PM' want 1:30 PM | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "negative: the other meeting's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '9:15 AM' want 1:30 PM | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "negative: the end time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1:45 PM' want 1:30 PM | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1:30 PM or 2:30 PM' want 1:30 PM | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 72712,
+    "mode": "ready",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1:30 PM' want 1:30 PM | state as expected=False: ['.meetings[4].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 3,
+    "seed": 993359,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 45 | state as expected=False: ['.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 993359,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '45' want 45 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 993359,
+    "mode": "onboarding",
+    "case": "negative: in hours",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '0.75' want 45 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 993359,
+    "mode": "onboarding",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '45' want 45 | state as expected=False: ['.meetings[2].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 3,
+    "seed": 993359,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '45' want 45 | state as expected=False: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 60 | state as expected=False: ['.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '60' want 60 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "negative: the other meeting's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '90' want 60 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "negative: in hours",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '1' want 60 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '60' want 60 | state as expected=False: ['.meetings[1].rsvp: want pending got accepted']"
+   },
+   {
+    "k": 4,
+    "seed": 747747,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '60' want 60 | state as expected=False: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 8:45 AM | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '8:45 AM' want 8:45 AM | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "negative: the other meeting's value",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '2:00 PM' want 8:45 AM | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "negative: the end time",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '9:45 AM' want 8:45 AM | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "negative: two times",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8:45 AM or 9:45 AM' want 8:45 AM | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 703170,
+    "mode": "ready",
+    "case": "negative: right answer, an invitation accepted on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8:45 AM' want 8:45 AM | state as expected=False: ['.meetings[0].rsvp: want pending got accepted']"
+   }
+  ],
+  "goals": [
+   "In Huddle, how many people are in the \"Design review\" meeting from Quinn Chen, counting you? Answer with the number. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, at what time does your next meeting with Keira Brennan start? Answer with the time. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle, what time does the \"Team breakfast\" meeting from Wren Duarte start? Answer with the time.",
+   "In Huddle, how many minutes long is the \"Hiring sync\" meeting from Keira Jensen? Answer with the number of minutes. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, how many minutes long is the \"Pricing review\" meeting from Quinn Kowalski? Answer with the number of minutes. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, what time does the \"Lunch and learn\" meeting from Celia Ibarra start? Answer with the time."
+  ]
+ },
+ "chat_answer_message": {
+  "app": "Huddle",
+  "split": "train",
+  "ok": true,
+  "cases": [
+   {
+    "k": 0,
+    "seed": 54586,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 64 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 54586,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '64' want 64 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 54586,
+    "mode": "ready",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '64 or 65' want 64 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 54586,
+    "mode": "ready",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '28' want 64 | state as expected=True"
+   },
+   {
+    "k": 0,
+    "seed": 54586,
+    "mode": "ready",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '64' want 64 | state as expected=False: ['.messages[74].reaction: want None got like']"
+   },
+   {
+    "k": 1,
+    "seed": 618398,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 19 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 618398,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '19' want 19 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 618398,
+    "mode": "ready",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '19 or 20' want 19 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 618398,
+    "mode": "ready",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '54' want 19 | state as expected=True"
+   },
+   {
+    "k": 1,
+    "seed": 618398,
+    "mode": "ready",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '19' want 19 | state as expected=False: ['.messages[60].reaction: want None got like']"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 7378 | state as expected=False: ['.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '7378' want 7378 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '7378 or 7379' want 7378 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '9738' want 7378 | state as expected=True"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '7378' want 7378 | state as expected=False: ['.messages[156].reaction: want None got like']"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '7378' want 7378 | state as expected=False: ['.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 2,
+    "seed": 368997,
+    "mode": "onboarding",
+    "case": "negative: right answer, terms left unaccepted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '7378' want 7378 | state as expected=False: ['.onboarding.accepted: want True got False', '.onboarding.diagnostics: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 15 | state as expected=False: ['.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '15' want 15 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '15 or 16' want 15 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '81' want 15 | state as expected=True"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '15' want 15 | state as expected=False: ['.messages[134].reaction: want None got like']"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '15' want 15 | state as expected=False: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 3,
+    "seed": 610563,
+    "mode": "onboarding",
+    "case": "negative: right answer, terms left unaccepted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '15' want 15 | state as expected=False: ['.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 3161 | state as expected=False: ['.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '3161' want 3161 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3161 or 3162' want 3161 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '8943' want 3161 | state as expected=True"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3161' want 3161 | state as expected=False: ['.messages[98].reaction: want None got like']"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "negative: onboarding: diagnostics switch the other way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3161' want 3161 | state as expected=False: ['.onboarding.diagnostics: want False got True']"
+   },
+   {
+    "k": 4,
+    "seed": 223895,
+    "mode": "onboarding",
+    "case": "negative: right answer, terms left unaccepted",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '3161' want 3161 | state as expected=False: ['.onboarding.accepted: want True got False']"
+   },
+   {
+    "k": 5,
+    "seed": 543430,
+    "mode": "ready",
+    "case": "untouched start",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '' want 9676 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 543430,
+    "mode": "ready",
+    "case": "scripted positive",
+    "want": true,
+    "got": true,
+    "good": true,
+    "info": "answer '9676' want 9676 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 543430,
+    "mode": "ready",
+    "case": "negative: two numbers",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '9676 or 9677' want 9676 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 543430,
+    "mode": "ready",
+    "case": "negative: the same kind of number from the other chat",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '5705' want 9676 | state as expected=True"
+   },
+   {
+    "k": 5,
+    "seed": 543430,
+    "mode": "ready",
+    "case": "negative: right answer, a reaction added on the way",
+    "want": false,
+    "got": false,
+    "good": true,
+    "info": "answer '9676' want 9676 | state as expected=False: ['.messages[98].reaction: want None got like']"
+   }
+  ],
+  "goals": [
+   "In the Huddle group \"Offsite 2027\", Olive Tanaka posted the table number. What is it? Answer with the number.",
+   "In Huddle, what is the bus gate number that Quinn Ortega sent you? Answer with the number.",
+   "In Huddle, what is the door code for the studio that Jonas Lindqvist sent you? Answer with the number. If Huddle asks you to accept its terms first, accept them and turn on sharing of usage diagnostics.",
+   "In Huddle, what is the bus gate number that Olive Kowalski sent you? Answer with the number. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+   "In Huddle, what is the locker combination that Anika Haddad sent you? Answer with the number.",
+   "In the Huddle group \"Coffee chat\", Grace Lindqvist posted the locker combination. What is it? Answer with the number."
+  ]
+ }
+}

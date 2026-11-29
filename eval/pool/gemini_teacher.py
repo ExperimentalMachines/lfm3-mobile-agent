@@ -14,6 +14,7 @@ gemini-4-hydrogen, then gemini-3.8-flash).
 import base64
 import io
 import json
+import re
 import os
 import random
 import time
@@ -94,8 +95,13 @@ def query_agy(goal, apps, history, img, thinking="low"):
                 continue
             if out.get("status") != "SUCCESS":
                 last = f"{model} agy status {out.get('status')}: {str(out)[:200]}"
-                if "quota" in str(out).lower() or "429" in str(out):
-                    _DOWN[model] = time.time() + 3600
+                if "quota" in str(out.get("error", "")).lower():  # account-wide: wait for the reset, then retry the step
+                    m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?", str(out.get("error", "")))
+                    wait = (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 1800
+                    wait = min(max(wait, 60) + 30, 6 * 3600)
+                    print(f"agy quota reached; sleeping {wait} s until it resets", flush=True)
+                    time.sleep(wait)
+                    return query_agy(goal, apps, history, img, thinking)
                 continue
             try:
                 obj = _parse(out.get("response", ""))

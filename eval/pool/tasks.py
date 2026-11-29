@@ -257,13 +257,18 @@ def files_in_dl(d):
 # ---------------------------------------------------------------- template class
 def settle_check(t, d, p, answer, wait=2.0):
     """Exact check (full_check, below) after the device settles; one re-check 3 s later if the first says no (async
-    app writes)."""
-    time.sleep(wait)
-    ok, info = full_check(t, d, p, answer)
-    if not ok:
-        time.sleep(3.0)
+    app writes). A simulated-app task's server lock (taken in prepare) is released after the check."""
+    try:
+        time.sleep(wait)
         ok, info = full_check(t, d, p, answer)
-    return ok, info
+        if not ok:
+            time.sleep(3.0)
+            ok, info = full_check(t, d, p, answer)
+        return ok, info
+    finally:
+        if getattr(t, "simapp", None):
+            from simapps_base import sim_unlock  # local import: simapps_base imports this module
+            sim_unlock(t.simapp)
 
 
 class T:
@@ -2620,7 +2625,14 @@ def state(d):
 
 
 def prepare(t, d, p, rng):
-    """Seed the task's start state, go home, record the baseline state (p["_s0"])."""
+    """Seed the task's start state, go home, record the baseline state (p["_s0"]). A simulated-app task first waits for
+    and holds this host's lock on its app server (simapps_base.sim_lock) until settle_check: all emulators on a host
+    share one server per app, and another task's /reset would replace this task's data mid-episode."""
+    from simapps_base import sim_lock, sim_unlock_all  # local import: simapps_base imports this module
+    if getattr(t, "simapp", None):
+        sim_lock(t.simapp)
+    else:
+        sim_unlock_all()
     t.setup(d, p, rng)
     d.home()
     time.sleep(1.0)
