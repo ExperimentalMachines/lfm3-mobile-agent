@@ -577,3 +577,16 @@ the model kept waiting on a screen that never changed. Its setup and reset check
 seed-7 runs are clean (0 frozen episodes), so B's 13 vs 19 stands. New check before any AndroidWorld number is
 reported: `analysis/aw_screen_check.py` (invalid if > 10 % of multi-step episodes show one unchanged screen). C is not
 re-run: it already lost on the held-out apps (8 vs 13).
+
+**2026-11-30 07:29 Asia/Manila (PHT), correction to 05:27: the held-out-2 baseline was not served the same way.**
+Main's held-out-2 baseline (13/69) ran on the Mac's Metal llama-server; every candidate ran on a CUDA llama-server
+(Colab). Main itself on the CUDA server (Colab L4, same file, same tasks): **11/69** (vs Metal 1 gained / 3 lost).
+Against that fair baseline: C 8 (2 / 5, p = 0.45), R0 (lr 1e-4) 9 (2 / 4, p = 0.69), R0b (lr 2e-5) 8 (0 / 3,
+p = 0.25): all within the noise of a 69-task set. The 05:27 conclusion ("the recipe itself costs unseen-app ability")
+is withdrawn: about half the gap was the serving path, the rest is not distinguishable from noise. AndroidWorld and
+gate A always served Main and candidates from Colab CUDA servers, so variant B's AndroidWorld regression (13 vs 19,
+p = 0.031) stands. From now on held-out comparisons use Main@CUDA (`results/round15/heldout2/main_cuda`).
+
+Expert iteration 1 uses the same recipe as C (LoRA r64/alpha128, lr 1e-4, one pass, 60 % replay), so the comparison
+with B and C isolates the data: broad app coverage (judged successes on F-Droid apps outside AndroidWorld and the pool)
+instead of our pool.
