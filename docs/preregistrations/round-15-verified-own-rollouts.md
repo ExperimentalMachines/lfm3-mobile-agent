@@ -514,3 +514,13 @@ injected; teacher demos 36 %, own successes 25 %, forks 9 %; stock-4 apps 35 %),
 replay rows (60 %), trained on the same A100 after C. C vs C2 tests whether the continuation share is what transfers
 (variant B had 32 % continuations and still regressed, so this is a hypothesis). Same gates; held-out 2 and
 AndroidWorld seed 7 as for C. The ~410 continuation rows C2 adds beyond C's reviewed sample get their own Haiku review.
+
+**2026-11-30 02:47 Asia/Manila (PHT), C2's added rows fail the review rule: C2 is exploratory (before any result).**
+Haiku ×2 on 71 of the 410 continuation rows C2 adds beyond C: 65 good, 2 minor, 4 flagged; I confirmed 3 (4.2 %, over
+the 3 % rule): a teacher that sets Settings > Autofill service to "None" while deleting a contact (an unrelated side
+effect the Contacts checker cannot see: a checker blind spot for changes outside the task's app), a teacher scrolling
+Settings to look for Clock, and a tap whose intent names an icon that is not on the screen. C2 was already training
+(since 02:41). It is kept as an exploratory comparison (does a larger continuation share transfer?) and **cannot
+replace Main** whatever its gates say. Next round: a whole-device side-effect check (Settings global/secure/system
+tables and the package list before vs after) for every verified episode, and a detour filter for continuations.
+`results/round15/review/rows_r3_C2extra/summary.json`.
