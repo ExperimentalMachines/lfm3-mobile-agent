@@ -14,7 +14,7 @@ for s in "$@"; do
   sh=$((OFF + i)); off=$(( (i+1)*100 ))
   bash scripts/training/r15/simapps_up.sh $off > /dev/null 2>&1
   SIMAPPS_PORT_OFFSET=$off setsid nohup bash -c "
-    for mode in ${MODES:-real inject done}; do
+    for mode in ${MODES:-real inject env done}; do
       ~/venv/bin/python eval/pool/run_recovery.py --serial emulator-$s --server http://127.0.0.1:$PORT --mode \$mode \
         --per_instance 2 --main_dirs $SRC --succ_dirs $SRC --out $R/recovery_r4 --shard $sh/$TOT > $R/recovery_r4.\$mode.$sh.log 2>&1
     done" > /dev/null 2>&1 < /dev/null &

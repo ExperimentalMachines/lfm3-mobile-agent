@@ -25,7 +25,7 @@ done; wait
 if [ "$ip" = 4.154.163.111 ]; then
   EXPECT_MODEL=c2-Q8_0 bash scripts/androidworld/linux_paired_aw.sh r3C2_q8 7 18083 > logs/linux_aw_r3C2_q8_seed7.log 2>&1
 fi
-MODES="inject done real" bash scripts/training/r15/recovery_host.sh 18082 0 2 "results/round15/rollouts/main_q8_v7" 5570 5572
+MODES="inject env done real" bash scripts/training/r15/recovery_host.sh 18082 0 2 "results/round15/rollouts/main_q8_v7" 5570 5572
 EOS
   scp -q -i $AK /tmp/r15_c2_gate_$off.sh scripts/training/r15/recovery_host.sh azureuser@$ip:/home/azureuser/ < /dev/null
   ssh -i $AK azureuser@$ip "cp ~/recovery_host.sh ~/lfm3/scripts/training/r15/; (setsid nohup bash ~/r15_c2_gate_$off.sh > ~/r15_c2_gate.log 2>&1 < /dev/null &)" < /dev/null

@@ -163,6 +163,32 @@ def done_jobs(main_eps, per_instance):
     return jobs
 
 
+ENV_INTERRUPTS = {  # app-agnostic interruptions the AGENT did not cause (no history line): it must notice and recover
+    "shade": "cmd statusbar expand-notifications",
+    "quick_settings": "cmd statusbar expand-settings",
+    "recents": "input keyevent KEYCODE_APP_SWITCH",
+}
+
+
+def env_jobs(succ_eps, per_instance, seed):
+    """Environment interruptions (owner + agy review 2026-11-30: dialogs/overlays transfer across apps): replay a
+    verified success for k steps, then the system opens the notification shade / quick settings / recents; the teacher
+    continues. Separate from inject_jobs so its job list (and ids) stay unchanged."""
+    rng = random.Random(seed)
+    by = defaultdict(list)
+    for e in succ_eps:
+        if e["success"] and not e.get("teacher") and len(e["steps"]) >= 3:
+            by[(e["template"], e["id"].split("__")[1])].append(e)
+    jobs = []
+    for key, es in sorted(by.items()):
+        e = sorted(es, key=lambda x: x["id"])[0]
+        for _ in range(per_instance):
+            k = rng.randint(1, len(e["steps"]) - 2)
+            jobs.append({"kind": "env", "template": key[0], "inst": key[1], "src": e, "j": k,
+                         "env": rng.choice(sorted(ENV_INTERRUPTS))})
+    return jobs
+
+
 def inject_jobs(succ_eps, per_instance, seed):
     rng = random.Random(seed)
     by = defaultdict(list)
@@ -238,6 +264,11 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps, tea
         diff = float(np.abs(thumb_img(Image.fromarray(st.pixels)) - thumb_file(img_path(src, nxt))).mean())
         if diff > match:
             return None, f"screen after the replay differs ({diff:.1f})"
+    elif job["kind"] == "env":  # the system interrupts; not the agent's action, so no history line
+        dev.sh(ENV_INTERRUPTS[job["env"]])
+        time.sleep(2.0)
+        steps.append({"i": len(steps), "replayed": True, "injected": True, "img": None, "intent": "",
+                      "action": None, "env_interrupt": job["env"], "action_str": f"(system: {job['env']})"})
     else:  # one injected wrong action
         st = env.get_state(wait_to_stabilize=True)
         H, W = st.pixels.shape[:2]
@@ -327,7 +358,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--serial", default="emulator-5576")
     ap.add_argument("--server", default="http://127.0.0.1:18082")
-    ap.add_argument("--mode", choices=["real", "inject", "done"], required=True)
+    ap.add_argument("--mode", choices=["real", "inject", "done", "env"], required=True)
     ap.add_argument("--main_dirs", nargs="+", required=True, help="Main rollouts (failed attempts to recover)")
     ap.add_argument("--succ_dirs", nargs="+", required=True, help="dirs with verified successes (Main and teacher)")
     ap.add_argument("--out", required=True)
@@ -343,7 +374,7 @@ def main():
     a = ap.parse_args()
     main_eps, succ_eps = load(a.main_dirs), load(a.succ_dirs)
     jobs = {"real": lambda: real_jobs(main_eps, succ_eps, 3.0), "inject": lambda: inject_jobs(succ_eps, a.per_instance, 15),
-            "done": lambda: done_jobs(main_eps, a.per_instance)}[a.mode]()
+            "done": lambda: done_jobs(main_eps, a.per_instance), "env": lambda: env_jobs(succ_eps, a.per_instance, 23)}[a.mode]()
     if a.templates:
         keep_t = set(a.templates.split(","))
         jobs = [j for j in jobs if j["template"] in keep_t]
@@ -357,7 +388,7 @@ def main():
     env = PoolEnv(dev)
     n = ok = skipped = 0
     for job in jobs:
-        tag = {"real": "r", "inject": "j", "done": "d"}[job["kind"]]
+        tag = {"real": "r", "inject": "j", "done": "d", "env": "e"}[job["kind"]]
         src_tag = hashlib.md5(job["src"]["_dir"].encode()).hexdigest()[:4]  # the same attempt id exists on several hosts
         base = f"{job['template']}__{job['inst']}__{tag}{job['src']['id'].split('__')[-1]}s{job['j']}x{src_tag}"
         for k, tp in enumerate(temps):

@@ -36,7 +36,7 @@ DEMO = {"success", "teacher"}
 def rkind(r):
     if r["kind"] != "recovery":
         return r["kind"]
-    return {"r": "recovery_real", "j": "recovery_inject", "d": "recovery_done"}.get(r["episode_id"].split("__")[-1][0], "?")
+    return {"r": "recovery_real", "j": "recovery_inject", "d": "recovery_done", "e": "recovery_env"}.get(r["episode_id"].split("__")[-1][0], "?")
 
 
 def app_group(template):

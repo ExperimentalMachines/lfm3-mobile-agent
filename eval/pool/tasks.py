@@ -264,6 +264,10 @@ def settle_check(t, d, p, answer, wait=2.0):
         if not ok:
             time.sleep(3.0)
             ok, info = full_check(t, d, p, answer)
+        try:
+            _side_effects(d, p)
+        except Exception as e:
+            p["_side_effects"] = {"_error": f"{type(e).__name__}: {e}"}
         return ok, info
     finally:
         if getattr(t, "simapp", None):
@@ -2624,6 +2628,34 @@ def state(d):
     return json.loads(json.dumps(st))
 
 
+def device_snapshot(d):
+    """Whole-device state outside any one app: every Settings key (global/secure/system) and the installed packages.
+    Diffed by settle_check into p["_side_effects"] (2026-11-30: a verified continuation set Settings > Autofill service
+    to None while deleting a contact; app checkers cannot see such changes). Recorded, not judged: the row builder
+    rejects episodes whose diff has keys the task does not own (volatile keys are learned from data)."""
+    out = {}
+    for ns in ("global", "secure", "system"):
+        for ln in d.sh(f"settings list {ns}", timeout=30).splitlines():
+            if "=" in ln:
+                k, v = ln.split("=", 1)
+                out[f"{ns}:{k}"] = v.strip()
+    out["_packages"] = sorted(x.split(":", 1)[1] for x in d.sh("pm list packages", timeout=30).split() if x.startswith("package:"))
+    return out
+
+
+def _side_effects(d, p):
+    before = p.pop("_dev0", None)
+    if before is None:
+        return
+    after = device_snapshot(d)
+    diff = {k: [before.get(k), after.get(k)] for k in sorted(set(before) | set(after))
+            if k != "_packages" and before.get(k) != after.get(k)}
+    pb, pa = set(before.get("_packages", [])), set(after.get("_packages", []))
+    if pb != pa:
+        diff["_packages"] = {"added": sorted(pa - pb), "removed": sorted(pb - pa)}
+    p["_side_effects"] = diff
+
+
 def prepare(t, d, p, rng):
     """Seed the task's start state, go home, record the baseline state (p["_s0"]). A simulated-app task first waits for
     and holds this host's lock on its app server (simapps_base.sim_lock) until settle_check: all emulators on a host
@@ -2638,6 +2670,10 @@ def prepare(t, d, p, rng):
     time.sleep(1.0)
     p["_day"] = (d.epoch() // 86400) * 86400 * 1000
     p["_s0"] = state(d)
+    try:
+        p["_dev0"] = device_snapshot(d)
+    except Exception:
+        pass
 
 
 def _without(lst, pred, once=True):
