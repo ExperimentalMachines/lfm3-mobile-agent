@@ -625,3 +625,14 @@ noise). Conclusion for this recipe and scale: more SFT on top of Main does not a
 stopping. Stopped to save compute: the A100 session, MAI-UI teacher runs, the Mac's Gemini runs. Main's own attempts on
 the 684 app-coverage tasks continue on the L4 (on-policy data for RL with negative signal, if the owner chooses it).
 Summary: `docs/round15_night2_report.md`.
+
+**2026-11-30 10:21 Asia/Manila (PHT), RL1: outcome-reward RL on Main's own attempts (owner: "do online RL").**
+Every supervised variant tonight lost ground on unseen apps, mostly by learning to stop. RL uses what SFT never does:
+the failures. Data: Main's own pool attempts already collected (Azure v7, EC2), grouped by task instance; 137 groups
+with mixed outcomes (60 task types, 15 apps; 311 episodes, 3,918 steps; 87 of the failures are false "done"). Exact
+checkers give the reward. Advantage per episode = group-normalised reward; every step of a failed episode, including
+its final "complete", is pushed down, every step of a successful one up (`train/online_rl_vlm.py`: GRPO-style clipped
+ratio against Main, KL beta 0.01, LoRA r16/alpha32, lr 2e-5, one pass, about 122 updates; on the Colab L4).
+Evaluation: held-out 2 on CUDA vs Main@CUDA 11/69 (and false "done" vs 14). Rule: if RL1 is not worse and has fewer
+false "done", it becomes the sampling policy for RL2 (new attempts on the mixed task types) and goes to AndroidWorld
+seed 7 (screen-checked); if it is worse, the report says RL at this scale does not help either.
