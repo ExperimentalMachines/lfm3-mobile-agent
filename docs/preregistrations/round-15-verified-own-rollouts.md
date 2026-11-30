@@ -703,3 +703,10 @@ GGUF sha-checked on the Mac; held-out 2, Catima/openScale and held-out F-Droid r
 MAI-UI-8B (Q8_0, 8 slots) up on the same L4 at 22:12; recovery_host.sh started on all 14 cloud emulators 22:13-22:16
 (EC2 4, five Azure hosts 2 each). Before the start, last night's unsynced corrections were pulled to the Mac (Azure 78,
 EC2 68 episodes; 101 verified). Replay guard skips (date-dependent first screens, e.g. Calendar) are expected.
+
+**2026-11-30 22:41 PHT: deviation, 7 task types deferred to a last pass.** In the first 20 min, 5 of 34 continuations
+verified; the teacher ran camera tasks to the 25-step limit (~9 min each). Over nights 1-2, 7 templates had >= 5
+correction attempts and 0 verified (habits_create_weekly 0/16, camera_save_location 0/9, camera_timer_and_grid 0/9,
+habits_rename 0/6, chat_edit_meeting 0/6, notes_append_line 0/5, notes_checklist 0/5). Their jobs (EC2: 28 of 838) now run
+after all four modes (`recovery_host.sh` DEFER_T, `run_recovery.py --skip_templates`), not dropped. Runners restarted
+22:37-22:41; finished episodes are kept and skipped, only in-progress ones were lost. Corrections stop ~07:00 (Colab units).

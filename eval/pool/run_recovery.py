@@ -376,6 +376,7 @@ def main():
     ap.add_argument("--teacher", default="maiui8b", choices=["maiui8b", "gemini"], help="gemini: gemini_teacher.py (API or agy)")
     ap.add_argument("--thinking", default="low")
     ap.add_argument("--templates", default="", help="comma-separated: only jobs of these templates")
+    ap.add_argument("--skip_templates", default="", help="comma-separated: no jobs of these templates (deferred to a last pass)")
     ap.add_argument("--verdicts", default="", help="JSON {episode id: success bool} from the judge (app-coverage episodes)")
     a = ap.parse_args()
     if a.verdicts:
@@ -386,6 +387,9 @@ def main():
     if a.templates:
         keep_t = set(a.templates.split(","))
         jobs = [j for j in jobs if j["template"] in keep_t]
+    if a.skip_templates:
+        skip_t = set(a.skip_templates.split(","))
+        jobs = [j for j in jobs if j["template"] not in skip_t]
     si, sn = (int(x) for x in a.shard.split("/"))
     jobs = jobs[si::sn][:a.limit or None]
     temps = [float(x) for x in a.temps.split(",")]

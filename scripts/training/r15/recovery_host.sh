@@ -7,6 +7,8 @@
 # 2026-11-30 night 3 (owner: corrections on all 14 emulators): default order done -> real -> inject -> env (false "done" is
 # Main's dominant failure); VERDICTS=<json {episode id: success}> lets app-coverage (fd_) episodes, judged blind, be sources;
 # their continuations have no checker and are judged afterwards.
+# DEFER_T=<t1,t2,..>: templates where the teacher has never produced a verified correction (>= 5 attempts, 0 verified
+# over nights 1-2; each attempt runs to the 25-step limit) go to a last pass after all modes. Logs are appended.
 # Usage (on the host, in ~/lfm3): [MODES="inject done real"] bash scripts/training/r15/recovery_host.sh <server_port> <shard_offset> <shard_total> \
 #   "<source dirs>" <emulator> [<emulator> ...]
 set -u
@@ -19,7 +21,13 @@ for s in "$@"; do
   SIMAPPS_PORT_OFFSET=$off setsid nohup bash -c "
     for mode in ${MODES:-done real inject env}; do
       ~/venv/bin/python eval/pool/run_recovery.py --serial emulator-$s --server http://127.0.0.1:$PORT --mode \$mode \
-        --per_instance 2 --main_dirs $SRC --succ_dirs $SRC --out $R/recovery_r4 --shard $sh/$TOT ${VERDICTS:+--verdicts $VERDICTS} > $R/recovery_r4.\$mode.$sh.log 2>&1
+        --per_instance 2 --main_dirs $SRC --succ_dirs $SRC --out $R/recovery_r4 --shard $sh/$TOT ${VERDICTS:+--verdicts $VERDICTS} \
+        ${DEFER_T:+--skip_templates $DEFER_T} >> $R/recovery_r4.\$mode.$sh.log 2>&1
+    done
+    for mode in ${DEFER_T:+${MODES:-done real inject env}}; do
+      ~/venv/bin/python eval/pool/run_recovery.py --serial emulator-$s --server http://127.0.0.1:$PORT --mode \$mode \
+        --per_instance 2 --main_dirs $SRC --succ_dirs $SRC --out $R/recovery_r4 --shard $sh/$TOT ${VERDICTS:+--verdicts $VERDICTS} \
+        --templates $DEFER_T >> $R/recovery_r4.\$mode.deferred.$sh.log 2>&1
     done" > /dev/null 2>&1 < /dev/null &
   i=$((i+1)); sleep 3
 done
