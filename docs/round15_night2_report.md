@@ -85,3 +85,20 @@ All rollouts were synced to the Mac before shutdown (app coverage: 1,349 episode
 
 Update 14:20: run on the existing data instead (no new collection): RL1 10/69, RL1b 6/69. RL on pool-app attempts
 does not transfer to unseen apps either; stopped.
+
+## The owner's goal, item by item (both nights)
+
+| Asked for | Done | Evidence |
+|---|---|---|
+| More held-out apps than the original two | Yes: 5 apps + 4 websites held out (Catima, openScale, MedTimer, Cavity, Forkful; eBay, Kayak, OpenStreetMap, Vimeo); held-out 2 = 69 tasks. Also 171 F-Droid apps no adopted model trained on (Main 23 % judged) | `eval/pool/registry.py` splits; `results/round15/heldout2/` |
+| Diverse apps beyond the training apps | Yes: 189 distinct apps in 6,354 episodes; simulated shopping (Cartwheel), flights + hotels (Wayfare), messaging + meetings (Huddle), dating (Kindred), food (Forkful, held out); real sites (amazon, booking.com, Google Flights, YouTube, Maps, ...); 684 tasks on 171 F-Droid apps | `data/fdroid/tasks.json`, `eval/pool/tasks_sim_*.py` |
+| Diverse tasks, complex multi-step | Yes: 866 task types; median 13 steps, 90th percentile 25 | rollouts |
+| Device sizes, layouts | Yes: 7 profiles (720x1600, dense, font 1.3, dark, small + dark, system dialogs); 2,790 episodes on a non-default profile | `eval/pool/device.py` PROFILES |
+| Launchers, wallpapers | **No**: open_app works on any launcher, but launcher and wallpaper were never varied | gap |
+| Literature | Yes | `results/round15/literature_generalization.md` |
+| agy reviews of plan and implementation | Yes | `results/agy/r15_*`, `results/round15/review/agy_levers_2026-11-30.md` |
+| Haiku sampling | Yes: row reviews and the blinded judge (precision 0.967, recall 0.906) | `results/round15/review/`, `results/fdroid/` |
+| Online RL | Yes: RL1, RL1b (both at or below Main) | above |
+| Shut off unused compute | Yes, everything off at 14:20 | above |
+| A model that beats Main on held-out apps | **No**: 8 candidates, best 10 vs 11 | above |
+| "Reduce the apps we already train on, if overfitting" | **Not tested**: every candidate continued Main (a LoRA on top); none retrained from the base model with less of the original apps | the one untested route: ~1,250 steps (~2.7 h on an A100, inside the 41 units left) |
