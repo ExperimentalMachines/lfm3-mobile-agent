@@ -697,3 +697,9 @@ sources, in the order false "done" -> real mistakes -> injected detours -> envir
   guard (date-dependent screens). Smoke outputs archived, not used.
 Main's new held-out baselines (Mac, Metal, T = 0): Catima + openScale 12/30 (3 undecided by the checker); 120 held-out
 F-Droid episodes to be judged together with FB1's.
+
+**2026-11-30 22:18 PHT: FB1 trained, night 3 running.** FB1 finished 1,250 steps on the L4 at 21:50 (5 h 43 min); Q8_0
+GGUF sha-checked on the Mac; held-out 2, Catima/openScale and held-out F-Droid running on the Mac (Metal, T = 0, as Main).
+MAI-UI-8B (Q8_0, 8 slots) up on the same L4 at 22:12; recovery_host.sh started on all 14 cloud emulators 22:13-22:16
+(EC2 4, five Azure hosts 2 each). Before the start, last night's unsynced corrections were pulled to the Mac (Azure 78,
+EC2 68 episodes; 101 verified). Replay guard skips (date-dependent first screens, e.g. Calendar) are expected.
