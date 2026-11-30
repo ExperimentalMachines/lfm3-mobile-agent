@@ -355,7 +355,10 @@ def run_job(dev, env, server, job, temp, out_dir, ep_id, match, extra_steps, tea
           "temperature": temp, "ended_by": ended_by, "answer": answer, "success": ok, "check_info": info,
           "n_steps": len(steps), "max_steps": t.max_steps + extra_steps, "duration_s": round(time.time() - t0, 1),
           "steps": steps}
-    json.dump(ep, open(os.path.join(out_dir, f"{ep_id}.json"), "w"), indent=1, default=str)
+    dst = os.path.join(out_dir, f"{ep_id}.json")  # atomic: a runner killed mid-write leaves no truncated episode
+    with open(dst + ".tmp", "w") as fh:
+        json.dump(ep, fh, indent=1, default=str)
+    os.replace(dst + ".tmp", dst)
     return ep, None
 
 

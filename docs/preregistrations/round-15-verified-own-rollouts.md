@@ -719,3 +719,14 @@ even ones keep done -> real -> inject -> env (`MODES_ODD`); every emulator still
 mode, deferred templates last. Restarted 23:06-23:10. A second MAI-UI-8B teacher (same build, conversion and settings)
 on the other Colab account (L4, 141 units) serves az1-az4 through EC2 localhost:18083 once up; EC2 and az5 stay on the
 first. With two teachers the collection can continue past ~07:00, when the first account's units run low.
+
+**2026-12-01 01:22 PHT: FB1 rule, definitions fixed before the F-Droid set is judged** (none of FB1's F-Droid
+episodes judged or looked at; agy review `results/agy/night3_review/review.md` asked for this).
+- Solved: exact checker True; where the checker is undecided (Catima card note: Main 3, FB1 5), the blind judge decides,
+  with the F-Droid packets and the same rules ("uncertain" = not solved).
+- False "done": an unsolved episode that ended with the agent's own "complete" or answer. Counted per set, compared on
+  the sum over the three sets.
+- Reported per set: paired only-FB1 / only-Main counts and the exact McNemar p.
+- Interim, already measured: held-out 2 Main 13, FB1 14; Catima/openScale Main 12, FB1 14 (before judging the undecided);
+  false "done" so far Main 22, FB1 28.
+Also: run_recovery.py writes episodes atomically (temp file, then rename); all 6 hosts' episode files checked, none truncated.
