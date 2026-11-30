@@ -9,7 +9,9 @@ Main = `experimentalmachines/LFM3-VL-2B-MobileAgent` @0a159c96. Pre-registration
   three held-out sets, within noise in every set) but declares "done" too early more often (60 vs 46).
 - **Corrections (what to do right after Main's own mistake) were collected on all 14 cloud emulators** with two
   MAI-UI-8B teachers, including the **first corrections on new apps** (139 verified by the blind judge on 41 apps).
-- **FB2 = FB1 with all verified corrections** (1,138 correction rows instead of 288) is training; result pending.
+- **FB2 = FB1 with all verified corrections** (1,138 correction rows instead of 288) is **worse**: held-out 2 10 of 69
+  (Main 13, FB1 14), false "done" 26 (Main 14, FB1 22). More corrections added more "complete" targets than "keep going"
+  ones. Main stays.
 
 ## FB1 vs Main (Mac, Metal, T = 0, paired; F-Droid set judged blind)
 
@@ -53,13 +55,18 @@ Main = `experimentalmachines/LFM3-VL-2B-MobileAgent` @0a159c96. Pre-registration
 | 01:22 | FB1 rule definitions fixed; atomic episode writes | agy review findings (verified) |
 | 02:56 | FB2 pre-registered | FB1's extra false "done"; corrections are the rows that teach "not done yet" |
 
-## FB2 (pending)
+## FB2 (result: Main stays)
 
 - Rows: FB1's 1,542 non-correction rows + 1,138 correction rows (FB1's caps, continuations <= 12 per task type), minus
   39 rows whose history opens a held-out app and 62 wrong-app detour rows. Review: 3 of 120 sampled rows wrong (2.5 %),
   all one pattern (teacher keeps working inside the wrong app), fixed at the source.
 - Training: Main's recipe from base, 1,250 x 32, on an A100 (other Colab account), 03:05 to ~05:05.
-- Evaluation: the same three sets, same rule; also FB2 vs FB1 (the effect of the corrections alone).
+- Evaluation: held-out 2 (Mac, T = 0): solved Main 13 / FB1 14 / **FB2 10**; false "done" 14 / 22 / **26**; ran out of
+  steps 42 / 33 / 33. FB2 vs Main 2 wins / 5 losses (p = 0.45). Worse than Main by 3 on one set: the rule fails, so the
+  other two sets were not run (Mac freed at 07:41).
+- Why (checked in the rows): every verified correction ends with the teacher's "complete"; FB2's stop targets rose from
+  293 to 497 (16.0 % -> 18.6 % of rows), while each false-"done" correction adds only one "keep going here" row.
+- Lesson: "not finished yet" needs rows that continue on screens that look done, without adding stop targets.
 
 ## Compute
 

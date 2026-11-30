@@ -774,3 +774,19 @@ environment 181/275, false "done" 132/614, real mistake 106/158); new apps 407 (
 verified; 150 after the cut, not judged). az2 (05:52) and az4 (06:40) were deallocated when their queues ran out; at 07:06
 runners stopped, all hosts synced, Azure deallocated, both teacher sessions stopped. EC2 left running only because the
 AWS login had expired (to stop once renewed). FB2's evaluation continues on the Mac.
+
+**2026-12-01 07:41 PHT: FB2 result: Main stays; the rule is decided on the first set, remaining FB2 runs stopped.**
+
+| Held-out 2 (69) | Main | FB1 | FB2 |
+|---|---|---|---|
+| Solved | 13 | 14 | 10 |
+| False "done" | 14 | 22 | 26 |
+| Ran out of steps | 42 | 33 | 33 |
+
+FB2 vs Main 2 / 5 (p = 0.45); FB2 vs FB1 4 / 8 (p = 0.39). Held-out 2 is worse than Main by 3 (> 2), so the rule fails
+whatever the other two sets show; their runs were stopped at 07:41 before any episode finished (Mac freed).
+Reading: 4x more corrections did not reduce premature "done"; it rose again. Every verified correction ends with the
+teacher's own "complete", so FB2 gained 204 stop targets (293 -> 497, 16.0 % -> 18.6 % of rows) while each false-"done"
+correction adds only one "keep going here" row (checked: that row is kept; the builder skips only replayed steps).
+Lesson for the next round: "not finished yet" needs rows whose target continues on screens that look done, without
+adding stop targets; corrections as built here shift the balance the other way.
