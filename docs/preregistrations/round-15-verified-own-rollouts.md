@@ -682,3 +682,18 @@ from 14:48 (H100 not entitled; Modal credit ~$3; the new AWS account has no Sage
 L4 from 16:03: bs 2 x grad_accum 16 (the same 32 rows per step) without gradient checkpointing, ~19 s/step, ~6.5 h.
 Training log: `mixed replay: agent=9150 replay=92229` (new rows 9.0 %), 65.9 M LoRA parameters. The blocking cell
 crashed once on a cut UTF-8 progress character (fixed in `vm_wait.py`, re-attached; training was not interrupted).
+
+**2026-11-30 18:08 Asia/Manila (PHT), night 3: corrections on all 14 cloud emulators (owner: "Let's do that all 14
+emulators afterwards").** Corrections (what to do after Main's own mistake) are the scarcest kind: 718 attempts and 369
+verified over two nights, none on the new apps. After FB1's training, the same Colab L4 serves MAI-UI-8B (pinned
+e00a0097ab, Q8_0, 8 slots) to EC2 (4 emulators) and Azure (10) through the EC2 hub; `recovery_host.sh` per host on its own
+sources, in the order false "done" -> real mistakes -> injected detours -> environment interruptions.
+- Pool apps: verified by the exact checkers. New apps: Main's judged failures are sources (`run_recovery.py --verdicts`,
+  the 30 held-out apps excluded); continuations are judged blind afterwards (same judge, same rules).
+- Jobs available: about 2,900 (EC2 838 incl. 307 false "done"; ~320 per Azure host; app coverage ~500); expected ~1,000
+  attempts tonight on one L4.
+- Smoke test 18:00 on EC2 with MAI-UI-2B as a stand-in teacher: an app-coverage false-"done" job replayed and continued
+  (success left to the judge); a pool job replayed and was checked; a Calendar job was skipped by the replay-mismatch
+  guard (date-dependent screens). Smoke outputs archived, not used.
+Main's new held-out baselines (Mac, Metal, T = 0): Catima + openScale 12/30 (3 undecided by the checker); 120 held-out
+F-Droid episodes to be judged together with FB1's.
