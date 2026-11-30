@@ -21,7 +21,8 @@ os.makedirs(sync, exist_ok=True)
 
 
 def sh(cmd):
-    return subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    # errors="replace": `tail -c` can cut a multi-byte progress-bar character (crashed the fb1 cell 2026-11-30)
+    return subprocess.run(cmd, shell=True, capture_output=True, text=True, errors="replace")
 
 
 def pack(src_parent, name, dst):
@@ -102,7 +103,7 @@ if os.environ.get("SERVE") == "1" and ok:
 # serving, stay alive for as long as the session exists.
 t0 = time.time()
 while (os.environ.get("SERVE") == "1") or (not os.path.exists(f"{sync}/PULLED") and time.time() - t0 < 4 * 3600):
-    post = subprocess.run("tail -1 /content/srv/post.log 2>/dev/null", shell=True, capture_output=True, text=True).stdout.strip()
+    post = subprocess.run("tail -1 /content/srv/post.log 2>/dev/null", shell=True, capture_output=True, text=True, errors="replace").stdout.strip()
     print(f"alive {int(time.time() - t0)} s | pulled={os.path.exists(sync + '/PULLED')} | post: {post[-120:]}", flush=True)
     time.sleep(60)
 print("released", flush=True)

@@ -676,3 +676,9 @@ Kinds: teacher 839, own success 514, recovery 288, fork 189; 16 % terminal. Rows
 Rule: FB1 replaces Main only if it solves more in total over the three sets with no set worse by more than 2, and
 false "done" not higher; otherwise Main stays. Budget: ~3 h on a Colab A100 (~20 of 41 units); evaluation on the Mac
 (free). Expected effect: small (9 % new data); this is the last experiment the evidence leaves open.
+
+**2026-11-30 16:07 Asia/Manila (PHT), FB1 running (GPU fallback, no change to the design).** Colab had no A100 or G4
+from 14:48 (H100 not entitled; Modal credit ~$3; the new AWS account has no SageMaker role), so FB1 runs on a Colab
+L4 from 16:03: bs 2 x grad_accum 16 (the same 32 rows per step) without gradient checkpointing, ~19 s/step, ~6.5 h.
+Training log: `mixed replay: agent=9150 replay=92229` (new rows 9.0 %), 65.9 M LoRA parameters. The blocking cell
+crashed once on a cut UTF-8 progress character (fixed in `vm_wait.py`, re-attached; training was not interrupted).
