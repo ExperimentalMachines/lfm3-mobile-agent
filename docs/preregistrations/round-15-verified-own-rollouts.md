@@ -652,3 +652,27 @@ to unseen apps, and a stronger update makes it worse, as SFT did. Per the rule, 
 Shut down: the Colab L4 (41.05 units left), the 5 Azure VMs (deallocated, disks kept), the EC2 pool host (stopped,
 volume kept; its public IP will change on restart), the Mac's EC2 tunnel loop and pool emulators. All rollouts were
 synced to the Mac first.
+
+**2026-11-30 14:31 Asia/Manila (PHT), FB1: retrain from the base model (the owner's fallback: different data, fewer
+of the apps we already train on).** Every candidate so far continued Main (a new LoRA on Main's merged weights). FB1
+instead repeats Main's own training exactly (base LFM3-VL-2B @ 23387bed, LoRA r64/alpha128, lr 2e-4, 1,250 x 32 rows,
+`scripts/training/r15/vm_train_base.sh`) on Main's 92,229 rows plus 1,830 new rows x 5 (9 % of the mix):
+
+| New rows | Rows |
+|---|---|
+| Simulated multi-step apps (Cartwheel shopping, Wayfare flights + hotels, Huddle, Kindred) | 396 |
+| Training websites | 239 |
+| AnkiDroid, Simple Time Tracker | 270 |
+| F-Droid app coverage (judged), 30 held-out apps removed | 578 |
+| Pool apps: correction rows only (recovery 220, fork 127); their 381 plain rows dropped (variant B memorized these apps) | 347 |
+
+Kinds: teacher 839, own success 514, recovery 288, fork 189; 16 % terminal. Rows: `data/round16/rows_fb1/`.
+**Held-out evaluation (all on the Mac, Metal, T = 0, paired with Main served the same way):**
+1. held-out 2 (MedTimer, Cavity, Forkful, Kayak/OSM; 69) vs Main@Metal 13;
+2. Catima + openScale (gate A's held-out apps; 6 task types x 5 instances);
+3. **30 held-out F-Droid apps, 120 tasks** (`results/fdroid/heldout_apps.json`: every app with tasks runs on arm64; first
+   30 by md5 of the package; none of their rows is in FB1), device profiles as in collection, judged blind by Haiku
+   subagents (the calibrated judge) with Main's and FB1's episodes shuffled together.
+Rule: FB1 replaces Main only if it solves more in total over the three sets with no set worse by more than 2, and
+false "done" not higher; otherwise Main stays. Budget: ~3 h on a Colab A100 (~20 of 41 units); evaluation on the Mac
+(free). Expected effect: small (9 % new data); this is the last experiment the evidence leaves open.

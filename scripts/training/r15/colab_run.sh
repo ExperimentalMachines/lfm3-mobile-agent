@@ -5,6 +5,9 @@
 set -u
 cd "$(dirname "$0")/../../.."
 [ -f logs/r15_cloud.env ] && . logs/r15_cloud.env  # EC2_IP, EC2_SG (gitignored)
+# NO_EC2=1: the EC2 pool host is stopped (its old public IP may belong to someone else now): no tunnel, no SG change
+[ "${NO_EC2:-0}" = 1 ] && unset EC2_IP EC2_SG
+TRAIN_SH=${TRAIN_SH:-scripts/training/r15/vm_train.sh}
 ROWS=$1; RUN=${RUN:-r15a}; S=${SESSION:-$RUN}
 CB=${COLAB_BIN:-$HOME/.local/bin/colab-b}
 C() { "$CB" "$@" < /dev/null 2>&1 | grep -v -i "new version\|colab update\|silence"; }
@@ -23,7 +26,7 @@ C exec -s "$S" --timeout 1500 -f scripts/training/r15/colab_bootstrap.py | grep 
 printf 'import os\nos.makedirs("/content/work", exist_ok=True)\nos.makedirs("/content/out", exist_ok=True)\nos.makedirs("/content/srv", exist_ok=True)\nprint("mk ok")\n' > /tmp/r15_mk_$$.py
 C exec -s "$S" --timeout 120 -f /tmp/r15_mk_$$.py | tail -1
 for pair in train/sft_vlm.py:/content/work/sft_vlm.py train/agent_format.py:/content/work/agent_format.py \
-            scripts/training/r15/vm_train.sh:/content/work/vm_train.sh \
+            $TRAIN_SH:/content/work/vm_train.sh \
             scripts/training/r15/vm_build_llama.sh:/content/work/vm_build_llama.sh scripts/training/r15/vm_post.sh:/content/work/vm_post.sh \
             $HOME/.ssh/r15_colab_to_ec2:/content/srv/r15_ec2_key; do
   C upload -s "$S" "${pair%%:*}" "${pair#*:}" | grep -q -i uploaded || { log "upload failed: ${pair%%:*}"; exit 1; }
@@ -41,7 +44,7 @@ log "uploaded code + rows ($(du -h "$ROWS" | cut -f1), sha256 checked)"
 printf 'import subprocess\nprint("IP", subprocess.run("curl -s --max-time 10 https://checkip.amazonaws.com", shell=True, capture_output=True, text=True).stdout.strip())\n' > /tmp/r15_ip_$$.py
 VMIP=$(C exec -s "$S" --timeout 60 -f /tmp/r15_ip_$$.py | sed -n 's/^IP \([0-9.]*\)$/\1/p' | tail -1)
 log "VM IP: ${VMIP:-unknown}"
-if [ -n "$VMIP" ]; then
+if [ -n "$VMIP" ] && [ -n "${EC2_SG:-}" ]; then
   out=$(aws ec2 authorize-security-group-ingress --region us-west-2 --group-id "${EC2_SG:?}" \
     --ip-permissions "IpProtocol=tcp,FromPort=22,ToPort=22,IpRanges=[{CidrIp=$VMIP/32,Description=colab-$RUN-tunnel}]" 2>&1)
   if [ $? = 0 ] || echo "$out" | grep -q Duplicate; then log "EC2 tunnel allowed for this VM"
