@@ -25,15 +25,23 @@ Main = `experimentalmachines/LFM3-VL-2B-MobileAgent` @0a159c96. Pre-registration
   MedTimer 5 -> 1) rather than lifting the level.
 - Judging: 240 packets (both models shuffled, random ids, neutral image names), 12 Claude Haiku subagents, all returned.
 
-## Corrections collected tonight (as of 04:21)
+## Corrections collected tonight (final, stopped 07:06)
 
 | Kind | Attempts | Verified |
 |---|---|---|
-| All modes, all hosts | 1,308 | 478 on pool apps (exact checker) |
-| New-app continuations (cut at 02:48) | 241 | 139 (blind judge) |
+| Pool apps: injected detour | 412 | 306 |
+| Pool apps: environment interruption | 275 | 181 |
+| Pool apps: false "done" | 614 | 132 |
+| Pool apps: real mistake | 158 | 106 |
+| New apps (judged before the FB2 cut) | 241 | 139 (blind judge) |
+| New apps (after the cut, not judged) | 166 | - |
+| **Total** | **1,866** | **725 pool + 139 new-app** |
 
 - By mode (nights 1-3, pool apps): injected detour ~75 %, real mistake ~65 %, false "done" ~25 % verified.
-- Three nights in total: ~2,700 correction attempts.
+- Three nights in total: ~3,300 correction attempts.
+- Why collection stopped at 07:06: FB1's mixing caps already drop 41 % of built correction rows (the 4 stock apps hit
+  their 35 % ceiling), so more pool-app corrections mostly never reach training, and the held-out sets (219 tasks) cannot
+  resolve small effects. Only new-app corrections (all kept) add diversity.
 
 ## Changes made during the night (each logged in the pre-registration)
 
@@ -57,10 +65,10 @@ Main = `experimentalmachines/LFM3-VL-2B-MobileAgent` @0a159c96. Pre-registration
 
 | Resource | Use tonight | State |
 |---|---|---|
-| Colab `colab-b` L4 | FB1 training (16:03-21:50), then teacher 1 | ~13 units left |
-| Colab `colab` (other account) | teacher 2 (L4, from 23:33), FB2 training (A100, from 03:02) | ~120 units left |
-| EC2 m7i.2xlarge | 4 emulators, hub for both teachers | running |
-| Azure 5 x D4s_v5 | 10 emulators | running |
+| Colab `colab-b` L4 | FB1 training (16:03-21:50), then teacher 1 | stopped 07:06 (~5 units left) |
+| Colab `colab` (other account) | teacher 2 (L4, 23:33-07:06), FB2 training (A100, 03:02-05:17) | stopped (~110 units left) |
+| EC2 m7i.2xlarge | 4 emulators, hub for both teachers | idle; to stop after AWS login renewal |
+| Azure 5 x D4s_v5 | 10 emulators | all deallocated (az2 05:52, az4 06:40, rest 07:06) |
 | Mac | FB1 / FB2 evaluation, judging packets | |
 
 Shutdown: `scripts/training/r15/night3_shutdown.sh` (stops runners, syncs every host, deallocates Azure, stops EC2 and

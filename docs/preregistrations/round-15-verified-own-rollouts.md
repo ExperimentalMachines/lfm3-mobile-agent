@@ -765,3 +765,12 @@ other Colab account (141 units; ~13 units). Evaluation: identical to FB1 (Mac, M
 Rule: FB2 replaces Main only if it solves more in total, no set is worse by more than 2, and false "done" (summed) is
 not higher than Main's. Also reported: FB2 vs FB1 (the effect of the corrections alone).
 Expected: false "done" below FB1's; whether below Main's is open.
+
+**2026-12-01 07:07 PHT: correction collection stopped** (owner asked whether more episodes would matter). Reasons: the mixing
+caps already drop 41 % of built correction rows (4 stock apps at their 35 % ceiling, 29 task types capped), so more
+pool-app corrections mostly never reach training; the three held-out sets (219 tasks) cannot resolve small effects; only
+new-app corrections (all kept) add diversity. Night 3 total: 1,866 attempts; pool apps 725 verified (detour 306/412,
+environment 181/275, false "done" 132/614, real mistake 106/158); new apps 407 (241 judged before the FB2 cut, 139
+verified; 150 after the cut, not judged). az2 (05:52) and az4 (06:40) were deallocated when their queues ran out; at 07:06
+runners stopped, all hosts synced, Azure deallocated, both teacher sessions stopped. EC2 left running only because the
+AWS login had expired (to stop once renewed). FB2's evaluation continues on the Mac.
