@@ -615,3 +615,13 @@ whole story: training on verified successes, own or teacher, raises premature st
 rows (33 %) are the final "done"/answer step. The project found the same in rounds 5-14 ("more training stops more
 often"). Test now: **FD1-nodone** = FD1-own without its 82 terminal rows (163 navigation rows + 244 replay), so new apps
 teach navigation only and stopping stays Main's. Same held-out comparison.
+
+**2026-11-30 10:07 Asia/Manila (PHT), FD1-nodone: 7 vs 11/69; no fine-tune tonight beat Main; compute scaled down.**
+FD1-nodone (163 navigation rows from Main's own new-app successes, no terminal rows, + 244 replay): held-out 2
+**7 vs Main@CUDA 11** (0 gained / 4 lost, p = 0.125), false "done" 21 (Main 14, FD1-own 27). Removing the "done" rows
+halves the damage but does not remove it. Across the night every fine-tune scored at or below Main on unseen apps
+(R0 9, R0b 8, C 8, FD1-nodone 7, FD1 5, FD1-own 4), none gained a task Main lacked except R0 and C (2 each, within
+noise). Conclusion for this recipe and scale: more SFT on top of Main does not add unseen-app ability; it shifts
+stopping. Stopped to save compute: the A100 session, MAI-UI teacher runs, the Mac's Gemini runs. Main's own attempts on
+the 684 app-coverage tasks continue on the L4 (on-policy data for RL with negative signal, if the owner chooses it).
+Summary: `docs/round15_night2_report.md`.

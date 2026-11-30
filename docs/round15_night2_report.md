@@ -1,0 +1,66 @@
+# Round 15, night 2 report (2026-11-30, Asia/Manila)
+
+Every number and decision below is logged, with times, in
+[the preregistration](preregistrations/round-15-verified-own-rollouts.md) (entries from 2026-11-29 22:15 on).
+
+## Bottom line
+
+- **No model trained tonight beats Main.** Every fine-tune on our collected data (pool tasks or new apps; teacher or
+  Main's own successes) scored at or below Main on apps it never saw, mostly by stopping too early.
+- **The infrastructure for broad app coverage works:** 500 F-Droid apps outside AndroidWorld and our pool selected,
+  684 tasks on 171 apps, a judge calibrated against exact checkers, ~1,100 episodes collected on 16 emulators.
+- **Three measurement bugs were found and fixed** that had made earlier comparisons look worse or better than they were.
+
+## Results (new held-out apps: MedTimer, Cavity, Forkful, Kayak/OSM; 69 tasks; all served the same way)
+
+| Model | New rows | Teacher share | Solved (Main 11) | Only it / only Main | False "done" (Main 14) |
+|---|---|---|---|---|---|
+| R0: Main's own original rows only | 0 | 0 % | 9 | 2 / 4 | 12 |
+| R0b: same, lr 2e-5 | 0 | 0 % | 8 | 0 / 3 | 13 |
+| C: round 3 (pool rows) | 1,633 | 38 % | 8 | 2 / 5 | 13 |
+| FD1: new-app rows, all sources | 733 | 66 % | **5** (p = 0.031) | 0 / 6 | 16 |
+| FD1-own: Main's own new-app successes | 245 | 0 % | **4** (p = 0.016) | 0 / 7 | **27** |
+| FD1-nodone: FD1-own without "done" rows | 163 | 0 % | 7 | 0 / 4 | 21 |
+
+- **AndroidControl** (C): within noise of Main (0.315 vs 0.311 overall; premature "done" 5.5 % = Main).
+- **AndroidWorld** (C): run invalid, emulator display froze (97 of 99 episodes one unchanged screen). FD1's run was
+  stopped after 10 clean episodes once held-out 2 failed.
+
+## What we learned
+
+| Finding | Evidence | Consequence |
+|---|---|---|
+| Training on successes teaches stopping on unseen apps | FD1-own: false "done" 14 -> 27; without its "done" rows 21 | Removing "done" rows halves the damage but does not remove it |
+| No LoRA fine-tune tonight beat Main on unseen apps | Best is R0 (no new data) at 9 vs 11; the rest 4-8 | At this scale, extra SFT costs more than it adds; the next lever is not another SFT mix |
+| Teacher demonstrations hurt more than they help a 2B model | R0 9, C 8, FD1 5 as the teacher share rises | Teachers best used to find solvable tasks or as continuations, not as bulk demonstrations |
+| Serving path matters | Main on the Mac (Metal) 13 vs Colab (CUDA) 11 on the same 69 tasks | Always compare against Main served the same way (`heldout2/main_cuda`) |
+| AndroidWorld runs can fail silently | C's run: 0/116 with a frozen display; setup checks passed | `analysis/aw_screen_check.py` before any AndroidWorld number |
+| Training/serving parity is fine | C's PyTorch weights vs its served file: both 70 % on its own rows, 88 % agreement | Not a cause |
+| Inference-time guards were already tried | Rounds 5-14 (`docs/rounds.md`): loop guards, done check, stop-DPO, own-history RL gave no gain | Not repeated |
+
+## What was built
+
+- **App coverage:** `eval/pool/tasks_fdroid.py` (install per episode, app-data + whole-device diffs), tour
+  (`fdroid_tour.py`), task proposals by Claude Haiku from first screens (`analysis/fdroid_propose.py`),
+  `data/fdroid/tasks.json` (684 tasks, 171 apps).
+- **Judge:** `analysis/fdroid_judge.py`, blinded (never sees the agent's claims); precision 0.967 / recall 0.906 on
+  63 checker-labelled pool episodes. Runs as Haiku subagents (the Anthropic API key has no credit).
+- **Collection so far:** ~1,100 episodes, 990+ judged; 218+ tasks on 135+ apps solved by someone; Main 23 %, MAI-UI
+  50 %, Gemini Hydrogen 72 % on the episodes judged.
+- **Checks:** whole-device side-effect diff in every episode, AndroidWorld screen-validity check, cross-host skip lists.
+
+## Running now (10:07)
+
+- Main's own attempts on the 684 app-coverage tasks: EC2 (4 emulators) and ma-pool-az5 (2), served by the Colab L4.
+- Stopped to save compute: the A100 session, all MAI-UI teacher runs, the Mac's Gemini runs. Colab: 50.75 units left,
+  now 2.3 units/h (L4 only). The Azure VMs keep billing while idle: deallocating them needs `az login`.
+
+## Needs your decision
+
+1. **Anthropic API credit**: the judge runs as Haiku subagents; with API credit it would run as a script at well
+   under $1 per 1,000 episodes.
+2. **Direction**: tonight's evidence says another SFT mix will not move Main. Options, in my order: (a) RL with
+   negative signal on Main's own attempts (the judged failures are the signal SFT never uses), at a scale of thousands
+   of verified episodes; (b) keep collecting Main's own attempts now (cheap) so (a) has data; (c) stop and keep Main.
+3. **Azure**: `! az login` lets me deallocate the 5 idle Azure VMs.
+4. **Gemini rows**: 40 of FD1's 733 rows came from Gemini Hydrogen (tagged); FD1 is not used.
