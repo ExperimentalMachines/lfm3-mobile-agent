@@ -636,3 +636,9 @@ ratio against Main, KL beta 0.01, LoRA r16/alpha32, lr 2e-5, one pass, about 122
 Evaluation: held-out 2 on CUDA vs Main@CUDA 11/69 (and false "done" vs 14). Rule: if RL1 is not worse and has fewer
 false "done", it becomes the sampling policy for RL2 (new attempts on the mixed task types) and goes to AndroidWorld
 seed 7 (screen-checked); if it is worse, the report says RL at this scale does not help either.
+
+**2026-11-30 12:13 Asia/Manila (PHT), RL1 barely moved; RL1b (stronger) running.**
+RL1: held-out 2 **10 vs Main@CUDA 11/69** (0 gained / 1 lost, p = 1.0), false "done" 19 (Main 14). Training KL stayed
+at ~0.0004 per token: the update was too small to change behaviour, so RL1 neither helps nor hurts and is not adopted
+(the rule asked for fewer false "done"). RL1b: the same data and objective at lr 1e-4 (5x) with beta 0.04 (4x) to keep
+the KL controlled; same evaluation and rule.
