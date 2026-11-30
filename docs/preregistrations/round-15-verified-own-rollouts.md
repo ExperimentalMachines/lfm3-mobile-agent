@@ -730,3 +730,19 @@ episodes judged or looked at; agy review `results/agy/night3_review/review.md` a
 - Interim, already measured: held-out 2 Main 13, FB1 14; Catima/openScale Main 12, FB1 14 (before judging the undecided);
   false "done" so far Main 22, FB1 28.
 Also: run_recovery.py writes episodes atomically (temp file, then rename); all 6 hosts' episode files checked, none truncated.
+
+**2026-12-01 02:46 PHT: FB1 result: Main stays** (`results/round15/fb1_decision.json`, `analysis/fb1_score.py`).
+240 packets (Main 116 + FB1 116 F-Droid, 8 undecided Catima card notes) judged blind by 12 Claude Haiku subagents (random
+ids, neutral image names, both models shuffled); all 240 verdicts returned.
+
+| Held-out set | Main | FB1 | Only FB1 / only Main | McNemar p | False "done" Main / FB1 |
+|---|---|---|---|---|---|
+| Held-out 2 (69) | 13 | 14 | 8 / 7 | 1.0 | 14 / 22 |
+| Catima + openScale (30) | 12 | 14 | 3 / 1 | 0.63 | 8 / 6 |
+| 30 unseen F-Droid apps (120) | 28 | 30 | 6 / 4 | 0.75 | 24 / 32 |
+| **Total** | **53** | **58** | | | **46 / 60** |
+
+Rule: more in total yes (+5), no set worse yes, false "done" not higher **no** (+14) -> **Main stays**. Sensitivity: the 4
+AppManager tasks whose exact check fails for both models (the app writes to Downloads itself) removed: false "done" 45 /
+58, same decision. Reading: FB1 runs out of steps less often (held-out 2: 42 -> 33) and declares "done" too early more
+often; the solved difference is within noise in every set. The 8 undecided Catima card notes were all judged unsolved.
