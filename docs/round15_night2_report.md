@@ -64,3 +64,16 @@ Every number and decision below is logged, with times, in
    of verified episodes; (b) keep collecting Main's own attempts now (cheap) so (a) has data; (c) stop and keep Main.
 3. **Azure**: `! az login` lets me deallocate the 5 idle Azure VMs.
 4. **Gemini rows**: 40 of FD1's 733 rows came from Gemini Hydrogen (tagged); FD1 is not used.
+
+## If you choose RL (option a): what it would take
+
+| Item | Estimate |
+|---|---|
+| Tasks with learning signal | 44 pool task types where Main succeeds 15-85 % (exact checkers, instant reward); 91 more where it almost never succeeds give mostly zero-reward groups |
+| Risk | the 44 are dominated by Settings, Chrome, Contacts, Clock: the apps where variant B memorized layouts. App-coverage tasks would widen this but need the judge for rewards (automatic only with API credit) |
+| One iteration | 44 x 3 instances x 4 samples = 528 episodes (~95 min on 14 emulators) + ~15 min training + ~10 min convert/serve on an A100 |
+| Budget | 50.75 Colab units = about 2-3 iterations on an A100 |
+| Expected effect | small: round 14's semi-online RL "barely moved"; the most likely gain is fewer false "done" (the failures carry that signal), not new app skills |
+
+I have not started it: it would spend the remaining Colab units, and the evidence does not make it likely to beat
+Main tonight. It needs your go.
