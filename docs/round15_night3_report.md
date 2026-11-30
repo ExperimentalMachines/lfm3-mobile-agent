@@ -67,7 +67,7 @@ Main = `experimentalmachines/LFM3-VL-2B-MobileAgent` @0a159c96. Pre-registration
 |---|---|---|
 | Colab `colab-b` L4 | FB1 training (16:03-21:50), then teacher 1 | stopped 07:06 (~5 units left) |
 | Colab `colab` (other account) | teacher 2 (L4, 23:33-07:06), FB2 training (A100, 03:02-05:17) | stopped (~110 units left) |
-| EC2 m7i.2xlarge | 4 emulators, hub for both teachers | idle; to stop after AWS login renewal |
+| EC2 m7i.2xlarge | 4 emulators, hub for both teachers | stopped 07:12 (after the AWS login renewal); Colab VM rules revoked |
 | Azure 5 x D4s_v5 | 10 emulators | all deallocated (az2 05:52, az4 06:40, rest 07:06) |
 | Mac | FB1 / FB2 evaluation, judging packets | |
 
