@@ -6,7 +6,8 @@ Every number and decision below is logged, with times, in
 ## Bottom line
 
 - **No model trained tonight beats Main.** Every fine-tune on our collected data (pool tasks or new apps; teacher or
-  Main's own successes) scored at or below Main on apps it never saw, mostly by stopping too early.
+  Main's own successes) and both RL runs on Main's own attempts scored at or below Main on apps it never saw, mostly
+  by stopping too early.
 - **The infrastructure for broad app coverage works:** 500 F-Droid apps outside AndroidWorld and our pool selected,
   684 tasks on 171 apps, a judge calibrated against exact checkers, ~1,100 episodes collected on 16 emulators.
 - **Three measurement bugs were found and fixed** that had made earlier comparisons look worse or better than they were.
@@ -21,6 +22,8 @@ Every number and decision below is logged, with times, in
 | FD1: new-app rows, all sources | 733 | 66 % | **5** (p = 0.031) | 0 / 6 | 16 |
 | FD1-own: Main's own new-app successes | 245 | 0 % | **4** (p = 0.016) | 0 / 7 | **27** |
 | FD1-nodone: FD1-own without "done" rows | 163 | 0 % | 7 | 0 / 4 | 21 |
+| RL1: outcome-reward RL on Main's own attempts (gentle) | 3,918 steps | 0 % | 10 | 0 / 1 | 19 |
+| RL1b: the same, 5x stronger update | 3,918 steps | 0 % | **6** (p = 0.062) | 0 / 5 | 19 |
 
 - **AndroidControl** (C): within noise of Main (0.315 vs 0.311 overall; premature "done" 5.5 % = Main).
 - **AndroidWorld** (C): run invalid, emulator display froze (97 of 99 episodes one unchanged screen). FD1's run was
@@ -49,11 +52,16 @@ Every number and decision below is logged, with times, in
   50 %, Gemini Hydrogen 72 % on the episodes judged.
 - **Checks:** whole-device side-effect diff in every episode, AndroidWorld screen-validity check, cross-host skip lists.
 
-## Running now (10:07)
+## Compute (14:20): everything is off
 
-- Main's own attempts on the 684 app-coverage tasks: EC2 (4 emulators) and ma-pool-az5 (2), served by the Colab L4.
-- Stopped to save compute: the A100 session, all MAI-UI teacher runs, the Mac's Gemini runs. Colab: 50.75 units left,
-  now 2.3 units/h (L4 only). The Azure VMs keep billing while idle: deallocating them needs `az login`.
+| Resource | State |
+|---|---|
+| Colab | no session; 41.05 units left |
+| Azure (5 VMs) | deallocated, disks kept |
+| EC2 pool host | stopped, volume kept; new public IP on restart (update `logs/r15_cloud.env`, the Azure tunnels and the security group) |
+| Mac | pool emulators and the EC2 tunnel loop stopped; Main's local llama-server left up (idle) |
+
+All rollouts were synced to the Mac before shutdown (app coverage: 1,349 episodes across 8 folders).
 
 ## Needs your decision
 
@@ -75,5 +83,5 @@ Every number and decision below is logged, with times, in
 | Budget | 50.75 Colab units = about 2-3 iterations on an A100 |
 | Expected effect | small: round 14's semi-online RL "barely moved"; the most likely gain is fewer false "done" (the failures carry that signal), not new app skills |
 
-I have not started it: it would spend the remaining Colab units, and the evidence does not make it likely to beat
-Main tonight. It needs your go.
+Update 14:20: run on the existing data instead (no new collection): RL1 10/69, RL1b 6/69. RL on pool-app attempts
+does not transfer to unseen apps either; stopped.

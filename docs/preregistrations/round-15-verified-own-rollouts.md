@@ -642,3 +642,13 @@ RL1: held-out 2 **10 vs Main@CUDA 11/69** (0 gained / 1 lost, p = 1.0), false "d
 at ~0.0004 per token: the update was too small to change behaviour, so RL1 neither helps nor hurts and is not adopted
 (the rule asked for fewer false "done"). RL1b: the same data and objective at lr 1e-4 (5x) with beta 0.04 (4x) to keep
 the KL controlled; same evaluation and rule.
+
+**2026-11-30 14:20 Asia/Manila (PHT), RL1b is worse; RL stopped; all compute off.**
+RL1b (lr 1e-4, beta 0.04; KL reached 0.005-0.02 per token, so it did change the model): held-out 2 **6 vs Main@CUDA
+11/69** (0 gained / 5 lost, p = 0.062), false "done" 19 (Main 14); by app cavity 3 vs 6, med 2 vs 3, food 1 vs 2.
+Not adopted. RL1 (barely moved, 10/69) had the same 19 false "done", so ~5 is within run-to-run noise on this set; the
+5 lost tasks with none gained are not. Reading: RL on Main's own pool attempts (15 apps, 137 groups) does not transfer
+to unseen apps, and a stronger update makes it worse, as SFT did. Per the rule, no RL2.
+Shut down: the Colab L4 (41.05 units left), the 5 Azure VMs (deallocated, disks kept), the EC2 pool host (stopped,
+volume kept; its public IP will change on restart), the Mac's EC2 tunnel loop and pool emulators. All rollouts were
+synced to the Mac first.
