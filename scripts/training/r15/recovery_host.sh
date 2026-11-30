@@ -9,6 +9,8 @@
 # their continuations have no checker and are judged afterwards.
 # DEFER_T=<t1,t2,..>: templates where the teacher has never produced a verified correction (>= 5 attempts, 0 verified
 # over nights 1-2; each attempt runs to the 25-step limit) go to a last pass after all modes. Logs are appended.
+# MODES_ODD="real inject done env": odd emulators use this order (night 3 22:55: false "done" alone would take the whole
+# night at ~20-33% verified; real mistakes / injected detours verify at 62-70%). Shards stay per emulator.
 # Usage (on the host, in ~/lfm3): [MODES="inject done real"] bash scripts/training/r15/recovery_host.sh <server_port> <shard_offset> <shard_total> \
 #   "<source dirs>" <emulator> [<emulator> ...]
 set -u
@@ -18,8 +20,9 @@ i=0
 for s in "$@"; do
   sh=$((OFF + i)); off=$(( (i+1)*100 ))
   bash scripts/training/r15/simapps_up.sh $off > /dev/null 2>&1
+  ORDER=${MODES:-done real inject env}; [ $((i % 2)) = 1 ] && [ -n "${MODES_ODD:-}" ] && ORDER=$MODES_ODD
   SIMAPPS_PORT_OFFSET=$off setsid nohup bash -c "
-    for mode in ${MODES:-done real inject env}; do
+    for mode in $ORDER; do
       ~/venv/bin/python eval/pool/run_recovery.py --serial emulator-$s --server http://127.0.0.1:$PORT --mode \$mode \
         --per_instance 2 --main_dirs $SRC --succ_dirs $SRC --out $R/recovery_r4 --shard $sh/$TOT ${VERDICTS:+--verdicts $VERDICTS} \
         ${DEFER_T:+--skip_templates $DEFER_T} >> $R/recovery_r4.\$mode.$sh.log 2>&1

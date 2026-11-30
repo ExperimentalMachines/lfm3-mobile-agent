@@ -710,3 +710,12 @@ correction attempts and 0 verified (habits_create_weekly 0/16, camera_save_locat
 habits_rename 0/6, chat_edit_meeting 0/6, notes_append_line 0/5, notes_checklist 0/5). Their jobs (EC2: 28 of 838) now run
 after all four modes (`recovery_host.sh` DEFER_T, `run_recovery.py --skip_templates`), not dropped. Runners restarted
 22:37-22:41; finished episodes are kept and skipped, only in-progress ones were lost. Corrections stop ~07:00 (Colab units).
+
+**2026-11-30 23:10 PHT: deviation, mode order split across emulators; second teacher.** Tonight's false-"done"
+continuations verified 24 of 125 (19 %; nights 1-2: 33 %), against 62 % for real mistakes and 70 % for injected detours.
+About 1,100 false-"done" jobs would fill the whole night, so the other modes would never run; false "done" is about a
+quarter of Main's held-out failures, the rest are wrong or stuck paths. Odd emulators now run real -> inject -> done -> env,
+even ones keep done -> real -> inject -> env (`MODES_ODD`); every emulator still works through its own shard of every
+mode, deferred templates last. Restarted 23:06-23:10. A second MAI-UI-8B teacher (same build, conversion and settings)
+on the other Colab account (L4, 141 units) serves az1-az4 through EC2 localhost:18083 once up; EC2 and az5 stay on the
+first. With two teachers the collection can continue past ~07:00, when the first account's units run low.

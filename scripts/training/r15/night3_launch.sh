@@ -22,7 +22,7 @@ E "curl -s --max-time 5 127.0.0.1:18082/health" 2>/dev/null | grep -q ok || { lo
 log "teacher up on the hub: $(E "curl -s --max-time 5 127.0.0.1:18082/v1/models" | grep -o '"id":"[^"]*"' | head -1)"
 
 STOP=""; [ "${RESTART:-0}" = 1 ] && STOP="pkill -f 'run_recovery[.]py'; sleep 5; "
-HOSTENV="DEFER_T='${DEFER_T:-}'"
+HOSTENV="DEFER_T='${DEFER_T:-}' MODES_ODD='${MODES_ODD:-}'"
 SRC_EC2="$R/main_q8_ext $R/main_q8_new $R/main_q8_low $R/main_q8_v6 $R/fdroid_main"
 E "${STOP}cd ~/lfm3 && $HOSTENV VERDICTS=data/round16/verdicts_ec2.json bash scripts/training/r15/recovery_host.sh 18082 0 4 '$SRC_EC2' 5570 5572 5574 5576" \
   | sed 's/^/  ec2: /'
