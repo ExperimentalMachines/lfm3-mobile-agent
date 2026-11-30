@@ -746,3 +746,22 @@ Rule: more in total yes (+5), no set worse yes, false "done" not higher **no** (
 AppManager tasks whose exact check fails for both models (the app writes to Downloads itself) removed: false "done" 45 /
 58, same decision. Reading: FB1 runs out of steps less often (held-out 2: 42 -> 33) and declares "done" too early more
 often; the solved difference is within noise in every set. The 8 undecided Catima card notes were all judged unsolved.
+
+**2026-12-01 02:56 PHT: FB2 = FB1 with all verified corrections (pre-registered before any FB2 compute).**
+Why: FB1 converted runs-out-of-steps failures into false "done" (+14). Corrections are the only rows whose target is what
+to do right after Main's own mistake, including continuing after a premature "done"; FB1 had 288 of them, capped by the
+mixing rules (at most 6 continuations per task type). Three nights collected 1,423 pool corrections (629 verified) and
+241 new-app ones (139 verified by the blind judge; first corrections on new apps).
+Rows (`data/round16_fb2_rows.py`, `data/round16/rows_fb2/`, sha256 41a00790...): FB1's 1,542 non-correction rows unchanged +
+1,138 correction rows (FB1's mixing rules, continuations at most 12 per task type, 30 rows per task type, 4 stock apps
+<= 35 %), after dropping 39 rows whose history opens a held-out app (injected wrong-app detours) and 62 wrong-app
+detour rows. Row review (4 Claude Haiku reviewers, 120 correction rows, 40 per kind): 5 flagged, 3 confirmed wrong
+(2.5 %, all "keeps working inside the wrong app", fixed at the source by the detour filter), 2 overturned (back to
+close a sheet; the details menu). No held-out template, package or app in any row (asserted). 2,679 rows x 5 = 12.7 % of
+the mix (FB1 9 %). Kinds: corrections 1,138, teacher 839, own success 514, fork 188; terminal 18.6 %.
+Training: identical to FB1 (base LFM3-VL-2B @ 23387bed, Main's recipe, 1,250 x 32 rows, seed 42, L4 bs 2 x 16) on the
+other Colab account (141 units; ~13 units). Evaluation: identical to FB1 (Mac, Metal, T = 0; held-out 2, Catima/openScale,
+30 held-out F-Droid apps judged blind with Main's episodes; same definitions as the 01:22 entry).
+Rule: FB2 replaces Main only if it solves more in total, no set is worse by more than 2, and false "done" (summed) is
+not higher than Main's. Also reported: FB2 vs FB1 (the effect of the corrections alone).
+Expected: false "done" below FB1's; whether below Main's is open.

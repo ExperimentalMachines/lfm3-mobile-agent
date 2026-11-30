@@ -1,0 +1,879 @@
+[
+ {
+  "row": "r074_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r074_recovery.png",
+  "kind": "recovery",
+  "template": "files_answer_pdf_count",
+  "step_idx": 4,
+  "goal": "How many PDF files are in the Download folder? Check in the Files app.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Open the openScale app. -> {\"action_type\":\"open_app\",\"app_name\":\"openScale\"}\n3. Tap the menu icon at the top-left. -> {\"action_type\":\"click\",\"point_2d\":[74,96]}\n4. Go back. -> {\"action_type\":\"navigate_back\"}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+  "target_intent": "Open the Files app.",
+  "episode_id": "files_answer_pdf_count__i21__ja2s1x8ffct0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"openScale\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[74,96]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"answer\",\"text\":\"There are 2 PDF files in the Download folder.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"openScale\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r082_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r082_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_invite_contact",
+  "step_idx": 7,
+  "goal": "Invite Omar Brandt from my contacts to my Car service on Friday, December 4 in Calendar.",
+  "history_seen_by_model": "1. Open Calendar app. -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Click on the Friday, December 4 tab in the lower right corner. -> {\"action_type\":\"click\",\"point_2d\":[509,935]}\n3. Click the Edit (pencil) icon. -> {\"action_type\":\"click\",\"point_2d\":[807,86]}\n4. Tap the \"Add people\" option. -> {\"action_type\":\"click\",\"point_2d\":[291,511]}\n5. Type \"Omar Brandt\" into the add people field. -> {\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}\n6. Select the suggested contact \"Omar Brandt\". -> {\"action_type\":\"click\",\"point_2d\":[310,166]}\n7. Tap the \"Done\" button. -> {\"action_type\":\"click\",\"point_2d\":[888,93]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[888,95]}",
+  "target_intent": "Tap the \"Save\" button.",
+  "episode_id": "calendar_invite_contact__i20__ra1s1xf844t0",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[509,935]}",
+   "{\"action_type\":\"click\",\"point_2d\":[807,86]}",
+   "{\"action_type\":\"click\",\"point_2d\":[291,511]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[310,166]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,93]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,95]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[509,935]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r026_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r026_recovery.png",
+  "kind": "recovery",
+  "template": "chat_edit_meeting",
+  "step_idx": 13,
+  "goal": "In Huddle, add Anika Mensah to your \"Hiring sync\" meeting. Keep everything else about it the same. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+  "history_seen_by_model": "6. Click on the Add People tab. -> {\"action_type\":\"click\",\"point_2d\":[499,441]}\n7. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[502,316]}\n8. Type Anika Mensah in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}\n9. Click on the Anika Mensah tab. -> {\"action_type\":\"click\",\"point_2d\":[500,385]}\n10. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[868,148]}\n11. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"wait\"}\n12. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n13. Click on the Save changes button. -> {\"action_type\":\"click\",\"point_2d\":[498,902]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "chat_edit_meeting__i21__da0s11x8ffct0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[625,938]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,348]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,827]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,441]}",
+   "{\"action_type\":\"click\",\"point_2d\":[502,316]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,385]}",
+   "{\"action_type\":\"click\",\"point_2d\":[868,148]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[498,902]}",
+   "{\"action_type\":\"answer\",\"text\":\"Anika Mensah has been added to the \\\"Hiring sync\\\" meeting in Huddle, with all other details unchanged.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 10
+  }
+ },
+ {
+  "row": "r035_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r035_recovery.png",
+  "kind": "recovery",
+  "template": "notes_fix_item",
+  "step_idx": 6,
+  "goal": "In NotallyX, the checklist \"Kids Workout\" has the item \"cheee\" misspelled. Correct it to \"cheese\".",
+  "history_seen_by_model": "1. Open NotallyX app -> {\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}\n2. Click on the Kids Workout notebook -> {\"action_type\":\"click\",\"point_2d\":[499,219]}\n3. Click on the edit icon at the bottom of the screen -> {\"action_type\":\"click\",\"point_2d\":[500,944]}\n4. Swipe up the list -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n5. Click on the cheese -> {\"action_type\":\"click\",\"point_2d\":[548,736]}\n6. Type cheese. -> {\"action_type\":\"input_text\",\"text\":\"cheese\"}",
+  "target_action": "{\"action_type\":\"long_press\",\"point_2d\":[356,571]}",
+  "target_intent": "Long-press the misspelled item \"cheee\".",
+  "episode_id": "notes_fix_item__i21__da2s5x8ffct0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,219]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,944]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[548,736]}",
+   "{\"action_type\":\"input_text\",\"text\":\"cheese\"}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[356,571]}",
+   "{\"action_type\":\"input_text\",\"text\":\"cheese\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[926,913]}",
+   "{\"action_type\":\"click\",\"point_2d\":[66,90]}",
+   "{\"action_type\":\"answer\",\"text\":\"The misspelled item \\\"cheee\\\" in the \\\"Kids Workout\\\" checklist has been corrected to \\\"cheese\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r058_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r058_recovery.png",
+  "kind": "recovery",
+  "template": "fd_ambio_47d8_0",
+  "step_idx": 3,
+  "goal": "In Ambio, tap Not now on the Controls while you focus dialog, then set the Timer to 25 minutes and start it.",
+  "history_seen_by_model": "1. Open Ambio app -> {\"action_type\":\"open_app\",\"app_name\":\"Ambio: Focus Timer & Sounds\"}\n2. Go back. -> {\"action_type\":\"navigate_back\"}\n3. Click the play button. -> {\"action_type\":\"click\",\"point_2d\":[493,753]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "fd_ambio_47d8_0__i0__ja0s1x64edt1",
+  "episode_steps": 4,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Ambio: Focus Timer & Sounds\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[493,753]}",
+   "{\"action_type\":\"answer\",\"text\":\"The timer is running at 25 minutes, indicating the steps were completed successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r010_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r010_recovery.png",
+  "kind": "recovery",
+  "template": "fd_breakthrough_6290_1",
+  "step_idx": 2,
+  "goal": "In BreakThrough, open OPTIONS from the title screen and tell me which options are listed.",
+  "history_seen_by_model": "1. Open BREAKTHROUGH app -> {\"action_type\":\"open_app\",\"app_name\":\"BreakThrough\"}\n2. Click on OPTIONS -> {\"action_type\":\"click\",\"point_2d\":[500,644]}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"The OPTIONS screen lists: Music, Sound Effects, and Touch Controls.\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "fd_breakthrough_6290_1__i0__da0s2x64edt0",
+  "episode_steps": 3,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"BreakThrough\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,644]}",
+   "{\"action_type\":\"answer\",\"text\":\"The OPTIONS screen lists: Music, Sound Effects, and Touch Controls.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"Music and Sound Effects\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r000_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r000_recovery.png",
+  "kind": "recovery",
+  "template": "fd_pto_7d14_1",
+  "step_idx": 16,
+  "goal": "In PTO, write the line 'Pick up parcel' on today's page, then use search to find 'parcel'. Which date does the matching result show?",
+  "history_seen_by_model": "9. Click on the tick button to confirm the entry. -> {\"action_type\":\"click\",\"point_2d\":[941,608]}\n10. Tap on the search icon at the top right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[844,84]}\n11. Type 'parcel' using the on-screen keyboard -> {\"action_type\":\"input_text\",\"text\":\"parcel\"}\n12. Tap on the tick button to confirm the entry -> {\"action_type\":\"click\",\"point_2d\":[928,608]}\n13. Tap the backspace key and press enter -> {\"action_type\":\"input_text\",\"text\":\"parcel\"}\n14. Tap the backspace key and press enter -> {\"action_type\":\"input_text\",\"text\":\"parcel\"}\n15. Tap the backspace key and press enter. -> {\"action_type\":\"input_text\",\"text\":\"parcel\"}\n16. Tap the search icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[844,83]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[923,913]}",
+  "target_intent": "Tap the blue search button on the keyboard.",
+  "episode_id": "fd_pto_7d14_1__i0__da0s14x64edt1",
+  "episode_steps": 18,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"PTO - Plaintext Organizer\"}",
+   "{\"action_type\":\"input_text\",\"text\":\"Pick up parcel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,612]}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[908,608]}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[931,602]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,608]}",
+   "{\"action_type\":\"click\",\"point_2d\":[844,84]}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[928,608]}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"input_text\",\"text\":\"parcel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[844,83]}",
+   "{\"action_type\":\"click\",\"point_2d\":[923,913]}",
+   "{\"action_type\":\"answer\",\"text\":\"2026-11-30\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"Sun\"}",
+   "mistake_step": 13
+  }
+ },
+ {
+  "row": "r063_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r063_recovery.png",
+  "kind": "recovery",
+  "template": "web_github_search_language",
+  "step_idx": 22,
+  "goal": "In Chrome, go to github.com/search, search repositories for \"markdown editor\" and filter the results to the Python language.",
+  "history_seen_by_model": "15. Click on the search bar labeled \"Search here\". -> {\"action_type\":\"click\",\"point_2d\":[266,90]}\n16. Type \"github. -> {\"action_type\":\"input_text\",\"text\":\"github.com/search\"}\n17. Click the magnifying glass icon on the keyboard. -> {\"action_type\":\"click\",\"point_2d\":[921,913]}\n18. Tap the \"Google Search\" button. -> {\"action_type\":\"click\",\"point_2d\":[599,230]}\n19. Click on the \"github. -> {\"action_type\":\"click\",\"point_2d\":[191,713]}\n20. Tap the back arrow icon in the top-left corner. -> {\"action_type\":\"click\",\"point_2d\":[52,85]}\n21. Click on the search bar labeled \"Search or type web address\". -> {\"action_type\":\"click\",\"point_2d\":[306,310]}\n22. Type \"github. -> {\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[266,360]}",
+  "target_intent": "Click on the GitHub search bar.",
+  "episode_id": "web_github_search_language__i22__ja3s4x8ffct0",
+  "episode_steps": 27,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[617,812]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[382,299]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Maps\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"markdown editor\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[916,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[230,137]}",
+   "{\"action_type\":\"click\",\"point_2d\":[85,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,913]}",
+   "{\"action_type\":\"click\",\"point_2d\":[599,230]}",
+   "{\"action_type\":\"click\",\"point_2d\":[191,713]}",
+   "{\"action_type\":\"click\",\"point_2d\":[52,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[306,310]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,360]}",
+   "{\"action_type\":\"input_text\",\"text\":\"markdown editor\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[813,208]}",
+   "{\"action_type\":\"click\",\"point_2d\":[134,413]}",
+   "{\"action_type\":\"answer\",\"text\":\"Searched for \\\"markdown editor\\\" on github.com/search and filtered results to the Python language. The filtered repositories are now displayed.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Maps\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r037_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r037_recovery.png",
+  "kind": "recovery",
+  "template": "files_answer_pdf_count",
+  "step_idx": 2,
+  "goal": "How many PDF files are in the Download folder? Check in the Files app.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the List icon at the right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[866,271]}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"There are 2 PDF files.\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "files_answer_pdf_count__i22__da3s2x8ffct0",
+  "episode_steps": 3,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[866,271]}",
+   "{\"action_type\":\"answer\",\"text\":\"There are 2 PDF files in the Download folder.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"3\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r029_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r029_recovery.png",
+  "kind": "recovery",
+  "template": "habits_create",
+  "step_idx": 6,
+  "goal": "In the Habits app, create a new habit called \"Cold shower\".",
+  "history_seen_by_model": "1. Open the Habits app. -> {\"action_type\":\"open_app\",\"app_name\":\"Habits\"}\n2. Click on + icon at the top of the screen. -> {\"action_type\":\"click\",\"point_2d\":[718,84]}\n3. Click on Yes or No option in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,423]}\n4. Click on Name field at the top left side of the screen. -> {\"action_type\":\"click\",\"point_2d\":[403,162]}\n5. Type Cold shower in the name field. -> {\"action_type\":\"input_text\",\"text\":\"Cold shower\"}\n6. Click the SAVE button at the top right. -> {\"action_type\":\"click\",\"point_2d\":[856,85]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "habits_create__i20__da2s5x8ffct0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Habits\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[718,84]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,423]}",
+   "{\"action_type\":\"click\",\"point_2d\":[403,162]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Cold shower\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[856,85]}",
+   "{\"action_type\":\"answer\",\"text\":\"The habit \\\"Cold shower\\\" has been successfully created in the Habits app.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r066_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r066_recovery.png",
+  "kind": "recovery",
+  "template": "notes_delete",
+  "step_idx": 7,
+  "goal": "In NotallyX, delete the note \"Trip\".",
+  "history_seen_by_model": "1. Open Notallyx app -> {\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}\n2. Click on the list icon at the top left corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[68,101]}\n3. Click on the notes option -> {\"action_type\":\"click\",\"point_2d\":[500,179]}\n4. Click on the Trip note -> {\"action_type\":\"click\",\"point_2d\":[499,357]}\n5. Click on the three dots at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[921,933]}\n6. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n7. Swipe up. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[611,873]}",
+  "target_intent": "Tap on the NotallyX app icon.",
+  "episode_id": "notes_delete__i21__ja2s5x8ffct0",
+  "episode_steps": 12,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,101]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,179]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,357]}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,933]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[611,873]}",
+   "{\"action_type\":\"click\",\"point_2d\":[498,356]}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,933]}",
+   "{\"action_type\":\"click\",\"point_2d\":[235,664]}",
+   "{\"action_type\":\"answer\",\"text\":\"The note \\\"Trip\\\" has been deleted successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r025_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r025_recovery.png",
+  "kind": "recovery",
+  "template": "fd_plees_tracker_e34e_0",
+  "step_idx": 3,
+  "goal": "In Plees Tracker, press Start and then press Stop to record a short sleep.",
+  "history_seen_by_model": "1. Open Plees Tracker app. -> {\"action_type\":\"open_app\",\"app_name\":\"plees-tracker\"}\n2. Click on Start at the bottom of the screen -> {\"action_type\":\"click\",\"point_2d\":[806,915]}\n3. Click the Stop button. -> {\"action_type\":\"click\",\"point_2d\":[813,918]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "fd_plees_tracker_e34e_0__i0__da0s2x64edt0",
+  "episode_steps": 4,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"plees-tracker\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[806,915]}",
+   "{\"action_type\":\"click\",\"point_2d\":[813,918]}",
+   "{\"action_type\":\"answer\",\"text\":\"The short sleep has been recorded by pressing Start and then Stop in Plees Tracker.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r056_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r056_recovery.png",
+  "kind": "recovery",
+  "template": "phone_answer_missed_call",
+  "step_idx": 5,
+  "goal": "What phone number was my most recent missed call from?",
+  "history_seen_by_model": "1. Open the phone app. -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}\n2. Scroll up. -> {\"action_type\":\"scroll\",\"direction\":\"up\"}\n3. Tap the Recents tab. -> {\"action_type\":\"click\",\"point_2d\":[372,929]}\n4. Tap the first phone number under Today. -> {\"action_type\":\"click\",\"point_2d\":[310,208]}\n5. Tap on (594) 555-8003. -> {\"action_type\":\"click\",\"point_2d\":[324,369]}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"(594) 555-8003\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "phone_answer_missed_call__i2__ja1s1x288at1",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"up\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[372,929]}",
+   "{\"action_type\":\"click\",\"point_2d\":[310,208]}",
+   "{\"action_type\":\"click\",\"point_2d\":[324,369]}",
+   "{\"action_type\":\"answer\",\"text\":\"(594) 555-8003\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"up\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r041_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r041_recovery.png",
+  "kind": "recovery",
+  "template": "shop_answer_order_total",
+  "step_idx": 7,
+  "goal": "In Cartwheel, how much did order #CW-28521 cost in total, including delivery? Answer with the amount.",
+  "history_seen_by_model": "1. Open Cartwheel app -> {\"action_type\":\"open_app\",\"app_name\":\"Cartwheel\"}\n2. Open Cartwheel app -> {\"action_type\":\"wait\"}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open Cartwheel app. -> {\"action_type\":\"open_app\",\"app_name\":\"Cartwheel\"}\n5. Tap the \"Orders\" tab in the bottom navigation bar. -> {\"action_type\":\"click\",\"point_2d\":[701,941]}\n6. Tap on the Order #CW-28521. -> {\"action_type\":\"click\",\"point_2d\":[217,866]}\n7. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"$37.27\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "shop_answer_order_total__i21__ja0s2x8ffct0",
+  "episode_steps": 8,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Cartwheel\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Cartwheel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[701,941]}",
+   "{\"action_type\":\"click\",\"point_2d\":[217,866]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"answer\",\"text\":\"37.27\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r114_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r114_recovery.png",
+  "kind": "recovery",
+  "template": "contacts_favorite",
+  "step_idx": 3,
+  "goal": "Add Tomas Brandt to my favorite contacts.",
+  "history_seen_by_model": "1. Open Contacts app -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n2. Click on Allow -> {\"action_type\":\"click\",\"point_2d\":[499,546]}\n3. Tap on the contact entry labeled \"Tomas Brandt\". -> {\"action_type\":\"click\",\"point_2d\":[484,440]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[803,96]}",
+  "target_intent": "Tap on the star icon at the top-right.",
+  "episode_id": "contacts_favorite__i21__ra3s1x8ffct0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,546]}",
+   "{\"action_type\":\"click\",\"point_2d\":[484,440]}",
+   "{\"action_type\":\"click\",\"point_2d\":[803,96]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[499,546]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r003_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r003_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_answer_end_time",
+  "step_idx": 1,
+  "goal": "What time does my Team standup on Monday, November 30 end? Check Calendar.",
+  "history_seen_by_model": "1. Open Calendar app. -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[334,294]}",
+  "target_intent": "Tap the \"Team standup\" event on November 30.",
+  "episode_id": "calendar_answer_end_time__i22__da1s1xf844t0",
+  "episode_steps": 3,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[334,294]}",
+   "{\"action_type\":\"answer\",\"text\":\"6:00 PM\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"5 \u2013 6 PM\"}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r091_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r091_recovery.png",
+  "kind": "recovery",
+  "template": "settings_dnd",
+  "step_idx": 3,
+  "goal": "Turn on Do Not Disturb.",
+  "history_seen_by_model": "1. Click on Google search bar. -> {\"action_type\":\"click\",\"point_2d\":[500,918]}\n2. Click on the Settings app icon. -> {\"action_type\":\"click\",\"point_2d\":[381,182]}\n3. Tap on the \"Sound & vibration\" option. -> {\"action_type\":\"click\",\"point_2d\":[370,939]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[215,693]}",
+  "target_intent": "Tap on the \"Do Not Disturb\" option.",
+  "episode_id": "settings_dnd__i16__ra1s0xc4d6t0~fcd2",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[500,918]}",
+   "{\"action_type\":\"click\",\"point_2d\":[381,182]}",
+   "{\"action_type\":\"click\",\"point_2d\":[370,939]}",
+   "{\"action_type\":\"click\",\"point_2d\":[215,693]}",
+   "{\"action_type\":\"click\",\"point_2d\":[208,354]}",
+   "{\"action_type\":\"answer\",\"text\":\"Do Not Disturb has been turned on successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,918]}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r030_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r030_recovery.png",
+  "kind": "recovery",
+  "template": "fd_bluesquarespeedometer_bf39_3",
+  "step_idx": 10,
+  "goal": "In Blue Square Speedometer, change the speed unit to mph, the altitude unit to feet and the air pressure unit to inHg, then change the speed unit back to km/h.",
+  "history_seen_by_model": "3. Click on the Change button under speed unit. -> {\"action_type\":\"click\",\"point_2d\":[875,706]}\n4. Click mph option to select this speed unit. -> {\"action_type\":\"click\",\"point_2d\":[500,615]}\n5. Click Altitude change button to select feet -> {\"action_type\":\"click\",\"point_2d\":[875,758]}\n6. Click ft option to select feet -> {\"action_type\":\"click\",\"point_2d\":[500,564]}\n7. Click on air pressure unit option -> {\"action_type\":\"click\",\"point_2d\":[875,810]}\n8. Click inHg to select this pressure unit -> {\"action_type\":\"click\",\"point_2d\":[500,564]}\n9. Click mph to change speed unit back to mph -> {\"action_type\":\"click\",\"point_2d\":[500,706]}\n10. Click mph to change speed unit back to mph -> {\"action_type\":\"wait\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[875,706]}",
+  "target_intent": "Click mph.",
+  "episode_id": "fd_bluesquarespeedometer_bf39_3__i0__da0s10x64edt0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Blue Square Speedometer\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,706]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,615]}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,758]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,564]}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,810]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,564]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,706]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,706]}",
+   "{\"action_type\":\"click\",\"point_2d\":[157,465]}",
+   "{\"action_type\":\"answer\",\"text\":\"In Blue Square Speedometer, speed unit is set to km/h, altitude unit to feet, and air pressure unit to inHg, with speed unit changed back to km/h as required.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 9
+  }
+ },
+ {
+  "row": "r111_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r111_recovery.png",
+  "kind": "recovery",
+  "template": "photos_favorite_photo",
+  "step_idx": 7,
+  "goal": "In Google Photos, add my photo of the hot air balloon to my favorites.",
+  "history_seen_by_model": "1. Open the Google Photos app. -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Click on the first image at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[163,265]}\n3. Click on the three dots in the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[931,94]}\n4. Click the \"More\" option (three dots) at the top right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[984,363]}\n5. Tap the element. -> {\"action_type\":\"click\",\"point_2d\":[984,363]}\n6. Return to the previous screen. -> {\"action_type\":\"navigate_back\"}\n7. Go back to the previous screen. -> {\"action_type\":\"navigate_back\"}",
+  "target_action": "{\"action_type\":\"navigate_back\"}",
+  "target_intent": "Go back to the previous screen.",
+  "episode_id": "photos_favorite_photo__i20__ra3s2xd5d5t1",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[163,265]}",
+   "{\"action_type\":\"click\",\"point_2d\":[931,94]}",
+   "{\"action_type\":\"click\",\"point_2d\":[984,363]}",
+   "{\"action_type\":\"click\",\"point_2d\":[984,363]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[822,97]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your photo of the hot air balloon has been added to your favorites in Google Photos.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[931,94]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r004_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r004_recovery.png",
+  "kind": "recovery",
+  "template": "phone_answer_call_duration",
+  "step_idx": 3,
+  "goal": "How long was my most recent call with Priya Duarte?",
+  "history_seen_by_model": "1. Open phone app -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}\n2. Click on recents option -> {\"action_type\":\"click\",\"point_2d\":[375,911]}\n3. Click on the Priya Duarte call entry. -> {\"action_type\":\"click\",\"point_2d\":[325,323]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[814,425]}",
+  "target_intent": "Tap the History icon.",
+  "episode_id": "phone_answer_call_duration__i22__da3s2x8ffct0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[375,911]}",
+   "{\"action_type\":\"click\",\"point_2d\":[325,323]}",
+   "{\"action_type\":\"click\",\"point_2d\":[814,425]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your most recent call with Priya Duarte was 6m 38s long.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"3:54 PM\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r007_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r007_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_delete",
+  "step_idx": 4,
+  "goal": "Delete my 6:30 PM alarm.",
+  "history_seen_by_model": "1. open clock app -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. click on alarm at the bottom of the screen -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. click on the drop down button of 6:30 PM -> {\"action_type\":\"click\",\"point_2d\":[893,738]}\n4. click on delete option -> {\"action_type\":\"click\",\"point_2d\":[531,711]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[895,642]}",
+  "target_intent": "Click on the drop down button of 6:30 PM alarm.",
+  "episode_id": "clock_alarm_delete__i3__da2s4x288at0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[893,738]}",
+   "{\"action_type\":\"click\",\"point_2d\":[531,711]}",
+   "{\"action_type\":\"click\",\"point_2d\":[895,642]}",
+   "{\"action_type\":\"click\",\"point_2d\":[236,715]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your 6:30 PM alarm has been deleted.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r008_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r008_recovery.png",
+  "kind": "recovery",
+  "template": "photos_answer_photo_date",
+  "step_idx": 10,
+  "goal": "On what date did I take the photo of the golden retriever? Check Google Photos and answer with the date.",
+  "history_seen_by_model": "3. Go back to the main photos screen. -> {\"action_type\":\"navigate_back\"}\n4. Open the golden retriever photo details. -> {\"action_type\":\"click\",\"point_2d\":[832,425]}\n5. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n6. Tap the golden retriever photo. -> {\"action_type\":\"click\",\"point_2d\":[166,698]}\n7. Open the photo details. -> {\"action_type\":\"click\",\"point_2d\":[938,96]}\n8. Go back to the photos screen. -> {\"action_type\":\"navigate_back\"}\n9. Go back to the photos list. -> {\"action_type\":\"navigate_back\"}\n10. Open the golden retriever photo details. -> {\"action_type\":\"click\",\"point_2d\":[166,698]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[938,96]}",
+  "target_intent": "Open the photo details.",
+  "episode_id": "photos_answer_photo_date__i22__da0s2x8ffct1",
+  "episode_steps": 12,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[832,418]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[832,425]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[166,698]}",
+   "{\"action_type\":\"click\",\"point_2d\":[938,96]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[166,698]}",
+   "{\"action_type\":\"click\",\"point_2d\":[938,96]}",
+   "{\"action_type\":\"answer\",\"text\":\"Sun, Nov 8, 2026\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"Fri, Nov 27\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r067_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r067_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_reschedule_event",
+  "step_idx": 4,
+  "goal": "My Soccer practice on Friday, December 4 has been moved to 4:30 PM. Update it in Calendar, keeping the same length.",
+  "history_seen_by_model": "1. Open Calendar app -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n3. Go back to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open the Calendar app from the home screen. -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+  "target_action": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_intent": "Scroll down.",
+  "episode_id": "calendar_reschedule_event__i20__ja2s1x8ffct0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[351,585]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,91]}",
+   "{\"action_type\":\"click\",\"point_2d\":[843,292]}",
+   "{\"action_type\":\"click\",\"point_2d\":[716,611]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,668]}",
+   "{\"action_type\":\"click\",\"point_2d\":[775,353]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,728]}",
+   "{\"action_type\":\"click\",\"point_2d\":[884,100]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r001_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r001_recovery.png",
+  "kind": "recovery",
+  "template": "chat_organize_chats",
+  "step_idx": 10,
+  "goal": "In Huddle, unmute your chat with Esme Ortega and unpin your chat with Esme Ortiz.",
+  "history_seen_by_model": "3. Open the Huddle app. -> {\"action_type\":\"wait\"}\n4. Click on the chat with Esme Ortiz. -> {\"action_type\":\"click\",\"point_2d\":[500,472]}\n5. Click on the three dots at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[911,160]}\n6. Click on the Unpin chat option. -> {\"action_type\":\"click\",\"point_2d\":[500,721]}\n7. Click on the send icon at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[906,932]}\n8. Go back to the chat list. -> {\"action_type\":\"click\",\"point_2d\":[72,160]}\n9. Tap the Search chats bar. -> {\"action_type\":\"click\",\"point_2d\":[450,236]}\n10. Type 'Esme Ortega' into the Search chats bar. -> {\"action_type\":\"input_text\",\"text\":\"Esme Ortega\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[400,316]}",
+  "target_intent": "Open the chat with Esme Ortega.",
+  "episode_id": "chat_organize_chats__i31__da0s7xe185t0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,472]}",
+   "{\"action_type\":\"click\",\"point_2d\":[911,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,721]}",
+   "{\"action_type\":\"click\",\"point_2d\":[906,932]}",
+   "{\"action_type\":\"click\",\"point_2d\":[72,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[450,236]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Esme Ortega\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[400,316]}",
+   "{\"action_type\":\"click\",\"point_2d\":[915,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[350,788]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r079_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r079_recovery.png",
+  "kind": "recovery",
+  "template": "photos_restore_from_trash",
+  "step_idx": 8,
+  "goal": "I deleted the photo of the golden retriever by mistake. Restore it from the trash in Google Photos.",
+  "history_seen_by_model": "1. Open Google photos app -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Click on the menu icon at the top left corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[68,88]}\n3. Click on the trash option -> {\"action_type\":\"click\",\"point_2d\":[191,212]}\n4. Click on the golden retriever -> {\"action_type\":\"click\",\"point_2d\":[373,297]}\n5. Go back. -> {\"action_type\":\"navigate_back\"}\n6. Click on the Select option at the top right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[821,91]}\n7. Select the Golden retriever photo by tapping its circle. -> {\"action_type\":\"click\",\"point_2d\":[287,263]}\n8. Click the Restore button. -> {\"action_type\":\"click\",\"point_2d\":[749,946]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[227,947]}",
+  "target_intent": "Tap the Restore option in the confirmation dialog.",
+  "episode_id": "photos_restore_from_trash__i21__ja0s4xf844t0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,88]}",
+   "{\"action_type\":\"click\",\"point_2d\":[191,212]}",
+   "{\"action_type\":\"click\",\"point_2d\":[373,297]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[821,91]}",
+   "{\"action_type\":\"click\",\"point_2d\":[287,263]}",
+   "{\"action_type\":\"click\",\"point_2d\":[749,946]}",
+   "{\"action_type\":\"click\",\"point_2d\":[227,947]}",
+   "{\"action_type\":\"answer\",\"text\":\"The photo of the golden retriever has been successfully restored from the trash.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r020_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r020_recovery.png",
+  "kind": "recovery",
+  "template": "fd_paintroid_40ad_1",
+  "step_idx": 7,
+  "goal": "In Pocket Paint, add a text element reading Hello to the image.",
+  "history_seen_by_model": "1. Open the Pocket Paint app -> {\"action_type\":\"open_app\",\"app_name\":\"Pocket Paint\"}\n2. Click on the tool icon at the bottom of the screen -> {\"action_type\":\"click\",\"point_2d\":[125,943]}\n3. Click on the text option -> {\"action_type\":\"click\",\"point_2d\":[125,780]}\n4. Type Hello -> {\"action_type\":\"input_text\",\"text\":\"Hello\"}\n5. Click on the tick icon at the top of the screen -> {\"action_type\":\"click\",\"point_2d\":[844,83]}\n6. Click on the tick icon at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[871,912]}\n7. Long press on the text input area. -> {\"action_type\":\"long_press\",\"point_2d\":[197,898]}",
+  "target_action": "{\"action_type\":\"input_text\",\"text\":\"Hello\"}",
+  "target_intent": "Type Hello.",
+  "episode_id": "fd_paintroid_40ad_1__i0__da0s6x64edt1",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Pocket Paint\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[125,943]}",
+   "{\"action_type\":\"click\",\"point_2d\":[125,780]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Hello\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[844,83]}",
+   "{\"action_type\":\"click\",\"point_2d\":[871,912]}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[197,898]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Hello\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[847,87]}",
+   "{\"action_type\":\"answer\",\"text\":\"The text element reading \\\"Hello\\\" has been added to the image in Pocket Paint.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r094_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r094_recovery.png",
+  "kind": "recovery",
+  "template": "web_youtube_upload_date",
+  "step_idx": 7,
+  "goal": "In Chrome, search m.youtube.com for \"chess opening\" and filter the results by upload date: \"This week\".",
+  "history_seen_by_model": "1. Open the Chrome browser. -> {\"action_type\":\"open_app\",\"app_name\":\"Chrome\"}\n2. Click on the search bar to enter a web address or search query. -> {\"action_type\":\"click\",\"point_2d\":[382,302]}\n3. Type 'm.youtube.com' in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}\n4. Tap on the search bar to enter a query. -> {\"action_type\":\"click\",\"point_2d\":[487,332]}\n5. Type \"chess opening\" into the YouTube search bar. -> {\"action_type\":\"input_text\",\"text\":\"chess opening\"}\n6. Tap the filter icon next to the search bar. -> {\"action_type\":\"click\",\"point_2d\":[722,147]}\n7. Tap on the \"Anytime\" dropdown. -> {\"action_type\":\"click\",\"point_2d\":[449,213]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[922,518]}",
+  "target_intent": "Select the \"This week\" option.",
+  "episode_id": "web_youtube_upload_date__i20__ra0s3x8ffct0",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Chrome\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[382,302]}",
+   "{\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[487,332]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chess opening\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[722,147]}",
+   "{\"action_type\":\"click\",\"point_2d\":[449,213]}",
+   "{\"action_type\":\"click\",\"point_2d\":[922,518]}",
+   "{\"action_type\":\"answer\",\"text\":\"Searched for \\\"chess opening\\\" on m.youtube.com and filtered results by upload date: \\\"This week\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[487,332]}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r103_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r103_recovery.png",
+  "kind": "recovery",
+  "template": "phone_answer_call_duration",
+  "step_idx": 4,
+  "goal": "How long was my most recent call with Aisha Reyes?",
+  "history_seen_by_model": "1. Open the phone app. -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}\n2. Click on the Contacts tab at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[625,930]}\n3. Tap the Recents tab. -> {\"action_type\":\"click\",\"point_2d\":[375,928]}\n4. Tap the Aisha Reyes contact entry. -> {\"action_type\":\"click\",\"point_2d\":[287,289]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[819,379]}",
+  "target_intent": "Tap the History icon.",
+  "episode_id": "phone_answer_call_duration__i21__ra0s1x0f2bt0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[625,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[375,928]}",
+   "{\"action_type\":\"click\",\"point_2d\":[287,289]}",
+   "{\"action_type\":\"click\",\"point_2d\":[819,379]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your most recent call with Aisha Reyes was 7 minutes and 50 seconds long.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[625,930]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r083_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r083_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 6,
+  "goal": "In the Files app, create a new folder named \"Groceries 2026\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[67,79]}\n3. Click on the Downloads tab. -> {\"action_type\":\"click\",\"point_2d\":[246,450]}\n4. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[67,79]}\n5. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"wait\"}\n6. Click on the sdk_gphone64_x86_64 file -> {\"action_type\":\"click\",\"point_2d\":[308,541]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[718,438]}",
+  "target_intent": "Click on the Download folder.",
+  "episode_id": "files_new_folder__i21__ra3s5x0f2bt0",
+  "episode_steps": 12,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[67,79]}",
+   "{\"action_type\":\"click\",\"point_2d\":[246,450]}",
+   "{\"action_type\":\"click\",\"point_2d\":[67,79]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[308,541]}",
+   "{\"action_type\":\"click\",\"point_2d\":[718,438]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[635,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Groceries 2026\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,904]}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Groceries 2026\\\" has been created in the Downloads directory.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[308,541]}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r115_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r115_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_invite_contact",
+  "step_idx": 4,
+  "goal": "Invite Omar Brandt from my contacts to my Car service on Friday, December 4 in Calendar.",
+  "history_seen_by_model": "1. Open Calendar app -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Click on the Car service event -> {\"action_type\":\"click\",\"point_2d\":[558,938]}\n3. Click the Edit (pencil) icon. -> {\"action_type\":\"click\",\"point_2d\":[807,86]}\n4. Click the \"Add people\" option. -> {\"action_type\":\"click\",\"point_2d\":[291,511]}",
+  "target_action": "{\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}",
+  "target_intent": "Type \"Omar Brandt\" into the Add people input field.",
+  "episode_id": "calendar_invite_contact__i20__ra0s1x94f3t0",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[558,938]}",
+   "{\"action_type\":\"click\",\"point_2d\":[807,86]}",
+   "{\"action_type\":\"click\",\"point_2d\":[291,511]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[310,166]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,93]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,95]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[558,938]}",
+   "mistake_step": 1
+  }
+ }
+]

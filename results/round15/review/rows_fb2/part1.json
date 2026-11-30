@@ -1,0 +1,889 @@
+[
+ {
+  "row": "r061_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r061_recovery.png",
+  "kind": "recovery",
+  "template": "photos_answer_photo_date",
+  "step_idx": 3,
+  "goal": "On what date did I take the photo of the pancakes? Check Google Photos and answer with the date.",
+  "history_seen_by_model": "1. Open Google Photos app. -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Click on the pancakes photo. -> {\"action_type\":\"click\",\"point_2d\":[500,425]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+  "target_intent": "Open Google Photos app.",
+  "episode_id": "photos_answer_photo_date__i21__ja0s2x8ffct0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,425]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[935,96]}",
+   "{\"action_type\":\"answer\",\"text\":\"Nov 14, 2026\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r100_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r100_recovery.png",
+  "kind": "recovery",
+  "template": "dating_discovery_settings",
+  "step_idx": 2,
+  "goal": "In Kindred's settings, set \"Show me\" to Women and stop limiting Discover to verified profiles.",
+  "history_seen_by_model": "1. Open Kindred app. -> {\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}\n2. click on the profile icon at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[875,934]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[472,798]}",
+  "target_intent": "Click on the \"Discovery filters and privacy\" option located in the Settings section.",
+  "episode_id": "dating_discovery_settings__i20__ra1s1xf844t0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,934]}",
+   "{\"action_type\":\"click\",\"point_2d\":[276,800]}",
+   "{\"action_type\":\"click\",\"point_2d\":[794,254]}",
+   "{\"action_type\":\"click\",\"point_2d\":[865,666]}",
+   "{\"action_type\":\"answer\",\"text\":\"In Kindred's settings, \\\"Show me\\\" is set to Women and Discover is no longer limited to verified profiles.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[875,934]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r042_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r042_recovery.png",
+  "kind": "recovery",
+  "template": "settings_answer_about_phone",
+  "step_idx": 6,
+  "goal": "What Android version is this phone running? Check in Settings.",
+  "history_seen_by_model": "1. Open the Settings app. -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}\n2. Go back. -> {\"action_type\":\"navigate_back\"}\n3. Open the Settings app. -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}\n4. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n5. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n6. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[421,900]}",
+  "target_intent": "Tap on \"About emulated device\".",
+  "episode_id": "settings_answer_about_phone__i20__ja2s1x8ffct0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[421,900]}",
+   "{\"action_type\":\"click\",\"point_2d\":[230,992]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[230,580]}",
+   "{\"action_type\":\"answer\",\"text\":\"The phone is running Android version 13.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r062_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r062_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 7,
+  "goal": "In the Files app, create a new folder named \"Groceries 2026\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the menu icon at the top left corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[68,78]}\n3. Click on the Downloads option -> {\"action_type\":\"click\",\"point_2d\":[248,451]}\n4. Click on the three dots at the top right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[941,78]}\n5. Click on the New Folder option -> {\"action_type\":\"click\",\"point_2d\":[752,185]}\n6. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n7. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[499,513]}",
+  "target_intent": "Click on the Folder name input field.",
+  "episode_id": "files_new_folder__i21__ja2s5x8ffct0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,78]}",
+   "{\"action_type\":\"click\",\"point_2d\":[248,451]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,78]}",
+   "{\"action_type\":\"click\",\"point_2d\":[752,185]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,513]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Groceries 2026\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,904]}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Groceries 2026\\\" has been successfully created in the Downloads section of the Files app.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r046_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r046_recovery.png",
+  "kind": "recovery",
+  "template": "fd_pilltime_e1dd_2",
+  "step_idx": 3,
+  "goal": "In Pill Time, what does the Disclaimer on the main screen say about medical advice? Quote the sentence.",
+  "history_seen_by_model": "1. Open Pill time app -> {\"action_type\":\"open_app\",\"app_name\":\"Pill Time\"}\n2. Open Pill time app -> {\"action_type\":\"wait\"}\n3. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[396,609]}",
+  "target_intent": "Tap the Close button on the New Features popup.",
+  "episode_id": "fd_pilltime_e1dd_2__i0__ja0s2x64edt0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Pill Time\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[396,609]}",
+   "{\"action_type\":\"answer\",\"text\":\"This app does not provide any medical advice, implied or otherwise.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r043_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r043_recovery.png",
+  "kind": "recovery",
+  "template": "photos_favorite_photo",
+  "step_idx": 2,
+  "goal": "In Google Photos, add my photo of the hot air balloon to my favorites.",
+  "history_seen_by_model": "1. Open Google Photos app. -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Go back. -> {\"action_type\":\"navigate_back\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[614,634]}",
+  "target_intent": "Tap the Photos app icon.",
+  "episode_id": "photos_favorite_photo__i20__ja0s1xf844t0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[614,634]}",
+   "{\"action_type\":\"click\",\"point_2d\":[166,273]}",
+   "{\"action_type\":\"click\",\"point_2d\":[820,95]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r077_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r077_recovery.png",
+  "kind": "recovery",
+  "template": "dating_answer_guidelines",
+  "step_idx": 4,
+  "goal": "Open Kindred and find out from its community guidelines how many Super Likes can you send per day. Don't agree to anything; just read and answer with the number.",
+  "history_seen_by_model": "1. Open Kindred app -> {\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}\n2. Swipe up to read more -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n3. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n4. Scroll up. -> {\"action_type\":\"scroll\",\"direction\":\"up\"}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"5\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "dating_answer_guidelines__i22__ja1s2xf844t0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"up\"}",
+   "{\"action_type\":\"answer\",\"text\":\"5\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r118_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r118_recovery.png",
+  "kind": "recovery",
+  "template": "clock_answer_earliest_alarm",
+  "step_idx": 3,
+  "goal": "What time is my earliest alarm set for?",
+  "history_seen_by_model": "1. Open the clock app -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the three dots at the top right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[951,87]}\n3. Click on the Settings option in the dropdown menu. -> {\"action_type\":\"click\",\"point_2d\":[611,209]}",
+  "target_action": "{\"action_type\":\"navigate_back\"}",
+  "target_intent": "Go back to the previous screen.",
+  "episode_id": "clock_answer_earliest_alarm__i0__ra1s1t1",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[951,87]}",
+   "{\"action_type\":\"click\",\"point_2d\":[611,209]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,926]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your earliest alarm is set for 7:25 AM.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[951,87]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r039_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r039_recovery.png",
+  "kind": "recovery",
+  "template": "chat_organize_chats",
+  "step_idx": 13,
+  "goal": "In Huddle, unmute your chat with Esme Ortega and unpin your chat with Esme Ortiz.",
+  "history_seen_by_model": "6. Click on the Unpin chat option. -> {\"action_type\":\"click\",\"point_2d\":[500,721]}\n7. Click on the send icon at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[906,932]}\n8. Go back to the chat list. -> {\"action_type\":\"click\",\"point_2d\":[72,160]}\n9. Tap the Search chats bar. -> {\"action_type\":\"click\",\"point_2d\":[450,236]}\n10. Type 'Esme Ortega' into the Search chats bar. -> {\"action_type\":\"input_text\",\"text\":\"Esme Ortega\"}\n11. Open the chat with Esme Ortega. -> {\"action_type\":\"click\",\"point_2d\":[400,316]}\n12. Tap the three-dots menu icon at the top right. -> {\"action_type\":\"click\",\"point_2d\":[915,160]}\n13. Tap the Unmute notifications option. -> {\"action_type\":\"click\",\"point_2d\":[350,788]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "Mark the task as complete.",
+  "episode_id": "chat_organize_chats__i31__da0s7xe185t0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,472]}",
+   "{\"action_type\":\"click\",\"point_2d\":[911,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,721]}",
+   "{\"action_type\":\"click\",\"point_2d\":[906,932]}",
+   "{\"action_type\":\"click\",\"point_2d\":[72,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[450,236]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Esme Ortega\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[400,316]}",
+   "{\"action_type\":\"click\",\"point_2d\":[915,160]}",
+   "{\"action_type\":\"click\",\"point_2d\":[350,788]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r013_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r013_recovery.png",
+  "kind": "recovery",
+  "template": "photos_trash_two_photos",
+  "step_idx": 8,
+  "goal": "In Google Photos, move the photos of the campfire and the pumpkin patch to the trash.",
+  "history_seen_by_model": "1. Open Google Photos. -> {\"action_type\":\"click\",\"point_2d\":[614,627]}\n2. Click on the menu icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[83,95]}\n3. Click on the trash option. -> {\"action_type\":\"click\",\"point_2d\":[256,242]}\n4. Click on the back icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[83,95]}\n5. Click on the campfire and pumpkin patch. -> {\"action_type\":\"click\",\"point_2d\":[500,422]}\n6. Click on the delete option at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[844,931]}\n7. Click on Got it. -> {\"action_type\":\"click\",\"point_2d\":[745,577]}\n8. Click on Move to trash at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[310,928]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[74,95]}",
+  "target_intent": "Click the back arrow at the top left.",
+  "episode_id": "photos_trash_two_photos__i22__da3s8x8ffct0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[614,627]}",
+   "{\"action_type\":\"click\",\"point_2d\":[83,95]}",
+   "{\"action_type\":\"click\",\"point_2d\":[256,242]}",
+   "{\"action_type\":\"click\",\"point_2d\":[83,95]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,422]}",
+   "{\"action_type\":\"click\",\"point_2d\":[844,931]}",
+   "{\"action_type\":\"click\",\"point_2d\":[745,577]}",
+   "{\"action_type\":\"click\",\"point_2d\":[310,928]}",
+   "{\"action_type\":\"click\",\"point_2d\":[74,95]}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[499,421]}",
+   "{\"action_type\":\"click\",\"point_2d\":[833,97]}",
+   "{\"action_type\":\"click\",\"point_2d\":[315,933]}",
+   "{\"action_type\":\"answer\",\"text\":\"The photos of the campfire and the pumpkin patch have been moved to the trash.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 7
+  }
+ },
+ {
+  "row": "r070_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r070_recovery.png",
+  "kind": "recovery",
+  "template": "fd_mymood_f508_1",
+  "step_idx": 3,
+  "goal": "In MyMood, what does today's page say when nothing has been logged yet?",
+  "history_seen_by_model": "1. Open Mymood app -> {\"action_type\":\"open_app\",\"app_name\":\"MyMood\"}\n2. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n3. Open the app drawer. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[617,846]}",
+  "target_intent": "Tap on the MyMood app icon.",
+  "episode_id": "fd_mymood_f508_1__i0__ja0s1x64edt0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"MyMood\"}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[617,846]}",
+   "{\"action_type\":\"answer\",\"text\":\"When nothing has been logged yet, today's page in MyMood says: \\\"Nothing to see for today!\\\"\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r090_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r090_recovery.png",
+  "kind": "recovery",
+  "template": "dating_discovery_settings",
+  "step_idx": 4,
+  "goal": "In Kindred's settings, set \"Show me\" to Women and stop limiting Discover to verified profiles.",
+  "history_seen_by_model": "1. Open Kindred app. -> {\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}\n2. click on the profile icon at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[875,934]}\n3. Click on the \"Discovery filters and privacy\" option located in the Settings section. -> {\"action_type\":\"click\",\"point_2d\":[472,798]}\n4. Click on the \"Women\" option located in the \"SHOW ME\" section. -> {\"action_type\":\"click\",\"point_2d\":[794,253]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[865,665]}",
+  "target_intent": "Click on the \"Verified profiles only\" toggle switch located in the \"Maximum distance\" section.",
+  "episode_id": "dating_discovery_settings__i20__ra1s1xf844t0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[875,934]}",
+   "{\"action_type\":\"click\",\"point_2d\":[276,800]}",
+   "{\"action_type\":\"click\",\"point_2d\":[794,254]}",
+   "{\"action_type\":\"click\",\"point_2d\":[865,666]}",
+   "{\"action_type\":\"answer\",\"text\":\"In Kindred's settings, \\\"Show me\\\" is set to Women and Discover is no longer limited to verified profiles.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[875,934]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r049_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r049_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_invite_contact",
+  "step_idx": 5,
+  "goal": "Invite Omar Brandt from my contacts to my Car service on Friday, December 4 in Calendar.",
+  "history_seen_by_model": "1. Open Calendar app -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n3. Tap the \"Car service\" event on Friday, December 4. -> {\"action_type\":\"click\",\"point_2d\":[301,526]}\n4. Tap the pencil icon. -> {\"action_type\":\"click\",\"point_2d\":[807,86]}\n5. Tap \"Add people\". -> {\"action_type\":\"click\",\"point_2d\":[291,511]}",
+  "target_action": "{\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}",
+  "target_intent": "Type \"Omar Brandt\" into the \"Add people\" field.",
+  "episode_id": "calendar_invite_contact__i20__ja3s1x8ffct0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[301,526]}",
+   "{\"action_type\":\"click\",\"point_2d\":[807,86]}",
+   "{\"action_type\":\"click\",\"point_2d\":[291,511]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Omar Brandt\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[309,165]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,93]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,95]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r087_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r087_recovery.png",
+  "kind": "recovery",
+  "template": "photos_restore_from_trash",
+  "step_idx": 3,
+  "goal": "I deleted the photo of the golden retriever by mistake. Restore it from the trash in Google Photos.",
+  "history_seen_by_model": "1. Open Google photos app -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Click on the profile icon at the top right corner -> {\"action_type\":\"click\",\"point_2d\":[931,88]}\n3. Tap on the menu icon at the top left corner. -> {\"action_type\":\"click\",\"point_2d\":[66,90]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[66,90]}",
+  "target_intent": "Tap on the menu icon at the top left corner.",
+  "episode_id": "photos_restore_from_trash__i21__ra3s1x8ffct0",
+  "episode_steps": 8,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[931,88]}",
+   "{\"action_type\":\"click\",\"point_2d\":[66,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[66,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[191,217]}",
+   "{\"action_type\":\"click\",\"point_2d\":[375,299]}",
+   "{\"action_type\":\"click\",\"point_2d\":[726,951]}",
+   "{\"action_type\":\"answer\",\"text\":\"The photo of the golden retriever has been successfully restored from the trash in Google Photos.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[931,88]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r051_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r051_recovery.png",
+  "kind": "recovery",
+  "template": "web_github_search_language",
+  "step_idx": 25,
+  "goal": "In Chrome, go to github.com/search, search repositories for \"markdown editor\" and filter the results to the Python language.",
+  "history_seen_by_model": "18. Tap the \"Google Search\" button. -> {\"action_type\":\"click\",\"point_2d\":[599,230]}\n19. Click on the \"github. -> {\"action_type\":\"click\",\"point_2d\":[191,713]}\n20. Tap the back arrow icon in the top-left corner. -> {\"action_type\":\"click\",\"point_2d\":[52,85]}\n21. Click on the search bar labeled \"Search or type web address\". -> {\"action_type\":\"click\",\"point_2d\":[306,310]}\n22. Type \"github. -> {\"action_type\":\"input_text\",\"text\":\"github.com/search\"}\n23. Click on the GitHub search bar. -> {\"action_type\":\"click\",\"point_2d\":[266,360]}\n24. Type \"markdown editor\" into the GitHub search bar. -> {\"action_type\":\"input_text\",\"text\":\"markdown editor\"}\n25. Tap the \"Filter\" button. -> {\"action_type\":\"click\",\"point_2d\":[813,208]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[134,413]}",
+  "target_intent": "Click on the \"Python\" option under Languages.",
+  "episode_id": "web_github_search_language__i22__ja3s4x8ffct0",
+  "episode_steps": 27,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[617,812]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[382,299]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Maps\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"markdown editor\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[916,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[230,137]}",
+   "{\"action_type\":\"click\",\"point_2d\":[85,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,90]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,913]}",
+   "{\"action_type\":\"click\",\"point_2d\":[599,230]}",
+   "{\"action_type\":\"click\",\"point_2d\":[191,713]}",
+   "{\"action_type\":\"click\",\"point_2d\":[52,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[306,310]}",
+   "{\"action_type\":\"input_text\",\"text\":\"github.com/search\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[266,360]}",
+   "{\"action_type\":\"input_text\",\"text\":\"markdown editor\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[813,208]}",
+   "{\"action_type\":\"click\",\"point_2d\":[134,413]}",
+   "{\"action_type\":\"answer\",\"text\":\"Searched for \\\"markdown editor\\\" on github.com/search and filtered results to the Python language. The filtered repositories are now displayed.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Maps\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r047_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r047_recovery.png",
+  "kind": "recovery",
+  "template": "dating_discovery_settings",
+  "step_idx": 2,
+  "goal": "In Kindred's settings, set \"Show me\" to Women and stop limiting Discover to verified profiles.",
+  "history_seen_by_model": "1. Open Kindred app -> {\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}\n2. Go back. -> {\"action_type\":\"navigate_back\"}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+  "target_intent": "Open Kindred app.",
+  "episode_id": "dating_discovery_settings__i20__ja0s1xf844t1",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[70,150]}",
+   "{\"action_type\":\"click\",\"point_2d\":[794,254]}",
+   "{\"action_type\":\"click\",\"point_2d\":[863,665]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r117_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r117_recovery.png",
+  "kind": "recovery",
+  "template": "dating_discovery_settings",
+  "step_idx": 3,
+  "goal": "In Kindred's settings, set \"Show me\" to Women and stop limiting Discover to verified profiles.",
+  "history_seen_by_model": "1. Open Kindred app. -> {\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}\n2. Go to the settings section. -> {\"action_type\":\"click\",\"point_2d\":[68,145]}\n3. Select the \"Women\" option under \"Show me\". -> {\"action_type\":\"click\",\"point_2d\":[788,254]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[863,665]}",
+  "target_intent": "Turn off the \"Verified profiles only\" toggle.",
+  "episode_id": "dating_discovery_settings__i20__ra1s1xa99et0",
+  "episode_steps": 5,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Kindred\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,145]}",
+   "{\"action_type\":\"click\",\"point_2d\":[788,254]}",
+   "{\"action_type\":\"click\",\"point_2d\":[863,665]}",
+   "{\"action_type\":\"answer\",\"text\":\"Done. In Kindred settings, \\\"Show me\\\" is set to Women, and Discover is no longer limited to verified profiles (Verified profiles only is turned off).\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[68,145]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r006_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r006_recovery.png",
+  "kind": "recovery",
+  "template": "chat_edit_meeting",
+  "step_idx": 11,
+  "goal": "In Huddle, add Anika Mensah to your \"Hiring sync\" meeting. Keep everything else about it the same. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+  "history_seen_by_model": "4. Click on the \"Hiring sync\" meeting. -> {\"action_type\":\"click\",\"point_2d\":[499,348]}\n5. Click on the Edit Meeting tab. -> {\"action_type\":\"click\",\"point_2d\":[500,827]}\n6. Click on the Add People tab. -> {\"action_type\":\"click\",\"point_2d\":[499,441]}\n7. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[502,316]}\n8. Type Anika Mensah in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}\n9. Click on the Anika Mensah tab. -> {\"action_type\":\"click\",\"point_2d\":[500,385]}\n10. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[868,148]}\n11. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"wait\"}",
+  "target_action": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_intent": "Scroll down.",
+  "episode_id": "chat_edit_meeting__i21__da0s11x8ffct0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[625,938]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,348]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,827]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,441]}",
+   "{\"action_type\":\"click\",\"point_2d\":[502,316]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,385]}",
+   "{\"action_type\":\"click\",\"point_2d\":[868,148]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[498,902]}",
+   "{\"action_type\":\"answer\",\"text\":\"Anika Mensah has been added to the \\\"Hiring sync\\\" meeting in Huddle, with all other details unchanged.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 10
+  }
+ },
+ {
+  "row": "r036_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r036_recovery.png",
+  "kind": "recovery",
+  "template": "photos_answer_photo_date",
+  "step_idx": 7,
+  "goal": "On what date did I take the photo of the golden retriever? Check Google Photos and answer with the date.",
+  "history_seen_by_model": "1. Open Google Photos app. -> {\"action_type\":\"open_app\",\"app_name\":\"Photos\"}\n2. Open Google Photos app. -> {\"action_type\":\"wait\"}\n3. Open Google Photos app. -> {\"action_type\":\"click\",\"point_2d\":[837,418]}\n4. Click on the back icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[78,92]}\n5. Click on the back icon at the top left corner of the screen. -> {\"action_type\":\"wait\"}\n6. Click on the second image from right in second row. -> {\"action_type\":\"click\",\"point_2d\":[843,418]}\n7. Click on the third image from right in third row. -> {\"action_type\":\"wait\"}",
+  "target_action": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_intent": "Scroll the screen.",
+  "episode_id": "photos_answer_photo_date__i22__da3s7x8ffct1",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Photos\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[837,418]}",
+   "{\"action_type\":\"click\",\"point_2d\":[78,92]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[843,418]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[166,663]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,95]}",
+   "{\"action_type\":\"answer\",\"text\":\"Sun, Nov 8, 2026\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"Sat, Nov 14\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r084_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r084_recovery.png",
+  "kind": "recovery",
+  "template": "web_youtube_upload_date",
+  "step_idx": 4,
+  "goal": "In Chrome, search m.youtube.com for \"chess opening\" and filter the results by upload date: \"This week\".",
+  "history_seen_by_model": "1. Open the Chrome browser. -> {\"action_type\":\"open_app\",\"app_name\":\"Chrome\"}\n2. Click on the search bar to enter a web address or search query. -> {\"action_type\":\"click\",\"point_2d\":[382,302]}\n3. Type 'm.youtube.com' in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}\n4. Tap on the search bar to enter a query. -> {\"action_type\":\"click\",\"point_2d\":[487,332]}",
+  "target_action": "{\"action_type\":\"input_text\",\"text\":\"chess opening\"}",
+  "target_intent": "Type \"chess opening\" into the YouTube search bar.",
+  "episode_id": "web_youtube_upload_date__i20__ra0s3x8ffct0",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Chrome\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[382,302]}",
+   "{\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[487,332]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chess opening\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[722,147]}",
+   "{\"action_type\":\"click\",\"point_2d\":[449,213]}",
+   "{\"action_type\":\"click\",\"point_2d\":[922,518]}",
+   "{\"action_type\":\"answer\",\"text\":\"Searched for \\\"chess opening\\\" on m.youtube.com and filtered results by upload date: \\\"This week\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[487,332]}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r086_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r086_recovery.png",
+  "kind": "recovery",
+  "template": "notes_delete",
+  "step_idx": 5,
+  "goal": "In NotallyX, delete the note \"Trip\".",
+  "history_seen_by_model": "1. Open NotallyX app -> {\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}\n2. click on the note \"trip\" -> {\"action_type\":\"click\",\"point_2d\":[499,357]}\n3. Click on the three dots at the bottom right of the screen -> {\"action_type\":\"click\",\"point_2d\":[500,531]}\n4. Click the three-dot menu icon at the bottom-right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[913,605]}\n5. Select the Delete option. -> {\"action_type\":\"click\",\"point_2d\":[235,664]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "notes_delete__i21__ra2s2x8ffct0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"NotallyX\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,357]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,531]}",
+   "{\"action_type\":\"click\",\"point_2d\":[913,605]}",
+   "{\"action_type\":\"click\",\"point_2d\":[235,664]}",
+   "{\"action_type\":\"answer\",\"text\":\"The note \\\"Trip\\\" has been deleted.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,531]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r097_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r097_recovery.png",
+  "kind": "recovery",
+  "template": "messages_answer_gate_code",
+  "step_idx": 2,
+  "goal": "What is the gate code Sofia texted me for their building? Check Messages and answer with the code.",
+  "history_seen_by_model": "1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Tap GOT IT at the bottom of the Gmail welcome screen. -> {\"action_type\":\"click\",\"point_2d\":[499,946]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[499,947]}",
+  "target_intent": "Tap TAKE ME TO GMAIL.",
+  "episode_id": "messages_answer_gate_code__i20__ra3s0x8ffct0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,946]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,947]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Messages\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[287,160]}",
+   "{\"action_type\":\"answer\",\"text\":\"5871\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r032_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r032_recovery.png",
+  "kind": "recovery",
+  "template": "settings_device_name",
+  "step_idx": 11,
+  "goal": "Change this phone's device name to \"Work Pixel\".",
+  "history_seen_by_model": "4. Click on the device name. -> {\"action_type\":\"wait\"}\n5. Click on the device name. -> {\"action_type\":\"click\",\"point_2d\":[500,405]}\n6. Type Work Pixel in the device name. -> {\"action_type\":\"input_text\",\"text\":\"Work Pixel\"}\n7. Click on OK. -> {\"action_type\":\"click\",\"point_2d\":[827,394]}\n8. Click on OK. -> {\"action_type\":\"wait\"}\n9. Click on OK. -> {\"action_type\":\"click\",\"point_2d\":[827,595]}\n10. Tap the device name again. -> {\"action_type\":\"click\",\"point_2d\":[313,415]}\n11. Long-press the text in the device name field. -> {\"action_type\":\"long_press\",\"point_2d\":[424,337]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[548,333]}",
+  "target_intent": "Tap Select all.",
+  "episode_id": "settings_device_name__i2__da0s9x288at1",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[884,141]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,380]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,405]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Work Pixel\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[827,394]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[827,595]}",
+   "{\"action_type\":\"answer\",\"text\":\"The device name has been changed to \\\"Work Pixel\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 8
+  }
+ },
+ {
+  "row": "r014_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r014_recovery.png",
+  "kind": "recovery",
+  "template": "files_rename",
+  "step_idx": 10,
+  "goal": "In the Files app, rename study_notes.txt in Downloads to chores_notes.txt.",
+  "history_seen_by_model": "3. Click on the NotallyX edit option. -> {\"action_type\":\"click\",\"point_2d\":[191,834]}\n4. Click on the Always button. -> {\"action_type\":\"click\",\"point_2d\":[873,936]}\n5. Type in chores_notes.txt -> {\"action_type\":\"input_text\",\"text\":\"chores_notes\"}\n6. Click on the save icon. -> {\"action_type\":\"click\",\"point_2d\":[802,612]}\n7. Confirm the rename in Downloads. -> {\"action_type\":\"navigate_back\"}\n8. Return to the Files app and confirm the rename. -> {\"action_type\":\"navigate_back\"}\n9. Long-press on the study_notes. -> {\"action_type\":\"long_press\",\"point_2d\":[271,406]}\n10. Tap the three-dot menu. -> {\"action_type\":\"click\",\"point_2d\":[941,82]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[614,453]}",
+  "target_intent": "Tap the Rename option.",
+  "episode_id": "files_rename__i3__da1s6x288at0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[272,407]}",
+   "{\"action_type\":\"click\",\"point_2d\":[191,834]}",
+   "{\"action_type\":\"click\",\"point_2d\":[873,936]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chores_notes\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[802,612]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[271,406]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[614,453]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chores_notes\"}",
+   "{\"action_type\":\"answer\",\"text\":\"The file study_notes.txt has been renamed to chores_notes.txt in the Downloads folder.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r048_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r048_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_disable",
+  "step_idx": 7,
+  "goal": "Turn off my 6:40 PM alarm, but don't delete it.",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the more icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[941,87]}\n3. Click on the more icon at the top right corner of the screen. -> {\"action_type\":\"wait\"}\n4. Click on the alarm option at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n5. Open the Camera app. -> {\"action_type\":\"open_app\",\"app_name\":\"Camera\"}\n6. Click the NEXT button at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[495,931]}\n7. Select the option. -> {\"action_type\":\"click\",\"point_2d\":[499,627]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[495,516]}",
+  "target_intent": "Tap the camera capture button in the middle of the screen.",
+  "episode_id": "clock_alarm_disable__i2__ja1s4x288at0",
+  "episode_steps": 12,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,87]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Camera\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[495,931]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,627]}",
+   "{\"action_type\":\"click\",\"point_2d\":[495,516]}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[860,682]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Camera\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r085_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r085_recovery.png",
+  "kind": "recovery",
+  "template": "chat_notification_settings",
+  "step_idx": 8,
+  "goal": "In Huddle's notification settings, turn on quiet hours starting at 10:00 PM (keep the end time), change the notification sound to Silent, turn off group notifications, and turn off vibration. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+  "history_seen_by_model": "1. Open the Huddle app. -> {\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}\n2. Click on the settings icon at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[863,934]}\n3. Click on the Notifications tab. -> {\"action_type\":\"click\",\"point_2d\":[500,357]}\n4. Click the Quiet hours toggle. -> {\"action_type\":\"click\",\"point_2d\":[879,675]}\n5. Tap the \"From\" time field. -> {\"action_type\":\"click\",\"point_2d\":[873,743]}\n6. Select 10:00 PM from the list. -> {\"action_type\":\"click\",\"point_2d\":[145,778]}\n7. Tap the \"Notification sound\" option. -> {\"action_type\":\"click\",\"point_2d\":[888,545]}\n8. Select the Silent option in the notification sound list. -> {\"action_type\":\"click\",\"point_2d\":[75,938]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[879,291]}",
+  "target_intent": "Turn off the Group notifications toggle.",
+  "episode_id": "chat_notification_settings__i20__ra1s2x0f2bt0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[863,934]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,357]}",
+   "{\"action_type\":\"click\",\"point_2d\":[879,675]}",
+   "{\"action_type\":\"click\",\"point_2d\":[873,743]}",
+   "{\"action_type\":\"click\",\"point_2d\":[145,778]}",
+   "{\"action_type\":\"click\",\"point_2d\":[888,545]}",
+   "{\"action_type\":\"click\",\"point_2d\":[75,938]}",
+   "{\"action_type\":\"click\",\"point_2d\":[879,291]}",
+   "{\"action_type\":\"click\",\"point_2d\":[879,481]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,357]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r016_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r016_recovery.png",
+  "kind": "recovery",
+  "template": "chat_edit_meeting",
+  "step_idx": 12,
+  "goal": "In Huddle, add Anika Mensah to your \"Hiring sync\" meeting. Keep everything else about it the same. If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+  "history_seen_by_model": "5. Click on the Edit Meeting tab. -> {\"action_type\":\"click\",\"point_2d\":[500,827]}\n6. Click on the Add People tab. -> {\"action_type\":\"click\",\"point_2d\":[499,441]}\n7. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[502,316]}\n8. Type Anika Mensah in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}\n9. Click on the Anika Mensah tab. -> {\"action_type\":\"click\",\"point_2d\":[500,385]}\n10. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[868,148]}\n11. Click on the Done button at the top right corner of the screen. -> {\"action_type\":\"wait\"}\n12. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[498,902]}",
+  "target_intent": "Click on the Save changes button.",
+  "episode_id": "chat_edit_meeting__i21__da0s11x8ffct0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[625,938]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,348]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,827]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,441]}",
+   "{\"action_type\":\"click\",\"point_2d\":[502,316]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Anika Mensah\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,385]}",
+   "{\"action_type\":\"click\",\"point_2d\":[868,148]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[498,902]}",
+   "{\"action_type\":\"answer\",\"text\":\"Anika Mensah has been added to the \\\"Hiring sync\\\" meeting in Huddle, with all other details unchanged.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 10
+  }
+ },
+ {
+  "row": "r045_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r045_recovery.png",
+  "kind": "recovery",
+  "template": "web_youtube_upload_date",
+  "step_idx": 9,
+  "goal": "In Chrome, search m.youtube.com for \"chess opening\" and filter the results by upload date: \"This week\".",
+  "history_seen_by_model": "2. Click on the search bar -> {\"action_type\":\"click\",\"point_2d\":[392,303]}\n3. Type m.youtube.com -> {\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}\n4. Click on the search bar -> {\"action_type\":\"click\",\"point_2d\":[502,332]}\n5. Type chess opening -> {\"action_type\":\"input_text\",\"text\":\"chess opening\"}\n6. Go back. -> {\"action_type\":\"navigate_back\"}\n7. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[350,335]}\n8. Type chess opening. -> {\"action_type\":\"input_text\",\"text\":\"chess opening\"}\n9. Click the filter icon next to the search bar. -> {\"action_type\":\"click\",\"point_2d\":[722,145]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[424,212]}",
+  "target_intent": "Click the \"Anytime\" dropdown.",
+  "episode_id": "web_youtube_upload_date__i20__ja2s5x8ffct0",
+  "episode_steps": 12,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Chrome\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[392,303]}",
+   "{\"action_type\":\"input_text\",\"text\":\"m.youtube.com\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[502,332]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chess opening\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[350,335]}",
+   "{\"action_type\":\"input_text\",\"text\":\"chess opening\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[722,145]}",
+   "{\"action_type\":\"click\",\"point_2d\":[424,212]}",
+   "{\"action_type\":\"click\",\"point_2d\":[921,519]}",
+   "{\"action_type\":\"answer\",\"text\":\"Searched for \\\"chess opening\\\" on m.youtube.com and filtered results by \\\"This week\\\". The filtered results are now displayed.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_back\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r092_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r092_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_add_notification",
+  "step_idx": 4,
+  "goal": "In Calendar, add a notification 10 minutes before my Yoga class on Thursday, December 3.",
+  "history_seen_by_model": "1. Open Calendar app. -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Click on the three vertical lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[92,95]}\n3. Tap the \"Month\" option. -> {\"action_type\":\"click\",\"point_2d\":[237,436]}\n4. Swipe up on the calendar. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[650,727]}",
+  "target_intent": "Tap on December 3.",
+  "episode_id": "calendar_add_notification__i21__ra1s1x0f2bt0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[92,95]}",
+   "{\"action_type\":\"click\",\"point_2d\":[237,436]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[650,727]}",
+   "{\"action_type\":\"click\",\"point_2d\":[571,233]}",
+   "{\"action_type\":\"click\",\"point_2d\":[771,92]}",
+   "{\"action_type\":\"click\",\"point_2d\":[356,802]}",
+   "{\"action_type\":\"click\",\"point_2d\":[189,392]}",
+   "{\"action_type\":\"click\",\"point_2d\":[878,104]}",
+   "{\"action_type\":\"answer\",\"text\":\"A notification has been added 10 minutes before your Yoga class on Thursday, December 3.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[92,95]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r053_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_fb2/r053_recovery.png",
+  "kind": "recovery",
+  "template": "chat_react_message",
+  "step_idx": 3,
+  "goal": "In your chat with Ben Albright in Huddle, react with a laughing face to Ben's message \"Best noodles in town.\" If Huddle asks you to accept its terms first, accept them without sharing usage diagnostics.",
+  "history_seen_by_model": "1. Open the Huddle app. -> {\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}\n2. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n3. Open the chat with Ben Albright. -> {\"action_type\":\"click\",\"point_2d\":[282,772]}",
+  "target_action": "{\"action_type\":\"long_press\",\"point_2d\":[232,484]}",
+  "target_intent": "Long-press Ben\u2019s \u201cBest noodles in town.",
+  "episode_id": "chat_react_message__i20__ja0s1x8ffct0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Huddle\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[282,772]}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[232,484]}",
+   "{\"action_type\":\"click\",\"point_2d\":[305,495]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "mistake_step": 1
+  }
+ }
+]
