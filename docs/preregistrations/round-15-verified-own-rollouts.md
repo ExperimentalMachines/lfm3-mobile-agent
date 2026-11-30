@@ -590,3 +590,20 @@ p = 0.031) stands. From now on held-out comparisons use Main@CUDA (`results/roun
 Expert iteration 1 uses the same recipe as C (LoRA r64/alpha128, lr 1e-4, one pass, 60 % replay), so the comparison
 with B and C isolates the data: broad app coverage (judged successes on F-Droid apps outside AndroidWorld and the pool)
 instead of our pool.
+
+**2026-11-30 08:33 Asia/Manila (PHT), expert iteration 1 (FD1) fails; the teacher-share pattern; FD1-own next.**
+FD1 = 733 app-coverage rows (167 tasks on 123 new F-Droid apps: MAI-UI 448 rows, Main's own judged successes 245,
+Gemini 4 Hydrogen 40) + 1,099 replay, C's recipe. Row review 1/64 wrong.
+
+| Model (all served on CUDA) | Teacher share of new rows | Held-out 2 (paired with Main@CUDA 11/69) | only it | only Main | false "done" |
+|---|---|---|---|---|---|
+| R0 (no new rows) | 0 % | 9 | 2 | 4 | 12 |
+| C (pool rows) | 38 % (mostly Gemini) | 8 | 2 | 5 | 13 |
+| **FD1 (new-app rows)** | **66 % (mostly MAI-UI)** | **5** | 0 | 6 (p = 0.031) | 16 |
+
+FD1 fails the rule (held-out 2 worse), so it is not used as the sampling policy and its AndroidWorld pass was stopped
+after 10 clean episodes. The ordering suggests the teachers' demonstrations hurt the 2B model on unseen apps (MAI-UI's
+intents often do not match its actions; agy's reviewers warned about mixed teacher styles). Test now: **FD1-own** =
+the same recipe on Main's own judged successes only (245 rows, 82 tasks), held-out 2 on CUDA vs Main@CUDA 11. If it
+does not lose, expert iteration continues with on-policy rows only (teachers used only to find which tasks are
+solvable, or as continuations from Main's own states); if it also loses, the recipe is the next suspect.
