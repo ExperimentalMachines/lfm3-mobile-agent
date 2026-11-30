@@ -22,7 +22,14 @@ done
 [ -f $M/fb1-Q8_0.gguf ] || { log "GGUF download failed"; exit 1; }
 log "GGUF pulled and verified"
 until [ -f results/round15/train/fb1/merged.tar ] && [ -f results/round15/train/fb1/lora.tar ]; do sleep 60; done
-C stop -s $S | tail -1; log "Colab session stopped (final files on the Mac)"
+log "final training files on the Mac"
+# night 3 (owner: corrections on all 14 cloud emulators): the session stays up and serves the MAI-UI-8B teacher, tunnelled
+# to the EC2 hub. Only once EC2 answers with OUR key at the address in logs/r15_cloud.env (a stopped host's old public IP
+# may belong to someone else).
+( until . logs/r15_cloud.env && ssh -o ConnectTimeout=10 -o BatchMode=yes -i $HOME/.ssh/ma_pool_aws.pem ubuntu@$EC2_IP true < /dev/null 2>/dev/null; do sleep 60; done
+C upload -s $S scripts/training/r15/vm_teacher_fb1.sh /content/work/vm_teacher_fb1.sh | tail -1
+perl -e 'alarm 120; exec @ARGV' $CB ssh -s $S -i $HOME/.ssh/colab_r15 -- bash -lc "(EC2_IP=$EC2_IP setsid nohup bash /content/work/vm_teacher_fb1.sh > /dev/null 2>&1 < /dev/null &); echo teacher-started" < /dev/null 2>&1 | tail -1
+log "MAI-UI teacher setup started on the VM (tunnel to EC2 $EC2_IP:18082)" ) &
 nohup llama-server -m $M/fb1-Q8_0.gguf --mmproj models/LFM3-VL-2B-GGUF/mmproj-LFM3-VL-2B-Q8_0.gguf -c 24576 --image-max-tokens 1024 \
   --reasoning-format deepseek -np 3 -ngl 99 --port 8123 --host 127.0.0.1 > logs/llama_server_fb1_8123.log 2>&1 < /dev/null &
 until curl -s --max-time 2 127.0.0.1:8123/health | grep -q ok; do sleep 3; done

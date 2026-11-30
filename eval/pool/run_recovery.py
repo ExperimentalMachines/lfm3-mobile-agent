@@ -85,6 +85,9 @@ def to_teacher_step(intent, a):
     return {"thinking": intent, "action_json": j}
 
 
+VERDICTS = {}  # --verdicts: {episode id: true/false} from the blinded judge, for app-coverage (fd_) episodes without a checker
+
+
 def load(dirs):
     eps = []
     for d in dirs:
@@ -93,6 +96,8 @@ def load(dirs):
                 e = json.load(open(f))
             except Exception:
                 continue
+            if e.get("success") is None and str(e.get("template", "")).startswith("fd_") and e.get("id") in VERDICTS:
+                e["success"] = bool(VERDICTS[e["id"]])
             if e.get("split") != "train" or e.get("success") is None or str(e.get("ended_by", "")).startswith("agent_error"):
                 continue
             if not all(s.get("action") and s.get("img") for s in e["steps"]):
@@ -371,7 +376,10 @@ def main():
     ap.add_argument("--teacher", default="maiui8b", choices=["maiui8b", "gemini"], help="gemini: gemini_teacher.py (API or agy)")
     ap.add_argument("--thinking", default="low")
     ap.add_argument("--templates", default="", help="comma-separated: only jobs of these templates")
+    ap.add_argument("--verdicts", default="", help="JSON {episode id: success bool} from the judge (app-coverage episodes)")
     a = ap.parse_args()
+    if a.verdicts:
+        VERDICTS.update(json.load(open(a.verdicts)))
     main_eps, succ_eps = load(a.main_dirs), load(a.succ_dirs)
     jobs = {"real": lambda: real_jobs(main_eps, succ_eps, 3.0), "inject": lambda: inject_jobs(succ_eps, a.per_instance, 15),
             "done": lambda: done_jobs(main_eps, a.per_instance), "env": lambda: env_jobs(succ_eps, a.per_instance, 23)}[a.mode]()
