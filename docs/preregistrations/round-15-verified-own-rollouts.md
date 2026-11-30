@@ -607,3 +607,11 @@ intents often do not match its actions; agy's reviewers warned about mixed teach
 the same recipe on Main's own judged successes only (245 rows, 82 tasks), held-out 2 on CUDA vs Main@CUDA 11. If it
 does not lose, expert iteration continues with on-policy rows only (teachers used only to find which tasks are
 solvable, or as continuations from Main's own states); if it also loses, the recipe is the next suspect.
+
+**2026-11-30 09:22 Asia/Manila (PHT), FD1-own also fails: training on successes teaches stopping.**
+FD1-own (Main's own judged successes on new apps only: 245 rows, 82 tasks, + 367 replay; same recipe): held-out 2
+**4 vs Main@CUDA 11/69** (0 gained / 7 lost, p = 0.016), **false "done" 27 vs 14**. So the teacher share is not the
+whole story: training on verified successes, own or teacher, raises premature stopping on unseen apps. 82 of its 245
+rows (33 %) are the final "done"/answer step. The project found the same in rounds 5-14 ("more training stops more
+often"). Test now: **FD1-nodone** = FD1-own without its 82 terminal rows (163 navigation rows + 244 replay), so new apps
+teach navigation only and stopping stays Main's. Same held-out comparison.
