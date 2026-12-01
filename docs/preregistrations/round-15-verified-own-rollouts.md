@@ -851,3 +851,18 @@ false "done" -> out of steps 13, solved -> false "done"/out of steps 11, false "
 models fail mostly the same tasks; when stuck, Main loops until the step limit and FB3 declares "complete". The stop-row
 share (14.1 %, below FB1's 16.0 %) did not prevent it: the new-app demonstrations are short (median 5 steps) successes,
 and on unfamiliar screens the model copies the stop.
+
+**2026-12-02 04:42 PST: FB3 on the 20-app carve-out (reported separately, as pre-registered).**
+80 tasks on 20 batch-d apps excluded from training by md5 of the package; 159 episodes judged blind in one shuffled pool
+(8 Claude Haiku parts; 1 FB3 episode failed the exact check: it downloaded an APK from the F-Droid client).
+
+| Carve-out (80) | Main | FB3 |
+|---|---|---|
+| Solved | 15 | 15 (only Main 3 / only FB3 3, p = 1.0) |
+| False "done" | 25 | 25 |
+| Out of steps | 40 | 40 |
+
+Reading: training on demonstrations from 92 sibling apps of the same batch gave **no transfer** to 20 unseen apps of that
+batch. FB3's +6 on the 30 held-out F-Droid apps (p = 0.21) does not replicate on the one untouched set, so it is most
+likely noise. Main stays. No new paid compute until the owner approves a next step; review of this result by agy
+(Gemini 4 Hydrogen High, owner-approved 2026-12-02) in `results/agy/fb3_results_review/`.
