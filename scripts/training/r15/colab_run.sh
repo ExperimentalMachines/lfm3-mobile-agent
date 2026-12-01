@@ -24,6 +24,11 @@ done
 log "session: $(C sessions | grep "\[$S\]" | cut -c1-100)"
 C upload -s "$S" "$HOME/.cache/huggingface/token" /content/.hf_token | tail -1
 C exec -s "$S" --timeout 1500 -f scripts/training/r15/colab_bootstrap.py | grep -E "pip rc|versions|mismatch|Error" | tail -3 | tee -a "$LOG"
+# EXTRA_PIP: extra packages for this run (e.g. flash-linear-attention for Qwen3.5's linear attention); versions printed
+if [ -n "${EXTRA_PIP:-}" ]; then
+  printf 'import subprocess\nr=subprocess.run("pip install -q %s", shell=True, capture_output=True, text=True)\nprint("extra pip rc", r.returncode, r.stderr[-300:])\nimport torch, transformers\ntry:\n    import fla; fv = fla.__version__\nexcept Exception as e:\n    fv = "import failed: " + str(e)[:120]\nprint("versions after extra pip", torch.__version__, transformers.__version__, "fla", fv)\n' "$EXTRA_PIP" > /tmp/r15_xpip_$$.py
+  C exec -s "$S" --timeout 900 -f /tmp/r15_xpip_$$.py | grep -E "extra pip|versions after" | tee -a "$LOG"
+fi
 printf 'import os\nos.makedirs("/content/work", exist_ok=True)\nos.makedirs("/content/out", exist_ok=True)\nos.makedirs("/content/srv", exist_ok=True)\nprint("mk ok")\n' > /tmp/r15_mk_$$.py
 C exec -s "$S" --timeout 120 -f /tmp/r15_mk_$$.py | tail -1
 for pair in train/sft_vlm.py:/content/work/sft_vlm.py train/agent_format.py:/content/work/agent_format.py \
