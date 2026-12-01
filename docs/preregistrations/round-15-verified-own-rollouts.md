@@ -866,3 +866,27 @@ Reading: training on demonstrations from 92 sibling apps of the same batch gave 
 batch. FB3's +6 on the 30 held-out F-Droid apps (p = 0.21) does not replicate on the one untouched set, so it is most
 likely noise. Main stays. No new paid compute until the owner approves a next step; review of this result by agy
 (Gemini 4 Hydrogen High, owner-approved 2026-12-02) in `results/agy/fb3_results_review/`.
+
+**2026-12-02 04:54 PST: failure map and the typing A/B (pre-registered before any run).**
+Free diagnosis on existing held-out episodes (Claude Haiku subagents, `results/round15/failure_map/`):
+- Unsolved runs that hit the step limit are loops: the same action >= 3 times in the last 10 steps in 149 / 161 (Main)
+  and 100 / 126 (FB3).
+- False "done" (60 sampled, 15 per set): stopped part-way through a multi-part task 5, **right screen but wrong or unsaved
+  value 34**, never reached the feature 8, wrong answer 5, unclear 8; the agent's own intents show it believed it was done
+  in 55 / 60.
+- Typing (first typing step of 60 sampled episodes): the field was already filled in 16 (27 %); in 15 of those 16 the new
+  text was merged into the old ("0.0" + "64.4" -> "0.064.4", "MyControlPad" + "Garage"); all 16 goals wanted the value
+  replaced; never a merge into an empty field. Characters dropped while typing in 4 / 60 (separate issue, not addressed).
+  The harness and the phone app both insert at the cursor (as android_world without `clear_text`); Main's data has
+  almost no field clearing (1 cached shard: ~30 of 5,739 rows mention clearing, nearly all a search box's X).
+- Typing right after typing (no tap between) is rare: 18 of 787 typing steps, so replacing on every type rarely loses an
+  intended append.
+Change (harness only, behind `POOL_TYPE_REPLACE=1`, default off): select all (Ctrl+A) before typing, so typing replaces
+the field's text; no DEL key (DEL in an empty field removes chips/rows in some apps). Tested on emulator-5570 (filled
+field replaced, empty field typed normally, nothing saved).
+**A/B (Mac, free):** Main, unchanged weights, insert vs replace, on 120 fresh tasks (`results/fdroid/type_ab_tasks.json`:
+seed 20261202 over the 368 batch-d tasks outside the carve-out, 75 apps; Main never trained on them; none was looked at
+while finding the failure). T = 0, same profile per task in both arms, blind judge over both arms shuffled together.
+Report: solved, false "done", out of steps, McNemar, and the subset of tasks where either arm typed. Decision: replace
+typing becomes the harness default for future evaluations (with a new Main baseline) if it solves more and has no more
+false "done"; changing the phone app's typing is the owner's decision. Not a model change, so no candidate replaces Main.

@@ -8,6 +8,7 @@ open_app differs on purpose: names resolve against the device's launcher labels 
 android_world's name table only knows its own apps.
 """
 import io
+import os
 import re
 import time
 import unicodedata
@@ -21,6 +22,7 @@ import device  # noqa: E402  (device.EXTRA_APPS: the app-coverage task's app, pe
 from device import AGENT_LABELS as LABELS, Dev  # stock apps + per-task apps2 apps
 
 _ESC = ["\\", ";", "|", "`", "\r", " ", "'", '"', "&", "<", ">", "(", ")", "#", "$"]
+TYPE_REPLACE = os.environ.get("POOL_TYPE_REPLACE") == "1"  # input_text replaces the focused field's text (default: insert)
 
 
 def _adb_text(word: str) -> str:
@@ -131,6 +133,12 @@ class PoolEnv:
             if action.x is not None and action.y is not None:
                 d.sh(f"input tap {int(action.x)} {int(action.y)}")
                 time.sleep(1.0)
+            if TYPE_REPLACE and text:
+                # 2026-12-02 failure map: 15 of 16 typing steps into a prefilled field merged the new text into the old
+                # one ("0.0" + "64.4" -> "0.064.4"). Replace semantics like android_world's clear_text, but without its
+                # DEL key (DEL in an EMPTY field removes chips/list rows in some apps): select all, then typing replaces
+                # the selection; an empty field just receives the text (tested on emulator-5570, 2026-12-02).
+                d.sh("input keycombination 113 29")
             lines = text.split("\n")
             for i, line in enumerate(lines):
                 words = line.split(" ")
