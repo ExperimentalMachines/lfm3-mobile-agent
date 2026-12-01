@@ -23,13 +23,25 @@ sys.path.insert(0, "data")
 sys.path.insert(0, "eval/pool")
 from round15_r3_mix import app_group  # noqa: E402
 
-STOP_MAX = 0.160
+# 2026-12-01 independent review (results/agy/fb3_review/stand_in_review.md): keep the final stop row of FALSE-"DONE"
+# corrections (the paired contrast: "keep going" on the screen Main stopped at, "complete" where the task is really
+# done); drop it for the other correction modes; stop targets must stay in a band near FB1's 16.0 %.
+STOP_BAND = (0.130, 0.165)
 fb1 = pq.read_table("data/round16/rows_fb1/rows.parquet")
 base = fb1.filter(pa.array([k != "recovery" for k in fb1.column("kind").to_pylist()]))
 bd = pq.read_table("data/round16/rows_bd_mix/rows.parquet").cast(base.schema)
 cor = pq.read_table("data/round16/rows_fb2_recmix_mc12/rows.parquet").cast(base.schema)
 is_stop = lambda t: ['"status"' in a or '"answer"' in a for a in t.column("gt_action").to_pylist()]
-cor_nostop = cor.filter(pa.array([not s for s in is_stop(cor)]))
+done_mode = [e.split("__")[-1][:1] == "d" for e in cor.column("episode_id").to_pylist()]
+cor_nostop = cor.filter(pa.array([(not s) or d for s, d in zip(is_stop(cor), done_mode)]))
+# row review 2026-12-01 (results/round15/review/rows_bd): confirmed-wrong rows; whole episodes where the judge was wrong
+review = json.load(open("results/round15/review/rows_bd/confirmed_wrong.json"))
+bad_rows = {(x["episode_id"], int(x["step_idx"])) for x in review["rows"]}
+bad_eps = set(review["episodes"])
+bd = bd.filter(pa.array([(e, int(s)) not in bad_rows and e not in bad_eps for e, s in
+                         zip(bd.column("episode_id").to_pylist(), bd.column("step_idx").to_pylist())]))
+carve = set(json.load(open("results/fdroid/heldout_apps_bd.json"))["tasks"])
+assert not [t for t in bd.column("template").to_pylist() if t in carve], "carve-out task in batch-d rows"
 out = pa.concat_tables([base, bd, cor_nostop])
 ids = [f"{e}#{s}" for e, s in zip(out.column("episode_id").to_pylist(), out.column("step_idx").to_pylist())]
 seen, keep = set(), []
@@ -75,7 +87,8 @@ stats["dropped_wrong_app_detour"] = m2.count(False)
 out = out.filter(pa.array(m2))
 
 stop_share = sum(is_stop(out)) / out.num_rows
-assert stop_share <= STOP_MAX, f"stop targets {stop_share:.3f} > {STOP_MAX}"
+assert STOP_BAND[0] <= stop_share <= STOP_BAND[1], f"stop targets {stop_share:.3f} outside {STOP_BAND}"
+assert not [t for t in out.column("template").to_pylist() if t in carve], "carve-out task in FB3 rows"
 pq.write_table(out, "data/round16/rows_fb3/rows.parquet")
 tm = out.column("template").to_pylist()
 man = {"rows": out.num_rows, "stats": dict(stats), "stop_share": round(stop_share, 3),

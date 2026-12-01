@@ -54,6 +54,8 @@ ap.add_argument("--match", type=float, default=3.0, help="max mean abs diff (0-2
 ap.add_argument("--exclude", nargs="*", default=[], help="JSON lists of {episode_id, step_idx} rows reviewers marked wrong")
 ap.add_argument("--intents", nargs="*", default=[], help="JSON lists of {episode_id, step_idx, intent} rewritten intents")
 ap.add_argument("--rec_cap", type=int, default=10, help="max verified recovery attempts per template")
+ap.add_argument("--wait_mismatch", action="store_true",
+                help="2026-12-01 row review (batch d): also drop rows whose intent says to wait for a loading/splash screen while the action is not a wait")
 ap.add_argument("--judged", nargs="*", default=[],
                 help="app-coverage verdict files (analysis/fdroid_judge.py; key = <id>__<folder name>): their check is "
                      "undecided (None) and the judge's 'success' decides; 'failure'/'uncertain' count as failures")
@@ -385,6 +387,9 @@ _kept = []
 for r in rows:
     act_ = json.loads(r["gt_action"])
     it = r["messages"][2]["reasoning_content"] or ""
+    if a.wait_mismatch and act_.get("action_type") != "wait" and re.match(r"\s*wait\b", it, re.I):
+        stats["rows_dropped_wait_intent_mismatch"] += 1
+        continue
     if act_.get("action_type") == "wait" and not _WAITY.search(it):
         stats["rows_dropped_wait_intent"] += 1
         continue
