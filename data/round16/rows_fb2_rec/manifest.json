@@ -1,0 +1,66 @@
+{
+ "rollout_dirs": [
+  "results/round15/rollouts/recovery_v1",
+  "results/round15/rollouts/recovery_r3_mac",
+  "results/round15/rollouts/recovery_r3_agy_cut",
+  "results/round15/rollouts/ec2/recovery_r3",
+  "results/round15/rollouts/rec_n3_ec2",
+  "results/round15/rollouts/rec_n3_az1",
+  "results/round15/rollouts/rec_n3_az2",
+  "results/round15/rollouts/rec_n3_az3",
+  "results/round15/rollouts/rec_n3_az4",
+  "results/round15/rollouts/rec_n3_az5"
+ ],
+ "attempts": 1659,
+ "train_attempts": 0,
+ "rows": 2097,
+ "rows_by_kind": {
+  "recovery": 2097
+ },
+ "stats": {
+  "successes_dropped_by_review_rules": 0,
+  "recovery_attempts": 1659,
+  "recovery_verified": 759,
+  "recovery_rows": 2804,
+  "recovery_rows_dropped_cycle_or_noop": 244,
+  "recovery_rows_dropped_noop_or_detour": 26,
+  "rows_dropped_scroll_intent": 33,
+  "rows_dropped_duplicate": 668,
+  "intents_rewritten": 305,
+  "rows_dropped_by_review": 6
+ },
+ "success_trajectories_per_template": {},
+ "terminal_rows": 371,
+ "params": {
+  "rollouts": [
+   "results/round15/rollouts/recovery_v1",
+   "results/round15/rollouts/recovery_r3_mac",
+   "results/round15/rollouts/recovery_r3_agy_cut",
+   "results/round15/rollouts/ec2/recovery_r3",
+   "results/round15/rollouts/rec_n3_ec2",
+   "results/round15/rollouts/rec_n3_az1",
+   "results/round15/rollouts/rec_n3_az2",
+   "results/round15/rollouts/rec_n3_az3",
+   "results/round15/rollouts/rec_n3_az4",
+   "results/round15/rollouts/rec_n3_az5"
+  ],
+  "out": "data/round16/rows_fb2_rec",
+  "cap": 10,
+  "per_instance": 2,
+  "match": 3.0,
+  "exclude": [
+   "results/round15/review/exclude_all_v2.json",
+   "results/round15/review/exclude_r2_recovery.json"
+  ],
+  "intents": [
+   "results/round15/review/intents_all_v1.json",
+   "results/round15/review/intent_fixes_r2.json",
+   "results/round15/review/intents_r2/intents.json"
+  ],
+  "rec_cap": 40,
+  "judged": [
+   "results/round15/judge_n3rec/verdicts_n3rec.json"
+  ],
+  "dedup": 2
+ }
+}

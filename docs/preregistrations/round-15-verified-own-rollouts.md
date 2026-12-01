@@ -831,8 +831,7 @@ Added before any result (review): report the paired McNemar test pooled over all
 "inconclusive" and needs a second run (held-out 2 at another seed) before Main is replaced; also report runs that ran
 out of steps, and the carve-out result separately (it is the only set no design choice has touched).
 
-**2026-12-02 02:56 PST: FB3 result on the three decision sets (carve-out still running).**
-(Clock note: every entry in this log uses the Mac's clock, which is PST; the earlier "PHT" labels are wrong.)
+**2026-12-02 02:56 PHT: FB3 result on the three decision sets (carve-out still running).**
 Scored by `analysis/fb1_score.py --cand fb3` -> `results/round15/fb3_decision.json`; F-Droid episodes of Main and FB3 plus
 the undecided Catima runs (240) judged blind in one shuffled pool (Claude Haiku subagents, fixed prompt, 12 parts).
 
@@ -852,7 +851,7 @@ models fail mostly the same tasks; when stuck, Main loops until the step limit a
 share (14.1 %, below FB1's 16.0 %) did not prevent it: the new-app demonstrations are short (median 5 steps) successes,
 and on unfamiliar screens the model copies the stop.
 
-**2026-12-02 04:42 PST: FB3 on the 20-app carve-out (reported separately, as pre-registered).**
+**2026-12-02 04:42 PHT: FB3 on the 20-app carve-out (reported separately, as pre-registered).**
 80 tasks on 20 batch-d apps excluded from training by md5 of the package; 159 episodes judged blind in one shuffled pool
 (8 Claude Haiku parts; 1 FB3 episode failed the exact check: it downloaded an APK from the F-Droid client).
 
@@ -867,7 +866,7 @@ batch. FB3's +6 on the 30 held-out F-Droid apps (p = 0.21) does not replicate on
 likely noise. Main stays. No new paid compute until the owner approves a next step; review of this result by agy
 (Gemini 4 Hydrogen High, owner-approved 2026-12-02) in `results/agy/fb3_results_review/`.
 
-**2026-12-02 04:54 PST: failure map and the typing A/B (pre-registered before any run).**
+**2026-12-02 04:54 PHT: failure map and the typing A/B (pre-registered before any run).**
 Free diagnosis on existing held-out episodes (Claude Haiku subagents, `results/round15/failure_map/`):
 - Unsolved runs that hit the step limit are loops: the same action >= 3 times in the last 10 steps in 149 / 161 (Main)
   and 100 / 126 (FB3).
@@ -890,3 +889,10 @@ while finding the failure). T = 0, same profile per task in both arms, blind jud
 Report: solved, false "done", out of steps, McNemar, and the subset of tasks where either arm typed. Decision: replace
 typing becomes the harness default for future evaluations (with a new Main baseline) if it solves more and has no more
 false "done"; changing the phone app's typing is the owner's decision. Not a model change, so no candidate replaces Main.
+
+**2026-12-02 05:43 PHT: round closed at the owner's request ("conclude here"); typing A/B stopped unfinished.**
+The A/B (04:54 entry) was stopped at 05:41 with 42 / 120 insert-arm episodes and 0 replace-arm episodes, so **no
+comparison exists and none is reported**. The 42 episodes are kept in `results/round15/type_ab/insert/`; `run_pool.py`
+skips finished episodes, so `bash scripts/training/r15/mac_type_ab.sh <Main server url>` resumes it exactly. The
+replace-typing flag stays off by default. Main stays the main model. All compute is off (Colab, Azure, EC2 stopped
+earlier; the Mac's model server and runners stopped at 05:41).

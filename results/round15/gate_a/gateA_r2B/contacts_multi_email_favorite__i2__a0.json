@@ -1,0 +1,1826 @@
+{
+ "id": "contacts_multi_email_favorite__i2__a0",
+ "template": "contacts_multi_email_favorite",
+ "app": "Contacts",
+ "split": "heldout_template",
+ "params": {
+  "seed": 937846605,
+  "people": [
+   {
+    "first": "Maria",
+    "last": "Sharma",
+    "name": "Maria Sharma",
+    "phone": "+1 202 555 0132"
+   },
+   {
+    "first": "Mateo",
+    "last": "Kim",
+    "name": "Mateo Kim",
+    "phone": "+1 486 555 0177"
+   },
+   {
+    "first": "James",
+    "last": "Park",
+    "name": "James Park",
+    "phone": "+1 424 555 0175"
+   }
+  ],
+  "who": {
+   "first": "Mateo",
+   "last": "Kim",
+   "name": "Mateo Kim",
+   "phone": "+1 486 555 0177"
+  },
+  "email": "mateo.kim@example.com",
+  "_day": 1795910400000,
+  "_s0": {
+   "s_font": "null",
+   "s_timeout": "2147483647",
+   "s_zen": "0",
+   "s_rotation": "1",
+   "s_time": "null",
+   "s_devname": "sdk_gphone64_x86_64",
+   "s_airplane": "0",
+   "s_wifi": "1",
+   "s_bt": "1",
+   "s_night": "Night mode: no",
+   "s_density": "Physical density: 420",
+   "s_location": "true",
+   "alarms": [
+    [
+     8,
+     30,
+     0,
+     "",
+     31
+    ],
+    [
+     9,
+     0,
+     0,
+     "",
+     96
+    ]
+   ],
+   "contacts": [
+    [
+     "james park",
+     [
+      "14245550175"
+     ],
+     [],
+     0
+    ],
+    [
+     "maria sharma",
+     [
+      "12025550132"
+     ],
+     [],
+     0
+    ],
+    [
+     "mateo kim",
+     [
+      "14865550177"
+     ],
+     [],
+     0
+    ]
+   ],
+   "calllog": 0,
+   "habits": [],
+   "reps": [],
+   "notes": [],
+   "cards": [],
+   "weights": [],
+   "downloads": []
+  }
+ },
+ "goal": "Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.",
+ "profile": "default",
+ "temperature": 0.0,
+ "ended_by": "max_steps",
+ "answer": "",
+ "success": false,
+ "check_info": "EXACT FAIL: contacts: want [['james park', ['14245550175'], [], 0], ['maria sharma', ['12025550132'], [], 0], ['mateo kim', ['14865550177'], ['mateo kim example com'], 1]] got [['james park', ['14245550175'], [], 0], ['maria sharma', ['12025550132'], [], 0], ['mateo kim', ['14865550177'], [], 0]] | own check: False contact={'name': 'Mateo Kim', 'phones': ['+1 486 555 0177'], 'emails': [], 'starred': False, 'cid': '2'} starred=False",
+ "n_steps": 25,
+ "max_steps": 25,
+ "duration_s": 184.0,
+ "steps": [
+  {
+   "i": 0,
+   "img": "contacts_multi_email_favorite__i2__a0_s00.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\nNone\nWhat is the next action?",
+   "history": [],
+   "content": "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}",
+   "reasoning": "Open the Gmail app.",
+   "intent": "Open the Gmail app.",
+   "action": {
+    "action_type": "open_app",
+    "app_name": "Gmail"
+   },
+   "action_str": "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}",
+   "error": null,
+   "latency_s": 1.3,
+   "open_app": [
+    "Gmail",
+    "Gmail"
+   ]
+  },
+  {
+   "i": 1,
+   "img": "contacts_multi_email_favorite__i2__a0_s01.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[500,943]}",
+   "reasoning": "Click on Got it at the bottom of the screen.",
+   "intent": "Click on Got it at the bottom of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     500.0,
+     943.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[500,943]}",
+   "error": null,
+   "latency_s": 1.63,
+   "open_app": null
+  },
+  {
+   "i": 2,
+   "img": "contacts_multi_email_favorite__i2__a0_s02.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[500,370]}",
+   "reasoning": "Click on Add an email address.",
+   "intent": "Click on Add an email address.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     500.0,
+     370.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[500,370]}",
+   "error": null,
+   "latency_s": 1.58,
+   "open_app": null
+  },
+  {
+   "i": 3,
+   "img": "contacts_multi_email_favorite__i2__a0_s03.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[500,270]}",
+   "reasoning": "Click on Google.",
+   "intent": "Click on Google.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     500.0,
+     270.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[500,270]}",
+   "error": null,
+   "latency_s": 1.92,
+   "open_app": null
+  },
+  {
+   "i": 4,
+   "img": "contacts_multi_email_favorite__i2__a0_s04.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"wait\"}",
+   "reasoning": "Click on Google.",
+   "intent": "Click on Google.",
+   "action": {
+    "action_type": "wait"
+   },
+   "action_str": "{\"action_type\":\"wait\"}",
+   "error": null,
+   "latency_s": 1.28,
+   "open_app": null
+  },
+  {
+   "i": 5,
+   "img": "contacts_multi_email_favorite__i2__a0_s05.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ]
+   ],
+   "content": "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}",
+   "reasoning": "Type mateo.kim@example.com in the input box.",
+   "intent": "Type mateo.kim@example.com in the input box.",
+   "action": {
+    "action_type": "input_text",
+    "text": "mateo.kim@example.com"
+   },
+   "action_str": "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}",
+   "error": null,
+   "latency_s": 1.74,
+   "open_app": null
+  },
+  {
+   "i": 6,
+   "img": "contacts_multi_email_favorite__i2__a0_s06.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,930]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     930.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,930]}",
+   "error": null,
+   "latency_s": 1.25,
+   "open_app": null
+  },
+  {
+   "i": 7,
+   "img": "contacts_multi_email_favorite__i2__a0_s07.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.37,
+   "open_app": null
+  },
+  {
+   "i": 8,
+   "img": "contacts_multi_email_favorite__i2__a0_s08.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n1. Open the Gmail app. -> {\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.49,
+   "open_app": null
+  },
+  {
+   "i": 9,
+   "img": "contacts_multi_email_favorite__i2__a0_s09.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n2. Click on Got it at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,943]}\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.92,
+   "open_app": null
+  },
+  {
+   "i": 10,
+   "img": "contacts_multi_email_favorite__i2__a0_s10.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n3. Click on Add an email address. -> {\"action_type\":\"click\",\"point_2d\":[500,370]}\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.98,
+   "open_app": null
+  },
+  {
+   "i": 11,
+   "img": "contacts_multi_email_favorite__i2__a0_s11.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n4. Click on Google. -> {\"action_type\":\"click\",\"point_2d\":[500,270]}\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.69,
+   "open_app": null
+  },
+  {
+   "i": 12,
+   "img": "contacts_multi_email_favorite__i2__a0_s12.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n5. Click on Google. -> {\"action_type\":\"wait\"}\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.23,
+   "open_app": null
+  },
+  {
+   "i": 13,
+   "img": "contacts_multi_email_favorite__i2__a0_s13.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n6. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 2.58,
+   "open_app": null
+  },
+  {
+   "i": 14,
+   "img": "contacts_multi_email_favorite__i2__a0_s14.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n7. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,930]}\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}",
+   "reasoning": "Type mateo.kim@example.com in the input box.",
+   "intent": "Type mateo.kim@example.com in the input box.",
+   "action": {
+    "action_type": "input_text",
+    "text": "mateo.kim@example.com"
+   },
+   "action_str": "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}",
+   "error": null,
+   "latency_s": 1.89,
+   "open_app": null
+  },
+  {
+   "i": 15,
+   "img": "contacts_multi_email_favorite__i2__a0_s15.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n8. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 2.81,
+   "open_app": null
+  },
+  {
+   "i": 16,
+   "img": "contacts_multi_email_favorite__i2__a0_s16.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n9. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.25,
+   "open_app": null
+  },
+  {
+   "i": 17,
+   "img": "contacts_multi_email_favorite__i2__a0_s17.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n10. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.48,
+   "open_app": null
+  },
+  {
+   "i": 18,
+   "img": "contacts_multi_email_favorite__i2__a0_s18.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n11. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.74,
+   "open_app": null
+  },
+  {
+   "i": 19,
+   "img": "contacts_multi_email_favorite__i2__a0_s19.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n12. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.65,
+   "open_app": null
+  },
+  {
+   "i": 20,
+   "img": "contacts_multi_email_favorite__i2__a0_s20.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n13. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n20. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.62,
+   "open_app": null
+  },
+  {
+   "i": 21,
+   "img": "contacts_multi_email_favorite__i2__a0_s21.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n14. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n20. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n21. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.54,
+   "open_app": null
+  },
+  {
+   "i": 22,
+   "img": "contacts_multi_email_favorite__i2__a0_s22.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n15. Type mateo.kim@example.com in the input box. -> {\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n20. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n21. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n22. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.77,
+   "open_app": null
+  },
+  {
+   "i": 23,
+   "img": "contacts_multi_email_favorite__i2__a0_s23.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n16. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n20. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n21. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n22. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n23. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.7,
+   "open_app": null
+  },
+  {
+   "i": 24,
+   "img": "contacts_multi_email_favorite__i2__a0_s24.jpg",
+   "text": "Goal: Add the email mateo.kim@example.com to Mateo Kim's contact and mark them as a favorite.\nInstalled apps: Calculator, Calendar, Camera, Catima, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, Messages, NotallyX, openScale, Phone, Photos, Settings, YouTube, YT Music\nPrevious steps:\n17. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n18. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n19. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n20. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n21. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n22. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n23. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\n24. Click on Next at the bottom right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[849,588]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open the Gmail app.",
+     "{\"action_type\":\"open_app\",\"app_name\":\"Gmail\"}"
+    ],
+    [
+     "Click on Got it at the bottom of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,943]}"
+    ],
+    [
+     "Click on Add an email address.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,370]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"click\",\"point_2d\":[500,270]}"
+    ],
+    [
+     "Click on Google.",
+     "{\"action_type\":\"wait\"}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,930]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Type mateo.kim@example.com in the input box.",
+     "{\"action_type\":\"input_text\",\"text\":\"mateo.kim@example.com\"}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ],
+    [
+     "Click on Next at the bottom right of the screen.",
+     "{\"action_type\":\"click\",\"point_2d\":[849,588]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "reasoning": "Click on Next at the bottom right of the screen.",
+   "intent": "Click on Next at the bottom right of the screen.",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     849.0,
+     588.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[849,588]}",
+   "error": null,
+   "latency_s": 1.45,
+   "open_app": null
+  }
+ ]
+}

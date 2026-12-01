@@ -1,0 +1,1086 @@
+[
+ {
+  "row": "r000_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r000_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_set",
+  "step_idx": 6,
+  "goal": "Set an alarm for 2:30 PM.",
+  "history_seen_by_model": "1. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the Alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + icon in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Set hours to 2. -> {\"action_type\":\"click\",\"point_2d\":[710,510]}\n5. Set minutes to 30. -> {\"action_type\":\"click\",\"point_2d\":[500,673]}\n6. Click on OK at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[773,758]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[250,215]}",
+  "target_intent": "Tap on the 02:30 alarm time to edit it.",
+  "episode_id": "clock_alarm_set__i0__da0s6xfeeat0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[710,510]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,673]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"click\",\"point_2d\":[250,215]}",
+   "{\"action_type\":\"click\",\"point_2d\":[638,525]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r002_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r002_recovery.png",
+  "kind": "recovery",
+  "template": "contacts_favorite",
+  "step_idx": 4,
+  "goal": "Add Maria Petrov to my favorite contacts.",
+  "history_seen_by_model": "1. Open Contacts app. -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n2. Click on Allow button at the pop up window. -> {\"action_type\":\"click\",\"point_2d\":[500,544]}\n3. Click on Favorite button on the right side of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,544]}\n4. Click on Maria Petrov's name. -> {\"action_type\":\"click\",\"point_2d\":[500,333]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[829,90]}",
+  "target_intent": "Click on the star icon at the top-right.",
+  "episode_id": "contacts_favorite__i3__da1s4x288at0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,544]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,544]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,333]}",
+   "{\"action_type\":\"click\",\"point_2d\":[829,90]}",
+   "{\"action_type\":\"answer\",\"text\":\"Maria Petrov has been added to your favorite contacts.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r004_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r004_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_delete",
+  "step_idx": 4,
+  "goal": "Delete my 2:35 PM alarm.",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm icon at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the 2:35 PM alarm. -> {\"action_type\":\"click\",\"point_2d\":[500,637]}\n4. Click on the delete option. -> {\"action_type\":\"click\",\"point_2d\":[500,592]}",
+  "target_action": "{\"action_type\":\"long_press\",\"point_2d\":[499,519]}",
+  "target_intent": "Long-press the 2:35 PM alarm to open options.",
+  "episode_id": "clock_alarm_delete__i0__da0s4t0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,637]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,592]}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[499,519]}",
+   "{\"action_type\":\"click\",\"point_2d\":[235,595]}",
+   "{\"action_type\":\"answer\",\"text\":\"Deleted the 2:35 PM alarm.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r006_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r006_recovery.png",
+  "kind": "recovery",
+  "template": "clock_answer_earliest_alarm",
+  "step_idx": 8,
+  "goal": "What time is my earliest alarm set for?",
+  "history_seen_by_model": "1. Open the Settings app. -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}\n2. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[548,275]}\n3. Type Alarm in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"Alarm\"}\n4. Click on the \"Alarms & reminders\" option. -> {\"action_type\":\"click\",\"point_2d\":[276,477]}\n5. Click on the \"Usage access\" option. -> {\"action_type\":\"click\",\"point_2d\":[522,943]}\n6. Click the back arrow. -> {\"action_type\":\"click\",\"point_2d\":[64,85]}\n7. Click the back arrow. -> {\"action_type\":\"click\",\"point_2d\":[64,85]}\n8. Click on the \"Open Clock app\" option. -> {\"action_type\":\"click\",\"point_2d\":[353,760]}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"5:55 AM\"}",
+  "target_intent": "Answer with the earliest alarm time.",
+  "episode_id": "clock_answer_earliest_alarm__i1__da2s5t1",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[548,275]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Alarm\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[276,477]}",
+   "{\"action_type\":\"click\",\"point_2d\":[522,943]}",
+   "{\"action_type\":\"click\",\"point_2d\":[64,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[64,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[353,760]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your earliest alarm is set for 5:55 AM.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r008_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r008_recovery.png",
+  "kind": "recovery",
+  "template": "contacts_delete",
+  "step_idx": 8,
+  "goal": "Delete the contact Felix Tanaka.",
+  "history_seen_by_model": "1. Open the Contacts app. -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n2. Open the Contacts app. -> {\"action_type\":\"wait\"}\n3. Click on Allow button. -> {\"action_type\":\"click\",\"point_2d\":[500,544]}\n4. Click on the profile icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[889,88]}\n5. Click on Manage accounts on this device. -> {\"action_type\":\"click\",\"point_2d\":[499,353]}\n6. Click on Manage accounts on this device. -> {\"action_type\":\"wait\"}\n7. Click on the second Google account in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[458,526]}\n8. Choose None. -> {\"action_type\":\"click\",\"point_2d\":[164,285]}",
+  "target_action": "{\"action_type\":\"navigate_back\"}",
+  "target_intent": "Go back to the previous screen.",
+  "episode_id": "contacts_delete__i3__da3s7x288at0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,544]}",
+   "{\"action_type\":\"click\",\"point_2d\":[889,88]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,353]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[458,526]}",
+   "{\"action_type\":\"click\",\"point_2d\":[164,285]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[413,337]}",
+   "{\"action_type\":\"click\",\"point_2d\":[828,91]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,583]}",
+   "{\"action_type\":\"answer\",\"text\":\"Contact Felix Tanaka has been deleted successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r010_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r010_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_set",
+  "step_idx": 8,
+  "goal": "Set an alarm for 2:30 PM.",
+  "history_seen_by_model": "1. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the Alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + icon in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Set hours to 2. -> {\"action_type\":\"click\",\"point_2d\":[710,510]}\n5. Set minutes to 30. -> {\"action_type\":\"click\",\"point_2d\":[500,673]}\n6. Click on OK at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[773,758]}\n7. Tap on the 02:30 alarm time to edit it. -> {\"action_type\":\"click\",\"point_2d\":[250,215]}\n8. Select 14 for 2 PM on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[638,525]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+  "target_intent": "Tap OK to confirm the alarm time.",
+  "episode_id": "clock_alarm_set__i0__da0s6xfeeat0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[710,510]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,673]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"click\",\"point_2d\":[250,215]}",
+   "{\"action_type\":\"click\",\"point_2d\":[638,525]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r012_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r012_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 10,
+  "goal": "In the Files app, create a new folder named \"Gifts 2021\" in Downloads.",
+  "history_seen_by_model": "3. Click on the Downloads button. -> {\"action_type\":\"click\",\"point_2d\":[240,450]}\n4. Click on the menu icon at the top left of the screen. -> {\"action_type\":\"click\",\"point_2d\":[67,80]}\n5. Click on the Downloads button. -> {\"action_type\":\"click\",\"point_2d\":[240,450]}\n6. Click on the menu icon at the top left of the screen. -> {\"action_type\":\"click\",\"point_2d\":[67,80]}\n7. Click on the menu icon at the top left of the screen. -> {\"action_type\":\"wait\"}\n8. Click on the menu icon at the top left of the screen. -> {\"action_type\":\"wait\"}\n9. Click on the three-dot menu icon at the top right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[940,82]}\n10. Click on the three-dot menu icon at the top right of the screen. -> {\"action_type\":\"click\",\"point_2d\":[941,81]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[635,189]}",
+  "target_intent": "Tap \"New folder\" in the dropdown menu.",
+  "episode_id": "files_new_folder__i4__da1s8t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[67,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[240,450]}",
+   "{\"action_type\":\"click\",\"point_2d\":[67,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[240,450]}",
+   "{\"action_type\":\"click\",\"point_2d\":[67,80]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[940,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,81]}",
+   "{\"action_type\":\"click\",\"point_2d\":[635,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Gifts 2021\"}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Gifts 2021\\\" has been created in Downloads.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 7
+  }
+ },
+ {
+  "row": "r014_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r014_recovery.png",
+  "kind": "recovery",
+  "template": "phone_answer_missed_call",
+  "step_idx": 5,
+  "goal": "What phone number was my most recent missed call from?",
+  "history_seen_by_model": "1. Open the phone app. -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}\n2. Click on the Recents tab at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[375,930]}\n3. Tap the top-right three-dot menu. -> {\"action_type\":\"click\",\"point_2d\":[902,91]}\n4. Tap the Call history option in the dropdown menu. -> {\"action_type\":\"click\",\"point_2d\":[614,100]}\n5. Tap the Missed tab. -> {\"action_type\":\"click\",\"point_2d\":[751,155]}",
+  "target_action": "{\"action_type\":\"answer\",\"text\":\"(594) 555-8003\"}",
+  "target_intent": "Answer the question.",
+  "episode_id": "phone_answer_missed_call__i2__da0s2x288at0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[375,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[902,91]}",
+   "{\"action_type\":\"click\",\"point_2d\":[614,100]}",
+   "{\"action_type\":\"click\",\"point_2d\":[751,155]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your most recent missed call was from (594) 555-8003.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"answer\",\"text\":\"(917) 555-3766\"}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r016_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r016_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 7,
+  "goal": "In the Files app, create a new folder named \"Budget 2026\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,80]}\n3. Click on Downloads in the Files app. -> {\"action_type\":\"click\",\"point_2d\":[237,451]}\n4. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,80]}\n5. Click on the Three dots icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[941,80]}\n6. Click on the three dots icon at the top right corner of the screen. -> {\"action_type\":\"wait\"}\n7. Click on the three dots icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[941,79]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[637,189]}",
+  "target_intent": "Tap \"New folder\" in the menu.",
+  "episode_id": "files_new_folder__i2__da1s6t0",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[237,451]}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,80]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,79]}",
+   "{\"action_type\":\"click\",\"point_2d\":[637,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Budget 2026\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,79]}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Budget 2026\\\" has been created in Downloads.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r018_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r018_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_set",
+  "step_idx": 7,
+  "goal": "Set an alarm for 2:30 PM.",
+  "history_seen_by_model": "1. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the Alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + icon in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Set hours to 2. -> {\"action_type\":\"click\",\"point_2d\":[710,510]}\n5. Set minutes to 30. -> {\"action_type\":\"click\",\"point_2d\":[500,673]}\n6. Click on OK at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[773,758]}\n7. Tap on the 02:30 alarm time to edit it. -> {\"action_type\":\"click\",\"point_2d\":[250,215]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[638,525]}",
+  "target_intent": "Select 14 for 2 PM on the clock face.",
+  "episode_id": "clock_alarm_set__i0__da0s6xfeeat0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[710,510]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,673]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"click\",\"point_2d\":[250,215]}",
+   "{\"action_type\":\"click\",\"point_2d\":[638,525]}",
+   "{\"action_type\":\"click\",\"point_2d\":[773,758]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 5
+  }
+ },
+ {
+  "row": "r020_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r020_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_delete",
+  "step_idx": 4,
+  "goal": "Delete my 2:35 PM alarm.",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm icon at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the 2:35 PM alarm. -> {\"action_type\":\"click\",\"point_2d\":[500,637]}\n4. Click on the delete option. -> {\"action_type\":\"click\",\"point_2d\":[500,592]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[890,491]}",
+  "target_intent": "Expand the 14:35 alarm card.",
+  "episode_id": "clock_alarm_delete__i0__da0s4xfeeat0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,637]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,592]}",
+   "{\"action_type\":\"click\",\"point_2d\":[890,491]}",
+   "{\"action_type\":\"click\",\"point_2d\":[230,590]}",
+   "{\"action_type\":\"status\",\"goal_status\":\"complete\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r022_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r022_recovery.png",
+  "kind": "recovery",
+  "template": "contacts_delete",
+  "step_idx": 7,
+  "goal": "Delete the contact Felix Tanaka.",
+  "history_seen_by_model": "1. Open the Contacts app. -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n2. Open the Contacts app. -> {\"action_type\":\"wait\"}\n3. Click on Allow button. -> {\"action_type\":\"click\",\"point_2d\":[500,544]}\n4. Click on the profile icon at the top right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[889,88]}\n5. Click on Manage accounts on this device. -> {\"action_type\":\"click\",\"point_2d\":[499,353]}\n6. Click on Manage accounts on this device. -> {\"action_type\":\"wait\"}\n7. Click on the second Google account in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[458,526]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[164,285]}",
+  "target_intent": "Choose None.",
+  "episode_id": "contacts_delete__i3__da3s7x288at0",
+  "episode_steps": 14,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,544]}",
+   "{\"action_type\":\"click\",\"point_2d\":[889,88]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,353]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[458,526]}",
+   "{\"action_type\":\"click\",\"point_2d\":[164,285]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[413,337]}",
+   "{\"action_type\":\"click\",\"point_2d\":[828,91]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,583]}",
+   "{\"action_type\":\"answer\",\"text\":\"Contact Felix Tanaka has been deleted successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r024_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r024_recovery.png",
+  "kind": "recovery",
+  "template": "clock_answer_earliest_alarm",
+  "step_idx": 5,
+  "goal": "What time is my earliest alarm set for?",
+  "history_seen_by_model": "1. Open the Settings app. -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}\n2. Click on the search bar. -> {\"action_type\":\"click\",\"point_2d\":[548,275]}\n3. Type Alarm in the search bar. -> {\"action_type\":\"input_text\",\"text\":\"Alarm\"}\n4. Click on the \"Alarms & reminders\" option. -> {\"action_type\":\"click\",\"point_2d\":[276,477]}\n5. Click on the \"Usage access\" option. -> {\"action_type\":\"click\",\"point_2d\":[522,943]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[64,85]}",
+  "target_intent": "Tap the back arrow.",
+  "episode_id": "clock_answer_earliest_alarm__i1__da2s5t1",
+  "episode_steps": 9,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[548,275]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Alarm\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[276,477]}",
+   "{\"action_type\":\"click\",\"point_2d\":[522,943]}",
+   "{\"action_type\":\"click\",\"point_2d\":[64,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[64,85]}",
+   "{\"action_type\":\"click\",\"point_2d\":[353,760]}",
+   "{\"action_type\":\"answer\",\"text\":\"Your earliest alarm is set for 5:55 AM.\"}"
+  ],
+  "recovery": {
+   "kind": "done",
+   "mistake": "premature {\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+   "mistake_step": 4
+  }
+ },
+ {
+  "row": "r026_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r026_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 4,
+  "goal": "In the Files app, create a new folder named \"Movies 2025\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Open the menu icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,79]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open the Files app from the home screen. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[245,456]}",
+  "target_intent": "Tap the Downloads section.",
+  "episode_id": "files_new_folder__i0__ja3s2t0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,79]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[245,456]}",
+   "{\"action_type\":\"click\",\"point_2d\":[940,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[650,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Movies 2025\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,900]}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Movies 2025\\\" has been successfully created in the Downloads section of the Files app.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r028_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r028_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 3,
+  "goal": "In the Files app, create a new folder named \"Movies 2025\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Open the menu icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,79]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+  "target_intent": "Open the Files app.",
+  "episode_id": "files_new_folder__i0__ja3s2t0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,79]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[245,456]}",
+   "{\"action_type\":\"click\",\"point_2d\":[940,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[650,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Movies 2025\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,900]}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Movies 2025\\\" has been successfully created in the Downloads section of the Files app.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r030_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r030_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_set",
+  "step_idx": 8,
+  "goal": "Set an alarm for 2:30 PM.",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + at the bottom center of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Click on 2 in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[709,509]}\n5. Click on 30 at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,673]}\n6. Select PM in the middle right side of the screen. -> {\"action_type\":\"click\",\"point_2d\":[777,368]}\n7. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n8. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[807,764]}",
+  "target_intent": "Tap OK in the time selection dialog.",
+  "episode_id": "clock_alarm_set__i0__ja3s6t0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[709,509]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,673]}",
+   "{\"action_type\":\"click\",\"point_2d\":[777,368]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[807,764]}",
+   "{\"action_type\":\"answer\",\"text\":\"An alarm for 2:30 PM has been set successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r032_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r032_recovery.png",
+  "kind": "recovery",
+  "template": "contacts_answer_phone",
+  "step_idx": 5,
+  "goal": "What is Ivan Walsh's phone number?",
+  "history_seen_by_model": "1. Open the phone app. -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}\n2. Click on the search bar at the top of the screen. -> {\"action_type\":\"click\",\"point_2d\":[382,88]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open the Contacts app. -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n5. Tap the \"Don't allow\" button. -> {\"action_type\":\"click\",\"point_2d\":[498,613]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[400,275]}",
+  "target_intent": "Tap the Ivan Walsh contact to open its details.",
+  "episode_id": "contacts_answer_phone__i2__ja0s2t0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[382,88]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[498,613]}",
+   "{\"action_type\":\"click\",\"point_2d\":[400,275]}",
+   "{\"action_type\":\"answer\",\"text\":\"+1 623 555 0103\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r034_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r034_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_set",
+  "step_idx": 7,
+  "goal": "Set an alarm for 2:30 PM.",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + at the bottom center of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Click on 2 in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[709,509]}\n5. Click on 30 at the bottom of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,673]}\n6. Select PM in the middle right side of the screen. -> {\"action_type\":\"click\",\"point_2d\":[777,368]}\n7. Go to the home screen. -> {\"action_type\":\"navigate_home\"}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+  "target_intent": "Open the Clock app.",
+  "episode_id": "clock_alarm_set__i0__ja3s6t0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[709,509]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,673]}",
+   "{\"action_type\":\"click\",\"point_2d\":[777,368]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[807,764]}",
+   "{\"action_type\":\"answer\",\"text\":\"An alarm for 2:30 PM has been set successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 6
+  }
+ },
+ {
+  "row": "r036_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r036_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 9,
+  "goal": "Set an alarm for 8:05 AM labeled \"Medicine\".",
+  "history_seen_by_model": "2. Click on the Alarm tab at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Click on the + icon in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Set hours to 8. -> {\"action_type\":\"click\",\"point_2d\":[290,620]}\n5. Set minutes to 05. -> {\"action_type\":\"click\",\"point_2d\":[622,470]}\n6. Click on AM. -> {\"action_type\":\"click\",\"point_2d\":[777,315]}\n7. Click on OK at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[801,758]}\n8. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n9. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[258,162]}",
+  "target_intent": "Tap \"Add label\" to name the alarm.",
+  "episode_id": "clock_alarm_label__i0__ja0s7t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[290,620]}",
+   "{\"action_type\":\"click\",\"point_2d\":[622,470]}",
+   "{\"action_type\":\"click\",\"point_2d\":[777,315]}",
+   "{\"action_type\":\"click\",\"point_2d\":[801,758]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[258,162]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[782,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 8:05 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 7
+  }
+ },
+ {
+  "row": "r038_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r038_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 11,
+  "goal": "Set an alarm for 9:15 AM labeled \"Medicine\".",
+  "history_seen_by_model": "4. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n5. Click the large blue plus button. -> {\"action_type\":\"click\",\"point_2d\":[501,818]}\n6. Select 9 on the hour dial. -> {\"action_type\":\"click\",\"point_2d\":[263,570]}\n7. Select 15 on the minute dial. -> {\"action_type\":\"click\",\"point_2d\":[745,572]}\n8. Select the AM option. -> {\"action_type\":\"click\",\"point_2d\":[782,322]}\n9. Confirm the selected time by clicking the OK button. -> {\"action_type\":\"click\",\"point_2d\":[802,765]}\n10. Click on the \"Add label\" field. -> {\"action_type\":\"click\",\"point_2d\":[262,282]}\n11. Type \"Medicine\" into the label input field. -> {\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[784,391]}",
+  "target_intent": "Tap OK to confirm the label.",
+  "episode_id": "clock_alarm_label__i1__ja0s2t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[501,818]}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,570]}",
+   "{\"action_type\":\"click\",\"point_2d\":[745,572]}",
+   "{\"action_type\":\"click\",\"point_2d\":[782,322]}",
+   "{\"action_type\":\"click\",\"point_2d\":[802,765]}",
+   "{\"action_type\":\"click\",\"point_2d\":[262,282]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[784,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 9:15 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r040_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r040_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 10,
+  "goal": "Set an alarm for 8:05 AM labeled \"Medicine\".",
+  "history_seen_by_model": "3. Click on the + icon in the middle of the screen. -> {\"action_type\":\"click\",\"point_2d\":[500,816]}\n4. Set hours to 8. -> {\"action_type\":\"click\",\"point_2d\":[290,620]}\n5. Set minutes to 05. -> {\"action_type\":\"click\",\"point_2d\":[622,470]}\n6. Click on AM. -> {\"action_type\":\"click\",\"point_2d\":[777,315]}\n7. Click on OK at the bottom right corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[801,758]}\n8. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n9. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n10. Click on Add label. -> {\"action_type\":\"click\",\"point_2d\":[258,162]}",
+  "target_action": "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+  "target_intent": "Type \"Medicine\" into the label field.",
+  "episode_id": "clock_alarm_label__i0__ja0s7t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[290,620]}",
+   "{\"action_type\":\"click\",\"point_2d\":[622,470]}",
+   "{\"action_type\":\"click\",\"point_2d\":[777,315]}",
+   "{\"action_type\":\"click\",\"point_2d\":[801,758]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[258,162]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[782,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 8:05 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 7
+  }
+ },
+ {
+  "row": "r042_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r042_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 6,
+  "goal": "Set an alarm for 9:15 AM labeled \"Medicine\".",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm icon at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n5. Click the large blue plus button. -> {\"action_type\":\"click\",\"point_2d\":[501,818]}\n6. Select 9 on the hour dial. -> {\"action_type\":\"click\",\"point_2d\":[263,570]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[745,572]}",
+  "target_intent": "Select 15 on the minute dial.",
+  "episode_id": "clock_alarm_label__i1__ja0s2t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[501,818]}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,570]}",
+   "{\"action_type\":\"click\",\"point_2d\":[745,572]}",
+   "{\"action_type\":\"click\",\"point_2d\":[782,322]}",
+   "{\"action_type\":\"click\",\"point_2d\":[802,765]}",
+   "{\"action_type\":\"click\",\"point_2d\":[262,282]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[784,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 9:15 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r044_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r044_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 5,
+  "goal": "Set an alarm for 9:15 AM labeled \"Medicine\".",
+  "history_seen_by_model": "1. Open the clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n2. Click on the alarm icon at the bottom left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[100,930]}\n3. Go to the home screen. -> {\"action_type\":\"navigate_home\"}\n4. Open the Clock app. -> {\"action_type\":\"open_app\",\"app_name\":\"Clock\"}\n5. Click the large blue plus button. -> {\"action_type\":\"click\",\"point_2d\":[501,818]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[263,570]}",
+  "target_intent": "Select 9 on the hour dial.",
+  "episode_id": "clock_alarm_label__i1__ja0s2t0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,930]}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[501,818]}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,570]}",
+   "{\"action_type\":\"click\",\"point_2d\":[745,572]}",
+   "{\"action_type\":\"click\",\"point_2d\":[782,322]}",
+   "{\"action_type\":\"click\",\"point_2d\":[802,765]}",
+   "{\"action_type\":\"click\",\"point_2d\":[262,282]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[784,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 9:15 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "inject",
+   "mistake": "{\"action_type\":\"navigate_home\"}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r046_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r046_recovery.png",
+  "kind": "recovery",
+  "template": "clock_alarm_label",
+  "step_idx": 1,
+  "goal": "Set an alarm for 9:15 AM labeled \"Medicine\".",
+  "history_seen_by_model": "1. Open Settings app -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+  "target_action": "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_intent": "Scroll down to look for the Clock settings section.",
+  "episode_id": "clock_alarm_label__i1__ra2s0t0",
+  "episode_steps": 16,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"navigate_home\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Clock\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[100,928]}",
+   "{\"action_type\":\"click\",\"point_2d\":[496,816]}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,570]}",
+   "{\"action_type\":\"click\",\"point_2d\":[745,572]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,322]}",
+   "{\"action_type\":\"click\",\"point_2d\":[802,765]}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,283]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Medicine\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,391]}",
+   "{\"action_type\":\"answer\",\"text\":\"Alarm set for 9:15 AM labeled \\\"Medicine\\\".\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r048_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r048_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 3,
+  "goal": "In the Files app, create a new folder named \"Movies 2025\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the three lines at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,80]}\n3. Click on the Downloads option. -> {\"action_type\":\"click\",\"point_2d\":[500,450]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[941,82]}",
+  "target_intent": "Tap the three-dot menu at the top right.",
+  "episode_id": "files_new_folder__i0__ra0s2t0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,450]}",
+   "{\"action_type\":\"click\",\"point_2d\":[941,82]}",
+   "{\"action_type\":\"click\",\"point_2d\":[648,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Movies 2025\"}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Movies 2025\\\" has been created in the Downloads section of the Files app.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,450]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r050_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r050_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_reschedule_event",
+  "step_idx": 8,
+  "goal": "My Soccer practice on Friday, December 4 has been moved to 4:30 PM. Update it in Calendar, keeping the same length.",
+  "history_seen_by_model": "1. Open Calendar app -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Click on the plus icon at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[500,500]}\n3. Tap on the existing \"My Soccer practice\" event on Friday, December 4. -> {\"action_type\":\"click\",\"point_2d\":[480,988]}\n4. Tap the edit (pencil) icon. -> {\"action_type\":\"click\",\"point_2d\":[778,90]}\n5. Tap on the \"10:00 AM\" time field. -> {\"action_type\":\"click\",\"point_2d\":[838,291]}\n6. Tap on the number 4 on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[714,611]}\n7. Tap on the number 30 on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[499,667]}\n8. Tap the PM option. -> {\"action_type\":\"click\",\"point_2d\":[778,352]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[778,729]}",
+  "target_intent": "Tap the \"OK\" button.",
+  "episode_id": "calendar_reschedule_event__i20__ra1s1xf844t1",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,500]}",
+   "{\"action_type\":\"click\",\"point_2d\":[480,988]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[838,291]}",
+   "{\"action_type\":\"click\",\"point_2d\":[714,611]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,667]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,352]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,729]}",
+   "{\"action_type\":\"click\",\"point_2d\":[881,100]}",
+   "{\"action_type\":\"answer\",\"text\":\"Updated the Soccer practice event on Friday, December 4 to start at 4:30 PM, keeping the same length (now 4:30\u20135:15 PM).\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,500]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r052_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r052_recovery.png",
+  "kind": "recovery",
+  "template": "settings_font_size",
+  "step_idx": 7,
+  "goal": "Make the font size the smallest it can be.",
+  "history_seen_by_model": "1. Click on the setting icon at the top left of the screen. -> {\"action_type\":\"click\",\"point_2d\":[129,28]}\n2. Click on the setting icon at the top left of the screen. -> {\"action_type\":\"click\",\"point_2d\":[129,28]}\n3. Long press on the Settings app icon. -> {\"action_type\":\"long_press\",\"point_2d\":[128,27]}\n4. Open it using the app drawer or search. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n5. Tap on the \"Settings\" app icon. -> {\"action_type\":\"click\",\"point_2d\":[378,182]}\n6. Scroll down the Settings menu. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n7. Tap on the \"Display\" option. -> {\"action_type\":\"click\",\"point_2d\":[329,161]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[306,886]}",
+  "target_intent": "Tap on the \"Display size and text\" option.",
+  "episode_id": "settings_font_size__i2__ra3s1x288at1",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[129,28]}",
+   "{\"action_type\":\"click\",\"point_2d\":[129,28]}",
+   "{\"action_type\":\"long_press\",\"point_2d\":[128,27]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[378,182]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[329,161]}",
+   "{\"action_type\":\"click\",\"point_2d\":[306,886]}",
+   "{\"action_type\":\"click\",\"point_2d\":[87,682]}",
+   "{\"action_type\":\"click\",\"point_2d\":[87,682]}",
+   "{\"action_type\":\"click\",\"point_2d\":[87,682]}",
+   "{\"action_type\":\"click\",\"point_2d\":[87,672]}",
+   "{\"action_type\":\"answer\",\"text\":\"The font size has been set to the smallest possible setting.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[129,28]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r054_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r054_recovery.png",
+  "kind": "recovery",
+  "template": "phone_answer_missed_call",
+  "step_idx": 2,
+  "goal": "What phone number was my most recent missed call from?",
+  "history_seen_by_model": "1. Open Contacts app -> {\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}\n2. Open the Phone app. -> {\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[370,920]}",
+  "target_intent": "Tap the Recents tab.",
+  "episode_id": "phone_answer_missed_call__i2__ra2s0t1",
+  "episode_steps": 4,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Phone\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[370,920]}",
+   "{\"action_type\":\"answer\",\"text\":\"(594) 555-8003\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"open_app\",\"app_name\":\"Contacts\"}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r056_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r056_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_reschedule_event",
+  "step_idx": 4,
+  "goal": "My Soccer practice on Friday, December 4 has been moved to 4:30 PM. Update it in Calendar, keeping the same length.",
+  "history_seen_by_model": "1. Open Calendar app -> {\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}\n2. Click on the menu icon at the top left corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[91,94]}\n3. Click on the schedule option -> {\"action_type\":\"click\",\"point_2d\":[500,174]}\n4. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[424,207]}",
+  "target_intent": "Tap on the Soccer practice event.",
+  "episode_id": "calendar_reschedule_event__i20__ra1s2x0f2bt0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[91,94]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,174]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[424,207]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,93]}",
+   "{\"action_type\":\"click\",\"point_2d\":[838,292]}",
+   "{\"action_type\":\"click\",\"point_2d\":[717,611]}",
+   "{\"action_type\":\"click\",\"point_2d\":[774,353]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,667]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,729]}",
+   "{\"action_type\":\"click\",\"point_2d\":[879,101]}",
+   "{\"action_type\":\"answer\",\"text\":\"Updated Soccer practice on Friday, December 4 to 4:30 PM, keeping the same length.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,174]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r058_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r058_recovery.png",
+  "kind": "recovery",
+  "template": "settings_dark_theme",
+  "step_idx": 1,
+  "goal": "Turn off dark theme.",
+  "history_seen_by_model": "1. Click on the setting icon at the top left corner of the screen. -> {\"action_type\":\"click\",\"point_2d\":[167,27]}",
+  "target_action": "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+  "target_intent": "Open the Settings app.",
+  "episode_id": "settings_dark_theme__i21__ra1s0xd5d5t0",
+  "episode_steps": 6,
+  "episode_actions": [
+   "{\"action_type\":\"click\",\"point_2d\":[167,27]}",
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[263,170]}",
+   "{\"action_type\":\"click\",\"point_2d\":[891,724]}",
+   "{\"action_type\":\"answer\",\"text\":\"Dark theme has been turned off.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[167,27]}",
+   "mistake_step": 0
+  }
+ },
+ {
+  "row": "r060_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r060_recovery.png",
+  "kind": "recovery",
+  "template": "habits_create",
+  "step_idx": 8,
+  "goal": "In the Habits app, create a new habit called \"Cold shower\".",
+  "history_seen_by_model": "1. Open the Habits app. -> {\"action_type\":\"open_app\",\"app_name\":\"Habits\"}\n2. Click on the + icon at the top of the screen to create a new habit. -> {\"action_type\":\"click\",\"point_2d\":[717,84]}\n3. Click on the + icon at the top of the screen to create a new habit. -> {\"action_type\":\"wait\"}\n4. Click on the + icon at the top of the screen to create a new habit. -> {\"action_type\":\"click\",\"point_2d\":[717,84]}\n5. Click on the + icon at the top-right corner. -> {\"action_type\":\"click\",\"point_2d\":[717,83]}\n6. Select the \"Yes or No\" option. -> {\"action_type\":\"click\",\"point_2d\":[184,397]}\n7. Tap on the \"Name\" input field. -> {\"action_type\":\"click\",\"point_2d\":[403,167]}\n8. Type \"Cold shower\" into the active Name input field. -> {\"action_type\":\"input_text\",\"text\":\"Cold shower\"}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[856,84]}",
+  "target_intent": "Click the \"SAVE\" button at the top-right corner.",
+  "episode_id": "habits_create__i20__ra0s3x0f2bt0",
+  "episode_steps": 10,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Habits\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[717,84]}",
+   "{\"action_type\":\"wait\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[717,84]}",
+   "{\"action_type\":\"click\",\"point_2d\":[717,83]}",
+   "{\"action_type\":\"click\",\"point_2d\":[184,397]}",
+   "{\"action_type\":\"click\",\"point_2d\":[403,167]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Cold shower\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[856,84]}",
+   "{\"action_type\":\"answer\",\"text\":\"The habit \\\"Cold shower\\\" has been successfully created in the Habits app.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[717,84]}",
+   "mistake_step": 3
+  }
+ },
+ {
+  "row": "r062_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r062_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_reschedule_event",
+  "step_idx": 9,
+  "goal": "My Soccer practice on Friday, December 4 has been moved to 4:30 PM. Update it in Calendar, keeping the same length.",
+  "history_seen_by_model": "2. Click on the plus icon at the bottom right corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[500,500]}\n3. Tap on the existing \"My Soccer practice\" event on Friday, December 4. -> {\"action_type\":\"click\",\"point_2d\":[480,988]}\n4. Tap the edit (pencil) icon. -> {\"action_type\":\"click\",\"point_2d\":[778,90]}\n5. Tap on the \"10:00 AM\" time field. -> {\"action_type\":\"click\",\"point_2d\":[838,291]}\n6. Tap on the number 4 on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[714,611]}\n7. Tap on the number 30 on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[499,667]}\n8. Tap the PM option. -> {\"action_type\":\"click\",\"point_2d\":[778,352]}\n9. Tap the \"OK\" button. -> {\"action_type\":\"click\",\"point_2d\":[778,729]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[881,100]}",
+  "target_intent": "Tap the \"Save\" button.",
+  "episode_id": "calendar_reschedule_event__i20__ra1s1xf844t1",
+  "episode_steps": 11,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,500]}",
+   "{\"action_type\":\"click\",\"point_2d\":[480,988]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,90]}",
+   "{\"action_type\":\"click\",\"point_2d\":[838,291]}",
+   "{\"action_type\":\"click\",\"point_2d\":[714,611]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,667]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,352]}",
+   "{\"action_type\":\"click\",\"point_2d\":[778,729]}",
+   "{\"action_type\":\"click\",\"point_2d\":[881,100]}",
+   "{\"action_type\":\"answer\",\"text\":\"Updated the Soccer practice event on Friday, December 4 to start at 4:30 PM, keeping the same length (now 4:30\u20135:15 PM).\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,500]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r064_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r064_recovery.png",
+  "kind": "recovery",
+  "template": "settings_screen_timeout",
+  "step_idx": 7,
+  "goal": "Set the screen timeout to 15 seconds.",
+  "history_seen_by_model": "1. Open the settings app. -> {\"action_type\":\"open_app\",\"app_name\":\"Settings\"}\n2. Go to the Network & internet section. -> {\"action_type\":\"click\",\"point_2d\":[470,417]}\n3. Go back to the main settings menu. -> {\"action_type\":\"navigate_back\"}\n4. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n5. Tap the Display option. -> {\"action_type\":\"click\",\"point_2d\":[304,798]}\n6. Tap the Screen timeout option. -> {\"action_type\":\"click\",\"point_2d\":[269,668]}\n7. Select the 15 seconds option. -> {\"action_type\":\"click\",\"point_2d\":[110,330]}",
+  "target_action": "{\"action_type\":\"status\",\"goal_status\":\"complete\"}",
+  "target_intent": "The task is complete.",
+  "episode_id": "settings_screen_timeout__i21__ra3s1xa99et0",
+  "episode_steps": 8,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Settings\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[470,417]}",
+   "{\"action_type\":\"navigate_back\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[304,798]}",
+   "{\"action_type\":\"click\",\"point_2d\":[269,668]}",
+   "{\"action_type\":\"click\",\"point_2d\":[110,330]}",
+   "{\"action_type\":\"answer\",\"text\":\"task finished\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[470,417]}",
+   "mistake_step": 1
+  }
+ },
+ {
+  "row": "r066_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r066_recovery.png",
+  "kind": "recovery",
+  "template": "files_new_folder",
+  "step_idx": 4,
+  "goal": "In the Files app, create a new folder named \"Books 2027\" in Downloads.",
+  "history_seen_by_model": "1. Open the Files app. -> {\"action_type\":\"open_app\",\"app_name\":\"Files\"}\n2. Click on the three lines at the top left of the screen. -> {\"action_type\":\"click\",\"point_2d\":[68,80]}\n3. Click on the Downloads option in the sidebar. -> {\"action_type\":\"click\",\"point_2d\":[250,452]}\n4. Click the three-dot menu at the top right. -> {\"action_type\":\"click\",\"point_2d\":[938,79]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[650,189]}",
+  "target_intent": "Select the \"New folder\" option from the dropdown menu.",
+  "episode_id": "files_new_folder__i3__ra2s2x288at0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Files\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[68,80]}",
+   "{\"action_type\":\"click\",\"point_2d\":[250,452]}",
+   "{\"action_type\":\"click\",\"point_2d\":[938,79]}",
+   "{\"action_type\":\"click\",\"point_2d\":[650,189]}",
+   "{\"action_type\":\"input_text\",\"text\":\"Books 2027\"}",
+   "{\"action_type\":\"answer\",\"text\":\"The folder \\\"Books 2027\\\" has been successfully created in the Downloads section of the Files app.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[250,452]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r068_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r068_recovery.png",
+  "kind": "recovery",
+  "template": "calendar_reschedule_event",
+  "step_idx": 9,
+  "goal": "My Soccer practice on Friday, December 4 has been moved to 4:30 PM. Update it in Calendar, keeping the same length.",
+  "history_seen_by_model": "2. Click on the menu icon at the top left corner of the screen -> {\"action_type\":\"click\",\"point_2d\":[91,94]}\n3. Click on the schedule option -> {\"action_type\":\"click\",\"point_2d\":[500,174]}\n4. Scroll down. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n5. Tap on the Soccer practice event. -> {\"action_type\":\"click\",\"point_2d\":[424,207]}\n6. Tap the edit (pencil) icon. -> {\"action_type\":\"click\",\"point_2d\":[780,93]}\n7. Tap on the current start time (10:00 AM). -> {\"action_type\":\"click\",\"point_2d\":[838,292]}\n8. Select 4 on the clock face. -> {\"action_type\":\"click\",\"point_2d\":[717,611]}\n9. Tap the PM option. -> {\"action_type\":\"click\",\"point_2d\":[774,353]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[499,667]}",
+  "target_intent": "Select 30 on the minute dial.",
+  "episode_id": "calendar_reschedule_event__i20__ra1s2x0f2bt0",
+  "episode_steps": 13,
+  "episode_actions": [
+   "{\"action_type\":\"open_app\",\"app_name\":\"Calendar\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[91,94]}",
+   "{\"action_type\":\"click\",\"point_2d\":[500,174]}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[424,207]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,93]}",
+   "{\"action_type\":\"click\",\"point_2d\":[838,292]}",
+   "{\"action_type\":\"click\",\"point_2d\":[717,611]}",
+   "{\"action_type\":\"click\",\"point_2d\":[774,353]}",
+   "{\"action_type\":\"click\",\"point_2d\":[499,667]}",
+   "{\"action_type\":\"click\",\"point_2d\":[780,729]}",
+   "{\"action_type\":\"click\",\"point_2d\":[879,101]}",
+   "{\"action_type\":\"answer\",\"text\":\"Updated Soccer practice on Friday, December 4 to 4:30 PM, keeping the same length.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"click\",\"point_2d\":[500,174]}",
+   "mistake_step": 2
+  }
+ },
+ {
+  "row": "r070_recovery",
+  "image": "/Users/alpha/lfm3-android/results/round15/review/rows_r3_C2extra/r070_recovery.png",
+  "kind": "recovery",
+  "template": "settings_dnd",
+  "step_idx": 5,
+  "goal": "Turn on Do Not Disturb.",
+  "history_seen_by_model": "1. Swipe right to see more. -> {\"action_type\":\"scroll\",\"direction\":\"right\"}\n2. Swipe down from the top. -> {\"action_type\":\"scroll\",\"direction\":\"down\"}\n3. Tap on the \"Settings\" app icon. -> {\"action_type\":\"click\",\"point_2d\":[381,186]}\n4. Tap on the \"Sound & vibration\" option. -> {\"action_type\":\"click\",\"point_2d\":[370,941]}\n5. Tap on the \"Do Not Disturb\" option. -> {\"action_type\":\"click\",\"point_2d\":[225,691]}",
+  "target_action": "{\"action_type\":\"click\",\"point_2d\":[212,353]}",
+  "target_intent": "Tap \"Turn on now\" to enable Do Not Disturb.",
+  "episode_id": "settings_dnd__i4__ra1s0t0",
+  "episode_steps": 7,
+  "episode_actions": [
+   "{\"action_type\":\"scroll\",\"direction\":\"right\"}",
+   "{\"action_type\":\"scroll\",\"direction\":\"down\"}",
+   "{\"action_type\":\"click\",\"point_2d\":[381,186]}",
+   "{\"action_type\":\"click\",\"point_2d\":[370,941]}",
+   "{\"action_type\":\"click\",\"point_2d\":[225,691]}",
+   "{\"action_type\":\"click\",\"point_2d\":[212,353]}",
+   "{\"action_type\":\"answer\",\"text\":\"Do Not Disturb has been turned on successfully.\"}"
+  ],
+  "recovery": {
+   "kind": "real",
+   "mistake": "{\"action_type\":\"scroll\",\"direction\":\"right\"}",
+   "mistake_step": 0
+  }
+ }
+]
