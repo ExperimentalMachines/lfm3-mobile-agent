@@ -830,3 +830,24 @@ Rule: as FB1/FB2 over the first three sets (more solved in total, no set worse b
 Added before any result (review): report the paired McNemar test pooled over all sets; a pass with pooled p >= 0.2 is
 "inconclusive" and needs a second run (held-out 2 at another seed) before Main is replaced; also report runs that ran
 out of steps, and the carve-out result separately (it is the only set no design choice has touched).
+
+**2026-12-02 02:56 PST: FB3 result on the three decision sets (carve-out still running).**
+(Clock note: every entry in this log uses the Mac's clock, which is PST; the earlier "PHT" labels are wrong.)
+Scored by `analysis/fb1_score.py --cand fb3` -> `results/round15/fb3_decision.json`; F-Droid episodes of Main and FB3 plus
+the undecided Catima runs (240) judged blind in one shuffled pool (Claude Haiku subagents, fixed prompt, 12 parts).
+
+| Set | Solved Main / FB3 | Only Main / only FB3 | False "done" Main / FB3 | Out of steps Main / FB3 |
+|---|---|---|---|---|
+| Held-out 2 (69) | 13 / 13 | 4 / 4 | 14 / 23 | 43 / 33 |
+| Catima/openScale (30) | 12 / 12 | 2 / 2 | 8 / 9 | 10 / 9 |
+| F-Droid 30 apps (120) | 29 / 35 | 5 / 11 | 22 / 41 | 71 / 45 |
+| **Total (219)** | **54 / 60** | 11 / 17 (pooled McNemar p = 0.35) | **44 / 73** | 124 / 87 |
+
+**Decision: FB3 does not replace Main** (more solved: yes; no set worse by > 2: yes; false "done" not higher: **no**,
+73 vs 44; also without the 4 tasks that fail the exact check for both: 71 vs 43). Main's F-Droid count was 28 in FB1's
+judging and 29 here (judge noise of 1 on re-judging identical episodes).
+Where the change comes from (paired outcomes, Main -> FB3): out of steps -> false "done" 38, out of steps -> solved 14,
+false "done" -> out of steps 13, solved -> false "done"/out of steps 11, false "done" -> solved 3, unchanged 140. Both
+models fail mostly the same tasks; when stuck, Main loops until the step limit and FB3 declares "complete". The stop-row
+share (14.1 %, below FB1's 16.0 %) did not prevent it: the new-app demonstrations are short (median 5 steps) successes,
+and on unfamiliar screens the model copies the stop.

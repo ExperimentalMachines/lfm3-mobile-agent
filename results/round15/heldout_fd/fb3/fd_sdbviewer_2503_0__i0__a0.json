@@ -1,0 +1,150 @@
+{
+ "id": "fd_sdbviewer_2503_0__i0__a0",
+ "template": "fd_sdbviewer_2503_0",
+ "app": "SDB Viewer",
+ "split": "train",
+ "params": {
+  "_files0": {
+   "/data/data/org.zephyrsoft.sdbviewer/databases/SDBVIEWER": "36864|1795854902",
+   "/data/data/org.zephyrsoft.sdbviewer/databases/SDBVIEWER-journal": "0|1795854902",
+   "/data/data/org.zephyrsoft.sdbviewer/files/profileinstaller_profileWrittenFor_lastUpdateTime.dat": "8|1795854908",
+   "/data/data/org.zephyrsoft.sdbviewer/files/profileInstalled": "24|1795854908"
+  },
+  "_day": 1795824000000,
+  "_s0": {
+   "s_font": "null",
+   "s_timeout": "2147483647",
+   "s_zen": "0",
+   "s_rotation": "1",
+   "s_time": "24",
+   "s_devname": "sdk_gphone64_arm64",
+   "s_airplane": "0",
+   "s_wifi": "1",
+   "s_bt": "1",
+   "s_night": "Night mode: no",
+   "s_density": "Physical density: 420",
+   "s_location": "true",
+   "s_bold": "0",
+   "s_contrast": "0",
+   "s_invert": "0",
+   "s_daltonizer": "0",
+   "s_nhist": "0",
+   "alarms": [
+    [
+     8,
+     30,
+     0,
+     "",
+     31
+    ],
+    [
+     9,
+     0,
+     0,
+     "",
+     96
+    ]
+   ],
+   "contacts": [],
+   "calllog": 0,
+   "habits": [],
+   "reps": [],
+   "habit_rem": [],
+   "notes": [],
+   "checked": [],
+   "cards": [],
+   "weights": [],
+   "downloads": []
+  },
+  "_app_changed": [
+   "databases/SDBVIEWER",
+   "databases/SDBVIEWER-journal",
+   "files/last_updated.txt"
+  ],
+  "_n_files0": 4,
+  "_side_effects": {}
+ },
+ "goal": "In SDB Viewer, open the song 'Test Song' and report what its text says.",
+ "profile": "default",
+ "temperature": 0.0,
+ "ended_by": "answer",
+ "answer": "Dies ist ein Test-Lied",
+ "success": null,
+ "check_info": "{\"app_files_changed\": 3, \"answer\": \"Dies ist ein Test-Lied\"}",
+ "n_steps": 3,
+ "max_steps": 25,
+ "duration_s": 72.5,
+ "steps": [
+  {
+   "i": 0,
+   "img": "fd_sdbviewer_2503_0__i0__a0_s00.jpg",
+   "text": "Goal: In SDB Viewer, open the song 'Test Song' and report what its text says.\nInstalled apps: AnkiDroid, Calculator, Calendar, Camera, Catima, Cavity, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, MedTimer, Messages, NotallyX, openScale, Phone, Photos, SDB Viewer, Settings, Simple Time Tracker, YouTube, YT Music\nPrevious steps:\nNone\nWhat is the next action?",
+   "history": [],
+   "content": "{\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}",
+   "reasoning": "Open SDB viewer app",
+   "intent": "Open SDB viewer app",
+   "action": {
+    "action_type": "open_app",
+    "app_name": "SDB Viewer"
+   },
+   "action_str": "{\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}",
+   "error": null,
+   "latency_s": 2.52,
+   "open_app": [
+    "SDB Viewer",
+    "SDB Viewer"
+   ]
+  },
+  {
+   "i": 1,
+   "img": "fd_sdbviewer_2503_0__i0__a0_s01.jpg",
+   "text": "Goal: In SDB Viewer, open the song 'Test Song' and report what its text says.\nInstalled apps: AnkiDroid, Calculator, Calendar, Camera, Catima, Cavity, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, MedTimer, Messages, NotallyX, openScale, Phone, Photos, SDB Viewer, Settings, Simple Time Tracker, YouTube, YT Music\nPrevious steps:\n1. Open SDB viewer app -> {\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}\nWhat is the next action?",
+   "history": [
+    [
+     "Open SDB viewer app",
+     "{\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}"
+    ]
+   ],
+   "content": "{\"action_type\":\"click\",\"point_2d\":[500,275]}",
+   "reasoning": "Click on Test Song",
+   "intent": "Click on Test Song",
+   "action": {
+    "action_type": "click",
+    "point_2d": [
+     500.0,
+     275.0
+    ]
+   },
+   "action_str": "{\"action_type\":\"click\",\"point_2d\":[500,275]}",
+   "error": null,
+   "latency_s": 2.3,
+   "open_app": null
+  },
+  {
+   "i": 2,
+   "img": "fd_sdbviewer_2503_0__i0__a0_s02.jpg",
+   "text": "Goal: In SDB Viewer, open the song 'Test Song' and report what its text says.\nInstalled apps: AnkiDroid, Calculator, Calendar, Camera, Catima, Cavity, Chrome, Clock, Contacts, Drive, Files, Gmail, Google, Habits, Maps, MedTimer, Messages, NotallyX, openScale, Phone, Photos, SDB Viewer, Settings, Simple Time Tracker, YouTube, YT Music\nPrevious steps:\n1. Open SDB viewer app -> {\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}\n2. Click on Test Song -> {\"action_type\":\"click\",\"point_2d\":[500,275]}\nWhat is the next action?",
+   "history": [
+    [
+     "Open SDB viewer app",
+     "{\"action_type\":\"open_app\",\"app_name\":\"SDB Viewer\"}"
+    ],
+    [
+     "Click on Test Song",
+     "{\"action_type\":\"click\",\"point_2d\":[500,275]}"
+    ]
+   ],
+   "content": "{\"action_type\":\"answer\",\"text\":\"Dies ist ein Test-Lied\"}",
+   "reasoning": "The screen displays the German text 'Dies ist ein Test-Lied' as the first line of the song lyrics.",
+   "intent": "The screen displays the German text 'Dies ist ein Test-Lied' as the first line of the song lyrics.",
+   "action": {
+    "action_type": "answer",
+    "text": "Dies ist ein Test-Lied"
+   },
+   "action_str": "{\"action_type\":\"answer\",\"text\":\"Dies ist ein Test-Lied\"}",
+   "error": null,
+   "latency_s": 2.65,
+   "open_app": null
+  }
+ ]
+}
