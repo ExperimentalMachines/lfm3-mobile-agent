@@ -29,6 +29,7 @@ Where each part of the project ran, how costs were kept in check, and what went 
 | Counterfactual on MobileWorld (2026-11-25 to 26) | AWS EC2 `c8i.4xlarge` (nested virtualisation) with the run-2 image pinned by digest; model on the Mac's GPU through a reverse SSH tunnel restricted to one port |
 | "Done" judges (round 10) | Qwen3-VL-235B on AWS Bedrock (calibration only); Claude Opus 5.5 via the Anthropic API (Batch API for bulk labels) |
 | AndroidWorld runs after Main (the Dev models from WaitRelabel to ContinuedSFT, FullMix, Counterfactual; Counterfactual's held-out seeds) | The same Apple M5 Mac, 2 emulators, Q4_K_M GGUF on llama.cpp |
+| Round 15 (2026-11-28 to 12-02) | Practice emulators: 5 Azure VMs (D4s, 2 emulators each) and 1 AWS EC2 `m7i.2xlarge` (nested virtualisation, 4 emulators); training and the MAI-UI-8B teacher on Colab L4 / A100 (two accounts); held-out tests on the Mac (3 emulators); judging by Claude Haiku agents |
 
 Colab VMs have no KVM, so Android emulators could not run there. That is why MobileWorld moved to AWS and GCP.
 
@@ -42,6 +43,10 @@ Colab VMs have no KVM, so Android emulators could not run there. That is why Mob
 - Teardown (2026-11-23): the GCP project was deleted (VM, disk, static IP, firewall rules, network), after checking
   that every MobileWorld result, screenshot and log was saved locally. Its storage bucket (copies of the phone-test
   model files and the Android llama.cpp build) was deleted first, after each file's CRC32C matched a local copy.
+- Teardown of round 15 (2026-12-02): every result and log on the six cloud hosts was first copied to the project Mac
+  (175,262 files, 12 GB, outside the repository; file counts checked per host). Then the AWS EC2 host (with its disk,
+  security group and key pair) and the seven Azure resource groups (5 VMs with their disks, public IPs and networks)
+  were deleted. No Colab session was left running.
 - Claude API labels (round 10): every call priced into a ledger ([`results/v48_dev/claude_spend.jsonl`](../results/v48_dev/claude_spend.jsonl)); nothing was sent if the worst case of the work in flight could pass $90 (owner's cap $95). Spent: $24.53.
 - SageMaker jobs carry a maximum runtime and sync checkpoints to S3, so a stopped job resumes instead of restarting.
 - The whole pipeline was smoke-tested before any paid run (rule adopted after an early FilledIntents attempt failed inside a
@@ -70,8 +75,12 @@ Colab VMs have no KVM, so Android emulators could not run there. That is why Mob
 | 11-19 (MAI-UI run) | Emulators died 17 times with a fatal KVM error | Disclosed; affected tasks reported as a sensitivity analysis |
 | 11-25 20:12 | Round 11's L40S job waited 4 h 40 min for capacity | Stopped unbilled; moved to an L4, logged before any training |
 | 11-26 06:03–11:03 | The Mac's AWS login expired; the MobileWorld watcher could no longer read the VM's state and sat idle with one task left | The watcher's step (container restart, resume script) run by hand over SSH; result unchanged (that task's setup is broken in MobileWorld itself) |
+| 11-30 | An AndroidWorld run on a Linux host froze its display (97 of 99 episodes one unchanged screen) yet passed setup checks | Run discarded; `analysis/aw_screen_check.py` now runs before any AndroidWorld number is reported |
+| 12-01 | The AWS login expired during a shutdown, so the EC2 host kept running for a few hours | Stopped once the owner signed in again; AWS steps are now done first |
+| 12-02 | The typing test's tasks needed app files (APKs) that were only on the cloud hosts, not the Mac | Fetched from F-Droid with SHA-256 checks before the run |
 
-Full details and timing: dated entries in [held-out preregistration](preregistrations/heldout-main-vs-gui-owl.md).
+Full details and timing: dated entries in the [held-out preregistration](preregistrations/heldout-main-vs-gui-owl.md) (to 11-26)
+and the [round 15 preregistration](preregistrations/round-15-verified-own-rollouts.md) (from 11-28).
 
 ---
 

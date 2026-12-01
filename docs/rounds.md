@@ -8,7 +8,8 @@ still the main model; names follow [naming.md](naming.md); everything here is de
 [6](#round-6-long-and-self-correcting-trajectories-2026-11-23) · [7](#round-7-all-the-data-once-with-a-longer-memory-2026-11-24) ·
 [8](#round-8-judge-done-from-the-screen-not-the-history-2026-11-25) · [9](#round-9-useless-waits-2026-11-25) ·
 [10](#round-10-finishing-multi-part-tasks-2026-11-25) · [11](#round-11-counterfactual-trained-on-checked-multi-part-endings-2026-11-25) ·
-[12–14](#rounds-12-to-14-the-done-check-and-training-on-its-own-mistakes-2026-11-26)
+[12–14](#rounds-12-to-14-the-done-check-and-training-on-its-own-mistakes-2026-11-26) ·
+[15](#round-15-our-own-practice-environment-and-new-apps-2026-11-28-to-12-02)
 
 ---
 
@@ -57,6 +58,8 @@ Seed 30 = successes out of 116; false "done" = episodes the model ended as done 
 | 9 | 11-25 | (Counterfactual-WaitFix data) | Rows against useless waits | — | — | — | Candidate not trained: Counterfactual already met its wait bars | [round 9 preregistration](preregistrations/round-09-useless-waits.md) |
 | 10 | 11-25 | Counterfactual+StopDPO | Penalise Counterfactual's premature stops and reward its missed stops, on judge-checked pairs | failed | — | — | Negative | [round 10 preregistration](preregistrations/round-10-multi-part-false-completes.md) |
 | 11 | 11-26 | Counterfactual+Endings | Counterfactual + 747 checked multi-part endings | failed (M_notdone) | — | — | Negative; learned "last screen → done" | [round 11 preregistration](preregistrations/round-11-checked-endings.md) |
+| 12–14 | 11-26 | Counterfactual+DoneCheck / OwnHistoryRL / OwnHistorySFT | An "is it done?" check; RL and SFT on its own mistakes | failed | — | — | Negative | [round 12](preregistrations/round-12-done-check.md), [13](preregistrations/round-13-yardstick-own-history.md), [14](preregistrations/round-14-own-history-vs-control.md) |
+| 15 | 11-28 to 12-02 | 14 candidates (pool rounds, FD1, RL1, FB1 to FB3) | Practice on our own emulators and on 283 new apps | none; tested on held-out apps (below) | — | more than Main for every candidate (FB3: 73 vs 44 of 219) | Negative: none beat Main on apps it never saw | [round 15 preregistration](preregistrations/round-15-verified-own-rollouts.md) |
 
 \* Exploratory: run after a failed offline gate, by the owner's decision.
 
@@ -361,3 +364,81 @@ median 5 steps, and 36 of 55 (Main) / 43 of 59 (Counterfactual) exhausted episod
 
 **Decision:** no new candidate; Main stays the main model, Counterfactual the newest. Further gains most likely need much more data or RL
 signal than this project's budget; this is a budget limit on this recipe, not a measured ceiling of the 2B model.
+
+---
+
+## Round 15: our own practice environment and new apps (2026-11-28 to 12-02)
+
+**Idea:** stop relying on public recordings. Let Main practise on emulators we control, check every attempt, and train
+on what worked, on many more apps than before. **Result:** the environment works; no model trained from it beat Main.
+
+### What we built
+
+| Piece | What it is |
+|---|---|
+| Practice pool | 14 cloud emulators (5 Azure VMs, 1 AWS EC2 host) plus 3 on the Mac; each task starts from a clean snapshot |
+| Tasks with exact checkers | 146 task types on stock and offline apps, each checked by reading the app's own data |
+| New apps | 283 open-source apps from F-Droid (an open-source app store) with 1,132 generated tasks |
+| Device variety | 3 extra home-screen launchers; screen profiles: small, dense, large font, dark, pop-ups |
+| Teacher | MAI-UI-8B, an agent 4 times larger, for demonstrations and for finishing tasks after Main's mistakes |
+| Blind judge | Claude Haiku agents grade apps that have no checker, from the final screens, without knowing which model ran (precision 0.97, recall 0.91 against exact checkers) |
+
+### How candidates were judged
+
+Both models ran the same tasks on the same hardware, one attempt each at temperature 0. Details:
+[evaluation.md](evaluation.md#round-15-app-tests-own-emulators).
+
+| Test set | Tasks |
+|---|---|
+| Held-out suite 2: 4 apps never trained on (MedTimer, Cavity, Forkful, Kayak/OpenStreetMap in the browser) | 69 |
+| Catima + openScale: 2 offline apps | 30 |
+| 30 held-out F-Droid apps | 120 |
+| **Decision sets in total** | **219** |
+| Carve-out: 20 more new apps, kept untouched until the last candidate, reported separately | 80 |
+
+Rule: a candidate replaces Main only if it solves more in total, loses no set by more than 2, and does not declare
+"done" falsely more often.
+
+### Candidates and results
+
+Names: **round 1, variants A and B, C** = four mixes of practice-pool data (C is round 3); **R0, R0b** = Main's recipe
+re-run with no new data, as a control (R0b with a smaller learning rate); **FD1** = trained on F-Droid demonstrations;
+**RL1, RL1b** = reinforcement learning, gentle and 5 times stronger; **FB1 to FB3** = retrained from the base model.
+**AndroidWorld** is the public 116-task benchmark used in earlier rounds.
+
+| Candidate | Trained on | Solved: candidate vs Main | False "done": candidate vs Main | Decision |
+|---|---|---|---|---|
+| Pool rounds 1–3 (round 1, variants A, B, C) and controls R0, R0b | Main's own checked successes and fixes on the practice pool | C: 8 vs 11 of 69; R0: 9 vs 11 of 69; variant B lost on AndroidWorld (13 vs 19 of 116) | round 1: 39 vs 25 of 85 (practice-pool test) | Negative |
+| FD1 and two variants | Demonstrations on new apps | 4 to 7 vs 11 of 69 | up to 27 vs 14 of 69 | Negative |
+| RL1, RL1b | Reinforcement learning on Main's own attempts | 10 and 6 vs 11 of 69 | 19 vs 14 of 69 | Negative |
+| FB1 | Main's data plus 9 % new, more varied practice examples | 58 vs 53 of 219 | 60 vs 46 of 219 | Negative |
+| FB2 | FB1 plus 4 times more "fix the mistake" examples from the teacher | 10 vs 13 of 69 | 26 vs 14 of 69 | Negative |
+| FB3 | FB1 plus double-checked demonstrations on 92 new apps | 60 vs 54 of 219; carve-out 15 vs 15 of 80 | 73 vs 44 of 219 | Negative |
+
+- Main's own score moves a little between rows. On held-out suite 2 it is 11 when both models ran on a Colab GPU and
+  13 when both ran on the Mac. On the 219 decision tasks it is 53 in FB1's comparison and 54 in FB3's: one F-Droid
+  episode was graded differently when re-judged.
+
+### What we learned
+
+- **Main and every candidate fail mostly the same tasks.** New data changed *how* the model fails, not *how often*:
+  stuck runs either loop until the step limit (Main) or end with a false "done" (the candidates).
+- **Training on successes teaches stopping.** Every success ends with "done", so more successes make the model declare
+  "done" sooner, also when it is not.
+- **No transfer to unseen apps.** Demonstrations on 92 new apps gave nothing on 20 similar apps held back: Main and FB3
+  both solved 15 of 80.
+- **Loops are the largest failure.** Of Main's failed runs that hit the step limit, 93 % repeat the same action.
+- **A mechanical failure hides inside "false done".** Typing into a field that already holds text adds to it instead
+  of replacing it ("0.0" + "64.4" becomes "0.064.4"); 15 of 16 such typing steps went wrong. A fix exists in the test
+  harness (`POOL_TYPE_REPLACE=1`, off by default); its test was stopped before it finished, so its effect is unknown.
+
+### Reports
+
+| Report | Covers |
+|---|---|
+| [round15_overnight_report.md](round15_overnight_report.md) | Night 1: the practice pool, pool rounds 1–3 |
+| [round15_night2_report.md](round15_night2_report.md) | Night 2: new apps, FD1, RL1 |
+| [round15_night3_report.md](round15_night3_report.md) | Night 3: FB1, FB2, collecting fixes on 14 emulators |
+| [round15_fb3_report.md](round15_fb3_report.md) | FB3, the failure map, the typing fix |
+
+**Decision:** Main stays the main model. No round-15 model was published.

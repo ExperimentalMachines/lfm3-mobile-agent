@@ -6,7 +6,8 @@ early-stop rate, multi-part probes) are explained in [rounds.md](rounds.md#how-a
 **Contents:** [Fairness at a glance](#fairness-at-a-glance) · [AndroidWorld](#androidworld) ·
 [MobileWorld](#mobileworld) · [AndroidControl](#androidcontrol-offline) ·
 [General knowledge](#general-knowledge-retention) · [Speed](#speed) ·
-[AndroidLens](#androidlens-english-offline-long-tasks) · [ScreenSpot-v2](#screenspot-v2-mobile-offline-grounding-held-out)
+[AndroidLens](#androidlens-english-offline-long-tasks) · [ScreenSpot-v2](#screenspot-v2-mobile-offline-grounding-held-out) ·
+[Round 15 app tests](#round-15-app-tests-own-emulators)
 
 ---
 
@@ -235,3 +236,31 @@ finalist, GUI-Owl-1.5-2B and MAI-UI-2B.
 - The image budgets are smaller than the comparison models' published grounding settings, so expect scores below their
   reported numbers.
 - A `--limit N` run (N evenly spaced samples) only checks the harness and is not a result.
+
+---
+
+## Round 15 app tests (own emulators)
+
+Used to judge the round-15 candidates ([rounds.md](rounds.md#round-15-our-own-practice-environment-and-new-apps-2026-11-28-to-12-02)).
+None of these apps or tasks was used for training. The carve-out was kept untouched until FB3, the last candidate.
+
+| Set | Tasks | Apps | Graded by |
+|---|---|---|---|
+| Held-out 2 | 69 | MedTimer, Cavity, Forkful (simulated food app), Kayak / OpenStreetMap in Chrome | exact checkers |
+| Catima + openScale | 30 | 2 offline apps | exact checkers; blind judge where a checker cannot decide |
+| 30 held-out F-Droid apps | 120 | 30 open-source apps | blind judge |
+| Carve-out | 80 | 20 new apps picked by a hash of the package name | blind judge, reported separately |
+
+**How a run works:** both models on the same hardware (early comparisons on a Colab GPU; FB1 to FB3 on the Mac's 3
+emulators with llama.cpp on Metal), 8-bit (Q8_0) model files, temperature 0, one attempt per task, the same tasks and
+the same device profile per task (default, small, dense, large font, dark, pop-ups).
+
+**The blind judge:** Claude Haiku agents read the goal and the last screens and say success, failure or uncertain
+("uncertain" counts as failure). They never see the agent's own claims or which model ran: episodes of both models are
+shuffled under random ids. Checked against exact checkers on 63 episodes: precision 0.97, recall 0.91.
+
+**Scoring:** [`analysis/fb1_score.py --cand <name>`](../analysis/fb1_score.py) pairs the episodes and applies the rule
+(more solved in total, no set worse by more than 2, false "done" not higher), with McNemar tests per set and pooled.
+
+**Known limits:** the sets are small (most differences under ~6 tasks are noise); tasks cluster by app, so the
+per-task McNemar test is optimistic; the same model family (Claude Haiku) wrote the F-Droid tasks and judges them.

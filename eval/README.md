@@ -11,5 +11,5 @@ Benchmark harnesses. How each benchmark is run and kept fair: [docs/evaluation.m
 | `mobileworld/` | MobileWorld agents for our model and MAI-UI, and `bench_speed.py` (per-step speed on identical inputs) |
 | `devicestream/` | Recording proxies for the phone speed benchmarks (symlinks into `train/` and `mobileworld/` for the shared agent code) |
 | `general/` | General-knowledge retention check and its paired comparison |
-| `pool/` | Round 15 practice pool on read-only emulators: `tasks.py` (51 task templates with exact-change checkers), `validate.py` (each checker rejects the untouched start, accepts a scripted solution, rejects listed near-misses), `run_pool.py` (Main attempts), `run_teacher.py` (MAI-UI-8B demonstrations), `run_recovery.py` (replay to a mistake, then the teacher continues), `device.py` / `pool_env.py` (adb device and action execution) |
+| `pool/` | Round 15 practice pool: tasks with exact checkers, tasks on 283 F-Droid apps, the runners for Main, the teacher and corrections, and the emulator harness; see [pool/README.md](pool/README.md) |
 | `screenspot/` | `score_screenspot.py`: ScreenSpot-v2 mobile split (501 samples), offline "tap the described element" grounding for Main, GUI-Owl and MAI-UI, each in its own format. Held-out only (round-15 amendment); `--prepare` fetches the pinned data |

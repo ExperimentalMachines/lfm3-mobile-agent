@@ -108,6 +108,17 @@ candidate earned promotion, so **none replaced the main model**. The short versi
 - In our 116-task development runs, differences smaller than about nine tasks were hard to tell apart from run-to-run noise.
 - Running out of steps is mostly looping, not a step limit that is too short.
 
+**Round 15 (2026-11-28 to 12-02)** changed approach: instead of public recordings, Main practised on emulators we
+control: stock apps with exact checkers, and 283 new open-source apps graded by an AI judge where no checker exists. Fourteen candidates were trained
+from that data; **none beat Main on apps it had never seen.**
+
+- New data changed *how* the model fails, not *how often*: when stuck, Main loops until the step limit, while the
+  candidates more often say "done" too early.
+- Training on demonstrations from 92 new apps gave no gain on 20 similar apps held back: Main and the retrained
+  model both solved 15 of 80 tasks.
+- One failure is mechanical: typing into a field that already holds text adds to it ("0.0" + "64.4" becomes
+  "0.064.4"). A fix exists in the test harness; its effect has not been measured yet.
+
 Every round with its numbers and decision: [docs/rounds.md](docs/rounds.md).
 
 ---
