@@ -4,16 +4,18 @@
 #   teacher: MAI-UI-8B (served at <port>) attempts every task once (demonstrations where Main fails)
 # Tasks run breadth-first (every app's 1st task, then every app's 2nd, ...), sharded globally: shard_offset/shard_total
 # count all emulators of this role across hosts. Device profiles per task incl. permission pop-ups ("dialogs").
+# Env: FDROID_TASKS=<tasks file> (default all), PROF=<profiles> (2026-12-01 batch d adds launcher_murine/milki/pie).
 # Usage (on the host, in ~/lfm3): bash scripts/training/r15/fdroid_host.sh <main|teacher> <port> <shard_off> <shard_total> <emulator...>
 set -u
 cd ~/lfm3; R=results/round15/rollouts; MODE=$1; PORT=$2; OFF=$3; TOT=$4; shift 4
 export POOL_SKIP_IDS=$HOME/lfm3/data/fdroid/done_ids_$MODE.txt  # attempts finished on any host (fd_sync)
 export ANDROID_HOME=$HOME/android ADB=$HOME/android/platform-tools/adb PATH=$HOME/android/platform-tools:$HOME/android/emulator:$PATH
-PROF=default,default,small,dense,large_font,dark,small_dark,dialogs
+PROF=${PROF:-default,default,small,dense,large_font,dark,small_dark,dialogs}
+export FDROID_TASKS=${FDROID_TASKS:-$HOME/lfm3/data/fdroid/tasks.json}  # 2026-12-01: a batch file runs only that batch
 T=$(python3 -c "
 import json, collections
 by = collections.OrderedDict()
-for x in json.load(open('data/fdroid/tasks.json')):
+for x in json.load(open('$FDROID_TASKS')):
     by.setdefault(x['pkg'], []).append(x['name'])
 order, k = [], 0
 while any(len(v) > k for v in by.values()):

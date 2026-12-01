@@ -790,3 +790,18 @@ teacher's own "complete", so FB2 gained 204 stop targets (293 -> 497, 16.0 % -> 
 correction adds only one "keep going here" row (checked: that row is kept; the builder skips only replayed steps).
 Lesson for the next round: "not finished yet" needs rows whose target continues on screens that look done, without
 adding stop targets; corrections as built here shift the balance the other way.
+
+**2026-12-01 08:32 PHT: app expansion, batch d (owner: "more different apps & tasks", "not finished yet"; before any
+batch-d result).**
+- Apps: the 327 selected F-Droid apps never toured (`data/fdroid/apps250c.json`): 227 install and run on the pool
+  emulator, 220 got task packets, 112 got tasks (108 skipped by the fixed rules: server/account clients). 448 new tasks
+  (2 short, 2 long, >= 1 question per app; same Haiku rules as before), merged with the 684 existing ones unchanged:
+  1,132 tasks over 283 apps. None on a held-out app.
+- Launchers: three home screens as device profiles (`launcher_murine` grid + clock widget, `launcher_milki`
+  search-first, `launcher_pie` empty home + pie menu; F-Droid APKs sha-checked), added to the profile rotation of this
+  batch. Wallpaper images cannot be set from the shell on this Android 13 image (`cmd wallpaper` only dims): not done.
+- Rollouts: Main (Mac, Metal, 6 slots, T = 0.7, one attempt per task) on EC2 + az5 (6 emulators); MAI-UI-8B teacher
+  (Colab L4, T = 0) on az1-az4 (8 emulators). Judged blind as before.
+- FB3 (planned; final rows fixed before training): Main's recipe from base on FB1's non-correction rows + batch-d
+  verified rows (teacher demonstrations, Main's judged successes) + corrections WITHOUT their final stop row, with the
+  share of stop targets at most FB1's 16.0 %. Same three held-out sets and the same rule.

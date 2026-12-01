@@ -1,0 +1,266 @@
+[
+ {
+  "pkg": "ca.toadlybroodle.minimalist",
+  "goal": "In MinimaList, change the text of the first row to 'Groceries', then add a new row 'Milk' and indent it so it sits under 'Groceries'.",
+  "kind": "action",
+  "end_state": "The outline shows 'Groceries' as a top-level row with 'Milk' indented directly beneath it.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "ca.toadlybroodle.minimalist",
+  "goal": "In MinimaList, add a row 'Pack bag' with two child rows 'Passport' and 'Charger'. Then tell me which row 'Passport' is nested under.",
+  "kind": "answer",
+  "end_state": "The outline shows 'Passport' and 'Charger' indented under 'Pack bag'; the reply names 'Pack bag' as the parent of 'Passport'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "ca.toadlybroodle.minimalist",
+  "goal": "In MinimaList, create a top-level row 'Trip to Oslo'. Under it add three child rows: 'Book hotel', 'Train ticket', 'Pack jacket'. Mark 'Book hotel' as complete. Then add a top-level row 'Laundry' directly below 'Trip to Oslo'.",
+  "kind": "action",
+  "end_state": "The outline shows 'Trip to Oslo' with three indented children, 'Book hotel' displayed as completed, and a top-level row 'Laundry' right after 'Trip to Oslo''s children.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "ca.toadlybroodle.minimalist",
+  "goal": "In MinimaList, create a row 'Week plan' with child rows 'Monday gym' and 'Tuesday dentist'. Collapse 'Week plan', then expand it again. Set a reminder on 'Tuesday dentist' for 09:30 AM.",
+  "kind": "action",
+  "end_state": "After re-expanding, 'Week plan' shows both children, and 'Tuesday dentist' displays a reminder set for 09:30.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.bnyro.clock",
+  "goal": "In Clock You, skip the notification prompt with 'Maybe later', then start a timer for 2 minutes.",
+  "kind": "action",
+  "end_state": "The timer screen is running a 2:00 countdown (showing 01:5x or 02:00 and decreasing).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.bnyro.clock",
+  "goal": "In Clock You, add Tokyo to the world clock. What time is shown for Tokyo right now?",
+  "kind": "answer",
+  "end_state": "The world clock list shows a Tokyo entry with its current local time; the reply states that time.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.bnyro.clock",
+  "goal": "In Clock You, create an alarm at 6:45 AM labelled 'Gym' that repeats Monday to Friday and save it. Then create a second alarm at 7:30 AM labelled 'Standup' that does not repeat.",
+  "kind": "action",
+  "end_state": "The alarm list shows 'Gym' at 6:45 AM with Monday to Friday selected, and 'Standup' at 7:30 AM with no repeat days.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.bnyro.clock",
+  "goal": "In Clock You, create a timer named 'Tea' for 5 minutes, start it, then pause it. Then open the stopwatch tab and start the stopwatch.",
+  "kind": "action",
+  "end_state": "The timer tab shows 'Tea' paused at 05:00 or slightly less, and the stopwatch tab shows its counter running.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.esperantajvortaroj.app",
+  "goal": "In Praktika Vortaro, look up the Esperanto word 'hundo'. What does it mean in English?",
+  "kind": "answer",
+  "end_state": "The entry for 'hundo' is on screen with the meaning 'dog'; the reply states 'dog'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.esperantajvortaroj.app",
+  "goal": "In Praktika Vortaro, search for 'akvo' and open its entry.",
+  "kind": "action",
+  "end_state": "The entry for 'akvo' is displayed with its definition (water).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.esperantajvortaroj.app",
+  "goal": "In Praktika Vortaro, look up 'verda' and then 'ruĝa'. Which of the two words means red?",
+  "kind": "answer",
+  "end_state": "The final screen shows the entry for 'ruĝa' with the meaning 'red'; the reply answers 'ruĝa'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.esperantajvortaroj.app",
+  "goal": "In Praktika Vortaro, look up 'domo', then 'libro', then 'pordo'. Clear the search field and search for 'fenestro', and leave its entry open.",
+  "kind": "action",
+  "end_state": "The entry for 'fenestro' is open and the search field shows 'fenestro'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.github.umer0586.droidpad",
+  "goal": "In Droid Pad, dismiss the Quick Settings tile prompt with 'Do not add tile', then create a new control pad named 'Desk lamp'.",
+  "kind": "action",
+  "end_state": "The Control Pads list shows a pad named 'Desk lamp'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.github.umer0586.droidpad",
+  "goal": "In Droid Pad, create a control pad named 'Garage' and add one switch named 'Porch light'.",
+  "kind": "action",
+  "end_state": "The 'Garage' pad is open and shows a switch labelled 'Porch light'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.github.umer0586.droidpad",
+  "goal": "In Droid Pad, create a control pad named 'Lab', add two buttons labelled 'Red' and 'Green', and add a slider. Then tell me how many buttons the 'Lab' pad has.",
+  "kind": "answer",
+  "end_state": "The 'Lab' pad shows Red and Green buttons plus a slider; the reply reports 2 buttons.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.github.umer0586.droidpad",
+  "goal": "In Droid Pad, create a control pad named 'Robot arm', add a slider and two buttons labelled 'Open' and 'Close', then rename the slider to 'Angle' and save the pad.",
+  "kind": "action",
+  "end_state": "The 'Robot arm' pad shows buttons 'Open' and 'Close' and a slider labelled 'Angle', and it appears in the pad list.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.ki_bun.pioneer",
+  "goal": "In Pioneer, dismiss the notification prompt with 'Not now', then add an item named 'Dune' with a maximum of 412 pages.",
+  "kind": "action",
+  "end_state": "The item list shows 'Dune' with a maximum of 412.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.ki_bun.pioneer",
+  "goal": "In Pioneer, add a counter named 'Push-ups' with no maximum and set its progress to 20.",
+  "kind": "action",
+  "end_state": "'Push-ups' appears in the list with progress 20 and no maximum shown.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.ki_bun.pioneer",
+  "goal": "In Pioneer, add 'Frieren' with a maximum of 28 episodes and set its progress to 13. Then add 'Attack on Titan' with a maximum of 75 and progress 0. Tell me which of the two items shows the lower progress.",
+  "kind": "answer",
+  "end_state": "The list shows Frieren at 13 of 28 and Attack on Titan at 0 of 75; the reply names 'Attack on Titan'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.ki_bun.pioneer",
+  "goal": "In Pioneer, add 'Dune' with a maximum of 412 and progress 150, change its progress to 200, then add a counter 'Trail notes' with no maximum and delete it again.",
+  "kind": "action",
+  "end_state": "'Dune' shows 200 of 412, and 'Trail notes' is no longer in the list.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.sanskritbasics",
+  "goal": "In SanskritBasicsLetters, start a practice session and answer the first three questions.",
+  "kind": "action",
+  "end_state": "Three questions have been answered and the screen shows the next question or a progress count of 3.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.sanskritbasics",
+  "goal": "In SanskritBasicsLetters, start a practice session and answer one question. How many answers does the app count as done for today?",
+  "kind": "answer",
+  "end_state": "A count of answered questions for today is visible on screen; the reply states it (1 after one answer).",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "com.sanskritbasics",
+  "goal": "In SanskritBasicsLetters, start a practice session, answer 10 questions in a row, and check that the daily total on screen reflects them.",
+  "kind": "action",
+  "end_state": "The daily total shown on screen is 10.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.sanskritbasics",
+  "goal": "In SanskritBasicsLetters, change the app language to Russian in the settings, then start a practice session and answer one question.",
+  "kind": "action",
+  "end_state": "The app labels are shown in Russian and one answer is recorded.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.glaside.zahlenschatzjagd",
+  "goal": "In Zahlenschatzjagd, create a new profile named 'Mia' and start the addition exercise up to 10.",
+  "kind": "action",
+  "end_state": "The addition exercise up to 10 is open for the profile 'Mia'.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.glaside.zahlenschatzjagd",
+  "goal": "In Zahlenschatzjagd, open the doubling exercise and tell me which number the first question asks you to double.",
+  "kind": "answer",
+  "end_state": "The first doubling question is on screen; the reply states the number shown in it.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "io.github.glaside.zahlenschatzjagd",
+  "goal": "In Zahlenschatzjagd, create a profile named 'Leo', open the multiplication exercise up to 20, and answer three questions. Check that the treasure chest progress is shown.",
+  "kind": "action",
+  "end_state": "The multiplication exercise up to 20 is open for 'Leo' and the treasure chest progress is visible after three answers.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "io.github.glaside.zahlenschatzjagd",
+  "goal": "In Zahlenschatzjagd, create a profile named 'Ada', open the number walls exercise, then switch to the number bonds to 10 exercise.",
+  "kind": "action",
+  "end_state": "The number bonds to 10 exercise is open for the profile 'Ada'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "si.uni_lj.fe.lablog",
+  "goal": "In LabLog, create an entry with the text 'Room temp 21 C' and save it.",
+  "kind": "action",
+  "end_state": "The Recent entries list shows 'Room temp 21 C' at the top.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "si.uni_lj.fe.lablog",
+  "goal": "In LabLog, add an entry with the text 'pH probe check' and the numeric value 7.2. Then tell me which numeric value the entry shows.",
+  "kind": "answer",
+  "end_state": "The entry 'pH probe check' is listed with the value 7.2; the reply states 7.2.",
+  "difficulty": "short"
+ },
+ {
+  "pkg": "si.uni_lj.fe.lablog",
+  "goal": "In LabLog, create an entry 'Incubator check' with the text 'Stable' and the numeric value 37.0, then use the search icon to search for 'Incubator'.",
+  "kind": "action",
+  "end_state": "The search results show the 'Incubator check' entry with value 37.0.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "si.uni_lj.fe.lablog",
+  "goal": "In LabLog, create an entry 'Cell count 4.5', open it, change its text to 'Cell count 4.8', and save.",
+  "kind": "action",
+  "end_state": "The Recent entries list shows the edited entry 'Cell count 4.8' and no entry named 'Cell count 4.5'.",
+  "difficulty": "long"
+ },
+ {
+  "pkg": "com.oF2pks.jquarks",
+  "skip": "Browser whose core use needs live web pages; its offline mode needs .mht files from elsewhere"
+ },
+ {
+  "pkg": "com.terokarvinen.x54ask",
+  "skip": "First run requires choosing a storage folder for todo.txt (storage access is excluded)"
+ },
+ {
+  "pkg": "de.baumann.browser",
+  "skip": "Browser whose core use needs live web pages; no meaningful offline task"
+ },
+ {
+  "pkg": "dev.acamol.qbit",
+  "skip": "Client for a self-hosted qBittorrent server; needs a server"
+ },
+ {
+  "pkg": "fr.s2009.shutapp",
+  "skip": "Controls computers on the LAN via a desktop app; needs a server and Wi-Fi"
+ },
+ {
+  "pkg": "io.simplelogin.android.fdroid",
+  "skip": "Requires an account or login (sign-in screen); needs a server"
+ },
+ {
+  "pkg": "net.ktnx.mobileledger",
+  "skip": "Front-end to hledger-web; the profile needs a backend server"
+ },
+ {
+  "pkg": "org.deluge.trireme",
+  "skip": "Thin client for a Deluge daemon; needs a server"
+ },
+ {
+  "pkg": "org.owntracks.android",
+  "skip": "Onboarding needs location permission and a broker or server"
+ },
+ {
+  "pkg": "xyz.blorpblorp.app",
+  "skip": "Lemmy/PieFed client; needs an account and a server"
+ }
+]
