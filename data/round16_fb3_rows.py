@@ -38,8 +38,9 @@ cor_nostop = cor.filter(pa.array([(not s) or d for s, d in zip(is_stop(cor), don
 review = json.load(open("results/round15/review/rows_bd/confirmed_wrong.json"))
 bad_rows = {(x["episode_id"], int(x["step_idx"])) for x in review["rows"]}
 bad_eps = set(review["episodes"])
-bd = bd.filter(pa.array([(e, int(s)) not in bad_rows and e not in bad_eps for e, s in
-                         zip(bd.column("episode_id").to_pylist(), bd.column("step_idx").to_pylist())]))
+bad_tm = set(review.get("templates_excluded", []))
+bd = bd.filter(pa.array([(e, int(s)) not in bad_rows and e not in bad_eps and t not in bad_tm for e, s, t in
+                         zip(bd.column("episode_id").to_pylist(), bd.column("step_idx").to_pylist(), bd.column("template").to_pylist())]))
 carve = set(json.load(open("results/fdroid/heldout_apps_bd.json"))["tasks"])
 assert not [t for t in bd.column("template").to_pylist() if t in carve], "carve-out task in batch-d rows"
 out = pa.concat_tables([base, bd, cor_nostop])

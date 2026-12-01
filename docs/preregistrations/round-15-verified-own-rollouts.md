@@ -805,3 +805,28 @@ batch-d result).**
 - FB3 (planned; final rows fixed before training): Main's recipe from base on FB1's non-correction rows + batch-d
   verified rows (teacher demonstrations, Main's judged successes) + corrections WITHOUT their final stop row, with the
   share of stop targets at most FB1's 16.0 %. Same three held-out sets and the same rule.
+
+**2026-12-01 14:38 PHT: FB3 final design (pre-registered before any FB3 compute).**
+Batch d collected: Main 448 + teacher 447 attempts on the 112 new apps; blind judge (3 waves, 849 episodes): Main 79/408
+(19 %), teacher 141/441 (32 %); 61 % of Main's failures on new apps are premature stops.
+Changes after an independent design review (stand-in for agy: gpt-oss-120b is no longer offered by agy; review in
+`results/agy/fb3_review/`), all before training:
+1. **Fresh unseen-app test set**: 20 of the 112 batch-d apps by md5 of the package (`results/fdroid/heldout_apps_bd.json`,
+   80 tasks) are excluded from all training rows (asserted) and form a 4th evaluation set (Main's baseline running).
+2. **Double-judged demonstrations**: a second independent blind judge on every first-pass success; only episodes both
+   call success are used (173 of 187).
+3. **Paired stop rows**: false-"done" corrections keep their final stop row (the "now it is done" half of the contrast);
+   other correction modes drop it. Stop targets must lie in [13 %, 16.5 %] (asserted): 14.1 %.
+4. **Row reviews** (Claude Haiku, 120 rows each): review 1 confirmed 5 wrong (4.2 %) -> double judging + exclusions;
+   review 2 flagged 12, among them a systematic class (intent "wait" on a splash screen, action a tap/scroll) ->
+   `round15_rows.py --wait_mismatch`; review 3 flagged 7, concentrated in 7 tasks where the judge accepted wrong outcomes
+   -> those tasks dropped from batch d; residual flagged 2 / 120 (1.7 %).
+Rows (`data/round16_fb3_rows.py`, sha256 ee028749...): 2,982 = FB1's 1,542 non-correction rows + batch-d demonstrations
+and own successes (169 F-Droid apps in total, 378 task types) + 949 correction rows; new-row share at x5 14 %.
+Training: Main's recipe from base (as FB1/FB2), 1,250 x 32, seed 42.
+Evaluation (Mac, Metal, T = 0, paired with Main): held-out 2, Catima/openScale, 30 held-out F-Droid apps (blind judge),
+and the new 20-app carve-out (blind judge).
+Rule: as FB1/FB2 over the first three sets (more solved in total, no set worse by > 2, summed false "done" not higher).
+Added before any result (review): report the paired McNemar test pooled over all sets; a pass with pooled p >= 0.2 is
+"inconclusive" and needs a second run (held-out 2 at another seed) before Main is replaced; also report runs that ran
+out of steps, and the carve-out result separately (it is the only set no design choice has touched).
