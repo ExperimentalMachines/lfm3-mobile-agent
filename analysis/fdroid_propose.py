@@ -19,7 +19,7 @@ TOUR = os.path.join(ROOT, "results", "fdroid", "tour")
 
 def packets(a):
     idx = json.load(open(os.path.join(ROOT, "data", "fdroid", "index-v2.json")))["packages"]
-    apps = {x["pkg"]: x for f in ("apps250.json", "apps250b.json") if os.path.exists(os.path.join(ROOT, "data", "fdroid", f))
+    apps = {x["pkg"]: x for f in ("apps250.json", "apps250b.json", "apps250c.json") if os.path.exists(os.path.join(ROOT, "data", "fdroid", f))
             for x in json.load(open(os.path.join(ROOT, "data", "fdroid", f)))}
     done = set()
     if a.skip_done:
@@ -48,7 +48,7 @@ def packets(a):
 
 
 def merge(a):
-    apps = {x["pkg"]: x for f in ("apps250.json", "apps250b.json") if os.path.exists(os.path.join(ROOT, "data", "fdroid", f))
+    apps = {x["pkg"]: x for f in ("apps250.json", "apps250b.json", "apps250c.json") if os.path.exists(os.path.join(ROOT, "data", "fdroid", f))
             for x in json.load(open(os.path.join(ROOT, "data", "fdroid", f)))}
     tasks, seen = [], set()
     for f in a.inputs:

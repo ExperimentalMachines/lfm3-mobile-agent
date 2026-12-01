@@ -46,7 +46,13 @@ PROFILES = {
     "dark": {"night": True},                          # system dark theme (apps that follow it change every colour)
     "small_dark": {"size": "720x1600", "density": 320, "night": True},
     "dialogs": {"ask_permissions": True},             # apps ask for notifications again on launch (fresh-install pop-ups)
+    # other home screens (2026-12-01, owner: different launchers/layouts; F-Droid APKs in $LAUNCHER_APKS, sha-checked at
+    # download): launcher3-style grid with a clock widget; search-first; empty home with a pie menu
+    "launcher_murine": {"launcher": "app.murinelauncher/com.android.launcher3.Launcher"},
+    "launcher_milki": {"launcher": "com.milki.launcher/.app.activity.MainActivity"},
+    "launcher_pie": {"launcher": "de.markusfisch.android.pielauncher/.activity.HomeActivity"},
 }
+LAUNCHER_APKS = os.environ.get("LAUNCHER_APKS", os.path.expanduser("~/launchers"))
 
 
 class Dev:
@@ -142,6 +148,11 @@ class Dev:
             self.put_setting("system", "font_scale", pr["font_scale"])
         if pr.get("night"):
             self.sh("cmd uimode night yes")
+        if pr.get("launcher"):  # install the home app (the read-only relaunch removes it again) and make it the default
+            pkg = pr["launcher"].split("/")[0]
+            if pkg not in self.sh(f"pm list packages {pkg}"):
+                self.adb("install", "-r", os.path.join(LAUNCHER_APKS, pkg + ".apk"), timeout=120)
+            self.sh(f"cmd package set-home-activity {pr['launcher']}")
         if pr.get("ask_permissions"):  # revoke + clear the user-set flags, so the next launch asks again
             for pkg in sorted(set(LABELS.values())):
                 self.sh(f"pm revoke {pkg} android.permission.POST_NOTIFICATIONS 2>/dev/null; "
