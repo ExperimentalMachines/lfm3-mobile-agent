@@ -36,7 +36,7 @@ def pack(src_parent, name, dst):
 
 
 if not sh("pgrep -f '[s]ft_vlm.py'").stdout.strip() and not os.path.exists(f"{out}/DONE"):
-    env = " ".join(f"{k}={os.environ[k]}" for k in ("RUN", "REPEAT", "REPLAY_ROWS", "LR", "MAX_STEPS", "BS", "GA")
+    env = " ".join(f"{k}={os.environ[k]}" for k in ("RUN", "REPEAT", "REPLAY_ROWS", "LR", "MAX_STEPS", "BS", "GA", "NO_GC")
                    if k in os.environ)
     subprocess.Popen(f"nohup env {env} bash /content/work/vm_train.sh > /content/out/{run}_wrapper.log 2>&1 &", shell=True)
     print("started training", flush=True)

@@ -8,13 +8,14 @@ cd "$(dirname "$0")/../../.."
 # NO_EC2=1: the EC2 pool host is stopped (its old public IP may belong to someone else now): no tunnel, no SG change
 [ "${NO_EC2:-0}" = 1 ] && unset EC2_IP EC2_SG
 TRAIN_SH=${TRAIN_SH:-scripts/training/r15/vm_train.sh}
-ROWS=$1; RUN=${RUN:-r15a}; S=${SESSION:-$RUN}
+ROWS=${1:-}; RUN=${RUN:-r15a}; S=${SESSION:-$RUN}
 CB=${COLAB_BIN:-$HOME/.local/bin/colab-b}
 C() { "$CB" "$@" < /dev/null 2>&1 | grep -v -i "new version\|colab update\|silence"; }
 have() { C sessions | grep -q "\[$S\]"; }
 LOG=logs/colab_${RUN}.log; mkdir -p logs
 log() { echo "[$(date +%T)] $*" | tee -a "$LOG"; }
-[ -s "$ROWS" ] || { log "missing rows $ROWS"; exit 1; }
+# NO_ROWS=1: the run brings no new rows (e.g. vm_train_qwen.sh trains on Main's Hub dataset only)
+[ "${NO_ROWS:-0}" = 1 ] || [ -s "$ROWS" ] || { log "missing rows $ROWS"; exit 1; }
 end=$(( $(date +%s) + ${WAIT_S:-7200} ))
 until have; do
   for g in ${GPUS:-A100 G4}; do have && break; C new -s "$S" --gpu $g | tail -1 | sed "s/^/$g: /" | tee -a "$LOG" | cut -c1-120; have && break; sleep 20; done
@@ -27,11 +28,12 @@ printf 'import os\nos.makedirs("/content/work", exist_ok=True)\nos.makedirs("/co
 C exec -s "$S" --timeout 120 -f /tmp/r15_mk_$$.py | tail -1
 for pair in train/sft_vlm.py:/content/work/sft_vlm.py train/agent_format.py:/content/work/agent_format.py \
             $TRAIN_SH:/content/work/vm_train.sh \
-            scripts/training/r15/vm_build_llama.sh:/content/work/vm_build_llama.sh scripts/training/r15/vm_post.sh:/content/work/vm_post.sh \
-            $HOME/.ssh/r15_colab_to_ec2:/content/srv/r15_ec2_key; do
+            scripts/training/r15/vm_build_llama.sh:/content/work/vm_build_llama.sh ${POST_SH:-scripts/training/r15/vm_post.sh}:/content/work/vm_post.sh \
+            ${EXTRA_UPLOADS:-} ${EC2_IP:+$HOME/.ssh/r15_colab_to_ec2:/content/srv/r15_ec2_key}; do
   C upload -s "$S" "${pair%%:*}" "${pair#*:}" | grep -q -i uploaded || { log "upload failed: ${pair%%:*}"; exit 1; }
 done
 # rows: uploads over ~100 MB fail (2026-11-29), so send 30 MB parts and join them on the VM, checked by sha256
+if [ "${NO_ROWS:-0}" != 1 ]; then
 P=/tmp/r15_rows_$$; mkdir -p $P; split -b 30m "$ROWS" $P/part.
 for f in $P/part.*; do C upload -s "$S" "$f" "/content/work/rows.$(basename $f)" | grep -q -i uploaded || { log "upload failed: $f"; exit 1; }; done
 SHA=$(shasum -a 256 "$ROWS" | cut -c1-64)
@@ -40,6 +42,7 @@ got=$(C exec -s "$S" --timeout 300 -f /tmp/r15_join_$$.py | sed -n 's/^ROWS [0-9
 [ "$got" = "$SHA" ] || { log "rows sha mismatch on the VM (${got:-none})"; exit 1; }
 rm -rf $P
 log "uploaded code + rows ($(du -h "$ROWS" | cut -f1), sha256 checked)"
+else log "uploaded code (no rows: NO_ROWS=1)"; fi
 # let this VM (and only it) open the restricted reverse tunnel to the EC2 pool host
 printf 'import subprocess\nprint("IP", subprocess.run("curl -s --max-time 10 https://checkip.amazonaws.com", shell=True, capture_output=True, text=True).stdout.strip())\n' > /tmp/r15_ip_$$.py
 VMIP=$(C exec -s "$S" --timeout 60 -f /tmp/r15_ip_$$.py | sed -n 's/^IP \([0-9.]*\)$/\1/p' | tail -1)
@@ -58,7 +61,7 @@ if [ -n "$CK" ]; then
   C exec -s "$S" --timeout 600 -f /tmp/r15_untar_$$.py | grep UNTAR | tee -a "$LOG"
 fi
 nohup "$CB" exec -s "$S" --timeout 200000 --env RUN="$RUN" --env REPEAT="${REPEAT:-2}" --env REPLAY_ROWS="${REPLAY_ROWS:?}" \
-  --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${SERVE:+--env SERVE=$SERVE} ${TUNNEL_PORT:+--env TUNNEL_PORT=$TUNNEL_PORT} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
+  --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${NO_GC:+--env NO_GC=$NO_GC} ${SERVE:+--env SERVE=$SERVE} ${TUNNEL_PORT:+--env TUNNEL_PORT=$TUNNEL_PORT} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
 for _ in $(seq 1 20); do
   sleep 30
   C ls -s "$S" "/content/out/$RUN" | grep -q -E "train.log|DONE" && { log "training cell up (train.log present)"; exit 0; }

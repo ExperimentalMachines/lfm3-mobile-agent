@@ -896,3 +896,26 @@ comparison exists and none is reported**. The 42 episodes are kept in `results/r
 skips finished episodes, so `bash scripts/training/r15/mac_type_ab.sh <Main server url>` resumes it exactly. The
 replace-typing flag stays off by default. Main stays the main model. All compute is off (Colab, Azure, EC2 stopped
 earlier; the Mac's model server and runners stopped at 05:41).
+
+**2026-12-02 06:34 PHT: Qwen3.5-2B on Main's data (owner: "As a final hail mary, train qwen 3.5 2b on the same data";
+"use colab"). Pre-registered before any compute.**
+Question: with the data held fixed, does another 2B base model do better on unseen apps (is the limit the base model)?
+- **Data:** Main's training data exactly, `experimentalmachines/MobileAgent-SFT` @ 3375539 (92,229 rows), nothing added.
+- **Recipe:** Main's (LoRA r64/alpha128, no modules_to_save, lr 2e-4, cosine, warm-up 0.03, 1,250 x 32 rows, max_pixels
+  774,400, seed 42) on `Qwen/Qwen3.5-2B` @ 15852e8c. Qwen-specific, as in the earlier Qwen3.5-2B runs: the chat template
+  with generation markers (`train/qwen35_chat_template_gen.jinja`, regenerated from the pinned base and identical) and
+  LoRA on Qwen's layer names (adds MLP up/down and the linear-attention in/out projections). Scripts:
+  `scripts/training/r15/vm_train_qwen.sh`, `vm_post_qwen.sh` (restores Qwen's original chat template before GGUF
+  conversion, Q8_0 + F16 vision projector), `qwen_after.sh`.
+- **Prior:** on AndroidControlOnly's data the two bases were level (Qwen 16 vs LFM3 15 of 116 on AndroidWorld seed 30),
+  and Qwen is about 1.6x slower per step on the Mac. Expected result: within noise of Main.
+- **Pre-mortem:** (1) memory at 2 x 16 without gradient checkpointing on an L4 is unmeasured: watch the first steps,
+  restart with checkpointing on out-of-memory; (2) GGUF conversion: if it fails on the VM, convert on the Mac from the
+  pulled merged weights (no GPU needed); (3) the harness was smoke-tested with the earlier Qwen3.5-2B GGUF on the Mac
+  (3 tasks, reasoning and actions parsed, no errors); (4) budget: Colab account A has 48.7 units; this run may use at
+  most 30; the guard saves and stops below 2.5.
+- **Evaluation and rule:** exactly as FB3 (Mac, Metal, Q8_0, T = 0, paired with Main's existing episodes): held-out 2,
+  Catima/openScale, 30 held-out F-Droid apps (blind judge, Main's and Qwen's episodes shuffled together), rule = more
+  solved in total, no set worse by more than 2, summed false "done" not higher; pooled McNemar p >= 0.2 = inconclusive;
+  the 20-app carve-out reported separately. Even a pass would not replace Main on its own: Qwen is slower per step and
+  has no phone (LiteRT) build; a pass would mean "the base model matters" and lead to a separate plan.
