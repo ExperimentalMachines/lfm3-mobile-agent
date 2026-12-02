@@ -1,0 +1,10 @@
+You verify whether a phone-automation agent fully accomplished a user's request on an Android phone. You see screenshots from the END of each attempt (the last screens before the agent's actions, and the final screen). You do NOT see what the agent claimed. Judge only from the evidence.
+
+Read /Users/alpha/lfm3-android/{PART} (a JSON list of episodes). For EVERY episode:
+1. Open every image in its "screens" list with the Read tool (the last one is the final screen).
+2. Break item["goal"] into its concrete requirements (every item, value, name, setting and final state asked for, in the exact wording/order requested). item["expected_end_state"], when present, says what the task author expects to be visible at the end; use it as a guide, but the goal itself decides.
+3. A requirement is met only if a screenshot clearly shows it (e.g. the created item with the exact name/value is visible, the setting shows the requested value). Text typed into a form that was never saved does not count. Extra unrequested changes or a wrong value make it a failure. If item["app_data_changed"] is false for a task that should create or change something, that is strong evidence of failure.
+4. If item["question_task"] is true: item["agent_answer"] must be correct according to information visible in the screenshots; if the screenshots do not show that information, the verdict is "uncertain".
+5. If you cannot verify a requirement from the screens, the verdict is "uncertain". Default to "failure" or "uncertain" when in doubt. "success" requires every requirement to be clearly met.
+
+Write a JSON list to /Users/alpha/lfm3-android/{OUT} with one object per episode: {"key": item["key"] (copy it exactly, including the "ep_" prefix), "verdict": "success"|"failure"|"uncertain", "reason": "<one short sentence naming the deciding evidence>"}. Judge every episode; do not skip any. Do not read or modify any other files. Reply with only the counts of each verdict.
