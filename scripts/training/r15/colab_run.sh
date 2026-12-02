@@ -61,9 +61,16 @@ fi
 # resume: the newest checkpoint the guard pulled to the Mac goes back into /content/out/$RUN (sft_vlm resumes from it)
 CK=$(ls results/round15/train/$RUN/checkpoint-*.tar 2>/dev/null | sort -t- -k2 -n | tail -1)
 if [ -n "$CK" ]; then
-  C upload -s "$S" "$CK" /content/resume.tar | grep -q -i uploaded || { log "resume upload failed"; exit 1; }
-  printf "import subprocess,os\nos.makedirs('/content/out/$RUN',exist_ok=True)\nprint('UNTAR',subprocess.run('tar -xf /content/resume.tar -C /content/out/$RUN',shell=True).returncode)\n" > /tmp/r15_untar_$$.py
-  C exec -s "$S" --timeout 600 -f /tmp/r15_untar_$$.py | grep UNTAR | tee -a "$LOG"
+  # a checkpoint tar is far over the ~100 MB upload limit (Qwen LoRA + optimizer: 790 MB; one-piece upload failed
+  # 2026-12-02), so it goes up in 30 MB parts like the rows, joined and checked by sha256 on the VM, then unpacked
+  P=/tmp/r15_ck_$$; rm -rf $P; mkdir -p $P; split -b 30m "$CK" $P/ck.part.
+  for f in $P/ck.part.*; do C upload -s "$S" "$f" "/content/work/$(basename $f)" | grep -q -i uploaded || { log "resume upload failed: $f"; exit 1; }; done
+  CKSHA=$(shasum -a 256 "$CK" | cut -c1-64)
+  printf 'import glob,hashlib,subprocess,os\nps=sorted(glob.glob("/content/work/ck.part.*"))\nh=hashlib.sha256()\nwith open("/content/resume.tar","wb") as o:\n    for p in ps:\n        b=open(p,"rb").read(); h.update(b); o.write(b); os.remove(p)\nos.makedirs("/content/out/%s",exist_ok=True)\nprint("CKSHA", len(ps), h.hexdigest())\nprint("UNTAR", subprocess.run("tar -xf /content/resume.tar -C /content/out/%s && rm /content/resume.tar",shell=True).returncode)\n' "$RUN" "$RUN" > /tmp/r15_untar_$$.py
+  out=$(C exec -s "$S" --timeout 900 -f /tmp/r15_untar_$$.py)
+  echo "$out" | grep -E "^CKSHA|^UNTAR" | tee -a "$LOG"
+  { echo "$out" | grep -q "^CKSHA [0-9]* $CKSHA$" && echo "$out" | grep -q "^UNTAR 0$"; } || { log "resume checkpoint join/unpack failed"; exit 1; }
+  rm -rf $P; log "resumed from $(basename "$CK") (uploaded in parts, sha256 checked, unpacked)"
 fi
 nohup "$CB" exec -s "$S" --timeout 200000 --env RUN="$RUN" --env REPEAT="${REPEAT:-2}" --env REPLAY_ROWS="${REPLAY_ROWS:?}" \
   --env LR="${LR:-1e-4}" ${MAX_STEPS:+--env MAX_STEPS=$MAX_STEPS} ${BS:+--env BS=$BS} ${GA:+--env GA=$GA} ${NO_GC:+--env NO_GC=$NO_GC} ${SERVE:+--env SERVE=$SERVE} ${TUNNEL_PORT:+--env TUNNEL_PORT=$TUNNEL_PORT} ${EC2_IP:+--env EC2_IP=$EC2_IP} -f scripts/training/r15/vm_wait.py > "logs/colab_${RUN}_cell.log" 2>&1 < /dev/null &
