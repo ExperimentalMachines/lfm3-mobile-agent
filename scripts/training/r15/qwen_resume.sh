@@ -21,14 +21,14 @@ if ! curl -s --max-time 2 127.0.0.1:8123/health | grep -q ok; then
 fi
 log "Qwen served on :8123"
 T2=$(.venv-aw/bin/python -c "import json,glob; print(','.join(sorted({json.load(open(f))['template'] for f in glob.glob('results/round15/heldout2/main/*.json')})))")
-i=0
+P=""; i=0
 for s in 5570 5572 5574; do
   off=$(( (i+1)*100 ))
   SIMAPPS_PORT_OFFSET=$off POOL_SIMAPPS=1 .venv-aw/bin/python eval/pool/run_pool.py --serial emulator-$s --server http://127.0.0.1:8123 \
      --templates "$T2" --instances 3 --temps 0 --shard $i/3 --label heldout2_qwen --out results/round15/heldout2/qwen >> results/round15/heldout2/qwen.shard$i.log 2>&1 < /dev/null &
-  i=$((i+1)); sleep 3
+  P="$P $!"; i=$((i+1)); sleep 3
 done
-wait
+wait $P  # only the runners: a bare `wait` also waits for the llama-server this script may have started (never ends)
 log "held-out 2 done: $(ls results/round15/heldout2/qwen/*.json | wc -l | tr -d ' ')"
 bash scripts/training/r15/mac_heldout_new.sh qwen http://127.0.0.1:8123
 log "Catima/openScale + F-Droid done"
