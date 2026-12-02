@@ -919,3 +919,11 @@ Question: with the data held fixed, does another 2B base model do better on unse
   solved in total, no set worse by more than 2, summed false "done" not higher; pooled McNemar p >= 0.2 = inconclusive;
   the 20-app carve-out reported separately. Even a pass would not replace Main on its own: Qwen is slower per step and
   has no phone (LiteRT) build; a pass would mean "the base model matters" and lead to a separate plan.
+
+**2026-12-02 09:16 PHT: Qwen run, infrastructure note (no change to data, recipe or rule).**
+- The Colab VM was reclaimed at 08:46 PHT at step 356 / 1,250. The guard had already pulled checkpoint 300 to the Mac.
+- The first relaunch failed: the 790 MB checkpoint is over Colab's upload size limit. `colab_run.sh` now uploads it
+  in 30 MB parts and checks the sha256 on the VM.
+- Training resumed from checkpoint 300 at 09:10, with the same optimizer, scheduler and random state (the
+  Trainer's own resume). Steps 301 to 356 are redone.
+- Cost so far: 5.0 of the 30 units allowed.
