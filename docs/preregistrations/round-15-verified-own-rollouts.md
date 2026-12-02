@@ -927,3 +927,33 @@ Question: with the data held fixed, does another 2B base model do better on unse
 - Training resumed from checkpoint 300 at 09:10, with the same optimizer, scheduler and random state (the
   Trainer's own resume). Steps 301 to 356 are redone.
 - Cost so far: 5.0 of the 30 units allowed.
+
+**2026-12-03 07:29 PHT: Qwen3.5-2B result on the three decision sets (carve-out still running).**
+- Scored by `analysis/fb1_score.py --cand qwen` -> `results/round15/qwen_decision.json`.
+- Judging: the F-Droid episodes of Main and Qwen, plus Main's 3 undecided Catima runs, were judged blind in one shuffled
+  pool of 236 (12 Claude Haiku parts, fixed prompt `analysis/blind_judge_prompt.txt`, neutral folder `blind_n5`). Qwen
+  had no undecided Catima runs.
+
+| Set | Solved Main / Qwen | Only Main / only Qwen | False "done" Main / Qwen | Out of steps Main / Qwen |
+|---|---|---|---|---|
+| Held-out 2 (69) | 13 / 9 | 4 / 0 | 14 / 7 | 43 / 53 |
+| Catima/openScale (30) | 12 / 5 | 7 / 0 | 8 / 5 | 10 / 20 |
+| F-Droid 30 apps (120) | 31 / 25 | 16 / 10 | 21 / 20 | 71 / 77 |
+| **Total (219)** | **56 / 39** | 27 / 10 (pooled McNemar p = 0.008) | 43 / 32 | 124 / 150 |
+
+**Decision: Qwen3.5-2B does not replace Main.**
+- More solved in total: **no** (39 vs 56).
+- No set worse by more than 2: **no** (held-out 2 is 4 worse; Catima/openScale is 7 worse).
+- False "done" not higher: yes (32 vs 43).
+
+With Main's data and recipe held fixed, the other 2B base model is clearly worse on unseen apps. It fails differently:
+it runs out of steps more often and claims "done" less often.
+
+Notes:
+- Main's F-Droid count was 28 in FB1's judging, 29 in FB3's and 31 here: the judge varies by 1 to 3 when re-judging
+  the same episodes.
+- Run log (infrastructure only):
+  - The Mac restarted at about 19:57 on 12-02 and stopped the evaluation, which then ran detached
+    (`scripts/training/r15/qwen_resume.sh`).
+  - It was paused at the owner's request at 21:53 and again at 00:48, and resumed each time. Finished episodes are
+    skipped on resume; interrupted ones are re-run from the start.
