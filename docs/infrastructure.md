@@ -29,7 +29,7 @@ Where each part of the project ran, how costs were kept in check, and what went 
 | Counterfactual on MobileWorld (2026-11-25 to 26) | AWS EC2 `c8i.4xlarge` (nested virtualisation) with the run-2 image pinned by digest; model on the Mac's GPU through a reverse SSH tunnel restricted to one port |
 | "Done" judges (round 10) | Qwen3-VL-235B on AWS Bedrock (calibration only); Claude Opus 5.5 via the Anthropic API (Batch API for bulk labels) |
 | AndroidWorld runs after Main (the Dev models from WaitRelabel to ContinuedSFT, FullMix, Counterfactual; Counterfactual's held-out seeds) | The same Apple M5 Mac, 2 emulators, Q4_K_M GGUF on llama.cpp |
-| Round 15 (2026-11-28 to 12-02) | Practice emulators: 5 Azure VMs (D4s, 2 emulators each) and 1 AWS EC2 `m7i.2xlarge` (nested virtualisation, 4 emulators); training and the MAI-UI-8B teacher on Colab L4 / A100 (two accounts); held-out tests on the Mac (3 emulators); judging by Claude Haiku agents |
+| Round 15 (2026-11-28 to 12-03) | Practice emulators: 5 Azure VMs (D4s, 2 emulators each) and 1 AWS EC2 `m7i.2xlarge` (nested virtualisation, 4 emulators); training and the MAI-UI-8B teacher on Colab L4 / A100 (two accounts); held-out tests on the Mac (3 emulators); judging by Claude Haiku agents. Qwen3.5-2B run (12-02): Colab L4, 18.5 units, after the cloud teardown |
 
 Colab VMs have no KVM, so Android emulators could not run there. That is why MobileWorld moved to AWS and GCP.
 
@@ -78,6 +78,8 @@ Colab VMs have no KVM, so Android emulators could not run there. That is why Mob
 | 11-30 | An AndroidWorld run on a Linux host froze its display (97 of 99 episodes one unchanged screen) yet passed setup checks | Run discarded; `analysis/aw_screen_check.py` now runs before any AndroidWorld number is reported |
 | 12-01 | The AWS login expired during a shutdown, so the EC2 host kept running for a few hours | Stopped once the owner signed in again; AWS steps are now done first |
 | 12-02 | The typing test's tasks needed app files (APKs) that were only on the cloud hosts, not the Mac | Fetched from F-Droid with SHA-256 checks before the run |
+| 12-02 08:46 | Colab reclaimed the Qwen training VM at step 356; resuming failed because the 790 MB checkpoint was over the upload limit | `colab_run.sh` uploads checkpoints in 30 MB parts (SHA-256 checked); resumed from step 300 |
+| 12-02 ~19:57 | The Mac restarted and stopped the Qwen evaluation, which had been started from the agent session | Restarted detached (`qwen_resume.sh`, with `caffeinate`), so it no longer depends on the session; finished episodes were kept |
 
 Full details and timing: dated entries in the [held-out preregistration](preregistrations/heldout-main-vs-gui-owl.md) (to 11-26)
 and the [round 15 preregistration](preregistrations/round-15-verified-own-rollouts.md) (from 11-28).
