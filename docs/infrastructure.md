@@ -29,7 +29,7 @@ Where each part of the project ran, how costs were kept in check, and what went 
 | Counterfactual on MobileWorld (2026-11-25 to 26) | AWS EC2 `c8i.4xlarge` (nested virtualisation) with the run-2 image pinned by digest; model on the Mac's GPU through a reverse SSH tunnel restricted to one port |
 | "Done" judges (round 10) | Qwen3-VL-235B on AWS Bedrock (calibration only); Claude Opus 5.5 via the Anthropic API (Batch API for bulk labels) |
 | AndroidWorld runs after Main (the Dev models from WaitRelabel to ContinuedSFT, FullMix, Counterfactual; Counterfactual's held-out seeds) | The same Apple M5 Mac, 2 emulators, Q4_K_M GGUF on llama.cpp |
-| Round 15 (2026-11-28 to 12-03) | Practice emulators: 5 Azure VMs (D4s, 2 emulators each) and 1 AWS EC2 `m7i.2xlarge` (nested virtualisation, 4 emulators); training and the MAI-UI-8B teacher on Colab L4 / A100 (two accounts); held-out tests on the Mac (3 emulators); judging by Claude Haiku agents. Qwen3.5-2B run (12-02): Colab L4, 18.5 units, after the cloud teardown |
+| Round 15 (2026-11-28 to 12-03) | Practice emulators: 5 Azure VMs (D4s, 2 emulators each) and 1 AWS EC2 `m7i.2xlarge` (nested virtualisation, 4 emulators); training and the MAI-UI-8B teacher on Colab L4 / A100 (two accounts); held-out tests on the Mac (3 emulators); judging by Claude Haiku agents. Qwen3.5-2B run (12-02): Colab L4, about 19 units, after the cloud teardown |
 
 Colab VMs have no KVM, so Android emulators could not run there. That is why MobileWorld moved to AWS and GCP.
 

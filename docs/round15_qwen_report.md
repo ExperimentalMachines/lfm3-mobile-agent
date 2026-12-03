@@ -105,7 +105,7 @@ Pre-registered rule (Qwen replaces Main only if all three hold):
 | 12-02 06:46 | Training started on a Colab L4. No A100 was available all day ("Service Unavailable") | About 6.7 h of training instead of about 2 h |
 | 12-02 08:46 | Colab reclaimed the VM at step 356. The 790 MB checkpoint was too big for one upload | `colab_run.sh` now uploads checkpoints in 30 MB parts. Resumed from step 300 with the same optimizer state |
 | 12-02 12:00 | An attempt to move to an A100 got an L4 again | About 20 min lost |
-| 12-02 14:58 | Training finished; GGUF converted on the VM, checked by sha256 on the Mac | 18.5 Colab units used (cap 30) |
+| 12-02 14:58 | Training finished; GGUF converted on the VM, checked by sha256 on the Mac | About 19 Colab units used in all (balance 47.8 -> 28.5; cap 30) |
 | 12-02 ~19:57 | The Mac restarted; the evaluation had already stopped at 17:32 | Rerun detached with `scripts/training/r15/qwen_resume.sh`; finished episodes skipped |
 | 12-02 21:53 and 12-03 00:48 | Paused at the owner's request, resumed later | Interrupted episodes re-run from the start |
 | 12-03 09:01 | Last carve-out episode finished; judging done by 09:05 | Nothing left running |
