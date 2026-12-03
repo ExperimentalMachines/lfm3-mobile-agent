@@ -957,3 +957,17 @@ Notes:
     (`scripts/training/r15/qwen_resume.sh`).
   - It was paused at the owner's request at 21:53 and again at 00:48, and resumed each time. Finished episodes are
     skipped on resume; interrupted ones are re-run from the start.
+
+**2026-12-03 09:05 PHT: Qwen3.5-2B on the 20-app carve-out (reported separately, as pre-registered). Qwen run closed.**
+160 episodes (80 Main, 80 Qwen) judged blind in one shuffled pool (8 Claude Haiku parts, same prompt, folder `blind_c2`).
+
+| Carve-out (80) | Main | Qwen |
+|---|---|---|
+| Solved | 12 | 11 (only Main 4 / only Qwen 3, p = 1.0) |
+| False "done" | 27 | 22 |
+| Out of steps | 41 | 47 |
+
+- Main's carve-out count was 15 in FB3's judging and 12 here, on the same episodes. Re-judging moves single counts by
+  up to 3. Paired comparisons stay fair because both models are always judged in the same shuffled pool.
+- Final: Qwen3.5-2B is clearly worse on the decision sets (39 vs 56, p = 0.008) and level on the carve-out. Main stays.
+  Colab use: 18.5 units of the 30 allowed. Nothing is running.

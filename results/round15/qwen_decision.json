@@ -73,5 +73,32 @@
   "tasks_dropped": 3
  },
  "missing": [],
- "judged_keys": 236
+ "judged_keys": 236,
+ "carve_out_separate": {
+  "n": 80,
+  "main_solved": 12,
+  "qwen_solved": 11,
+  "only_main": 4,
+  "only_qwen": 3,
+  "main_out_of_steps": 41,
+  "qwen_out_of_steps": 47,
+  "main_false_done": 27,
+  "qwen_false_done": 22,
+  "p_mcnemar": 1.0,
+  "uncertain": {
+   "main": 7,
+   "qwen": 6
+  },
+  "transitions": {
+   "out_of_steps->out_of_steps": 31,
+   "false_done->out_of_steps": 13,
+   "false_done->false_done": 12,
+   "out_of_steps->false_done": 9,
+   "solved->solved": 8,
+   "solved->out_of_steps": 3,
+   "false_done->solved": 2,
+   "out_of_steps->solved": 1,
+   "solved->false_done": 1
+  }
+ }
 }
